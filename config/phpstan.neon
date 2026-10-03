@@ -1,0 +1,4 @@
+# Configuração do PHPStan usada ao analisar os projetos enviados (apoio às categorias 7 e 8).
+# As regras customizadas (credenciais, criptografia) serão registradas aqui.
+parameters:
+    level: 0

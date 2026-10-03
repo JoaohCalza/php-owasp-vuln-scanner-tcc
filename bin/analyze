@@ -1,0 +1,30 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/*
+ * Linha de comando: analisa a pasta de um projeto PHP e imprime o resultado em JSON.
+ * É a forma usada nos experimentos (roda em lote, sem web e sem banco).
+ * Uso: php bin/analyze <pasta-do-projeto> [nome-do-projeto] > resultado.json
+ */
+
+require __DIR__ . '/../vendor/autoload.php';
+
+use Tcc\Analyzer;
+use Tcc\Tool\PhpStanRunner;
+use Tcc\Tool\PsalmRunner;
+
+$dir = $argv[1] ?? null;
+
+if ($dir === null || !is_dir($dir)) {
+    fwrite(STDERR, "Uso: php bin/analyze <pasta-do-projeto> [nome-do-projeto]\n");
+    exit(1);
+}
+
+$dir = realpath($dir);
+$name = $argv[2] ?? basename($dir);
+
+$analyzer = new Analyzer(tools: [new PsalmRunner(), new PhpStanRunner()]);
+
+echo $analyzer->analyze($dir, $name)->toJson(), PHP_EOL;
