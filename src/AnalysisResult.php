@@ -6,8 +6,8 @@ namespace Tcc;
 
 /**
  * Resultado de uma análise: guarda todos os achados de um projeto, descarta duplicatas
- * (mesmo sink + mesma categoria) e gera o JSON final no formato comum ao algoritmo e à IA.
- * Futuramente também carregará o score de segurança.
+ * (mesmo sink + mesma categoria), calcula o score de segurança e gera o JSON final no formato comum ao
+ * algoritmo e à IA (o score fica fora do JSON, porque a IA não o produz).
  */
 final class AnalysisResult
 {
@@ -29,6 +29,11 @@ final class AnalysisResult
     public function findings(): array
     {
         return array_values($this->findings);
+    }
+
+    public function score(): int
+    {
+        return SecurityScore::calculate($this->findings());
     }
 
     public function toArray(): array

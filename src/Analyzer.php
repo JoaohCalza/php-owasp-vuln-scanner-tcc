@@ -41,4 +41,20 @@ final class Analyzer
 
         return $result;
     }
+
+    /**
+     * Versões das ferramentas de apoio, registradas junto com cada análise (reprodutibilidade).
+     *
+     * @return array<string, string>
+     */
+    public function toolVersions(): array
+    {
+        $versions = [];
+
+        foreach ($this->tools as $tool) {
+            $versions[$tool->name()] = $tool->version();
+        }
+
+        return $versions;
+    }
 }

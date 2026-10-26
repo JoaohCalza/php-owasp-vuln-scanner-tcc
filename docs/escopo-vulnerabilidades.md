@@ -194,7 +194,41 @@ Cada achado tem um nível de **confiança**, que aparece no relatório e **pesa 
 | **Alta** | Fluxo source→sink confirmado pelo taint do Psalm, ou padrão inequívoco | SQLi/XSS/Cmd/Code/Include/Path com taint confirmado; `openssl_encrypt(..., 'des-ecb', ...)`; chave em formato conhecido (`AKIA...`, PEM) |
 | **Média** | Detecção por **heurística** | Credencial identificada só pelo nome da variável; hash fraco identificado como "de senha" pelo contexto (nome da variável ou campo) |
 
-A forma exata como a confiança pesa no score será definida junto com a fórmula do score (outubro).
+Achados de confiança média pesam metade no score (ver "Score de segurança").
+
+## Score de segurança
+
+> Decidido em 26/10/2026. Implementado em `src/SecurityScore.php`.
+
+Nota de 0 a 100 por projeto (quanto maior, mais seguro), calculada por **decaimento exponencial**:
+
+```
+P     = Σ peso da severidade × peso da confiança   (soma sobre todos os achados)
+score = round(100 × e^(−P / 25))
+```
+
+| Severidade | Peso | | Confiança | Peso |
+|---|---|---|---|---|
+| Crítica | 10 | | Alta | ×1,0 |
+| Alta | 5 | | Média | ×0,5 |
+| Média | 2 | | | |
+| Baixa | 1 | | | |
+
+| Exemplo | P | Score |
+|---|---|---|
+| Nenhum achado | 0 | 100 |
+| 1 Alta com confiança média | 2,5 | 90 |
+| 1 Crítica | 10 | 67 |
+| 3 Críticas | 30 | 30 |
+| 2 Críticas + 4 Altas (2 de confiança média) + 1 Média | 37 | 23 |
+
+- **Por que exponencial:** cada achado novo pesa um pouco menos que o anterior, então o score ainda diferencia
+  projetos muito vulneráveis entre si. Num desconto linear, projetos com várias críticas empatariam em 0.
+  Na prática, o score só chega a 0 com P ≥ ~133 (ex.: 14 críticas).
+- **Não normaliza pelo tamanho do projeto:** uma SQL Injection é igualmente grave num projeto de 100 ou de 10 mil linhas.
+- O score **não** faz parte do JSON de saída (a IA não o produz) e **não** afeta VP/FP/FN. Ele aparece só no relatório
+  (e no banco, coluna `analises.score`).
+- Faixas usadas na cor do relatório: ≥ 80 verde · 50–79 amarelo · 25–49 laranja · < 25 vermelho.
 
 ## Whitelist (proteção válida)
 
@@ -218,4 +252,4 @@ Vale para Code Injection (4), File Inclusion (5) e Path Traversal (6). Estes pad
 - [x] Whitelist
 - [x] Critério de correspondência → [metodologia-avaliacao.md](metodologia-avaliacao.md)
 - [ ] Recomendação de correção pré-definida para cada categoria (outubro)
-- [ ] Fórmula do score, incluindo o peso da severidade e da confiança (outubro)
+- [x] Fórmula do score, incluindo o peso da severidade e da confiança → "Score de segurança" acima

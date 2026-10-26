@@ -34,7 +34,9 @@ config/                psalm.xml, phpstan.neon
 database/schema.sql    tabelas do PostgreSQL
 docs/                  documentação do TCC
 experimentos/          projetos de teste, gabaritos, respostas da IA, métricas
+app/                   código só da web: banco, extração segura do .zip, helpers das views
 public/index.php       entrada da interface web (roteador)
+public/assets/         CSS/JS do tema e bibliotecas (Bootstrap, ícones, fontes)
 src/                   núcleo (algoritmo)
   Analyzer.php         orquestra o pipeline
   Finding.php          um achado (vulnerabilidade encontrada)
@@ -45,5 +47,5 @@ src/                   núcleo (algoritmo)
   Rule/                regras próprias do algoritmo
 storage/uploads/       projetos enviados (temporários)
 tests/                 testes e códigos PHP vulneráveis de exemplo
-views/                 layout, upload, error
+views/                 layout, upload, report, history, error
 ```

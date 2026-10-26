@@ -7,11 +7,12 @@ namespace Tcc;
 use InvalidArgumentException;
 use Tcc\Enum\Category;
 use Tcc\Enum\Confidence;
+use Tcc\Enum\Detector;
 use Tcc\Enum\Severity;
 
 /**
  * Representa UMA vulnerabilidade encontrada (achado): categoria, CWE, local do sink, origem do dado,
- * severidade, confiança, descrição e recomendação. Valida se o CWE pertence à categoria e sabe se
+ * severidade, confiança, descrição, recomendação e quem detectou. Valida se o CWE pertence à categoria e sabe se
  * converter para o formato JSON de saída (docs/formato-saida.md). Um achado = um sink.
  */
 final readonly class Finding
@@ -24,6 +25,7 @@ final readonly class Finding
         public Confidence $confidence,
         public string $description,
         public string $recommendation,
+        public Detector $detector,
         public ?Location $source = null,
     ) {
         if (!in_array($cwe, $category->acceptedCwes(), true)) {
@@ -42,7 +44,7 @@ final readonly class Finding
         return "{$this->category->value}|{$this->sink->file}|{$this->sink->line}";
     }
 
-    /** Estrutura definida em docs/formato-saida.md. */
+    /** Estrutura definida em docs/formato-saida.md (sem o detector, que não faz parte do formato comum). */
     public function toArray(): array
     {
         $data = [

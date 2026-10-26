@@ -108,16 +108,17 @@ e use as mesmas categorias de vulnerabilidade nas duas.
   confiança, origem, descrição, recomendação).
 - Pense na reprodutibilidade dos experimentos (versões de ferramentas, dataset e prompts da IA registrados).
 - O núcleo (`src/`) não pode depender de web nem de banco. Os experimentos rodam pela CLI.
-- O código enviado pelo usuário **nunca é executado**. A extração do .zip deve ser segura (Zip Slip).
+- O código enviado pelo usuário **nunca é executado**. A extração do .zip/.rar deve ser segura (Zip Slip).
 
 ## Decisões de arquitetura
 
 Detalhes em [docs/arquitetura.md](docs/arquitetura.md).
 
 - **PHP 8.3 em tudo, sem framework** (Composer + PSR-4, `public/index.php` como roteador).
-- **Frontend:** templates PHP renderizados no servidor. CSS framework **a decidir**.
+- **Frontend:** templates PHP renderizados no servidor, **Bootstrap 5.3** + tema próprio (escuro/claro), assets servidos localmente.
+  Código só da web (banco, extração do .zip, views) fica em `app/` (namespace `App\`), fora do núcleo.
 - **Banco:** PostgreSQL. **Ambiente:** Docker (`docker-compose`: `app` + `db`).
-- **Envio:** upload de .zip. **Execução:** síncrona.
+- **Envio:** upload de .zip ou .rar (o .rar é convertido em .zip pelo `bsdtar` e passa pela mesma extração segura). **Execução:** síncrona.
 - **Núcleo separado:** `src/` (algoritmo) é chamado por `bin/analyze` (CLI, usada nos experimentos) e por `public/` (web).
 - **Padrão de código:** classes, métodos, variáveis e arquivos em **inglês**, no padrão de mercado e PSR (ex.: `Analyzer`,
   `Finding`, `PsalmRunner`, `RuleInterface`, `Enum/Severity`). Comentários, docs e textos da interface ficam em

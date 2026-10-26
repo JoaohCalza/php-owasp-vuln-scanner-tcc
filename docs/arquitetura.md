@@ -8,9 +8,9 @@
 |---|---|
 | Linguagem | **PHP 8.3** em tudo (núcleo, CLI, web) |
 | Framework backend | **Nenhum.** Composer (autoload PSR-4) + `public/index.php` como roteador simples |
-| Frontend | **Páginas PHP renderizadas no servidor** (templates PHP puro). O CSS framework (Bootstrap / Tailwind / Pico) será **decidido depois** |
+| Frontend | **Páginas PHP renderizadas no servidor** (templates PHP puro) com **Bootstrap 5.3.3** + Bootstrap Icons 1.11.3 e tema próprio "security console" (`public/assets/css/app.css`, escuro/claro). Fontes Inter e JetBrains Mono. Tudo servido de `public/assets/vendor/`, sem CDN (funciona sem internet na apresentação). Decidido em 26/10/2026 |
 | Banco | **PostgreSQL** (via PDO `pgsql`) |
-| Envio do projeto | **Upload de .zip** |
+| Envio do projeto | **Upload de .zip ou .rar.** O PHP não lê RAR (a extensão PECL `rar` não compila no PHP 8.3), então o .rar é convertido em .zip pelo `bsdtar` (libarchive) e passa pela mesma extração segura. RAR com senha é recusado. Decidido em 26/10/2026 |
 | Execução da análise | **Síncrona** (na própria requisição, com `set_time_limit` maior) |
 | Ambiente | **Docker** (`docker-compose`: serviço `app` PHP 8.3 + serviço `db` PostgreSQL) |
 | Ferramentas de apoio | **Psalm** (`--taint-analysis`) e **PHPStan**, instalados via Composer e executados como processo, com saída JSON |
@@ -39,7 +39,9 @@ TCC/
 ├── database/schema.sql      tabelas do PostgreSQL
 ├── docs/
 ├── experimentos/            projetos de teste, gabaritos, respostas da IA, métricas
+├── app/                     WEB (namespace App\): banco, repositório, extração segura do .zip, helpers das views
 ├── public/index.php         WEB: entrada/roteador
+├── public/assets/          CSS/JS próprios e bibliotecas (Bootstrap, ícones, fontes)
 ├── src/                     NÚCLEO (algoritmo)
 │   ├── Analyzer.php         orquestra o pipeline
 │   ├── Finding.php          um achado
@@ -50,12 +52,12 @@ TCC/
 │   └── Rule/                RuleInterface + regras PRÓPRIAS (credenciais, cripto, whitelist…)
 ├── storage/uploads/         projetos enviados (temporários)
 ├── tests/
-└── views/                   layout, upload, error
+└── views/                   layout, upload, report, history, error
 ```
 
 ## Pipeline de análise
 
-1. **Entrada:** o .zip é extraído de forma segura para `storage/uploads/` (proteção contra Zip Slip: rejeitar entradas com `..`
+1. **Entrada:** o .zip (ou o .rar, depois de convertido em .zip) é extraído de forma segura para `storage/uploads/` (proteção contra Zip Slip: rejeitar entradas com `..`
    ou caminho absoluto, limitar tamanho e número de arquivos, aceitar só o que é necessário).
    **O código enviado nunca é executado.**
 2. **Psalm `--taint-analysis`** → fluxos source→sink (categorias 1 a 6), inclusive entre arquivos.
@@ -86,6 +88,6 @@ Para mudar o schema durante o desenvolvimento: `docker compose down -v && docker
 
 ## Pendências
 
-- [ ] Escolher o CSS framework
+- [x] Escolher o CSS framework (Bootstrap 5.3)
 - [ ] Verificar como o Psalm trata as proteções parciais (ex.: `mysqli_real_escape_string`) e criar stubs se precisar
-- [ ] Fixar as versões de Psalm/PHPStan no `composer.lock` (reprodutibilidade)
+- [x] Fixar as versões de Psalm/PHPStan no `composer.lock` (reprodutibilidade): Psalm 6.20.1, PHPStan 2.3.2

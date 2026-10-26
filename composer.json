@@ -16,7 +16,8 @@
     },
     "autoload": {
         "psr-4": {
-            "Tcc\\": "src/"
+            "Tcc\\": "src/",
+            "App\\": "app/"
         }
     },
     "autoload-dev": {

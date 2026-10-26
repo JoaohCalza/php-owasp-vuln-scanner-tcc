@@ -74,6 +74,11 @@ análises secundárias (ex.: concordância de severidade entre algoritmo e IA; t
    com o mesmo prompt. Se ainda falhar, a execução conta como `"achados": []` (todos os itens do gabarito viram FN),
    e a **taxa de falha de formato** é registrada como métrica secundária. *(Regra padrão, ajustável.)*
 
+## Fora do formato
+
+- **Score de segurança** e **detector** (Psalm / PHPStan / regra própria) não entram neste JSON, porque a IA não os
+  produz. O algoritmo os calcula e eles aparecem no relatório da interface e no banco.
+
 ## Recomendações
 
 - **Algoritmo:** texto **pré-definido por categoria** (um texto fixo para cada uma das 8; a definir em outubro).

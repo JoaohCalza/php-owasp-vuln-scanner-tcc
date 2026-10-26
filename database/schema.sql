@@ -20,7 +20,7 @@ CREATE TABLE analises (
     versoes_ferramentas  JSONB,                                   -- ex.: {"psalm": "6.x", "phpstan": "2.x"}
     saida_psalm          JSONB,                                   -- saída bruta, para auditoria/depuração
     saida_phpstan        JSONB,
-    resultado            JSONB                                    -- saída final do algoritmo (docs/formato-saida.md)
+    resultado            JSON                                     -- saída final do algoritmo (docs/formato-saida.md); JSON e não JSONB para manter a ordem das chaves
 );
 
 CREATE TABLE achados (
