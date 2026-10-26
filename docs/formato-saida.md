@@ -81,5 +81,6 @@ análises secundárias (ex.: concordância de severidade entre algoritmo e IA; t
 
 ## Recomendações
 
-- **Algoritmo:** texto **pré-definido por categoria** (um texto fixo para cada uma das 8; a definir em outubro).
+- **Algoritmo:** texto **pré-definido por categoria** (um texto fixo para cada uma das 8; na `CRIPTO_INSEGURA`, um
+  por subgrupo, decidido em 26/10/2026; textos a definir em outubro).
 - **IA:** texto livre gerado por ela. Não entra nas métricas.

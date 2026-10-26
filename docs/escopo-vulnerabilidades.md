@@ -168,6 +168,19 @@ Três subgrupos:
 
 - **Fora do escopo:** aleatoriedade insegura (`rand` / `mt_rand` / `uniqid` para tokens, CWE-338).
 
+### Decisões de detecção das categorias 7 e 8
+
+> Decidido em 26/10/2026 com o usuário, antes da tarefa 02. Vale igualmente para o algoritmo, o gabarito e o prompt da IA.
+
+| # | Tema | Decisão |
+|---|---|---|
+| 1 | Papel do PHPStan | As regras das categorias 7 e 8 em arquivos `.php` são **regras próprias escritas como regras customizadas do PHPStan** (`PHPStan\Rules\Rule`), registradas na config gerada pelo `PhpStanRunner`. O motor do PHPStan resolve literais através de variáveis e constantes (`$m = 'des-ecb'; openssl_encrypt($d, $m, ...)`, `const KEY = '...'`, constantes de classe), e é isso que justifica a ferramenta como apoio. Os arquivos de configuração (`.env`, `*.ini`, `*.yml` / `*.yaml`, `*.json`, `config.php` que retorna array) são lidos por uma `RuleInterface` própria, sem PHPStan |
+| 2 | Detector exibido | Regras customizadas no PHPStan → `PHPSTAN` (a documentação explica que são regras próprias executadas no motor do PHPStan). Scanner de arquivos de configuração → `REGRA_PROPRIA` |
+| 3 | `openssl_encrypt` | Chave literal → `CREDENCIAL_HARDCODED` / CWE-321. IV literal, constante ou vazio → `CRIPTO_INSEGURA` / CWE-329. Cifra ou modo fraco → `CRIPTO_INSEGURA` / CWE-327. Cifra fraca e IV fixo na mesma chamada → **um** achado `CRIPTO_INSEGURA` (o de maior severidade; em empate, CWE-327). A chave literal continua sendo um achado à parte, de outra categoria |
+| 4 | Nomes de segredo em português | Além da lista em inglês: `senha`, `segredo`, `chave_api`, `chave_secreta`, `chave_privada`. A comparação é **por palavra do nome** (partes separadas por `_`, `-` ou camelCase, sem diferenciar maiúsculas), nunca por substring: `$passo` não casa com `pass`. `chave` sozinha **não** entra, pelo mesmo motivo que `key` sozinho não está na lista em inglês (nome genérico, ex.: `$chave = 'id'`) |
+| 5 | CWE da credencial | CWE-259 quando o nome indica **senha** (`password`, `passwd`, `pwd`, `pass`, `senha`) ou o literal é a senha de uma conexão de banco; CWE-798 para os demais segredos e formatos conhecidos; CWE-260 em arquivo de configuração; CWE-321 em chave de cifra. O CWE não entra no matching (só categoria, arquivo e linha) |
+| 6 | Recomendação da categoria 8 | Um texto pré-definido **por subgrupo** (hash fraco de senha, algoritmo/modo fraco, IV/chave fixos). As demais categorias têm um texto cada |
+
 ---
 
 ## Severidade
@@ -251,5 +264,7 @@ Vale para Code Injection (4), File Inclusion (5) e Path Traversal (6). Estes pad
 - [x] Nível de confiança
 - [x] Whitelist
 - [x] Critério de correspondência → [metodologia-avaliacao.md](metodologia-avaliacao.md)
-- [ ] Recomendação de correção pré-definida para cada categoria (outubro)
+- [ ] Recomendação de correção pré-definida para cada categoria (outubro). Na categoria 8, um texto por subgrupo
+  (decidido em 26/10/2026)
+- [x] Decisões de detecção das categorias 7 e 8 → "Decisões de detecção das categorias 7 e 8" acima
 - [x] Fórmula do score, incluindo o peso da severidade e da confiança → "Score de segurança" acima
