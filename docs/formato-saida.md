@@ -74,6 +74,10 @@ análises secundárias (ex.: concordância de severidade entre algoritmo e IA; t
    com o mesmo prompt. Se ainda falhar, a execução conta como `"achados": []` (todos os itens do gabarito viram FN),
    e a **taxa de falha de formato** é registrada como métrica secundária. *(Regra padrão, ajustável.)*
 
+A validação deste formato (o que deixa uma resposta fora do formato, o tratamento de `origem: null`, de campos extras e
+do JSON em bloco Markdown) está implementada em `Tcc\Evaluation\Output\OutputValidator`, com as regras detalhadas em
+[metodologia-avaliacao.md](metodologia-avaliacao.md), seção 7.2. O mesmo validador vale para o algoritmo e para a IA.
+
 ## Fora do formato
 
 - **Score de segurança** e **detector** (Psalm / PHPStan / regra própria) não entram neste JSON, porque a IA não os
@@ -82,5 +86,6 @@ análises secundárias (ex.: concordância de severidade entre algoritmo e IA; t
 ## Recomendações
 
 - **Algoritmo:** texto **pré-definido por categoria** (um texto fixo para cada uma das 8; na `CRIPTO_INSEGURA`, um
-  por subgrupo, decidido em 26/10/2026; textos a definir em outubro).
+  por subgrupo, decidido em 26/10/2026). Textos em [escopo-vulnerabilidades.md](escopo-vulnerabilidades.md),
+  "Recomendações pré-definidas" (código: `src/Recommendation.php`).
 - **IA:** texto livre gerado por ela. Não entra nas métricas.

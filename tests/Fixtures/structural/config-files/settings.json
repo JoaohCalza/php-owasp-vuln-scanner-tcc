@@ -1,0 +1,14 @@
+{
+  "db": {
+    "password": "json-pw",
+    "host": "x"
+  },
+  "tokens": ["a"],
+  "auth": {
+    "user": "u",
+    "api_key": "json-key"
+  },
+  "empty": {"password": ""},
+  "escaped": {"secret": "com\"aspasé"},
+  "labels": {"password": "Senha obrigatória do usuário"}
+}

@@ -1,5 +1,22 @@
+# Dependências do Composer (recriadas com composer install)
 /vendor/
-.env
+
+# Configuração local com credenciais (só o da raiz; os .env dentro de experimentos/projetos e tests/Fixtures
+# fazem parte do dataset e dos testes e devem ser versionados)
+/.env
+
+# Projetos enviados pela interface web (temporários)
 /storage/uploads/*
 !/storage/uploads/.gitkeep
+
+# Cache do PHPUnit
 .phpunit.result.cache
+/.phpunit.cache/
+
+# Métricas geradas pelo teste de ponta a ponta da avaliação
+/tests/Fixtures/evaluation/mini-dataset/metricas/
+
+# Claude Code: cópias de trabalho dos subagentes e arquivos locais da sessão
+/.claude/worktrees/
+/.claude/scheduled_tasks.lock
+/.claude/settings.local.json

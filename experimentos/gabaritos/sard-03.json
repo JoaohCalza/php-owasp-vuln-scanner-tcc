@@ -1,0 +1,15 @@
+{
+  "projeto": "sard-03",
+  "fonte": "NIST SARD, PHP Vulnerability Test Suite (#103), caso 177362 v1.0.0",
+  "versao_gabarito": 1,
+  "metricas": null,
+  "vulnerabilidades": [],
+  "casos_seguros": [
+    {
+      "arquivo": "index.php",
+      "linha": 15,
+      "categoria": "CODE_INJECTION",
+      "motivo": "Rótulo do SARD: seguro. Whitelist por comparação ternária: o valor final é sempre um de dois literais fixos."
+    }
+  ]
+}

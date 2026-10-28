@@ -1,0 +1,191 @@
+[
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 260,
+        "arquivo": ".env",
+        "linha": 2,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "REGRA_PROPRIA"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 260,
+        "arquivo": ".env",
+        "linha": 3,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "REGRA_PROPRIA"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 260,
+        "arquivo": ".env",
+        "linha": 4,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "REGRA_PROPRIA"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 260,
+        "arquivo": ".env",
+        "linha": 10,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "REGRA_PROPRIA"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 260,
+        "arquivo": ".env",
+        "linha": 11,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "detector": "REGRA_PROPRIA"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 260,
+        "arquivo": ".env.example",
+        "linha": 2,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "REGRA_PROPRIA"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 259,
+        "arquivo": "app/settings.php",
+        "linha": 4,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 260,
+        "arquivo": "config.php",
+        "linha": 3,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "REGRA_PROPRIA"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 260,
+        "arquivo": "config.php",
+        "linha": 4,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "REGRA_PROPRIA"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 260,
+        "arquivo": "config/app.ini",
+        "linha": 3,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "REGRA_PROPRIA"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 260,
+        "arquivo": "config/app.ini",
+        "linha": 4,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "REGRA_PROPRIA"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 260,
+        "arquivo": "config/app.ini",
+        "linha": 9,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "REGRA_PROPRIA"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 260,
+        "arquivo": "config/db.php",
+        "linha": 3,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "REGRA_PROPRIA"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 259,
+        "arquivo": "config/legacy.php",
+        "linha": 3,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 260,
+        "arquivo": "docker-compose.yml",
+        "linha": 5,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "REGRA_PROPRIA"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 260,
+        "arquivo": "docker-compose.yml",
+        "linha": 6,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "REGRA_PROPRIA"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 260,
+        "arquivo": "docker-compose.yml",
+        "linha": 14,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "REGRA_PROPRIA"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 260,
+        "arquivo": "settings.json",
+        "linha": 3,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "REGRA_PROPRIA"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 260,
+        "arquivo": "settings.json",
+        "linha": 9,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "REGRA_PROPRIA"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 260,
+        "arquivo": "settings.json",
+        "linha": 12,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "REGRA_PROPRIA"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 259,
+        "arquivo": "src/NoReturn.php",
+        "linha": 3,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "PHPSTAN"
+    }
+]

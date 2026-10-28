@@ -1,0 +1,83 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/*
+ * Experimentos (avaliação, não faz parte do algoritmo): calcula as métricas de um projeto do dataset, sobre o mesmo
+ * conjunto de arquivos que o algoritmo e a IA recebem (Tcc\ProjectFiles): arquivos PHP, linhas, profundidade máxima
+ * de include/require resolvível estaticamente, nº de fluxos entre arquivos do gabarito e faixa (P/M/G).
+ * O código do projeto só é lido pelo parser, nunca executado.
+ *
+ * Uso: php bin/project-stats <pasta-do-projeto> [--gabarito <arquivo.json>] [--gravar]
+ *   --gabarito  conta os itens com "entre_arquivos": true (sem ele, fluxos_entre_arquivos = null)
+ *   --gravar    grava as métricas no campo "metricas" do gabarito (exige --gabarito)
+ * Imprime as métricas em JSON; o diagnóstico (includes resolvidos e não resolvidos, erros de sintaxe) vai para o stderr.
+ */
+
+require __DIR__ . '/../vendor/autoload.php';
+
+use Tcc\Evaluation\CommandLine;
+use Tcc\Evaluation\Files;
+use Tcc\Evaluation\Stats\ProjectStatsCalculator;
+
+const USAGE = "Uso: php bin/project-stats <pasta-do-projeto> [--gabarito <arquivo.json>] [--gravar]\n";
+
+try {
+    [$options, $positional] = CommandLine::parse(array_slice($argv, 1), ['gabarito'], ['gravar']);
+
+    if (count($positional) !== 1 || !is_dir($positional[0])) {
+        throw new InvalidArgumentException('Informe uma pasta de projeto existente.');
+    }
+
+    if (isset($options['gravar']) && !isset($options['gabarito'])) {
+        throw new InvalidArgumentException('--gravar exige --gabarito.');
+    }
+} catch (InvalidArgumentException $e) {
+    fwrite(STDERR, $e->getMessage() . "\n" . USAGE);
+    exit(2);
+}
+
+$groundTruth = null;
+$crossFileFlows = null;
+
+if (isset($options['gabarito'])) {
+    try {
+        $groundTruth = json_decode(Files::read($options['gabarito']), false, 512, JSON_THROW_ON_ERROR);
+    } catch (Throwable $e) {
+        fwrite(STDERR, "Gabarito ilegível: {$e->getMessage()}\n");
+        exit(1);
+    }
+
+    if (!$groundTruth instanceof stdClass) {
+        fwrite(STDERR, "O gabarito deve ser um objeto JSON.\n");
+        exit(1);
+    }
+
+    $crossFileFlows = ProjectStatsCalculator::countCrossFileFlows($groundTruth);
+}
+
+$stats = (new ProjectStatsCalculator())->calculate($positional[0], $crossFileFlows);
+echo Files::encodeJson($stats->toArray());
+
+fwrite(STDERR, sprintf(
+    "Arquivos de configuração (fora de arquivos/linhas): %d. Includes resolvidos: %d; não resolvidos: %d. "
+    . "Arquivos com erro de sintaxe: %d.\n",
+    $stats->otherFiles,
+    count($stats->resolvedIncludes),
+    count($stats->unresolvedIncludes),
+    count(array_unique(array_map(fn (string $e) => strstr($e, ':', true), $stats->parseErrors))),
+));
+
+foreach ($stats->unresolvedIncludes as $include) {
+    fwrite(STDERR, "  include não resolvido: {$include['arquivo']}:{$include['linha']}\n");
+}
+
+foreach ($stats->parseErrors as $error) {
+    fwrite(STDERR, "  erro de sintaxe: $error\n");
+}
+
+if (isset($options['gravar'])) {
+    Files::writeAtomically($options['gabarito'], Files::encodeJson($stats->metrics()->insertInto($groundTruth)));
+    fwrite(STDERR, "Métricas gravadas em {$options['gabarito']}.\n");
+}

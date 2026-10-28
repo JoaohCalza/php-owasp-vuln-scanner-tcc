@@ -1,0 +1,251 @@
+<?php
+
+/*
+ * REGRAS PRÓPRIAS do algoritmo, executadas pelo motor de taint do Psalm: sinks do escopo
+ * (docs/escopo-vulnerabilidades.md, seções 1 a 6) que o Psalm 6.20.1 não declara, ou declara de outro jeito.
+ *
+ * Um stub de função substitui por inteiro a declaração do Psalm (stub ou CallMap). Por isso as assinaturas e os
+ * tipos de retorno abaixo repetem os do Psalm, e só as anotações @psalm-taint-* são acrescentadas.
+ *
+ * Sinks que o Psalm já cobre e que não aparecem aqui: mysqli_query/multi_query/real_query e mysqli::*, pg_query,
+ * pg_send_query, PDO::query/exec/prepare (stub de PDO do Psalm, ligado no config/psalm.xml), exec, system,
+ * passthru, shell_exec, popen, proc_open, pcntl_exec, crase, eval, call_user_func(_array), $func(), include/require,
+ * echo, print, exit/die, fopen, file, file_get_contents, file_put_contents, readfile, unlink, copy, rename, mkdir,
+ * rmdir, highlight_file e show_source.
+ */
+
+// ---------------------------------------------------------------------------------------------------------------
+// 1. SQL Injection (CWE-89)
+// ---------------------------------------------------------------------------------------------------------------
+
+class SQLite3
+{
+    /**
+     * @psalm-taint-sink sql $query
+     * @return SQLite3Result|false
+     */
+    public function query(string $query) {}
+
+    /**
+     * @psalm-taint-sink sql $query
+     */
+    public function exec(string $query): bool {}
+}
+
+/**
+ * Extensão sqlite antiga (listada no escopo). Ela aceita os dois primeiros argumentos em qualquer ordem
+ * (conexão e consulta), por isso os dois são sinks; a conexão nunca carrega dado do usuário.
+ *
+ * @param resource|string $dbhandle
+ * @param resource|string $query
+ * @return resource|false
+ *
+ * @psalm-taint-sink sql $dbhandle
+ * @psalm-taint-sink sql $query
+ */
+function sqlite_query($dbhandle, $query, int $result_type = 0, string &$error_msg = '') {}
+
+// ---------------------------------------------------------------------------------------------------------------
+// 2. XSS refletido (CWE-79)
+//
+// O echo/print/exit do Psalm verificam os tipos "html" e "has_quotes". Os sinks abaixo só verificavam "html";
+// "has_quotes" foi acrescentado para que o dado que passou por uma proteção parcial de XSS (strip_tags,
+// filter_var com FILTER_SANITIZE_*), que perde "html" mas mantém "has_quotes", continue sendo reportado (com
+// severidade -1) também nestas funções de saída.
+// ---------------------------------------------------------------------------------------------------------------
+
+/**
+ * @psalm-pure
+ *
+ * @param string|int|float $values
+ * @return (PHP_MAJOR_VERSION is 8 ? int<0, max> : int<0, max>|false)
+ * @psalm-ignore-falsable-return
+ *
+ * @psalm-taint-specialize
+ * @psalm-flow ($format, $values) -> return
+ * @psalm-taint-sink html $format
+ * @psalm-taint-sink has_quotes $format
+ * @psalm-taint-sink html $values
+ * @psalm-taint-sink has_quotes $values
+ */
+function printf(string $format, ...$values) {}
+
+/**
+ * @param array<string|int|float> $values
+ * @return (PHP_MAJOR_VERSION is 8 ? int<0, max> : int<0, max>|false)
+ * @psalm-ignore-falsable-return
+ *
+ * @psalm-pure
+ * @psalm-taint-specialize
+ * @psalm-taint-sink html $format
+ * @psalm-taint-sink has_quotes $format
+ * @psalm-taint-sink html $values
+ * @psalm-taint-sink has_quotes $values
+ */
+function vprintf(string $format, array $values) {}
+
+/**
+ * Com $return = true não há saída; esse caso é descartado pelo PsalmIssueMapper (regra própria).
+ *
+ * @param mixed $value
+ * @param bool $return
+ * @return ($return is true ? string : true)
+ *
+ * @psalm-taint-specialize
+ * @psalm-flow ($value) -> return
+ * @psalm-taint-sink html $value
+ * @psalm-taint-sink has_quotes $value
+ */
+function print_r($value, bool $return = false) {}
+
+/**
+ * @param mixed $value
+ * @param list<mixed> $values
+ * @return string
+ *
+ * @psalm-taint-specialize
+ * @psalm-flow ($value, $values) -> return
+ * @psalm-taint-sink html $value
+ * @psalm-taint-sink has_quotes $value
+ * @psalm-taint-sink html $values
+ * @psalm-taint-sink has_quotes $values
+ */
+function var_dump($value, ...$values) {}
+
+// ---------------------------------------------------------------------------------------------------------------
+// 4. Code Injection (CWE-94 / CWE-95)
+// ---------------------------------------------------------------------------------------------------------------
+
+/**
+ * assert com string executa código no PHP 7 (escopo: "assert com string (PHP < 8)").
+ *
+ * @param bool|int|string $assertion
+ * @param Throwable|string|null $description
+ *
+ * @psalm-taint-sink eval $assertion
+ */
+function assert($assertion, $description = null): bool {}
+
+/**
+ * create_function (PHP 7.x) monta o código da função com os dois argumentos.
+ *
+ * @psalm-taint-sink eval $args
+ * @psalm-taint-sink eval $code
+ */
+function create_function(string $args, string $code): string {}
+
+/**
+ * Callbacks controlados pelo usuário ("array_map / usort com callback vindo da source" e funções similares).
+ * array_filter fica de fora: o Psalm fornece os parâmetros dela por um provider interno, que ignora este stub
+ * (limitação documentada em docs/arquitetura.md).
+ *
+ * @param array<array-key, mixed> $array
+ * @param array<array-key, mixed> ...$arrays
+ * @return array<array-key, mixed>
+ *
+ * @psalm-taint-sink callable $callback
+ */
+function array_map(?callable $callback, array $array, array ...$arrays): array {}
+
+/**
+ * @param array<array-key, mixed> $array
+ * @param callable(mixed, mixed):mixed $callback
+ *
+ * @psalm-taint-sink callable $callback
+ */
+function array_reduce(array $array, callable $callback, mixed $initial = null): mixed {}
+
+/**
+ * @param array<array-key, mixed>|object $array
+ * @return true
+ *
+ * @psalm-taint-sink callable $callback
+ */
+function array_walk(array|object &$array, callable $callback, mixed $arg = null): bool {}
+
+/**
+ * @param array<array-key, mixed>|object $array
+ * @return true
+ *
+ * @psalm-taint-sink callable $callback
+ */
+function array_walk_recursive(array|object &$array, callable $callback, mixed $arg = null): bool {}
+
+/**
+ * @psalm-template T
+ * @psalm-template TArray as array<T>
+ *
+ * @param TArray $array
+ * @param callable(T,T):int $callback
+ * @param-out (TArray is non-empty-array ? non-empty-list<T> : list<T>) $array
+ *
+ * @psalm-taint-sink callable $callback
+ */
+function usort(array &$array, callable $callback): bool {}
+
+/**
+ * @psalm-template TKey
+ * @psalm-template T
+ * @psalm-template TArray as array<TKey,T>
+ *
+ * @param TArray $array
+ * @param callable(T,T):int $callback
+ * @param-out (TArray is non-empty-array ? non-empty-array<TKey,T> : array<TKey,T>) $array
+ *
+ * @psalm-taint-sink callable $callback
+ */
+function uasort(array &$array, callable $callback): bool {}
+
+/**
+ * @psalm-template TKey
+ * @psalm-template T
+ * @psalm-template TArray as array<TKey,T>
+ *
+ * @param TArray $array
+ * @param callable(TKey,TKey):int $callback
+ * @param-out (TArray is non-empty-array ? non-empty-array<TKey,T> : array<TKey,T>) $array
+ *
+ * @psalm-taint-sink callable $callback
+ */
+function uksort(array &$array, callable $callback): bool {}
+
+// ---------------------------------------------------------------------------------------------------------------
+// 6. Path Traversal (CWE-22)
+// ---------------------------------------------------------------------------------------------------------------
+
+/**
+ * @param resource|null $context
+ * @return list<string>|false
+ *
+ * @psalm-taint-sink file $directory
+ */
+function scandir(string $directory, int $sorting_order = 0, $context = null) {}
+
+/**
+ * @param resource|null $context
+ * @return resource|false
+ *
+ * @psalm-taint-sink file $directory
+ */
+function opendir(string $directory, $context = null) {}
+
+/**
+ * Baixo risco (escopo), mas está na lista de sinks.
+ *
+ * @psalm-taint-sink file $filename
+ */
+function is_file(string $filename): bool {}
+
+/**
+ * Baixo risco (escopo), mas está na lista de sinks.
+ *
+ * @psalm-taint-sink file $filename
+ */
+function file_exists(string $filename): bool {}
+
+/**
+ * Só o destino é sink (escopo: "move_uploaded_file (destino)"). O Psalm marcava também a origem.
+ *
+ * @psalm-taint-sink file $to
+ */
+function move_uploaded_file(string $from, string $to): bool {}

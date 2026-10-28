@@ -1,0 +1,1 @@
+{"name": "x", "scripts": {"auth": "node auth.js"}, "auth": {"token": "abc"}}

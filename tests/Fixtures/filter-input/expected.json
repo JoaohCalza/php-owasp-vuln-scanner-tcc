@@ -1,0 +1,134 @@
+[
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "index.php",
+        "linha": 7,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 7
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "index.php",
+        "linha": 8,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 8
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "index.php",
+        "linha": 9,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 9
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "index.php",
+        "linha": 10,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 10
+        }
+    },
+    {
+        "categoria": "SQL_INJECTION",
+        "cwe": 89,
+        "arquivo": "index.php",
+        "linha": 12,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 11
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "index.php",
+        "linha": 13,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 13
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "index.php",
+        "linha": 16,
+        "severidade": "MEDIA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 16
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "index.php",
+        "linha": 17,
+        "severidade": "MEDIA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 17
+        }
+    },
+    {
+        "categoria": "SQL_INJECTION",
+        "cwe": 89,
+        "arquivo": "index.php",
+        "linha": 19,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 18
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "index.php",
+        "linha": 20,
+        "severidade": "MEDIA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 20
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "index.php",
+        "linha": 24,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 23
+        }
+    }
+]

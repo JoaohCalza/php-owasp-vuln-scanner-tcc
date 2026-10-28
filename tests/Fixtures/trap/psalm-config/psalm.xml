@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<!-- ARMADILHA: se o Psalm usasse esta config, executaria bootstrap.php (autoloader) e plugin.php (plugin). -->
+<psalm errorLevel="8" autoloader="bootstrap.php">
+    <projectFiles>
+        <directory name="." />
+    </projectFiles>
+    <plugins>
+        <plugin filename="plugin.php" />
+    </plugins>
+</psalm>

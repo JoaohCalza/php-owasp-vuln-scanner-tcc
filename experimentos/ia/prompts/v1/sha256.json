@@ -1,0 +1,9 @@
+{
+    "versao": "v1",
+    "algoritmo": "sha256",
+    "arquivos": {
+        "prompt.md": "6bcc70adfe22d6c0b571355897462837ba6475abc35244ca21b39896382ec2b8"
+    },
+    "sha256": "6bcc70adfe22d6c0b571355897462837ba6475abc35244ca21b39896382ec2b8",
+    "como_conferir": "sha256sum prompt.md"
+}

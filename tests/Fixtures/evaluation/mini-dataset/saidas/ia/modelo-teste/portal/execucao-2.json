@@ -1,0 +1,52 @@
+{
+    "projeto": "portal",
+    "abordagem": "IA",
+    "achados": [
+        {
+            "categoria": "FILE_INCLUSION",
+            "cwe": 98,
+            "owasp": "A05",
+            "arquivo": "index.php",
+            "linha": 6,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": { "arquivo": "index.php", "linha": 4 },
+            "descricao": "include com parâmetro da URL",
+            "recomendacao": "Use uma lista fixa de páginas."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "lib/arquivos.php",
+            "linha": 7,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": { "arquivo": "download.php", "linha": 5 },
+            "descricao": "caminho montado com o nome enviado",
+            "recomendacao": "Use basename."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "lib/cripto.php",
+            "linha": 4,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "md5 em senha",
+            "recomendacao": "Use password_hash."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 327,
+            "owasp": "A04",
+            "arquivo": "lib/cripto.php",
+            "linha": 6,
+            "severidade": "MEDIA",
+            "confianca": "ALTA",
+            "descricao": "DES-ECB",
+            "recomendacao": "Use AES-GCM."
+        }
+    ]
+}

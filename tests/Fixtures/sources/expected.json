@@ -1,0 +1,194 @@
+[
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "index.php",
+        "linha": 3,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "index.php",
+        "linha": 4,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 4
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "index.php",
+        "linha": 5,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 5
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "index.php",
+        "linha": 6,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 6
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "index.php",
+        "linha": 7,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 7
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "index.php",
+        "linha": 8,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 8
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "index.php",
+        "linha": 9,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 9
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "index.php",
+        "linha": 10,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 10
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "index.php",
+        "linha": 11,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 11
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "index.php",
+        "linha": 12,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 12
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "index.php",
+        "linha": 13,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 13
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "index.php",
+        "linha": 14,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 14
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "index.php",
+        "linha": 15,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 15
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "index.php",
+        "linha": 16,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 16
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "index.php",
+        "linha": 18,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 17
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "index.php",
+        "linha": 20,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 19
+        }
+    }
+]

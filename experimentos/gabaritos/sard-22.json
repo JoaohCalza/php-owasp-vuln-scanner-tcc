@@ -1,0 +1,15 @@
+{
+  "projeto": "sard-22",
+  "fonte": "NIST SARD, PHP Vulnerability Test Suite (#103), caso 179125 v1.0.0",
+  "versao_gabarito": 1,
+  "metricas": null,
+  "vulnerabilidades": [],
+  "casos_seguros": [
+    {
+      "arquivo": "index.php",
+      "linha": 23,
+      "categoria": "FILE_INCLUSION",
+      "motivo": "Rótulo do SARD: seguro. Whitelist com in_array estrito (true) sobre array literal: o valor final é sempre um literal da lista."
+    }
+  ]
+}

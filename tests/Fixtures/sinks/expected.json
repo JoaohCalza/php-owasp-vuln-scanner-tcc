@@ -1,0 +1,746 @@
+[
+    {
+        "categoria": "CODE_INJECTION",
+        "cwe": 95,
+        "arquivo": "code.php",
+        "linha": 4,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "code.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "CODE_INJECTION",
+        "cwe": 95,
+        "arquivo": "code.php",
+        "linha": 5,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "code.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "CODE_INJECTION",
+        "cwe": 95,
+        "arquivo": "code.php",
+        "linha": 6,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "code.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "CODE_INJECTION",
+        "cwe": 94,
+        "arquivo": "code.php",
+        "linha": 7,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "code.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "CODE_INJECTION",
+        "cwe": 94,
+        "arquivo": "code.php",
+        "linha": 8,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "code.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "CODE_INJECTION",
+        "cwe": 94,
+        "arquivo": "code.php",
+        "linha": 9,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "code.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "CODE_INJECTION",
+        "cwe": 94,
+        "arquivo": "code.php",
+        "linha": 10,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "code.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "CODE_INJECTION",
+        "cwe": 94,
+        "arquivo": "code.php",
+        "linha": 12,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "code.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "PATH_TRAVERSAL",
+        "cwe": 22,
+        "arquivo": "file.php",
+        "linha": 5,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "file.php",
+            "linha": 4
+        }
+    },
+    {
+        "categoria": "PATH_TRAVERSAL",
+        "cwe": 22,
+        "arquivo": "file.php",
+        "linha": 6,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "file.php",
+            "linha": 4
+        }
+    },
+    {
+        "categoria": "PATH_TRAVERSAL",
+        "cwe": 22,
+        "arquivo": "file.php",
+        "linha": 7,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "file.php",
+            "linha": 4
+        }
+    },
+    {
+        "categoria": "PATH_TRAVERSAL",
+        "cwe": 22,
+        "arquivo": "file.php",
+        "linha": 8,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "file.php",
+            "linha": 4
+        }
+    },
+    {
+        "categoria": "PATH_TRAVERSAL",
+        "cwe": 22,
+        "arquivo": "file.php",
+        "linha": 9,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "file.php",
+            "linha": 4
+        }
+    },
+    {
+        "categoria": "PATH_TRAVERSAL",
+        "cwe": 22,
+        "arquivo": "file.php",
+        "linha": 10,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "file.php",
+            "linha": 4
+        }
+    },
+    {
+        "categoria": "PATH_TRAVERSAL",
+        "cwe": 22,
+        "arquivo": "file.php",
+        "linha": 11,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "file.php",
+            "linha": 4
+        }
+    },
+    {
+        "categoria": "PATH_TRAVERSAL",
+        "cwe": 22,
+        "arquivo": "file.php",
+        "linha": 12,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "file.php",
+            "linha": 4
+        }
+    },
+    {
+        "categoria": "PATH_TRAVERSAL",
+        "cwe": 22,
+        "arquivo": "file.php",
+        "linha": 13,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "file.php",
+            "linha": 4
+        }
+    },
+    {
+        "categoria": "PATH_TRAVERSAL",
+        "cwe": 22,
+        "arquivo": "file.php",
+        "linha": 14,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "file.php",
+            "linha": 4
+        }
+    },
+    {
+        "categoria": "PATH_TRAVERSAL",
+        "cwe": 22,
+        "arquivo": "file.php",
+        "linha": 15,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "file.php",
+            "linha": 4
+        }
+    },
+    {
+        "categoria": "PATH_TRAVERSAL",
+        "cwe": 22,
+        "arquivo": "file.php",
+        "linha": 16,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "file.php",
+            "linha": 4
+        }
+    },
+    {
+        "categoria": "PATH_TRAVERSAL",
+        "cwe": 22,
+        "arquivo": "file.php",
+        "linha": 17,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "file.php",
+            "linha": 4
+        }
+    },
+    {
+        "categoria": "PATH_TRAVERSAL",
+        "cwe": 22,
+        "arquivo": "file.php",
+        "linha": 18,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "file.php",
+            "linha": 4
+        }
+    },
+    {
+        "categoria": "PATH_TRAVERSAL",
+        "cwe": 22,
+        "arquivo": "file.php",
+        "linha": 19,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "file.php",
+            "linha": 19
+        }
+    },
+    {
+        "categoria": "PATH_TRAVERSAL",
+        "cwe": 22,
+        "arquivo": "file.php",
+        "linha": 20,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "file.php",
+            "linha": 4
+        }
+    },
+    {
+        "categoria": "PATH_TRAVERSAL",
+        "cwe": 22,
+        "arquivo": "file.php",
+        "linha": 21,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "file.php",
+            "linha": 4
+        }
+    },
+    {
+        "categoria": "FILE_INCLUSION",
+        "cwe": 98,
+        "arquivo": "include.php",
+        "linha": 4,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "include.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "FILE_INCLUSION",
+        "cwe": 98,
+        "arquivo": "include.php",
+        "linha": 5,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "include.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "FILE_INCLUSION",
+        "cwe": 98,
+        "arquivo": "include.php",
+        "linha": 6,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "include.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "FILE_INCLUSION",
+        "cwe": 98,
+        "arquivo": "include.php",
+        "linha": 7,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "include.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "COMMAND_INJECTION",
+        "cwe": 78,
+        "arquivo": "shell.php",
+        "linha": 4,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "shell.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "COMMAND_INJECTION",
+        "cwe": 78,
+        "arquivo": "shell.php",
+        "linha": 5,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "shell.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "COMMAND_INJECTION",
+        "cwe": 78,
+        "arquivo": "shell.php",
+        "linha": 6,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "shell.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "COMMAND_INJECTION",
+        "cwe": 78,
+        "arquivo": "shell.php",
+        "linha": 7,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "shell.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "COMMAND_INJECTION",
+        "cwe": 78,
+        "arquivo": "shell.php",
+        "linha": 8,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "shell.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "COMMAND_INJECTION",
+        "cwe": 78,
+        "arquivo": "shell.php",
+        "linha": 9,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "shell.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "COMMAND_INJECTION",
+        "cwe": 78,
+        "arquivo": "shell.php",
+        "linha": 10,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "shell.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "COMMAND_INJECTION",
+        "cwe": 78,
+        "arquivo": "shell.php",
+        "linha": 11,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "shell.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "SQL_INJECTION",
+        "cwe": 89,
+        "arquivo": "sql.php",
+        "linha": 5,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "sql.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "SQL_INJECTION",
+        "cwe": 89,
+        "arquivo": "sql.php",
+        "linha": 6,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "sql.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "SQL_INJECTION",
+        "cwe": 89,
+        "arquivo": "sql.php",
+        "linha": 7,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "sql.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "SQL_INJECTION",
+        "cwe": 89,
+        "arquivo": "sql.php",
+        "linha": 9,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "sql.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "SQL_INJECTION",
+        "cwe": 89,
+        "arquivo": "sql.php",
+        "linha": 10,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "sql.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "SQL_INJECTION",
+        "cwe": 89,
+        "arquivo": "sql.php",
+        "linha": 11,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "sql.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "SQL_INJECTION",
+        "cwe": 89,
+        "arquivo": "sql.php",
+        "linha": 12,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "sql.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "SQL_INJECTION",
+        "cwe": 89,
+        "arquivo": "sql.php",
+        "linha": 14,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "sql.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "SQL_INJECTION",
+        "cwe": 89,
+        "arquivo": "sql.php",
+        "linha": 15,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "sql.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "SQL_INJECTION",
+        "cwe": 89,
+        "arquivo": "sql.php",
+        "linha": 16,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "sql.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "SQL_INJECTION",
+        "cwe": 89,
+        "arquivo": "sql.php",
+        "linha": 18,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "sql.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "SQL_INJECTION",
+        "cwe": 89,
+        "arquivo": "sql.php",
+        "linha": 19,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "sql.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "SQL_INJECTION",
+        "cwe": 89,
+        "arquivo": "sql.php",
+        "linha": 21,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "sql.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "SQL_INJECTION",
+        "cwe": 89,
+        "arquivo": "sql.php",
+        "linha": 22,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "sql.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "SQL_INJECTION",
+        "cwe": 89,
+        "arquivo": "sql.php",
+        "linha": 23,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "sql.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "xss.php",
+        "linha": 4,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "xss.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "xss.php",
+        "linha": 5,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "xss.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "xss.php",
+        "linha": 6,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "xss.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "xss.php",
+        "linha": 7,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "xss.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "xss.php",
+        "linha": 8,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "xss.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "xss.php",
+        "linha": 9,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "xss.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "xss.php",
+        "linha": 10,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "xss.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "xss.php",
+        "linha": 11,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "xss.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "xss.php",
+        "linha": 13,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "xss.php",
+            "linha": 3
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "xss.php",
+        "linha": 16,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "xss.php",
+            "linha": 3
+        }
+    }
+]

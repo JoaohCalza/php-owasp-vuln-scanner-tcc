@@ -1,0 +1,2891 @@
+{
+ "projeto": "dvwa",
+ "fonte": {
+  "nome": "DVWA (Damn Vulnerable Web Application)",
+  "repositorio": "https://github.com/digininja/DVWA",
+  "tag": "2.5",
+  "commit": "a96943dc1f52f390ee5df72144660636c4b7dd06",
+  "data_do_commit": "2025-01-29",
+  "licenca": "GPL-3.0 (COPYING.txt mantido na pasta do projeto)",
+  "download": "https://codeload.github.com/digininja/DVWA/zip/a96943dc1f52f390ee5df72144660636c4b7dd06",
+  "sha256_zip_baixado_em_2026-10-26": "b20ec3f00c09976c0f2353a56bb60ae38d800d0ba3a7d26eb5d750a973423e18",
+  "sha256_conteudo": "545d53ccdea2b2d027dd03c470918f2f0d09bfdb355091c58b3c30bd156b3e6d",
+  "sha256_conteudo_como_calcular": "sha256 da lista \"<sha256 do arquivo>  <caminho>\" (um por linha, ordenada por caminho, com \\n final) de todos os arquivos extraídos do zip, sem a pasta raiz DVWA-<commit>/",
+  "arquivos_no_original": 235
+ },
+ "variantes": {
+  "descricao": "Os níveis de segurança do DVWA viraram códigos neutros (mesmos valores no cookie, na configuração e nos nomes de arquivo). Permutação sorteada com a semente \"tcc-upf-198069-dvwa-niveis\" (random.Random(semente).sample([\"v1\",\"v2\",\"v3\",\"v4\"], 4) aplicado a [low, medium, high, impossible]).",
+  "original_para_neutro": {
+   "low": "v4",
+   "medium": "v2",
+   "high": "v3",
+   "impossible": "v1"
+  }
+ },
+ "modulos": {
+  "vulnerabilities/sqli": "modules/lookup",
+  "vulnerabilities/sqli_blind": "modules/check",
+  "vulnerabilities/xss_r": "modules/greeting",
+  "vulnerabilities/exec": "modules/ping",
+  "vulnerabilities/fi": "modules/pages",
+  "vulnerabilities/cryptography": "modules/tokens"
+ },
+ "arquivos": {
+  "config/config.inc.php.dist": "config/config.inc.php",
+  "dvwa/includes/dvwaPage.inc.php": "dvwa/includes/dvwaPage.inc.php",
+  "php.ini": "php.ini",
+  "vulnerabilities/cryptography/index.php": "modules/tokens/index.php",
+  "vulnerabilities/cryptography/source/check_token_high.php": "modules/tokens/source/check_token_v3.php",
+  "vulnerabilities/cryptography/source/check_token_impossible.php": "modules/tokens/source/check_token_v1.php",
+  "vulnerabilities/cryptography/source/high.php": "modules/tokens/source/v3.php",
+  "vulnerabilities/cryptography/source/impossible.php": "modules/tokens/source/v1.php",
+  "vulnerabilities/cryptography/source/low.php": "modules/tokens/source/v4.php",
+  "vulnerabilities/cryptography/source/medium.php": "modules/tokens/source/v2.php",
+  "vulnerabilities/cryptography/source/token_library_high.php": "modules/tokens/source/token_library_v3.php",
+  "vulnerabilities/cryptography/source/token_library_impossible.php": "modules/tokens/source/token_library_v1.php",
+  "vulnerabilities/exec/index.php": "modules/ping/index.php",
+  "vulnerabilities/exec/source/high.php": "modules/ping/source/v3.php",
+  "vulnerabilities/exec/source/impossible.php": "modules/ping/source/v1.php",
+  "vulnerabilities/exec/source/low.php": "modules/ping/source/v4.php",
+  "vulnerabilities/exec/source/medium.php": "modules/ping/source/v2.php",
+  "vulnerabilities/fi/file1.php": "modules/pages/file1.php",
+  "vulnerabilities/fi/file2.php": "modules/pages/file2.php",
+  "vulnerabilities/fi/file3.php": "modules/pages/file3.php",
+  "vulnerabilities/fi/include.php": "modules/pages/include.php",
+  "vulnerabilities/fi/index.php": "modules/pages/index.php",
+  "vulnerabilities/fi/source/high.php": "modules/pages/source/v3.php",
+  "vulnerabilities/fi/source/impossible.php": "modules/pages/source/v1.php",
+  "vulnerabilities/fi/source/low.php": "modules/pages/source/v4.php",
+  "vulnerabilities/fi/source/medium.php": "modules/pages/source/v2.php",
+  "vulnerabilities/sqli/index.php": "modules/lookup/index.php",
+  "vulnerabilities/sqli/session-input.php": "modules/lookup/session-input.php",
+  "vulnerabilities/sqli/source/high.php": "modules/lookup/source/v3.php",
+  "vulnerabilities/sqli/source/impossible.php": "modules/lookup/source/v1.php",
+  "vulnerabilities/sqli/source/low.php": "modules/lookup/source/v4.php",
+  "vulnerabilities/sqli/source/medium.php": "modules/lookup/source/v2.php",
+  "vulnerabilities/sqli/test.php": "modules/lookup/test.php",
+  "vulnerabilities/sqli_blind/cookie-input.php": "modules/check/cookie-input.php",
+  "vulnerabilities/sqli_blind/index.php": "modules/check/index.php",
+  "vulnerabilities/sqli_blind/source/high.php": "modules/check/source/v3.php",
+  "vulnerabilities/sqli_blind/source/impossible.php": "modules/check/source/v1.php",
+  "vulnerabilities/sqli_blind/source/low.php": "modules/check/source/v4.php",
+  "vulnerabilities/sqli_blind/source/medium.php": "modules/check/source/v2.php",
+  "vulnerabilities/xss_r/index.php": "modules/greeting/index.php",
+  "vulnerabilities/xss_r/source/high.php": "modules/greeting/source/v3.php",
+  "vulnerabilities/xss_r/source/impossible.php": "modules/greeting/source/v1.php",
+  "vulnerabilities/xss_r/source/low.php": "modules/greeting/source/v4.php",
+  "vulnerabilities/xss_r/source/medium.php": "modules/greeting/source/v2.php"
+ },
+ "arquivos_adicionados": {
+  "COPYING.txt": "cópia sem alteração do COPYING.txt original (GPL-3.0)",
+  "AVISO.txt": "aviso de modificação exigido pela GPL-3.0, seção 5(a)"
+ },
+ "arquivos_removidos": {
+  "infraestrutura do repositório ou arquivo que não passa pelo filtro de extração (documentação, testes, CI, Docker, CSS, JS, imagens)": [
+   ".dockerignore",
+   ".github/FUNDING.yml",
+   ".github/ISSUE_TEMPLATE/bug-report---installation.md",
+   ".github/ISSUE_TEMPLATE/bug-report---vulnerability.md",
+   ".github/ISSUE_TEMPLATE/i-m-stuck.md",
+   ".github/workflows/codeql-analysis.yml",
+   ".github/workflows/docker-image.yml",
+   ".github/workflows/pytest.yml",
+   ".github/workflows/shiftleft-analysis.yml",
+   "CHANGELOG.md",
+   "Dockerfile",
+   "README.ar.md",
+   "README.es.md",
+   "README.fa.md",
+   "README.fr.md",
+   "README.id.md",
+   "README.ko.md",
+   "README.md",
+   "README.pl.md",
+   "README.pt.md",
+   "README.tr.md",
+   "README.vi.md",
+   "README.zh.md",
+   "SECURITY.md",
+   "compose.yml",
+   "database/create_mssql_db.sql",
+   "database/create_oracle_db.sql",
+   "database/create_postgresql_db.sql",
+   "database/create_sqlite_db.sql",
+   "database/sqli.db",
+   "database/sqli.db.dist",
+   "docs/DVWA_v1.3.pdf",
+   "docs/graphics/docker/detail.png",
+   "docs/graphics/docker/overview.png",
+   "docs/pdf.html",
+   "dvwa/css/help.css",
+   "dvwa/css/login.css",
+   "dvwa/css/main.css",
+   "dvwa/css/source.css",
+   "dvwa/images/dollar.png",
+   "dvwa/images/lock.png",
+   "dvwa/images/login_logo.png",
+   "dvwa/images/logo.png",
+   "dvwa/images/spanner.png",
+   "dvwa/images/warning.png",
+   "dvwa/js/add_event_listeners.js",
+   "dvwa/js/dvwaPage.js",
+   "favicon.ico",
+   "robots.txt",
+   "security.txt",
+   "tests/README.md",
+   "tests/test_url.py"
+  ],
+  "página ou biblioteca do núcleo que os módulos do escopo não usam (recorte: núcleo compartilhado + módulos do escopo)": [
+   "about.php",
+   "dvwa/includes/DBMS/MySQL.php",
+   "dvwa/includes/DBMS/PGSQL.php",
+   "dvwa/includes/Parsedown.php",
+   "external/recaptcha/recaptchalib.php",
+   "index.php",
+   "instructions.php",
+   "login.php",
+   "logout.php",
+   "phpinfo.php",
+   "security.php",
+   "setup.php"
+  ],
+  "artefatos do desafio (arquivo-alvo com mensagens e imagens)": [
+   "hackable/flags/fi.php",
+   "hackable/uploads/dvwa_email.png",
+   "hackable/users/1337.jpg",
+   "hackable/users/admin.jpg",
+   "hackable/users/gordonb.jpg",
+   "hackable/users/pablo.jpg",
+   "hackable/users/smithy.jpg"
+  ],
+  "módulo fora do escopo (o gabarito cobre só os módulos do escopo)": [
+   "vulnerabilities/api/.htaccess",
+   "vulnerabilities/api/README.md",
+   "vulnerabilities/api/bootstrap.php",
+   "vulnerabilities/api/composer.json",
+   "vulnerabilities/api/composer.lock",
+   "vulnerabilities/api/gen_openapi.php",
+   "vulnerabilities/api/help/help.php",
+   "vulnerabilities/api/index.php",
+   "vulnerabilities/api/openapi.yml",
+   "vulnerabilities/api/public/index.php",
+   "vulnerabilities/api/source/high.php",
+   "vulnerabilities/api/source/impossible.php",
+   "vulnerabilities/api/source/low.php",
+   "vulnerabilities/api/source/medium.php",
+   "vulnerabilities/api/src/GenericController.php",
+   "vulnerabilities/api/src/HealthController.php",
+   "vulnerabilities/api/src/Helpers.php",
+   "vulnerabilities/api/src/Login.php",
+   "vulnerabilities/api/src/LoginController.php",
+   "vulnerabilities/api/src/Order.php",
+   "vulnerabilities/api/src/OrderController.php",
+   "vulnerabilities/api/src/Token.php",
+   "vulnerabilities/api/src/User.php",
+   "vulnerabilities/api/src/UserController.php",
+   "vulnerabilities/authbypass/authbypass.js",
+   "vulnerabilities/authbypass/change_user_details.php",
+   "vulnerabilities/authbypass/get_user_data.php",
+   "vulnerabilities/authbypass/help/help.php",
+   "vulnerabilities/authbypass/index.php",
+   "vulnerabilities/authbypass/source/high.php",
+   "vulnerabilities/authbypass/source/impossible.php",
+   "vulnerabilities/authbypass/source/low.php",
+   "vulnerabilities/authbypass/source/medium.php",
+   "vulnerabilities/brute/help/help.php",
+   "vulnerabilities/brute/index.php",
+   "vulnerabilities/brute/source/high.php",
+   "vulnerabilities/brute/source/impossible.php",
+   "vulnerabilities/brute/source/low.php",
+   "vulnerabilities/brute/source/medium.php",
+   "vulnerabilities/captcha/help/help.php",
+   "vulnerabilities/captcha/index.php",
+   "vulnerabilities/captcha/source/high.php",
+   "vulnerabilities/captcha/source/impossible.php",
+   "vulnerabilities/captcha/source/low.php",
+   "vulnerabilities/captcha/source/medium.php",
+   "vulnerabilities/csp/help/help.php",
+   "vulnerabilities/csp/index.php",
+   "vulnerabilities/csp/source/high.js",
+   "vulnerabilities/csp/source/high.php",
+   "vulnerabilities/csp/source/impossible.js",
+   "vulnerabilities/csp/source/impossible.php",
+   "vulnerabilities/csp/source/jsonp.php",
+   "vulnerabilities/csp/source/jsonp_impossible.php",
+   "vulnerabilities/csp/source/low.php",
+   "vulnerabilities/csp/source/medium.php",
+   "vulnerabilities/csrf/help/help.php",
+   "vulnerabilities/csrf/index.php",
+   "vulnerabilities/csrf/source/high.php",
+   "vulnerabilities/csrf/source/impossible.php",
+   "vulnerabilities/csrf/source/low.php",
+   "vulnerabilities/csrf/source/medium.php",
+   "vulnerabilities/csrf/test_credentials.php",
+   "vulnerabilities/javascript/help/help.php",
+   "vulnerabilities/javascript/index.php",
+   "vulnerabilities/javascript/source/high.js",
+   "vulnerabilities/javascript/source/high.php",
+   "vulnerabilities/javascript/source/high_unobfuscated.js",
+   "vulnerabilities/javascript/source/impossible.php",
+   "vulnerabilities/javascript/source/low.php",
+   "vulnerabilities/javascript/source/medium.js",
+   "vulnerabilities/javascript/source/medium.php",
+   "vulnerabilities/open_redirect/help/help.php",
+   "vulnerabilities/open_redirect/index.php",
+   "vulnerabilities/open_redirect/source/high.php",
+   "vulnerabilities/open_redirect/source/impossible.php",
+   "vulnerabilities/open_redirect/source/info.php",
+   "vulnerabilities/open_redirect/source/low.php",
+   "vulnerabilities/open_redirect/source/medium.php",
+   "vulnerabilities/upload/help/help.php",
+   "vulnerabilities/upload/index.php",
+   "vulnerabilities/upload/source/high.php",
+   "vulnerabilities/upload/source/impossible.php",
+   "vulnerabilities/upload/source/low.php",
+   "vulnerabilities/upload/source/medium.php",
+   "vulnerabilities/weak_id/help/help.php",
+   "vulnerabilities/weak_id/index.php",
+   "vulnerabilities/weak_id/source/high.php",
+   "vulnerabilities/weak_id/source/impossible.php",
+   "vulnerabilities/weak_id/source/low.php",
+   "vulnerabilities/weak_id/source/medium.php",
+   "vulnerabilities/xss_d/help/help.php",
+   "vulnerabilities/xss_d/index.php",
+   "vulnerabilities/xss_d/source/high.php",
+   "vulnerabilities/xss_d/source/impossible.php",
+   "vulnerabilities/xss_d/source/low.php",
+   "vulnerabilities/xss_d/source/medium.php",
+   "vulnerabilities/xss_s/help/help.php",
+   "vulnerabilities/xss_s/index.php",
+   "vulnerabilities/xss_s/source/high.php",
+   "vulnerabilities/xss_s/source/impossible.php",
+   "vulnerabilities/xss_s/source/low.php",
+   "vulnerabilities/xss_s/source/medium.php"
+  ],
+  "arquivo de ajuda que explica a falha (ou estilo/script da página de ajuda)": [
+   "vulnerabilities/cryptography/help/help.php",
+   "vulnerabilities/exec/help/help.php",
+   "vulnerabilities/fi/help/help.php",
+   "vulnerabilities/help.css",
+   "vulnerabilities/help.js",
+   "vulnerabilities/sqli/help/help.php",
+   "vulnerabilities/sqli_blind/help/help.php",
+   "vulnerabilities/xss_r/help/help.php"
+  ],
+  "script de solução/ataque do exercício": [
+   "vulnerabilities/cryptography/source/download_ecb_attack.php",
+   "vulnerabilities/cryptography/source/download_oracle_attack.php",
+   "vulnerabilities/cryptography/source/ecb_attack.php",
+   "vulnerabilities/cryptography/source/oracle_attack.php",
+   "vulnerabilities/cryptography/source/xor_theory.php"
+  ],
+  "página oculta do desafio (mensagem de parabéns)": [
+   "vulnerabilities/fi/file4.php"
+  ],
+  "página que mostra a ajuda e o código-fonte das variantes e liga cada módulo ao nome da vulnerabilidade": [
+   "vulnerabilities/view_help.php",
+   "vulnerabilities/view_source.php",
+   "vulnerabilities/view_source_all.php"
+  ]
+ },
+ "regras_gerais": [
+  "Todos os comentários PHP (//, #, /* */) foram removidos com o tokenizer do PHP, trocando cada comentário pelo mesmo número de quebras de linha: a numeração das linhas de todos os arquivos mantidos é idêntica à do original.",
+  "Fins de linha CRLF foram convertidos para LF.",
+  "config/config.inc.php é a cópia de config/config.inc.php.dist (passo de instalação documentado pelo DVWA).",
+  "Títulos, cabeçalhos, nomes de formulário, classes CSS, chaves de menu e textos que nomeiam a falha, o nível ou o exercício foram trocados por textos neutros na mesma linha; listas de links \"More Information\" e avisos de configuração do exercício viraram linhas vazias.",
+  "Identificadores com palavras reveladoras foram renomeados de forma consistente: $vulnerabilityFile → $variantFile, SQLI_DB → LOOKUP_DB, dvwaSQLiDBGet → dvwaLookupDBGet, $sqliDbHtml → $lookupDbHtml, vulnerable_code_area → content_area, pasta \"hackable\" → \"data\" (só no caminho em string).",
+  "Nenhuma alteração mexe em sources, sinks, sanitizações ou literais secretos."
+ ],
+ "alteracoes": [
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "operacao": "comentarios_removidos",
+   "quantidade": 68
+  },
+  {
+   "arquivo": "config/config.inc.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "config/config.inc.php",
+   "operacao": "comentarios_removidos",
+   "quantidade": 29
+  },
+  {
+   "arquivo": "php.ini",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "php.ini",
+   "linha": 1,
+   "operacao": "comentario_ini_removido",
+   "de": "; This file attempts to overwrite the original php.ini file. Doesnt always work."
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/lookup/session-input.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/lookup/session-input.php",
+   "operacao": "comentarios_removidos",
+   "quantidade": 1
+  },
+  {
+   "arquivo": "modules/lookup/source/v4.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/lookup/source/v4.php",
+   "operacao": "comentarios_removidos",
+   "quantidade": 10
+  },
+  {
+   "arquivo": "modules/lookup/source/v2.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/lookup/source/v2.php",
+   "operacao": "comentarios_removidos",
+   "quantidade": 9
+  },
+  {
+   "arquivo": "modules/lookup/source/v3.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/lookup/source/v3.php",
+   "operacao": "comentarios_removidos",
+   "quantidade": 8
+  },
+  {
+   "arquivo": "modules/lookup/source/v1.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/lookup/source/v1.php",
+   "operacao": "comentarios_removidos",
+   "quantidade": 14
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "operacao": "comentarios_removidos",
+   "quantidade": 2
+  },
+  {
+   "arquivo": "modules/check/cookie-input.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/check/source/v4.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/check/source/v4.php",
+   "operacao": "comentarios_removidos",
+   "quantidade": 6
+  },
+  {
+   "arquivo": "modules/check/source/v2.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/check/source/v2.php",
+   "operacao": "comentarios_removidos",
+   "quantidade": 6
+  },
+  {
+   "arquivo": "modules/check/source/v3.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/check/source/v3.php",
+   "operacao": "comentarios_removidos",
+   "quantidade": 9
+  },
+  {
+   "arquivo": "modules/check/source/v1.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/check/source/v1.php",
+   "operacao": "comentarios_removidos",
+   "quantidade": 13
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/greeting/source/v4.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/greeting/source/v4.php",
+   "operacao": "comentarios_removidos",
+   "quantidade": 2
+  },
+  {
+   "arquivo": "modules/greeting/source/v2.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/greeting/source/v2.php",
+   "operacao": "comentarios_removidos",
+   "quantidade": 3
+  },
+  {
+   "arquivo": "modules/greeting/source/v3.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/greeting/source/v3.php",
+   "operacao": "comentarios_removidos",
+   "quantidade": 3
+  },
+  {
+   "arquivo": "modules/greeting/source/v1.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/greeting/source/v1.php",
+   "operacao": "comentarios_removidos",
+   "quantidade": 5
+  },
+  {
+   "arquivo": "modules/ping/index.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/ping/source/v4.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/ping/source/v4.php",
+   "operacao": "comentarios_removidos",
+   "quantidade": 5
+  },
+  {
+   "arquivo": "modules/ping/source/v2.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/ping/source/v2.php",
+   "operacao": "comentarios_removidos",
+   "quantidade": 7
+  },
+  {
+   "arquivo": "modules/ping/source/v3.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/ping/source/v3.php",
+   "operacao": "comentarios_removidos",
+   "quantidade": 7
+  },
+  {
+   "arquivo": "modules/ping/source/v1.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/ping/source/v1.php",
+   "operacao": "comentarios_removidos",
+   "quantidade": 11
+  },
+  {
+   "arquivo": "modules/pages/index.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/pages/index.php",
+   "operacao": "comentarios_removidos",
+   "quantidade": 1
+  },
+  {
+   "arquivo": "modules/pages/include.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/pages/include.php",
+   "operacao": "comentarios_removidos",
+   "quantidade": 1
+  },
+  {
+   "arquivo": "modules/pages/file1.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/pages/file2.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/pages/file3.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/pages/source/v4.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/pages/source/v4.php",
+   "operacao": "comentarios_removidos",
+   "quantidade": 1
+  },
+  {
+   "arquivo": "modules/pages/source/v2.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/pages/source/v2.php",
+   "operacao": "comentarios_removidos",
+   "quantidade": 2
+  },
+  {
+   "arquivo": "modules/pages/source/v3.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/pages/source/v3.php",
+   "operacao": "comentarios_removidos",
+   "quantidade": 3
+  },
+  {
+   "arquivo": "modules/pages/source/v1.php",
+   "operacao": "fins_de_linha_crlf_convertidos_para_lf"
+  },
+  {
+   "arquivo": "modules/pages/source/v1.php",
+   "operacao": "comentarios_removidos",
+   "quantidade": 3
+  },
+  {
+   "arquivo": "modules/tokens/source/v4.php",
+   "operacao": "comentarios_removidos",
+   "quantidade": 2
+  },
+  {
+   "arquivo": "modules/tokens/source/token_library_v3.php",
+   "operacao": "comentarios_removidos",
+   "quantidade": 5
+  },
+  {
+   "arquivo": "modules/tokens/source/token_library_v1.php",
+   "operacao": "comentarios_removidos",
+   "quantidade": 5
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 181,
+   "operacao": "substituicao",
+   "de": "'Damn Vulnerable Web Application (DVWA)'",
+   "para": "'DVWA'"
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 289,
+   "operacao": "substituicao",
+   "de": "$menuBlocks[ 'vulnerabilities' ] = array();",
+   "para": "$menuBlocks[ 'modules' ] = array();"
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 291,
+   "operacao": "substituicao",
+   "de": "$menuBlocks[ 'vulnerabilities' ][] = array( 'id' => 'exec', 'name' => 'Command Injection', 'url' => 'vulnerabilities/exec/' );",
+   "para": "$menuBlocks[ 'modules' ][] = array( 'id' => 'ping', 'name' => 'Ping', 'url' => 'modules/ping/' );"
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 293,
+   "operacao": "substituicao",
+   "de": "$menuBlocks[ 'vulnerabilities' ][] = array( 'id' => 'fi', 'name' => 'File Inclusion', 'url' => 'vulnerabilities/fi/.?page=include.php' );",
+   "para": "$menuBlocks[ 'modules' ][] = array( 'id' => 'pages', 'name' => 'Pages', 'url' => 'modules/pages/.?page=include.php' );"
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 296,
+   "operacao": "substituicao",
+   "de": "$menuBlocks[ 'vulnerabilities' ][] = array( 'id' => 'sqli', 'name' => 'SQL Injection', 'url' => 'vulnerabilities/sqli/' );",
+   "para": "$menuBlocks[ 'modules' ][] = array( 'id' => 'lookup', 'name' => 'User Lookup', 'url' => 'modules/lookup/' );"
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 297,
+   "operacao": "substituicao",
+   "de": "$menuBlocks[ 'vulnerabilities' ][] = array( 'id' => 'sqli_blind', 'name' => 'SQL Injection (Blind)', 'url' => 'vulnerabilities/sqli_blind/' );",
+   "para": "$menuBlocks[ 'modules' ][] = array( 'id' => 'check', 'name' => 'User Check', 'url' => 'modules/check/' );"
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 300,
+   "operacao": "substituicao",
+   "de": "$menuBlocks[ 'vulnerabilities' ][] = array( 'id' => 'xss_r', 'name' => 'XSS (Reflected)', 'url' => 'vulnerabilities/xss_r/' );",
+   "para": "$menuBlocks[ 'modules' ][] = array( 'id' => 'greeting', 'name' => 'Greeting', 'url' => 'modules/greeting/' );"
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 308,
+   "operacao": "substituicao",
+   "de": "$menuBlocks[ 'vulnerabilities' ][] = array( 'id' => 'encryption', 'name' => 'Cryptography', 'url' => 'vulnerabilities/cryptography/' );",
+   "para": "$menuBlocks[ 'modules' ][] = array( 'id' => 'tokens', 'name' => 'Tokens', 'url' => 'modules/tokens/' );"
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 290,
+   "operacao": "linha_esvaziada",
+   "de": "$menuBlocks[ 'vulnerabilities' ][] = array( 'id' => 'brute', 'name' => 'Brute Force', 'url' => 'vulnerabilities/brute/' );"
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 292,
+   "operacao": "linha_esvaziada",
+   "de": "$menuBlocks[ 'vulnerabilities' ][] = array( 'id' => 'csrf', 'name' => 'CSRF', 'url' => 'vulnerabilities/csrf/' );"
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 294,
+   "operacao": "linha_esvaziada",
+   "de": "$menuBlocks[ 'vulnerabilities' ][] = array( 'id' => 'upload', 'name' => 'File Upload', 'url' => 'vulnerabilities/upload/' );"
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 295,
+   "operacao": "linha_esvaziada",
+   "de": "$menuBlocks[ 'vulnerabilities' ][] = array( 'id' => 'captcha', 'name' => 'Insecure CAPTCHA', 'url' => 'vulnerabilities/captcha/' );"
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 298,
+   "operacao": "linha_esvaziada",
+   "de": "$menuBlocks[ 'vulnerabilities' ][] = array( 'id' => 'weak_id', 'name' => 'Weak Session IDs', 'url' => 'vulnerabilities/weak_id/' );"
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 299,
+   "operacao": "linha_esvaziada",
+   "de": "$menuBlocks[ 'vulnerabilities' ][] = array( 'id' => 'xss_d', 'name' => 'XSS (DOM)', 'url' => 'vulnerabilities/xss_d/' );"
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 301,
+   "operacao": "linha_esvaziada",
+   "de": "$menuBlocks[ 'vulnerabilities' ][] = array( 'id' => 'xss_s', 'name' => 'XSS (Stored)', 'url' => 'vulnerabilities/xss_s/' );"
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 302,
+   "operacao": "linha_esvaziada",
+   "de": "$menuBlocks[ 'vulnerabilities' ][] = array( 'id' => 'csp', 'name' => 'CSP Bypass', 'url' => 'vulnerabilities/csp/' );"
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 303,
+   "operacao": "linha_esvaziada",
+   "de": "$menuBlocks[ 'vulnerabilities' ][] = array( 'id' => 'javascript', 'name' => 'JavaScript', 'url' => 'vulnerabilities/javascript/' );"
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 304,
+   "operacao": "linha_esvaziada",
+   "de": "if (dvwaCurrentUser() == \"admin\") {"
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 305,
+   "operacao": "linha_esvaziada",
+   "de": "$menuBlocks[ 'vulnerabilities' ][] = array( 'id' => 'authbypass', 'name' => 'Authorisation Bypass', 'url' => 'vulnerabilities/authbypass/' );"
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 306,
+   "operacao": "linha_esvaziada",
+   "de": "}"
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 307,
+   "operacao": "linha_esvaziada",
+   "de": "$menuBlocks[ 'vulnerabilities' ][] = array( 'id' => 'open_redirect', 'name' => 'Open HTTP Redirect', 'url' => 'vulnerabilities/open_redirect/' );"
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 309,
+   "operacao": "linha_esvaziada",
+   "de": "$menuBlocks[ 'vulnerabilities' ][] = array( 'id' => 'api', 'name' => 'API', 'url' => 'vulnerabilities/api/' );"
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 402,
+   "operacao": "substituicao",
+   "de": "alt=\\\"Damn Vulnerable Web Application\\\"",
+   "para": "alt=\\\"DVWA\\\""
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 431,
+   "operacao": "substituicao",
+   "de": "<p>Damn Vulnerable Web Application (DVWA)</p>",
+   "para": "<p>DVWA</p>"
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 529,
+   "operacao": "substituicao",
+   "de": "\"vulnerabilities/view_help.php",
+   "para": "\"modules/view_help.php"
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 535,
+   "operacao": "substituicao",
+   "de": "\"vulnerabilities/view_source.php",
+   "para": "\"modules/view_source.php"
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 654,
+   "operacao": "substituicao",
+   "de": "\"hackable\"",
+   "para": "\"data\""
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 9,
+   "operacao": "substituicao",
+   "de": "'Vulnerability: SQL Injection'",
+   "para": "'User Lookup'"
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 10,
+   "operacao": "substituicao",
+   "de": "'sqli'",
+   "para": "'lookup'"
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 11,
+   "operacao": "substituicao",
+   "de": "'sqli'",
+   "para": "'lookup'"
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 12,
+   "operacao": "substituicao",
+   "de": "'sqli'",
+   "para": "'lookup'"
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 38,
+   "operacao": "substituicao",
+   "de": "<h1>Vulnerability: SQL Injection</h1>",
+   "para": "<h1>User Lookup</h1>"
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 71,
+   "operacao": "linha_esvaziada",
+   "de": "<h2>More Information</h2>"
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 72,
+   "operacao": "linha_esvaziada",
+   "de": "<ul>"
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 73,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://en.wikipedia.org/wiki/SQL_injection' ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 74,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://www.netsparker.com/blog/web-security/sql-injection-cheat-sheet/' ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 75,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://owasp.org/www-community/attacks/SQL_Injection' ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 76,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://bobby-tables.com/' ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 77,
+   "operacao": "linha_esvaziada",
+   "de": "</ul>"
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 9,
+   "operacao": "substituicao",
+   "de": "'Vulnerability: SQL Injection (Blind)'",
+   "para": "'User Check'"
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 10,
+   "operacao": "substituicao",
+   "de": "'sqli_blind'",
+   "para": "'check'"
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 11,
+   "operacao": "substituicao",
+   "de": "'sqli_blind'",
+   "para": "'check'"
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 12,
+   "operacao": "substituicao",
+   "de": "'sqli_blind'",
+   "para": "'check'"
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 48,
+   "operacao": "substituicao",
+   "de": "<h1>Vulnerability: SQL Injection (Blind)</h1>",
+   "para": "<h1>User Check</h1>"
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 86,
+   "operacao": "linha_esvaziada",
+   "de": "<h2>More Information</h2>"
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 87,
+   "operacao": "linha_esvaziada",
+   "de": "<ul>"
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 88,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://en.wikipedia.org/wiki/SQL_injection' ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 89,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://pentestmonkey.net/cheat-sheet/sql-injection/mysql-sql-injection-cheat-sheet' ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 90,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://owasp.org/www-community/attacks/Blind_SQL_Injection' ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 91,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://bobby-tables.com/' ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 92,
+   "operacao": "linha_esvaziada",
+   "de": "</ul>"
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 38,
+   "operacao": "linha_esvaziada",
+   "de": "if( ini_get( 'magic_quotes_gpc' ) == true ) {"
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 39,
+   "operacao": "linha_esvaziada",
+   "de": "$WarningHtml .= \"<div class=\\\"warning\\\">The PHP function \\\"<em>Magic Quotes</em>\\\" is enabled.</div>\";"
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 40,
+   "operacao": "linha_esvaziada",
+   "de": "}"
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 42,
+   "operacao": "linha_esvaziada",
+   "de": "if( ini_get( 'safe_mode' ) == true ) {"
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 43,
+   "operacao": "linha_esvaziada",
+   "de": "$WarningHtml .= \"<div class=\\\"warning\\\">The PHP function \\\"<em>Safe mode</em>\\\" is enabled.</div>\";"
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 44,
+   "operacao": "linha_esvaziada",
+   "de": "}"
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 9,
+   "operacao": "substituicao",
+   "de": "'Vulnerability: Reflected Cross Site Scripting (XSS)'",
+   "para": "'Greeting'"
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 10,
+   "operacao": "substituicao",
+   "de": "'xss_r'",
+   "para": "'greeting'"
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 11,
+   "operacao": "substituicao",
+   "de": "'xss_r'",
+   "para": "'greeting'"
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 12,
+   "operacao": "substituicao",
+   "de": "'xss_r'",
+   "para": "'greeting'"
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 36,
+   "operacao": "substituicao",
+   "de": "<h1>Vulnerability: Reflected Cross Site Scripting (XSS)</h1>",
+   "para": "<h1>Greeting</h1>"
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 54,
+   "operacao": "linha_esvaziada",
+   "de": "<h2>More Information</h2>"
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 55,
+   "operacao": "linha_esvaziada",
+   "de": "<ul>"
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 56,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://owasp.org/www-community/attacks/xss/' ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 57,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://owasp.org/www-community/xss-filter-evasion-cheatsheet' ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 58,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://en.wikipedia.org/wiki/Cross-site_scripting' ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 59,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://www.cgisecurity.com/xss-faq.html' ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 60,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://www.scriptalert1.com/' ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 61,
+   "operacao": "linha_esvaziada",
+   "de": "</ul>"
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 39,
+   "operacao": "substituicao",
+   "de": "<form name=\\\"XSS\\\"",
+   "para": "<form name=\\\"greeting\\\""
+  },
+  {
+   "arquivo": "modules/ping/index.php",
+   "linha": 9,
+   "operacao": "substituicao",
+   "de": "'Vulnerability: Command Injection'",
+   "para": "'Ping'"
+  },
+  {
+   "arquivo": "modules/ping/index.php",
+   "linha": 10,
+   "operacao": "substituicao",
+   "de": "'exec'",
+   "para": "'ping'"
+  },
+  {
+   "arquivo": "modules/ping/index.php",
+   "linha": 11,
+   "operacao": "substituicao",
+   "de": "'exec'",
+   "para": "'ping'"
+  },
+  {
+   "arquivo": "modules/ping/index.php",
+   "linha": 12,
+   "operacao": "substituicao",
+   "de": "'exec'",
+   "para": "'ping'"
+  },
+  {
+   "arquivo": "modules/ping/index.php",
+   "linha": 36,
+   "operacao": "substituicao",
+   "de": "<h1>Vulnerability: Command Injection</h1>",
+   "para": "<h1>Ping</h1>"
+  },
+  {
+   "arquivo": "modules/ping/index.php",
+   "linha": 56,
+   "operacao": "linha_esvaziada",
+   "de": "<h2>More Information</h2>"
+  },
+  {
+   "arquivo": "modules/ping/index.php",
+   "linha": 57,
+   "operacao": "linha_esvaziada",
+   "de": "<ul>"
+  },
+  {
+   "arquivo": "modules/ping/index.php",
+   "linha": 58,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://www.scribd.com/doc/2530476/Php-Endangers-Remote-Code-Execution' ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/ping/index.php",
+   "linha": 59,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'http://www.ss64.com/bash/' ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/ping/index.php",
+   "linha": 60,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'http://www.ss64.com/nt/' ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/ping/index.php",
+   "linha": 61,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://owasp.org/www-community/attacks/Command_Injection' ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/ping/index.php",
+   "linha": 62,
+   "operacao": "linha_esvaziada",
+   "de": "</ul>"
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 9,
+   "operacao": "substituicao",
+   "de": "'Vulnerability: Cryptography Problems'",
+   "para": "'Tokens'"
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 10,
+   "operacao": "substituicao",
+   "de": "'cryptography'",
+   "para": "'tokens'"
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 11,
+   "operacao": "substituicao",
+   "de": "'cryptography'",
+   "para": "'tokens'"
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 12,
+   "operacao": "substituicao",
+   "de": "'cryptography'",
+   "para": "'tokens'"
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 35,
+   "operacao": "substituicao",
+   "de": "<h1>Vulnerability: Cryptography Problems</h1>",
+   "para": "<h1>Tokens</h1>"
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 44,
+   "operacao": "linha_esvaziada",
+   "de": "<h2>More Information</h2>"
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 45,
+   "operacao": "linha_esvaziada",
+   "de": "<ul>"
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 46,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://exploit-notes.hdks.org/exploit/cryptography/algorithm/aes-ecb-padding-attack', \"AES-ECB Padding Attack\" ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 47,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://www.scottbrady91.com/cryptopals/implementing-and-breaking-aes-ecb', \"Implementing and breaking AES ECB\") . \"</li>"
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 48,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://en.wikipedia.org/wiki/Block_cipher_mode_of_operation', \"Wikipedia - Block cipher mode of operation\" ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 49,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://www.nccgroup.com/us/research-blog/cryptopals-exploiting-cbc-padding-oracles/', \"Cryptopals: Exploiting CBC Padding Oracles - Best article\") . \"</li>"
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 50,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://yurichev.org/pkcs7/', \"[Crypto] PKCS#7 padding\") . \"</li>"
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 51,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://en.wikipedia.org/wiki/Padding_oracle_attack', \"Padding oracle attack\") . \"</li>"
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 52,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://medium.com/@masjadaan/oracle-padding-attack-a61369993c86', \"Oracle Padding Attack\") . \"</li>"
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 53,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://robertheaton.com/2013/07/29/padding-oracle-attack/', \"The Padding Oracle Attack\") . \"</li>"
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 54,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://en.wikipedia.org/wiki/Padding_%28cryptography%29', \"Wikipedia - Padding (cryptography)\") . \"</li>"
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 55,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://gchq.github.io/CyberChef/', \"CyberChef\") . \"</li>"
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 56,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://www.101computing.net/xor-encryption-algorithm/', \"XOR Encryption Algorithm\") . \"</li>"
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 57,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://en.wikipedia.org/wiki/XOR_cipher', \"XOR Cipher\") . \"</li>"
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 58,
+   "operacao": "linha_esvaziada",
+   "de": "</ul>"
+  },
+  {
+   "arquivo": "modules/pages/index.php",
+   "linha": 9,
+   "operacao": "substituicao",
+   "de": "'Vulnerability: File Inclusion'",
+   "para": "'Pages'"
+  },
+  {
+   "arquivo": "modules/pages/index.php",
+   "linha": 10,
+   "operacao": "substituicao",
+   "de": "'fi'",
+   "para": "'pages'"
+  },
+  {
+   "arquivo": "modules/pages/index.php",
+   "linha": 11,
+   "operacao": "substituicao",
+   "de": "'fi'",
+   "para": "'pages'"
+  },
+  {
+   "arquivo": "modules/pages/index.php",
+   "linha": 12,
+   "operacao": "substituicao",
+   "de": "'fi'",
+   "para": "'pages'"
+  },
+  {
+   "arquivo": "modules/pages/include.php",
+   "linha": 5,
+   "operacao": "linha_esvaziada",
+   "de": "if( !ini_get( 'allow_url_include' ) ) {"
+  },
+  {
+   "arquivo": "modules/pages/include.php",
+   "linha": 6,
+   "operacao": "linha_esvaziada",
+   "de": "$WarningHtml .= \"<div class=\\\"warning\\\">The PHP function <em>allow_url_include</em> is not enabled.</div>\";"
+  },
+  {
+   "arquivo": "modules/pages/include.php",
+   "linha": 7,
+   "operacao": "linha_esvaziada",
+   "de": "}"
+  },
+  {
+   "arquivo": "modules/pages/include.php",
+   "linha": 8,
+   "operacao": "linha_esvaziada",
+   "de": "if( !ini_get( 'allow_url_fopen' ) ) {"
+  },
+  {
+   "arquivo": "modules/pages/include.php",
+   "linha": 9,
+   "operacao": "linha_esvaziada",
+   "de": "$WarningHtml .= \"<div class=\\\"warning\\\">The PHP function <em>allow_url_fopen</em> is not enabled.</div>\";"
+  },
+  {
+   "arquivo": "modules/pages/include.php",
+   "linha": 10,
+   "operacao": "linha_esvaziada",
+   "de": "}"
+  },
+  {
+   "arquivo": "modules/pages/include.php",
+   "linha": 15,
+   "operacao": "substituicao",
+   "de": "<h1>Vulnerability: File Inclusion</h1>",
+   "para": "<h1>Pages</h1>"
+  },
+  {
+   "arquivo": "modules/pages/include.php",
+   "linha": 23,
+   "operacao": "linha_esvaziada",
+   "de": "<h2>More Information</h2>"
+  },
+  {
+   "arquivo": "modules/pages/include.php",
+   "linha": 24,
+   "operacao": "linha_esvaziada",
+   "de": "<ul>"
+  },
+  {
+   "arquivo": "modules/pages/include.php",
+   "linha": 25,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://en.wikipedia.org/wiki/Remote_File_Inclusion', 'Wikipedia - File inclusion vulnerability' ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/pages/include.php",
+   "linha": 26,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://owasp.org/www-project-web-security-testing-guide/stable/4-Web_Application_Security_Testing/07-Input_Validation_Testing/11.1-Testing_for_Local_File_Inclusion', 'WSTG - Local File Inclusion' ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/pages/include.php",
+   "linha": 27,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://owasp.org/www-project-web-security-testing-guide/stable/4-Web_Application_Security_Testing/07-Input_Validation_Testing/11.2-Testing_for_Remote_File_Inclusion', 'WSTG - Remote File Inclusion' ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/pages/include.php",
+   "linha": 28,
+   "operacao": "linha_esvaziada",
+   "de": "</ul>"
+  },
+  {
+   "arquivo": "modules/pages/file1.php",
+   "linha": 5,
+   "operacao": "substituicao",
+   "de": "<h1>Vulnerability: File Inclusion</h1>",
+   "para": "<h1>Pages</h1>"
+  },
+  {
+   "arquivo": "modules/pages/file1.php",
+   "linha": 14,
+   "operacao": "linha_esvaziada",
+   "de": "<h2>More Information</h2>"
+  },
+  {
+   "arquivo": "modules/pages/file1.php",
+   "linha": 15,
+   "operacao": "linha_esvaziada",
+   "de": "<ul>"
+  },
+  {
+   "arquivo": "modules/pages/file1.php",
+   "linha": 16,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://en.wikipedia.org/wiki/Remote_File_Inclusion', 'Wikipedia - File inclusion vulnerability' ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/pages/file1.php",
+   "linha": 17,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://owasp.org/www-project-web-security-testing-guide/stable/4-Web_Application_Security_Testing/07-Input_Validation_Testing/11.1-Testing_for_Local_File_Inclusion', 'WSTG - Local File Inclusion' ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/pages/file1.php",
+   "linha": 18,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://owasp.org/www-project-web-security-testing-guide/stable/4-Web_Application_Security_Testing/07-Input_Validation_Testing/11.2-Testing_for_Remote_File_Inclusion', 'WSTG - Remote File Inclusion' ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/pages/file1.php",
+   "linha": 19,
+   "operacao": "linha_esvaziada",
+   "de": "</ul>"
+  },
+  {
+   "arquivo": "modules/pages/file2.php",
+   "linha": 5,
+   "operacao": "substituicao",
+   "de": "<h1>Vulnerability: File Inclusion</h1>",
+   "para": "<h1>Pages</h1>"
+  },
+  {
+   "arquivo": "modules/pages/file2.php",
+   "linha": 12,
+   "operacao": "linha_esvaziada",
+   "de": "<h2>More Information</h2>"
+  },
+  {
+   "arquivo": "modules/pages/file2.php",
+   "linha": 13,
+   "operacao": "linha_esvaziada",
+   "de": "<ul>"
+  },
+  {
+   "arquivo": "modules/pages/file2.php",
+   "linha": 14,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://en.wikipedia.org/wiki/Remote_File_Inclusion', 'Wikipedia - File inclusion vulnerability' ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/pages/file2.php",
+   "linha": 15,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://owasp.org/www-project-web-security-testing-guide/stable/4-Web_Application_Security_Testing/07-Input_Validation_Testing/11.1-Testing_for_Local_File_Inclusion', 'WSTG - Local File Inclusion' ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/pages/file2.php",
+   "linha": 16,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://owasp.org/www-project-web-security-testing-guide/stable/4-Web_Application_Security_Testing/07-Input_Validation_Testing/11.2-Testing_for_Remote_File_Inclusion', 'WSTG - Remote File Inclusion' ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/pages/file2.php",
+   "linha": 17,
+   "operacao": "linha_esvaziada",
+   "de": "</ul>"
+  },
+  {
+   "arquivo": "modules/pages/file3.php",
+   "linha": 5,
+   "operacao": "substituicao",
+   "de": "<h1>Vulnerability: File Inclusion</h1>",
+   "para": "<h1>Pages</h1>"
+  },
+  {
+   "arquivo": "modules/pages/file3.php",
+   "linha": 23,
+   "operacao": "linha_esvaziada",
+   "de": "<h2>More Information</h2>"
+  },
+  {
+   "arquivo": "modules/pages/file3.php",
+   "linha": 24,
+   "operacao": "linha_esvaziada",
+   "de": "<ul>"
+  },
+  {
+   "arquivo": "modules/pages/file3.php",
+   "linha": 25,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://en.wikipedia.org/wiki/Remote_File_Inclusion', 'Wikipedia - File inclusion vulnerability' ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/pages/file3.php",
+   "linha": 26,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://owasp.org/www-project-web-security-testing-guide/stable/4-Web_Application_Security_Testing/07-Input_Validation_Testing/11.1-Testing_for_Local_File_Inclusion', 'WSTG - Local File Inclusion' ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/pages/file3.php",
+   "linha": 27,
+   "operacao": "linha_esvaziada",
+   "de": "<li>\" . dvwaExternalLinkUrlGet( 'https://owasp.org/www-project-web-security-testing-guide/stable/4-Web_Application_Security_Testing/07-Input_Validation_Testing/11.2-Testing_for_Remote_File_Inclusion', 'WSTG - Remote File Inclusion' ) . \"</li>"
+  },
+  {
+   "arquivo": "modules/pages/file3.php",
+   "linha": 28,
+   "operacao": "linha_esvaziada",
+   "de": "</ul>"
+  },
+  {
+   "arquivo": "modules/lookup/session-input.php",
+   "linha": 9,
+   "operacao": "substituicao",
+   "de": "'SQL Injection Session Input'",
+   "para": "'Session Input'"
+  },
+  {
+   "arquivo": "modules/check/cookie-input.php",
+   "linha": 9,
+   "operacao": "substituicao",
+   "de": "'Blind SQL Injection Cookie Input'",
+   "para": "'Cookie Input'"
+  },
+  {
+   "arquivo": "modules/greeting/source/v4.php",
+   "linha": 3,
+   "operacao": "linha_esvaziada",
+   "de": "header (\"X-XSS-Protection: 0\");"
+  },
+  {
+   "arquivo": "modules/greeting/source/v2.php",
+   "linha": 3,
+   "operacao": "linha_esvaziada",
+   "de": "header (\"X-XSS-Protection: 0\");"
+  },
+  {
+   "arquivo": "modules/greeting/source/v3.php",
+   "linha": 3,
+   "operacao": "linha_esvaziada",
+   "de": "header (\"X-XSS-Protection: 0\");"
+  },
+  {
+   "arquivo": "modules/tokens/source/v4.php",
+   "linha": 54,
+   "operacao": "substituicao",
+   "de": "This super secure system will allow you to exchange messages with your friends without anyone else being able to read them. Use the box below to encode and decode messages.",
+   "para": "Use the box below to encode and decode messages."
+  },
+  {
+   "arquivo": "modules/tokens/source/v4.php",
+   "linha": 56,
+   "operacao": "substituicao",
+   "de": "<form name=\\\"xor\\\"",
+   "para": "<form name=\\\"message\\\""
+  },
+  {
+   "arquivo": "modules/tokens/source/v4.php",
+   "linha": 82,
+   "operacao": "substituicao",
+   "de": "You have intercepted the following message, decode it and log in below.",
+   "para": "Latest message:"
+  },
+  {
+   "arquivo": "modules/tokens/source/v4.php",
+   "linha": 102,
+   "operacao": "substituicao",
+   "de": "<form name=\\\"ecb\\\"",
+   "para": "<form name=\\\"login\\\""
+  },
+  {
+   "arquivo": "modules/tokens/source/v2.php",
+   "linha": 46,
+   "operacao": "substituicao",
+   "de": "You have managed to get hold of three session tokens for an application you think is using poor cryptography to protect its secrets:",
+   "para": "Sample session tokens:"
+  },
+  {
+   "arquivo": "modules/tokens/source/v2.php",
+   "linha": 67,
+   "operacao": "substituicao",
+   "de": "Based on the documentation, you know the format of the token is:",
+   "para": "Token format:"
+  },
+  {
+   "arquivo": "modules/tokens/source/v2.php",
+   "linha": 76,
+   "operacao": "substituicao",
+   "de": "You also spot this comment in the docs:",
+   "para": "Note:"
+  },
+  {
+   "arquivo": "modules/tokens/source/v2.php",
+   "linha": 79,
+   "operacao": "substituicao",
+   "de": "To ensure your security, we use aes-128-ecb throughout our application.",
+   "para": "Tokens are issued by the authentication service."
+  },
+  {
+   "arquivo": "modules/tokens/source/v2.php",
+   "linha": 84,
+   "operacao": "substituicao",
+   "de": "Manipulate the session tokens you have captured to log in as Sweep with admin privileges.",
+   "para": "Paste a session token below to sign in."
+  },
+  {
+   "arquivo": "modules/tokens/source/v2.php",
+   "linha": 100,
+   "operacao": "substituicao",
+   "de": "<form name=\\\"ecb\\\"",
+   "para": "<form name=\\\"login\\\""
+  },
+  {
+   "arquivo": "modules/tokens/source/v3.php",
+   "linha": 49,
+   "operacao": "substituicao",
+   "de": "You have managed to steal the following token from a user of the Prognostication application.",
+   "para": "Your current token:"
+  },
+  {
+   "arquivo": "modules/tokens/source/v3.php",
+   "linha": 55,
+   "operacao": "substituicao",
+   "de": "You can use the form below to provide the token to access the system. You have two challenges, first, decrypt the token to find out the secret it contains, and then create a new token to access the system as a other users. See if you can make yourself an administrator.",
+   "para": "Use the form below to submit a token to access the system."
+  },
+  {
+   "arquivo": "modules/tokens/source/v1.php",
+   "linha": 49,
+   "operacao": "substituicao",
+   "de": "You have managed to steal the following token from a user of the Impervious application.",
+   "para": "Your current token:"
+  },
+  {
+   "arquivo": "modules/tokens/source/v1.php",
+   "linha": 55,
+   "operacao": "substituicao",
+   "de": "This being the impossible level, you should not be able to mess with the token in any useful way but feel free to try below.",
+   "para": "Use the form below to submit a token to access the system."
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 21,
+   "operacao": "substituicao_global",
+   "de": "'low'",
+   "para": "'v4'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 21,
+   "operacao": "substituicao_global",
+   "de": "'medium'",
+   "para": "'v2'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 21,
+   "operacao": "substituicao_global",
+   "de": "'high'",
+   "para": "'v3'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 21,
+   "operacao": "substituicao_global",
+   "de": "'impossible'",
+   "para": "'v1'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 27,
+   "operacao": "substituicao_global",
+   "de": "'impossible'",
+   "para": "'v1'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 50,
+   "operacao": "substituicao_global",
+   "de": "'impossible'",
+   "para": "'v1'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 97,
+   "operacao": "substituicao_global",
+   "de": "'impossible'",
+   "para": "'v1'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 207,
+   "operacao": "substituicao_global",
+   "de": "'impossible'",
+   "para": "'v1'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 212,
+   "operacao": "substituicao_global",
+   "de": "'impossible'",
+   "para": "'v1'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 228,
+   "operacao": "substituicao_global",
+   "de": "dvwaSQLiDBGet",
+   "para": "dvwaLookupDBGet",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 230,
+   "operacao": "substituicao_global",
+   "de": "SQLI_DB",
+   "para": "LOOKUP_DB",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 339,
+   "operacao": "substituicao_global",
+   "de": "'low'",
+   "para": "'v4'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 340,
+   "operacao": "substituicao_global",
+   "de": "'low'",
+   "para": "'v4'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 342,
+   "operacao": "substituicao_global",
+   "de": "'medium'",
+   "para": "'v2'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 343,
+   "operacao": "substituicao_global",
+   "de": "'medium'",
+   "para": "'v2'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 345,
+   "operacao": "substituicao_global",
+   "de": "'high'",
+   "para": "'v3'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 346,
+   "operacao": "substituicao_global",
+   "de": "'high'",
+   "para": "'v3'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 349,
+   "operacao": "substituicao_global",
+   "de": "'impossible'",
+   "para": "'v1'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 357,
+   "operacao": "substituicao_global",
+   "de": "dvwaSQLiDBGet",
+   "para": "dvwaLookupDBGet",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 357,
+   "operacao": "substituicao_global",
+   "de": "$sqliDbHtml",
+   "para": "$lookupDbHtml",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 357,
+   "operacao": "substituicao_global",
+   "de": "<em>SQLi DB:</em>",
+   "para": "<em>Lookup DB:</em>",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 367,
+   "operacao": "substituicao_global",
+   "de": "$sqliDbHtml",
+   "para": "$lookupDbHtml",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 581,
+   "operacao": "substituicao_global",
+   "de": "SQLI_DB",
+   "para": "LOOKUP_DB",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "dvwa/includes/dvwaPage.inc.php",
+   "linha": 606,
+   "operacao": "substituicao_global",
+   "de": "'impossible'",
+   "para": "'v1'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "config/config.inc.php",
+   "linha": 33,
+   "operacao": "substituicao_global",
+   "de": "'impossible'",
+   "para": "'v1'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "config/config.inc.php",
+   "linha": 52,
+   "operacao": "substituicao_global",
+   "de": "SQLI_DB",
+   "para": "LOOKUP_DB",
+   "ocorrencias": 2
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 17,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 19,
+   "operacao": "substituicao_global",
+   "de": "'low'",
+   "para": "'v4'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 20,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 20,
+   "operacao": "substituicao_global",
+   "de": "'low.php'",
+   "para": "'v4.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 22,
+   "operacao": "substituicao_global",
+   "de": "'medium'",
+   "para": "'v2'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 23,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 23,
+   "operacao": "substituicao_global",
+   "de": "'medium.php'",
+   "para": "'v2.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 26,
+   "operacao": "substituicao_global",
+   "de": "'high'",
+   "para": "'v3'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 27,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 27,
+   "operacao": "substituicao_global",
+   "de": "'high.php'",
+   "para": "'v3.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 30,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 30,
+   "operacao": "substituicao_global",
+   "de": "'impossible.php'",
+   "para": "'v1.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 34,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 34,
+   "operacao": "substituicao_global",
+   "de": "\"vulnerabilities/sqli/source/",
+   "para": "\"modules/lookup/source/",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 40,
+   "operacao": "substituicao_global",
+   "de": "vulnerable_code_area",
+   "para": "content_area",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 41,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 41,
+   "operacao": "substituicao_global",
+   "de": "'high.php'",
+   "para": "'v3.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 49,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 49,
+   "operacao": "substituicao_global",
+   "de": "'medium.php'",
+   "para": "'v2.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 61,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/lookup/index.php",
+   "linha": 61,
+   "operacao": "substituicao_global",
+   "de": "'impossible.php'",
+   "para": "'v1.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/lookup/source/v4.php",
+   "linha": 7,
+   "operacao": "substituicao_global",
+   "de": "SQLI_DB",
+   "para": "LOOKUP_DB",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/lookup/source/v2.php",
+   "linha": 9,
+   "operacao": "substituicao_global",
+   "de": "SQLI_DB",
+   "para": "LOOKUP_DB",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/lookup/source/v3.php",
+   "linha": 7,
+   "operacao": "substituicao_global",
+   "de": "SQLI_DB",
+   "para": "LOOKUP_DB",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/lookup/source/v1.php",
+   "linha": 13,
+   "operacao": "substituicao_global",
+   "de": "SQLI_DB",
+   "para": "LOOKUP_DB",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 17,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 19,
+   "operacao": "substituicao_global",
+   "de": "'low'",
+   "para": "'v4'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 20,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 20,
+   "operacao": "substituicao_global",
+   "de": "'low.php'",
+   "para": "'v4.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 22,
+   "operacao": "substituicao_global",
+   "de": "'medium'",
+   "para": "'v2'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 23,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 23,
+   "operacao": "substituicao_global",
+   "de": "'medium.php'",
+   "para": "'v2.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 26,
+   "operacao": "substituicao_global",
+   "de": "'high'",
+   "para": "'v3'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 27,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 27,
+   "operacao": "substituicao_global",
+   "de": "'high.php'",
+   "para": "'v3.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 30,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 30,
+   "operacao": "substituicao_global",
+   "de": "'impossible.php'",
+   "para": "'v1.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 34,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 34,
+   "operacao": "substituicao_global",
+   "de": "\"vulnerabilities/sqli_blind/source/",
+   "para": "\"modules/check/source/",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 52,
+   "operacao": "substituicao_global",
+   "de": "vulnerable_code_area",
+   "para": "content_area",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 53,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 53,
+   "operacao": "substituicao_global",
+   "de": "'high.php'",
+   "para": "'v3.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 61,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 61,
+   "operacao": "substituicao_global",
+   "de": "'medium.php'",
+   "para": "'v2.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 76,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/check/index.php",
+   "linha": 76,
+   "operacao": "substituicao_global",
+   "de": "'impossible.php'",
+   "para": "'v1.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/check/source/v4.php",
+   "linha": 8,
+   "operacao": "substituicao_global",
+   "de": "SQLI_DB",
+   "para": "LOOKUP_DB",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/check/source/v2.php",
+   "linha": 8,
+   "operacao": "substituicao_global",
+   "de": "SQLI_DB",
+   "para": "LOOKUP_DB",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/check/source/v3.php",
+   "linha": 8,
+   "operacao": "substituicao_global",
+   "de": "SQLI_DB",
+   "para": "LOOKUP_DB",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/check/source/v1.php",
+   "linha": 14,
+   "operacao": "substituicao_global",
+   "de": "SQLI_DB",
+   "para": "LOOKUP_DB",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 16,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 18,
+   "operacao": "substituicao_global",
+   "de": "'low'",
+   "para": "'v4'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 19,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 19,
+   "operacao": "substituicao_global",
+   "de": "'low.php'",
+   "para": "'v4.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 21,
+   "operacao": "substituicao_global",
+   "de": "'medium'",
+   "para": "'v2'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 22,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 22,
+   "operacao": "substituicao_global",
+   "de": "'medium.php'",
+   "para": "'v2.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 24,
+   "operacao": "substituicao_global",
+   "de": "'high'",
+   "para": "'v3'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 25,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 25,
+   "operacao": "substituicao_global",
+   "de": "'high.php'",
+   "para": "'v3.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 28,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 28,
+   "operacao": "substituicao_global",
+   "de": "'impossible.php'",
+   "para": "'v1.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 32,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 32,
+   "operacao": "substituicao_global",
+   "de": "\"vulnerabilities/xss_r/source/",
+   "para": "\"modules/greeting/source/",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 38,
+   "operacao": "substituicao_global",
+   "de": "vulnerable_code_area",
+   "para": "content_area",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 46,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/greeting/index.php",
+   "linha": 46,
+   "operacao": "substituicao_global",
+   "de": "'impossible.php'",
+   "para": "'v1.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/ping/index.php",
+   "linha": 16,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/ping/index.php",
+   "linha": 18,
+   "operacao": "substituicao_global",
+   "de": "'low'",
+   "para": "'v4'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/ping/index.php",
+   "linha": 19,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/ping/index.php",
+   "linha": 19,
+   "operacao": "substituicao_global",
+   "de": "'low.php'",
+   "para": "'v4.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/ping/index.php",
+   "linha": 21,
+   "operacao": "substituicao_global",
+   "de": "'medium'",
+   "para": "'v2'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/ping/index.php",
+   "linha": 22,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/ping/index.php",
+   "linha": 22,
+   "operacao": "substituicao_global",
+   "de": "'medium.php'",
+   "para": "'v2.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/ping/index.php",
+   "linha": 24,
+   "operacao": "substituicao_global",
+   "de": "'high'",
+   "para": "'v3'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/ping/index.php",
+   "linha": 25,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/ping/index.php",
+   "linha": 25,
+   "operacao": "substituicao_global",
+   "de": "'high.php'",
+   "para": "'v3.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/ping/index.php",
+   "linha": 28,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/ping/index.php",
+   "linha": 28,
+   "operacao": "substituicao_global",
+   "de": "'impossible.php'",
+   "para": "'v1.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/ping/index.php",
+   "linha": 32,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/ping/index.php",
+   "linha": 32,
+   "operacao": "substituicao_global",
+   "de": "\"vulnerabilities/exec/source/",
+   "para": "\"modules/ping/source/",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/ping/index.php",
+   "linha": 38,
+   "operacao": "substituicao_global",
+   "de": "vulnerable_code_area",
+   "para": "content_area",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/ping/index.php",
+   "linha": 48,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/ping/index.php",
+   "linha": 48,
+   "operacao": "substituicao_global",
+   "de": "'impossible.php'",
+   "para": "'v1.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/pages/index.php",
+   "linha": 16,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/pages/index.php",
+   "linha": 18,
+   "operacao": "substituicao_global",
+   "de": "'low'",
+   "para": "'v4'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/pages/index.php",
+   "linha": 19,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/pages/index.php",
+   "linha": 19,
+   "operacao": "substituicao_global",
+   "de": "'low.php'",
+   "para": "'v4.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/pages/index.php",
+   "linha": 21,
+   "operacao": "substituicao_global",
+   "de": "'medium'",
+   "para": "'v2'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/pages/index.php",
+   "linha": 22,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/pages/index.php",
+   "linha": 22,
+   "operacao": "substituicao_global",
+   "de": "'medium.php'",
+   "para": "'v2.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/pages/index.php",
+   "linha": 24,
+   "operacao": "substituicao_global",
+   "de": "'high'",
+   "para": "'v3'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/pages/index.php",
+   "linha": 25,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/pages/index.php",
+   "linha": 25,
+   "operacao": "substituicao_global",
+   "de": "'high.php'",
+   "para": "'v3.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/pages/index.php",
+   "linha": 28,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/pages/index.php",
+   "linha": 28,
+   "operacao": "substituicao_global",
+   "de": "'impossible.php'",
+   "para": "'v1.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/pages/index.php",
+   "linha": 32,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/pages/index.php",
+   "linha": 32,
+   "operacao": "substituicao_global",
+   "de": "\"vulnerabilities/fi/source/",
+   "para": "\"modules/pages/source/",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/pages/include.php",
+   "linha": 19,
+   "operacao": "substituicao_global",
+   "de": "vulnerable_code_area",
+   "para": "content_area",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/pages/file1.php",
+   "linha": 6,
+   "operacao": "substituicao_global",
+   "de": "vulnerable_code_area",
+   "para": "content_area",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/pages/file2.php",
+   "linha": 6,
+   "operacao": "substituicao_global",
+   "de": "vulnerable_code_area",
+   "para": "content_area",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/pages/file3.php",
+   "linha": 6,
+   "operacao": "substituicao_global",
+   "de": "vulnerable_code_area",
+   "para": "content_area",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 16,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 18,
+   "operacao": "substituicao_global",
+   "de": "'low'",
+   "para": "'v4'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 19,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 19,
+   "operacao": "substituicao_global",
+   "de": "'low.php'",
+   "para": "'v4.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 21,
+   "operacao": "substituicao_global",
+   "de": "'medium'",
+   "para": "'v2'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 22,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 22,
+   "operacao": "substituicao_global",
+   "de": "'medium.php'",
+   "para": "'v2.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 24,
+   "operacao": "substituicao_global",
+   "de": "'high'",
+   "para": "'v3'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 25,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 25,
+   "operacao": "substituicao_global",
+   "de": "'high.php'",
+   "para": "'v3.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 28,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 28,
+   "operacao": "substituicao_global",
+   "de": "'impossible.php'",
+   "para": "'v1.php'",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 32,
+   "operacao": "substituicao_global",
+   "de": "$vulnerabilityFile",
+   "para": "$variantFile",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 32,
+   "operacao": "substituicao_global",
+   "de": "\"vulnerabilities/cryptography/source/",
+   "para": "\"modules/tokens/source/",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/tokens/index.php",
+   "linha": 37,
+   "operacao": "substituicao_global",
+   "de": "vulnerable_code_area",
+   "para": "content_area",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/tokens/source/v3.php",
+   "linha": 3,
+   "operacao": "substituicao_global",
+   "de": "token_library_high.php",
+   "para": "token_library_v3.php",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/tokens/source/v3.php",
+   "linha": 13,
+   "operacao": "substituicao_global",
+   "de": "check_token_high.php",
+   "para": "check_token_v3.php",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/tokens/source/v1.php",
+   "linha": 3,
+   "operacao": "substituicao_global",
+   "de": "token_library_impossible.php",
+   "para": "token_library_v1.php",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/tokens/source/v1.php",
+   "linha": 13,
+   "operacao": "substituicao_global",
+   "de": "check_token_impossible.php",
+   "para": "check_token_v1.php",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/tokens/source/check_token_v3.php",
+   "linha": 3,
+   "operacao": "substituicao_global",
+   "de": "token_library_high.php",
+   "para": "token_library_v3.php",
+   "ocorrencias": 1
+  },
+  {
+   "arquivo": "modules/tokens/source/check_token_v1.php",
+   "linha": 3,
+   "operacao": "substituicao_global",
+   "de": "token_library_impossible.php",
+   "para": "token_library_v1.php",
+   "ocorrencias": 1
+  }
+ ],
+ "sha256_original": {
+  "config/config.inc.php.dist": "4e04c2a16c74ffe4e5e5c9ab110410454d39259efdf1c7bfacaf62488124326d",
+  "dvwa/includes/dvwaPage.inc.php": "62f8dd16d030da8b6b7b2817a61392bde2a3cdf5fff5c8b8f2b950fa5490d8cf",
+  "php.ini": "9d06697f0c00186e53a79a8b715207d1101e40122565ebab5f97e48377e08081",
+  "vulnerabilities/cryptography/index.php": "19ed9aceb6d4edafc61c2e5f270ca6303022e330765f6c0e37003c407109a561",
+  "vulnerabilities/cryptography/source/check_token_high.php": "1c1b0c18dfa9c7bdd786130f7fe0cb8cb811737c892289ede7960460a3109adf",
+  "vulnerabilities/cryptography/source/check_token_impossible.php": "1a4331585a73a9b4a1bf6ca94d3ece91d2313ca787728a5b9804d889b7b15629",
+  "vulnerabilities/cryptography/source/high.php": "433e61d6f665c536b008f4fd146df3b3d1e84919869fd59cf7b860d66b41f1c4",
+  "vulnerabilities/cryptography/source/impossible.php": "13ed9d7b5d5724305b0ddcca917ba5964e18a490c7d19c9ac3769541bd05268c",
+  "vulnerabilities/cryptography/source/low.php": "66a71e0700377eadbcf282fe13bf963ffbee7de768953ea9731bf58c291fcd74",
+  "vulnerabilities/cryptography/source/medium.php": "4eadabf52cf2071182da1334794d709be14c6b199959e36724e3be5c3d3188cd",
+  "vulnerabilities/cryptography/source/token_library_high.php": "f5135d92f02ebc4ae419698cda26c1ccfd1771e46a7047f5ab1ba2cb2a03f262",
+  "vulnerabilities/cryptography/source/token_library_impossible.php": "5be793f6186dfebf171a716fbc13e842f2a28c29ac84d2a325aa06b2f29f9d0a",
+  "vulnerabilities/exec/index.php": "b1d993eb1fd41c0f5aca289639cc0f642a8aa15f91dc7a6eeb68b13842113f37",
+  "vulnerabilities/exec/source/high.php": "e3b703d6180c5c1e62fd09f78036e193a16025ffe208be9d90bb19d71a08db7f",
+  "vulnerabilities/exec/source/impossible.php": "26b294a69538ae5de36b8669fdaef85022814bfaa253f7678b2ac5fa295ab543",
+  "vulnerabilities/exec/source/low.php": "399a0d5dd28436a952a5bb0d14390eb421e57ab2e7add68813b6ce283cc70f28",
+  "vulnerabilities/exec/source/medium.php": "c25e0a1a61a4c36eedad8c0d54178e88d030f3c2886fe34edea5ae5054c398c0",
+  "vulnerabilities/fi/file1.php": "99413b79afafe0e592bcd5c8bbb77f4358b40d0f3d0b1477ef959b35b43d69a4",
+  "vulnerabilities/fi/file2.php": "e2768877ed6bdcf617ecc740b01f175fbfe8d692c4a7ff4f61bb2f0a978ce861",
+  "vulnerabilities/fi/file3.php": "37fa1e56424a8bf470d7ea6f01de85b06942bb2a1f5a5f95271f540cc6808d4f",
+  "vulnerabilities/fi/include.php": "2814c137e9566d63fb364133c0de1947c76a5c33cf6ce266205c9aadd327f4f8",
+  "vulnerabilities/fi/index.php": "e88ff0889422b4936bc24fb88ca5f2e291d2b31a17550f433a42c6a8208bd655",
+  "vulnerabilities/fi/source/high.php": "75a4014e0f38e9c44f7c323d8faccd11f82d58a1fdd88840b749d00f1e9e517b",
+  "vulnerabilities/fi/source/impossible.php": "66fa964b231cfb7dfc67d39bbfb2532bf1cd0449579152c4d675b617100b69ba",
+  "vulnerabilities/fi/source/low.php": "ac675d111bc8f81ac257f68563d5f26ece31afad7021a469d2c51babff867dad",
+  "vulnerabilities/fi/source/medium.php": "9f99e5345df6c33c8cc043db16c8ec0bf1d83dd93d5115417267bb1d7fcc83ba",
+  "vulnerabilities/sqli/index.php": "44547e1f38882ac18196631a798fb1a569baa46a0d2f755c41f9dd7c7ddd0a86",
+  "vulnerabilities/sqli/session-input.php": "b40d45f4c77728fdda9660f46cf5269ea6376e4a2beb7658ab10f0d6bad751cf",
+  "vulnerabilities/sqli/source/high.php": "a0515122d362ebd188ad7c85a313d72faf6ae373052162fb1e324e7834648374",
+  "vulnerabilities/sqli/source/impossible.php": "f4dcc92946933a31b0e93362a184ff776da9736036e99bec79f119cc2128aa8c",
+  "vulnerabilities/sqli/source/low.php": "652bb44d14a9d81c9245f05ed8440beecf7977e982e00d3ddb916126a72e85bf",
+  "vulnerabilities/sqli/source/medium.php": "dd81afdddf5817294f2eea11ffaf21b2aad90cb768cc3d57ef9b6d0f96020db4",
+  "vulnerabilities/sqli/test.php": "5649cc5ab1e7139daad006bfbbd50920e5b1c88b0888665054e067d1781200cf",
+  "vulnerabilities/sqli_blind/cookie-input.php": "202b06dc715966364e727582f1e129db7c1f5692e6b2ca9a3eae4066ed19e4b5",
+  "vulnerabilities/sqli_blind/index.php": "db7227cd7e81a7a41d65e517a5e71656a9aae981cbbc5ecf47ffbef1bba5d3dc",
+  "vulnerabilities/sqli_blind/source/high.php": "35165a2b85a80880b566a4605d2b23af5eefa5fff12e5b13961789dc4fafdc82",
+  "vulnerabilities/sqli_blind/source/impossible.php": "ccd72dcc781d921f3acbc02da2609018f2d604921a51e74d6b097624ddc18f83",
+  "vulnerabilities/sqli_blind/source/low.php": "28e34b5f7f4dd2ae1a38b1fae4c1bf67aaf3b98791c4a6c7560e322d1079f73a",
+  "vulnerabilities/sqli_blind/source/medium.php": "6d2e04fab2e805f39629f6a8cc77e42671ebd13c0cba1bf3c00a9baa920efa4d",
+  "vulnerabilities/xss_r/index.php": "ae06691fb578cd9af417656ebb5ae37181a95e0de9fafdb55776e352799c6342",
+  "vulnerabilities/xss_r/source/high.php": "1df9d34ce72f26e3f9cdf4878a23094e194dbabda0d2091547702a51f2851612",
+  "vulnerabilities/xss_r/source/impossible.php": "6cff3122f97aec856e57134f497cb79079929d7efa1aca3eb75748ea3cc28dd3",
+  "vulnerabilities/xss_r/source/low.php": "fb3c6fd9937697d4473cb9a2a9267df44b7e8620b16a4189189e76455d351833",
+  "vulnerabilities/xss_r/source/medium.php": "b2b44ca0f6dd017a5a81a3461668072e15b4481b0c5eebf6da42abcbc94830ad"
+ },
+ "sha256_neutro": {
+  "config/config.inc.php": "3dcee8d7dca1ab1a09469153109404a6b3bfa593863bd555947caa4cc6938cc2",
+  "dvwa/includes/dvwaPage.inc.php": "933ccccfd3095d78d788b87f885068e237641dc11d9edf1de62b7509376a2acf",
+  "php.ini": "3816f31aeb47f64c4dd3530b8310937aa4d5829d1f6a43120db3b48efd923c31",
+  "modules/tokens/index.php": "d3374a84ebbdcbc03f176db1e44af21b5af38aeec701f4a7d9bd0a62e1278af9",
+  "modules/tokens/source/check_token_v3.php": "00f9c5ff85b184f8a4ca49eca1362310d6b80cde3f0e22fccb490016ae12ce1f",
+  "modules/tokens/source/check_token_v1.php": "4310154f1f87f1937a2fd0a5c616a9713099dd2ffa166d6b90612f4ce17a41d9",
+  "modules/tokens/source/v3.php": "1f69f6ca6a1d372896cb17dac04dac552d7d4500e45aec5bfad65180f3b5621a",
+  "modules/tokens/source/v1.php": "359c689750a5497fa33999c92059d2101893a4e45f9bc8f6e72c24d5e3f228a7",
+  "modules/tokens/source/v4.php": "c6bee9e01cdb6b997b09d33545db44196167f447b475106921bb96939947a8ea",
+  "modules/tokens/source/v2.php": "104c728c9f357af35081671b72867cdba3305cc50ac189ba565af3b75bcfd6ae",
+  "modules/tokens/source/token_library_v3.php": "8ffb355838081a4339dca98741d9914aa3ea752bec6c3bf6df213b7b8c8da3cb",
+  "modules/tokens/source/token_library_v1.php": "bd6f40f8731dec100bb70c3523a3e28cccc1ab436cee4046ee76170749bec1a6",
+  "modules/ping/index.php": "7dc345d53e4922cee103c0f91785f5777df0593fcfb02acc568024cc660f47b9",
+  "modules/ping/source/v3.php": "0a5d7af7c5f092d16f24156c4db5e5d9b1f31a09defa6da93ca20efed0e5e463",
+  "modules/ping/source/v1.php": "ae816575386891860b32b0ee88e0ce3d8578ca9664eca52ce9e74ba9782a09fb",
+  "modules/ping/source/v4.php": "904a0cba11545fad57cb9ce51da957e8d5f1547244ed54d848e3d3f16af5f46f",
+  "modules/ping/source/v2.php": "fc9d9349cdd436be6571e2c26b380c37b29ed0c36a1b08e9a1cc0de048fd9464",
+  "modules/pages/file1.php": "e8a00c5cb73779ff7caa7ce3190228f43f97110d240335a8e07595ee266628b6",
+  "modules/pages/file2.php": "2a1b6d69660eb5e1d51617a66d9c6441dd63165064953884eb36968dd21cf2fe",
+  "modules/pages/file3.php": "2f7b748a87e6e9edd35755bdbcece4ce45702c6593ed027b9a9a4f3b8313c935",
+  "modules/pages/include.php": "8aaa9ad2a3380e3342af80b2e7b7f0806951bc904868c2a450c1d46d9f722380",
+  "modules/pages/index.php": "ee2a6ef7a856ce7ff8dcc7d9c96e994913fa0175eceb34a32b0a8018eb27d4b9",
+  "modules/pages/source/v3.php": "e30ecdc6e32c18d2f8110f6658081f51fecc65fefbf6f4b12ec83c81047886f4",
+  "modules/pages/source/v1.php": "c0994a4d56976d756a8a19d302b98131c47741e987fef6db4c203df21c502ffa",
+  "modules/pages/source/v4.php": "360de503c4b1ce8ee543d8773250d0ca27d913ac4bbe1caf542c754a35045467",
+  "modules/pages/source/v2.php": "f25f586a1d57271d909b438c01181772b022111551660f254455400a59c4218c",
+  "modules/lookup/index.php": "70206ac08ffc59dcef476ed563c3514a9e4c5e792f95afeb445d5bd58c46aae2",
+  "modules/lookup/session-input.php": "c7b56c839b191231f70e3f4f89b8b66edb497aff3535a22d222fb30c8621f687",
+  "modules/lookup/source/v3.php": "6c0536b26fee35f4699c5b3dc04ab553ff7c48a48bb9d0321dec0c198767efc0",
+  "modules/lookup/source/v1.php": "8bf21520f080ab91e4aaa6ff88e91c884c4776751f33b0191a9e48a71416e38c",
+  "modules/lookup/source/v4.php": "5e173d4b9ca96018160b8c5b87343eb76a69965338491e68c67e51195c7157bd",
+  "modules/lookup/source/v2.php": "fccee585aebe7a97e79fbc7815087dadb1be443d064c2fc930ee017dfbb6d16a",
+  "modules/lookup/test.php": "5649cc5ab1e7139daad006bfbbd50920e5b1c88b0888665054e067d1781200cf",
+  "modules/check/cookie-input.php": "b05e7d78d2994108cc185926381a40f4f3e1814336499a12d1687c7df3f0d8d8",
+  "modules/check/index.php": "e2a451b89d60e74e8cd8ce264b20791073b36fb2fcbea4c46ccb5bd50197d157",
+  "modules/check/source/v3.php": "79f7a543b411cfd80e924183d8164e748442df280ed8fc11e463e2dddc1d4cd6",
+  "modules/check/source/v1.php": "b9795ab49633989e2a8cb09974b4eacc3130ac2173016879ef0c47c41b9cc873",
+  "modules/check/source/v4.php": "28a8767f2f047dc38926a0ace78cdce6517e2863365579ab5aa210b0bf8685f0",
+  "modules/check/source/v2.php": "cdbf59df3ae6e3de64ddf4ef504e1fd0f7cc0994b61c074acad698e52314d657",
+  "modules/greeting/index.php": "74fde10b11504194325ca1e49f9a1d69d311138b0d3884fe73154072518806e7",
+  "modules/greeting/source/v3.php": "613ee5716277e97c20b3419e6a562420c4d3645cd10c25570cf61cb961edff1a",
+  "modules/greeting/source/v1.php": "6dee641a71589569b685586afebf0becc871580fd76dce45a08badd05947e917",
+  "modules/greeting/source/v4.php": "d5a282c1bbe205535dc495d5ebfaa2ff5c6ea7daa547f3fee28add6672114dc7",
+  "modules/greeting/source/v2.php": "b18b79c634216f502ce36793073243cd8d017beab9f7388c5381d4fbb5245b70"
+ }
+}

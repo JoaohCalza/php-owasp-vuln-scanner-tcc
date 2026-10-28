@@ -1,0 +1,9 @@
+Este diretório contém uma versão modificada de um programa distribuído sob a
+GNU General Public License, versão 3 (texto integral em COPYING.txt).
+
+Modificado em 27/10/2026 para uso em pesquisa acadêmica (Trabalho de Conclusão
+de Curso, Ciência da Computação, Universidade de Passo Fundo): arquivos foram
+removidos e renomeados, comentários foram retirados e textos da interface
+foram trocados. A origem (repositório, commit e licença) e a lista completa
+das alterações estão em experimentos/projetos/FONTES.md e em
+experimentos/mapeamentos/dvwa.json, neste mesmo repositório.

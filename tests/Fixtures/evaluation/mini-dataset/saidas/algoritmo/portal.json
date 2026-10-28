@@ -1,0 +1,65 @@
+{
+    "projeto": "portal",
+    "abordagem": "ALGORITMO",
+    "achados": [
+        {
+            "categoria": "FILE_INCLUSION",
+            "cwe": 98,
+            "owasp": "A05",
+            "arquivo": "index.php",
+            "linha": 5,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": { "arquivo": "index.php", "linha": 4 },
+            "descricao": "$_GET['p'] usado no include",
+            "recomendacao": "Use uma whitelist de páginas."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "lib/arquivos.php",
+            "linha": 6,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": { "arquivo": "download.php", "linha": 4 },
+            "descricao": "$_GET['arquivo'] chega a file_get_contents",
+            "recomendacao": "Use basename ou realpath com verificação de prefixo."
+        },
+        {
+            "categoria": "CODE_INJECTION",
+            "cwe": 95,
+            "owasp": "A05",
+            "arquivo": "calculadora.php",
+            "linha": 4,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": { "arquivo": "calculadora.php", "linha": 2 },
+            "descricao": "$_POST['expressao'] avaliado por eval",
+            "recomendacao": "Não use eval com dado do usuário."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "lib/cripto.php",
+            "linha": 5,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "md5 aplicado a senha",
+            "recomendacao": "Use password_hash."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "calculadora.php",
+            "linha": 4,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": { "arquivo": "calculadora.php", "linha": 2 },
+            "descricao": "$_POST['expressao'] executado",
+            "recomendacao": "Use escapeshellarg."
+        }
+    ]
+}

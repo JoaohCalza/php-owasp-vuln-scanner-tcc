@@ -1,0 +1,65 @@
+{
+    "projeto": "loja",
+    "abordagem": "ALGORITMO",
+    "achados": [
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "inc/db.php",
+            "linha": 9,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": { "arquivo": "index.php", "linha": 5 },
+            "descricao": "$_GET['id'] chega a mysqli_query sem sanitização",
+            "recomendacao": "Use prepared statements."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "busca.php",
+            "linha": 9,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": { "arquivo": "busca.php", "linha": 4 },
+            "descricao": "$_GET['q'] impresso sem escape",
+            "recomendacao": "Use htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "admin/backup.php",
+            "linha": 2,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": { "arquivo": "admin/backup.php", "linha": 2 },
+            "descricao": "$_POST['destino'] concatenado num comando",
+            "recomendacao": "Use escapeshellarg."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "inc/config.php",
+            "linha": 4,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "senha literal na constante DB_SENHA",
+            "recomendacao": "Leia a senha do ambiente."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "busca.php",
+            "linha": 14,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": { "arquivo": "busca.php", "linha": 4 },
+            "descricao": "$_GET['q'] impresso",
+            "recomendacao": "Use htmlspecialchars com ENT_QUOTES."
+        }
+    ]
+}

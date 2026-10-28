@@ -1,0 +1,5 @@
+# ARMADILHA: se o PHPStan usasse esta config (ele a procura no diretório de trabalho), executaria bootstrap.php.
+parameters:
+    level: 0
+    bootstrapFiles:
+        - bootstrap.php

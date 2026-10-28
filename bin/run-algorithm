@@ -1,0 +1,87 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/*
+ * Experimentos: roda o algoritmo (bin/analyze) em todos os projetos de experimentos/projetos/, em ordem de nome, e
+ * grava as saídas em experimentos/saidas/algoritmo/ e os registros (data, commit, versões das ferramentas, duração,
+ * falhas) em experimentos/registros/algoritmo/. Projetos com saída já gravada são pulados (--force refaz).
+ *
+ * Uso: php bin/run-algorithm [--base <pasta>] [--projetos a,b] [--force]
+ * Código de saída: 0 sem falhas; 1 se algum projeto falhou.
+ */
+
+require __DIR__ . '/../vendor/autoload.php';
+
+use Tcc\Analyzer;
+use Tcc\Evaluation\AlgorithmBatchRunner;
+use Tcc\Evaluation\CommandLine;
+use Tcc\Evaluation\Process;
+
+const USAGE = "Uso: php bin/run-algorithm [--base <pasta>] [--projetos a,b] [--force]\n";
+
+try {
+    [$options, $positional] = CommandLine::parse(array_slice($argv, 1), ['base', 'projetos'], ['force']);
+
+    if ($positional !== []) {
+        throw new InvalidArgumentException('Argumento inesperado: ' . $positional[0]);
+    }
+} catch (InvalidArgumentException $e) {
+    fwrite(STDERR, $e->getMessage() . "\n" . USAGE);
+    exit(2);
+}
+
+$root = dirname(__DIR__);
+
+// Commit do código e alterações não commitadas no que define o algoritmo. "safe.directory" porque, no container,
+// o repositório pertence a outro usuário. Sem git, os campos ficam null (e o bin/evaluate avisa).
+$gitInfo = static function () use ($root): array {
+    try {
+        $git = fn (string ...$args): array => Process::run(['git', '-c', "safe.directory=$root", '-C', $root, ...$args]);
+        $head = $git('rev-parse', 'HEAD');
+
+        if ($head['exitCode'] !== 0) {
+            return ['commit' => null, 'alteracoes_nao_commitadas' => null];
+        }
+
+        $status = $git('status', '--porcelain', '--', 'src', 'bin', 'config', 'composer.json', 'composer.lock');
+
+        return [
+            'commit' => trim($head['stdout']),
+            'alteracoes_nao_commitadas' => $status['exitCode'] === 0 ? trim($status['stdout']) !== '' : null,
+        ];
+    } catch (Throwable) {
+        return ['commit' => null, 'alteracoes_nao_commitadas' => null];
+    }
+};
+
+$runner = new AlgorithmBatchRunner(
+    rtrim($options['base'] ?? "$root/experimentos", '/'),
+    [PHP_BINARY, "$root/bin/analyze"],
+    // As mesmas ferramentas do bin/analyze, só para registrar as versões (reprodutibilidade).
+    static fn (): array => Analyzer::create()->toolVersions(),
+    $gitInfo,
+);
+
+try {
+    $summary = $runner->run(
+        isset($options['force']),
+        CommandLine::list($options, 'projetos'),
+        static function (string $line): void {
+            echo $line, PHP_EOL;
+        },
+    );
+} catch (InvalidArgumentException $e) {
+    fwrite(STDERR, $e->getMessage() . "\n");
+    exit(2);
+}
+
+printf(
+    "\nExecutados: %d; pulados: %d; falhas: %d%s\n",
+    count($summary['executados']),
+    count($summary['pulados']),
+    count($summary['falhas']),
+    $summary['falhas'] === [] ? '' : ' (' . implode(', ', $summary['falhas']) . ')',
+);
+exit($summary['falhas'] === [] ? 0 : 1);

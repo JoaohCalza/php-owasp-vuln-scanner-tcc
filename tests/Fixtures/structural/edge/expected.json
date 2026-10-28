@@ -1,0 +1,146 @@
+[
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 327,
+        "arquivo": "dir %env% x é/trait.php",
+        "linha": 8,
+        "severidade": "MEDIA",
+        "confianca": "ALTA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 259,
+        "arquivo": "ignored.php",
+        "linha": 4,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 259,
+        "arquivo": "ignored.php",
+        "linha": 5,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 798,
+        "arquivo": "ignored.php",
+        "linha": 7,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 916,
+        "arquivo": "ignored.php",
+        "linha": 8,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 798,
+        "arquivo": "lib.inc",
+        "linha": 2,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 798,
+        "arquivo": "limitations.php",
+        "linha": 7,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 259,
+        "arquivo": "limitations.php",
+        "linha": 8,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 259,
+        "arquivo": "limitations.php",
+        "linha": 9,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 259,
+        "arquivo": "limitations.php",
+        "linha": 10,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 798,
+        "arquivo": "limitations.php",
+        "linha": 11,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 916,
+        "arquivo": "namespaced.php",
+        "linha": 8,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 916,
+        "arquivo": "namespaced.php",
+        "linha": 9,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 259,
+        "arquivo": "namespaced.php",
+        "linha": 11,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 798,
+        "arquivo": "template.phtml",
+        "linha": 1,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 916,
+        "arquivo": "template.phtml",
+        "linha": 1,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "PHPSTAN"
+    }
+]

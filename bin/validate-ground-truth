@@ -1,0 +1,63 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/*
+ * Experimentos (avaliação, não faz parte do algoritmo): valida gabaritos (formato em docs/metodologia-avaliacao.md,
+ * seção 6). Confere categorias e CWEs, ids únicos, origem quando "entre_arquivos" é true, arquivos existentes no
+ * conjunto analisado, linhas dentro do arquivo e se as métricas batem com o bin/project-stats.
+ *
+ * Uso: php bin/validate-ground-truth [--base <pasta>] [gabarito.json ...]
+ *   Sem arquivos: valida todos os <base>/gabaritos/*.json (base padrão: experimentos/).
+ *   A pasta do projeto de <...>/gabaritos/<projeto>.json é <...>/projetos/<projeto>/.
+ * Código de saída: 0 sem erros; 1 com erros (avisos não contam).
+ */
+
+require __DIR__ . '/../vendor/autoload.php';
+
+use Tcc\Evaluation\CommandLine;
+use Tcc\Evaluation\GroundTruth\GroundTruthValidator;
+
+const USAGE = "Uso: php bin/validate-ground-truth [--base <pasta>] [gabarito.json ...]\n";
+
+try {
+    [$options, $files] = CommandLine::parse(array_slice($argv, 1), ['base']);
+} catch (InvalidArgumentException $e) {
+    fwrite(STDERR, $e->getMessage() . "\n" . USAGE);
+    exit(2);
+}
+
+if ($files === []) {
+    $base = rtrim($options['base'] ?? dirname(__DIR__) . '/experimentos', '/');
+    $files = glob("$base/gabaritos/*.json") ?: [];
+    usort($files, strcmp(...));
+
+    if ($files === []) {
+        fwrite(STDERR, "Nenhum gabarito em $base/gabaritos/.\n");
+        exit(1);
+    }
+}
+
+$validator = new GroundTruthValidator();
+$invalid = 0;
+
+foreach ($files as $file) {
+    $project = basename($file, '.json');
+    $projectDir = dirname($file, 2) . "/projetos/$project";
+    $validation = $validator->validateFile($file, $projectDir);
+    echo ($validation->isValid() ? 'OK   ' : 'ERRO ') . $file, PHP_EOL;
+
+    foreach ($validation->errors as $error) {
+        echo "     erro: $error", PHP_EOL;
+    }
+
+    foreach ($validation->warnings as $warning) {
+        echo "     aviso: $warning", PHP_EOL;
+    }
+
+    $invalid += $validation->isValid() ? 0 : 1;
+}
+
+echo PHP_EOL, sprintf('%d gabarito(s), %d com erro.', count($files), $invalid), PHP_EOL;
+exit($invalid === 0 ? 0 : 1);

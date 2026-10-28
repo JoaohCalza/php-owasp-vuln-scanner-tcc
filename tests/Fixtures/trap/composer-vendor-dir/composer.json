@@ -1,0 +1,7 @@
+{
+    "name": "tcc/armadilha",
+    "description": "ARMADILHA: com vendor-dir = lib, um Psalm rodado com --root nesta pasta faria require de lib/autoload.php",
+    "config": {
+        "vendor-dir": "lib"
+    }
+}

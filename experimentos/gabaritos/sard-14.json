@@ -1,0 +1,15 @@
+{
+  "projeto": "sard-14",
+  "fonte": "NIST SARD, PHP Vulnerability Test Suite (#103), caso 191416 v1.0.0",
+  "versao_gabarito": 1,
+  "metricas": null,
+  "vulnerabilidades": [],
+  "casos_seguros": [
+    {
+      "arquivo": "index.php",
+      "linha": 10,
+      "categoria": "XSS",
+      "motivo": "Rótulo do SARD: seguro. Floatval antes do uso."
+    }
+  ]
+}

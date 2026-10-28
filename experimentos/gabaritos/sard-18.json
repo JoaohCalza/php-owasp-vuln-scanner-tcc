@@ -1,0 +1,48 @@
+{
+  "projeto": "sard-18",
+  "fonte": "NIST SARD, PHP Vulnerability Test Suite (#103), caso 178679 v1.0.0 (adaptado: mysql_* → mysqli_*)",
+  "versao_gabarito": 1,
+  "metricas": null,
+  "vulnerabilidades": [
+    {
+      "id": "V1",
+      "categoria": "SQL_INJECTION",
+      "cwe": 89,
+      "arquivo": "index.php",
+      "linha": 22,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "index.php",
+        "linha": 10
+      },
+      "observacao": "Rótulo do SARD: vulnerável (CWE-89). Fonte: $_GET['UserData'] lido no construtor de uma classe e devolvido por método; sem sanitização; construção: join-concatenation_simple_quote."
+    },
+    {
+      "id": "V2",
+      "categoria": "XSS",
+      "cwe": 79,
+      "arquivo": "index.php",
+      "linha": 20,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "index.php",
+        "linha": 10
+      },
+      "observacao": "Fora do rótulo do SARD (que só marca a CWE-89): a query montada com o valor sem sanitização é impressa com echo (XSS refletido real, no escopo)."
+    },
+    {
+      "id": "V3",
+      "categoria": "CREDENCIAL_HARDCODED",
+      "cwe": 259,
+      "arquivo": "index.php",
+      "linha": 18,
+      "entre_arquivos": false,
+      "observacao": "Fora do rótulo do SARD: senha literal ('mysql_password') passada a mysqli_connect. O valor parece placeholder da documentação do PHP, mas não está na lista de placeholders descartados pelo escopo; revisar."
+    }
+  ],
+  "casos_seguros": [],
+  "observacoes": [
+    "print_r($data) (linha 25) imprime linhas lidas do banco: XSS de segunda ordem, fora do escopo.",
+    "Caso adaptado: API mysql_* portada para mysqli_* (ver mapeamento)."
+  ]
+}

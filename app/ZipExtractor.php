@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App;
 
+use Tcc\ProjectFiles;
 use ZipArchive;
 
 /**
@@ -14,7 +15,9 @@ use ZipArchive;
  * - Zip Slip: entradas com "..", caminho absoluto ou letra de unidade fazem o .zip inteiro ser rejeitado;
  * - zip bomb: limite de número de arquivos e de bytes extraídos (o tamanho real é conferido durante a cópia);
  * - links simbólicos são ignorados;
- * - só são extraídos arquivos PHP e de configuração (o que o algoritmo analisa); vendor/, .git/ e node_modules/ ficam fora.
+ * - só são extraídos arquivos PHP e de configuração (o que o algoritmo analisa: .env, .ini, .yml/.yaml e .json);
+ *   .xml, .neon e .conf, vendor/, .git/ e node_modules/ ficam fora. O filtro é o do núcleo (Tcc\ProjectFiles), o mesmo
+ *   usado nos experimentos para montar a entrada da IA.
  *
  * Não usa ZipArchive::extractTo: cada arquivo é copiado para um caminho montado e validado aqui.
  */
@@ -22,8 +25,6 @@ final class ZipExtractor
 {
     private const MAX_ENTRIES = 10_000;
     private const MAX_TOTAL_BYTES = 200 * 1024 * 1024;
-    private const ALLOWED_EXTENSIONS = ['php', 'phtml', 'inc', 'ini', 'yml', 'yaml', 'json', 'xml', 'neon', 'conf', 'env'];
-    private const IGNORED_DIRS = ['vendor', '.git', 'node_modules'];
 
     /**
      * @return string pasta raiz do projeto extraído (se o .zip tiver uma única pasta no topo, é ela)
@@ -53,13 +54,13 @@ final class ZipExtractor
 
                 $path = $this->safeRelativePath($name);
 
-                if ($this->isSymlink($zip, $i) || !$this->isWanted($path)) {
+                if ($this->isSymlink($zip, $i) || !ProjectFiles::isWanted($path)) {
                     continue;
                 }
 
                 $totalBytes += $this->copyEntry($zip, $i, "$targetDir/$path", self::MAX_TOTAL_BYTES - $totalBytes);
 
-                if (in_array(strtolower(pathinfo($path, PATHINFO_EXTENSION)), ['php', 'phtml', 'inc'], true)) {
+                if (ProjectFiles::isPhp($path)) {
                     $phpFiles++;
                 }
             }
@@ -97,20 +98,6 @@ final class ZipExtractor
         $zip->getExternalAttributesIndex($index, $opsys, $attr);
 
         return $opsys === ZipArchive::OPSYS_UNIX && (($attr >> 16) & 0170000) === 0120000;
-    }
-
-    private function isWanted(string $path): bool
-    {
-        foreach (explode('/', $path) as $dir) {
-            if (in_array($dir, self::IGNORED_DIRS, true)) {
-                return false;
-            }
-        }
-
-        $file = basename($path);
-
-        return str_starts_with($file, '.env')
-            || in_array(strtolower(pathinfo($file, PATHINFO_EXTENSION)), self::ALLOWED_EXTENSIONS, true);
     }
 
     /** Copia uma entrada respeitando o limite de bytes restante. Devolve quantos bytes foram gravados. */

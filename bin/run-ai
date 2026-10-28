@@ -1,0 +1,266 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/*
+ * Experimentos: a IA (tarefa 05). A IA NÃO é chamada por API: a consulta é MANUAL, pelo chat do claude.ai (Claude Opus 5.5),
+ * com uma execução por projeto. Este comando prepara o texto que o usuário cola no chat e importa a resposta colada de
+ * volta, nos arquivos que o bin/evaluate lê. Protocolo: docs/metodologia-avaliacao.md (seções 5.3 e 5.4).
+ *
+ * Uso:
+ *   php bin/run-ai --export [--projeto a,b] [--saida <pasta>]
+ *       Gera <projeto>.md, pronto para colar como a PRIMEIRA mensagem de um chat novo (prompt + código do projeto). A
+ *       saída padrão é /ia/export (fora do repositório; recusa gravar dentro dele) e é determinística.
+ *   php bin/run-ai --import <projeto> <arquivo-com-a-resposta> --raciocinio sim|nao [--modelo "Claude Opus 5.5"]
+ *                  [--data AAAA-MM-DD] [--recusa] [--force]
+ *       Importa a resposta colada (uma tentativa). Fora do formato: reenvie o MESMO arquivo exportado num chat novo, sem
+ *       corrigir nem comentar a resposta anterior, e rode de novo; na 3ª falha grava "achados": [] com a falha registrada.
+ *   php bin/run-ai --status [--modelo "Claude Opus 5.5"] [--projeto a,b]
+ *       Mostra o andamento: projetos concluídos, em andamento e não iniciados.
+ *   php bin/run-ai --prompt <versão> --gerar-manifesto
+ *       Grava o sha256.json de uma versão NOVA do prompt (nunca sobrescreve).
+ *
+ * Opções:
+ *   --raciocinio   o raciocínio estendido do chat estava ligado? (sim ou nao; informado à mão, obrigatório no --import)
+ *   --modelo       modelo, como texto livre (padrão: o do config.json); a pasta é "claude-opus-5-5"
+ *   --data         data da consulta (padrão: hoje)
+ *   --recusa       o modelo recusou a tarefa de forma explícita: a tentativa vale como RECUSA (o texto não é validado)
+ *   --force        descarta o que já existe do projeto e recomeça na tentativa 1
+ *   --exportados   pasta dos exports, para conferir o arquivo exportado (padrão: a do config.json)
+ *   --prompt       versão do prompt (padrão: a do config.json)
+ *   --base <pasta> pasta dos experimentos (padrão: experimentos/)
+ *   --config <arq> config.json (padrão: <base>/ia/config.json)
+ *
+ * Código de saída: 0 ok (no --import, resposta aceita); 1 no --import, a tentativa falhou e é preciso reenviar; 3 no --import,
+ * a 3ª falha foi gravada; 2 uso incorreto ou erro (nada foi gravado).
+ */
+
+require __DIR__ . '/../vendor/autoload.php';
+
+use Tcc\Evaluation\Ai\AiConfig;
+use Tcc\Evaluation\Ai\ChatImporter;
+use Tcc\Evaluation\Ai\ExportWriter;
+use Tcc\Evaluation\Ai\ImportRequest;
+use Tcc\Evaluation\Ai\ImportResult;
+use Tcc\Evaluation\Ai\ProjectCatalog;
+use Tcc\Evaluation\Ai\PromptExporter;
+use Tcc\Evaluation\Ai\PromptVersion;
+use Tcc\Evaluation\CommandLine;
+
+const USAGE = "Uso: php bin/run-ai --export [--projeto a,b] [--saida <pasta>]\n"
+    . "     php bin/run-ai --import <projeto> <arquivo-com-a-resposta> --raciocinio sim|nao [--modelo \"Claude Opus 5.5\"]"
+    . " [--data AAAA-MM-DD] [--recusa] [--force]\n"
+    . "     php bin/run-ai --status [--modelo \"Claude Opus 5.5\"] [--projeto a,b]\n"
+    . "     php bin/run-ai --prompt <versão> --gerar-manifesto\n"
+    . "Outras opções: --exportados <pasta> --prompt <versão> --base <pasta> --config <arquivo>\n";
+
+try {
+    [$options, $positional] = CommandLine::parse(
+        array_slice($argv, 1),
+        ['base', 'config', 'prompt', 'projeto', 'projetos', 'saida', 'modelo', 'data', 'raciocinio', 'exportados'],
+        ['export', 'import', 'status', 'gerar-manifesto', 'recusa', 'force'],
+    );
+    $modes = array_values(array_filter(['export', 'import', 'status', 'gerar-manifesto'], fn (string $m) => isset($options[$m])));
+
+    if (count($modes) !== 1) {
+        throw new InvalidArgumentException('Escolha uma ação: --export, --import, --status ou --gerar-manifesto.');
+    }
+
+    $mode = $modes[0];
+
+    if ($mode === 'import' ? count($positional) !== 2 : $positional !== []) {
+        throw new InvalidArgumentException(
+            $mode === 'import'
+                ? 'O --import precisa de dois argumentos: <projeto> <arquivo-com-a-resposta>.'
+                : 'Argumento inesperado: ' . $positional[0],
+        );
+    }
+
+    if ($mode === 'import' && !isset($options['raciocinio'])) {
+        throw new InvalidArgumentException('O --import precisa de --raciocinio sim|nao (o raciocínio estendido do chat estava ligado?).');
+    }
+} catch (InvalidArgumentException $e) {
+    fwrite(STDERR, $e->getMessage() . "\n" . USAGE);
+    exit(2);
+}
+
+$root = dirname(__DIR__);
+$base = rtrim((string) ($options['base'] ?? "$root/experimentos"), '/');
+$projects = [...(CommandLine::list($options, 'projeto') ?? []), ...(CommandLine::list($options, 'projetos') ?? [])] ?: null;
+
+try {
+    $config = AiConfig::fromFile((string) ($options['config'] ?? "$base/ia/config.json"));
+    $promptVersion = (string) ($options['prompt'] ?? $config->promptVersion);
+
+    if ($mode === 'gerar-manifesto') {
+        echo 'Manifesto gravado: ' . PromptVersion::writeManifest("$base/ia/prompts", $promptVersion) . "\n";
+        exit(0);
+    }
+
+    $prompt = PromptVersion::load("$base/ia/prompts", $promptVersion);
+    $model = (string) ($options['modelo'] ?? $config->defaultModel);
+
+    if ($mode === 'export') {
+        exit(runExport($base, $root, $config, $prompt, $projects, isset($options['saida']) ? (string) $options['saida'] : null));
+    }
+
+    $importer = new ChatImporter($base, $config, $prompt);
+
+    if ($mode === 'status') {
+        exit(printStatus($importer, $model, $projects));
+    }
+
+    $result = $importer->import(new ImportRequest(
+        $positional[0],
+        $positional[1],
+        (string) $options['raciocinio'],
+        $model,
+        isset($options['data']) ? (string) $options['data'] : null,
+        isset($options['recusa']),
+        isset($options['force']),
+        (string) ($options['exportados'] ?? $config->exportDir),
+    ));
+    exit(printImport($result, $positional[0], (string) ($options['exportados'] ?? $config->exportDir)));
+} catch (InvalidArgumentException | RuntimeException $e) {
+    fwrite(STDERR, $e->getMessage() . "\n");
+    exit(2);
+}
+
+/**
+ * @param list<string>|null $projects
+ */
+function runExport(string $base, string $root, AiConfig $config, PromptVersion $prompt, ?array $projects, ?string $directory): int
+{
+    $writer = new ExportWriter($root);
+    $directory ??= $config->exportDir;
+    $resolved = $writer->resolve($directory);
+    $exporter = new PromptExporter("$base/projetos", $prompt);
+    $failed = [];
+    $written = 0;
+
+    foreach (ProjectCatalog::names("$base/projetos", $projects) as $project) {
+        try {
+            $export = $exporter->build($project);
+        } catch (RuntimeException $e) {
+            $failed[] = "$project: " . $e->getMessage();
+
+            continue;
+        }
+
+        $path = $writer->write($resolved, $export);
+        $written++;
+        printf(
+            "%s  %s  (%d arquivo(s), %s linhas, %s caracteres)\n",
+            $export->sha256,
+            $path,
+            $export->input->files,
+            number_format($export->input->lines, 0, ',', '.'),
+            number_format(mb_strlen($export->text), 0, ',', '.'),
+        );
+
+        foreach ([...$export->input->warnings, ...$export->warnings] as $warning) {
+            echo "  aviso: $warning\n";
+        }
+    }
+
+    printf(
+        "\n%d export(s) gravado(s) em %s. Prompt %s (sha256 %s).\n"
+        . "Cole o conteúdo de cada arquivo como a PRIMEIRA mensagem de um chat novo (sem Projetos, memória desligada), com o"
+        . " Claude Opus 5.5; salve a resposta num arquivo e importe com --import.\n",
+        $written,
+        $resolved,
+        $prompt->version,
+        $prompt->sha256,
+    );
+
+    foreach ($failed as $failure) {
+        fwrite(STDERR, "ERRO $failure\n");
+    }
+
+    return $failed === [] ? 0 : 1;
+}
+
+/**
+ * @param list<string>|null $projects
+ */
+function printStatus(ChatImporter $importer, string $model, ?array $projects): int
+{
+    $rows = $importer->status($model, $projects);
+    $labels = ['concluida' => 'concluída', 'em_andamento' => 'em andamento', 'nao_iniciada' => 'não iniciada'];
+    $counts = ['concluida' => 0, 'em_andamento' => 0, 'nao_iniciada' => 0];
+
+    echo "Andamento da consulta manual ($model)\n\n";
+
+    foreach ($rows as $row) {
+        $counts[$row['estado']]++;
+        echo mb_str_pad($row['projeto'], 16), mb_str_pad($labels[$row['estado']], 14), $row['detalhe'], "\n";
+    }
+
+    printf(
+        "\n%d projeto(s): %d concluída(s), %d em andamento, %d não iniciada(s).\n",
+        count($rows),
+        $counts['concluida'],
+        $counts['em_andamento'],
+        $counts['nao_iniciada'],
+    );
+
+    return 0;
+}
+
+function printImport(ImportResult $result, string $project, string $exportDir): int
+{
+    foreach ($result->warnings as $warning) {
+        echo "Aviso: $warning\n";
+    }
+
+    $errors = implode('; ', array_slice($result->errors, 0, 3));
+    $position = "{$result->attempt} de {$result->maxAttempts}";
+
+    if ($result->outcome === ImportResult::ACCEPTED) {
+        printf(
+            "Resposta de %s aceita na tentativa %s (%s): %d achado(s)%s.\nGravado:\n- %s\n",
+            $project,
+            $position,
+            $result->status,
+            $result->findings,
+            $result->outOfScope > 0 ? ", {$result->outOfScope} fora do escopo (preservado(s) para a tabela de fora do escopo)" : '',
+            implode("\n- ", $result->paths),
+        );
+
+        return 0;
+    }
+
+    if ($result->outcome === ImportResult::RETRY) {
+        printf(
+            "Resposta de %s NÃO aceita na tentativa %s (%s): %s\n"
+            . "O texto dela foi guardado em %s.\n"
+            . "Reenvie o MESMO arquivo exportado (%s/%s.md) num chat novo, sem corrigir nem comentar a resposta anterior,\n"
+            . "salve a nova resposta e rode este comando de novo com o arquivo dela (mesmos argumentos).\n",
+            $project,
+            $position,
+            $result->attemptResult,
+            $errors,
+            $result->paths[0],
+            rtrim($exportDir, '/'),
+            $project,
+        );
+
+        return 1;
+    }
+
+    printf(
+        "Resposta de %s NÃO aceita também na tentativa %s (%s): %s\n"
+        . "As %d tentativas acabaram: gravado \"achados\": [] com o estado final %s (todos os itens do gabarito viram FN).\n"
+        . "Gravado:\n- %s\n",
+        $project,
+        $position,
+        $result->attemptResult,
+        $errors,
+        $result->maxAttempts,
+        $result->status,
+        implode("\n- ", $result->paths),
+    );
+
+    return 3;
+}

@@ -1,0 +1,128 @@
+[
+    {
+        "file": "{{RAIZ}}/dir %env% x é/trait.php (in context of class UsaDois)",
+        "line": 8,
+        "message": "{\"v\":1,\"kind\":\"crypto.weakCipher\",\"category\":\"CRIPTO_INSEGURA\",\"cwe\":327,\"severity\":\"MEDIA\",\"confidence\":\"ALTA\",\"subgroup\":\"WEAK_ALGORITHM\",\"details\":{\"function\":\"openssl_encrypt\",\"cipher\":\"des-ecb\",\"reason\":\"des,ecb\"}}",
+        "identifier": "tcc.crypto.weakCipher",
+        "ignorable": false
+    },
+    {
+        "file": "{{RAIZ}}/dir %env% x é/trait.php (in context of class UsaUm)",
+        "line": 8,
+        "message": "{\"v\":1,\"kind\":\"crypto.weakCipher\",\"category\":\"CRIPTO_INSEGURA\",\"cwe\":327,\"severity\":\"MEDIA\",\"confidence\":\"ALTA\",\"subgroup\":\"WEAK_ALGORITHM\",\"details\":{\"function\":\"openssl_encrypt\",\"cipher\":\"des-ecb\",\"reason\":\"des,ecb\"}}",
+        "identifier": "tcc.crypto.weakCipher",
+        "ignorable": false
+    },
+    {
+        "file": "{{RAIZ}}/ignored.php",
+        "line": 4,
+        "message": "{\"v\":1,\"kind\":\"credential.namedLiteral\",\"category\":\"CREDENCIAL_HARDCODED\",\"cwe\":259,\"severity\":\"ALTA\",\"confidence\":\"MEDIA\",\"subgroup\":null,\"details\":{\"target\":\"variable\",\"name\":\"password\"}}",
+        "identifier": "tcc.credential.namedLiteral",
+        "ignorable": false
+    },
+    {
+        "file": "{{RAIZ}}/ignored.php",
+        "line": 5,
+        "message": "{\"v\":1,\"kind\":\"credential.namedLiteral\",\"category\":\"CREDENCIAL_HARDCODED\",\"cwe\":259,\"severity\":\"ALTA\",\"confidence\":\"MEDIA\",\"subgroup\":null,\"details\":{\"target\":\"variable\",\"name\":\"senha\"}}",
+        "identifier": "tcc.credential.namedLiteral",
+        "ignorable": false
+    },
+    {
+        "file": "{{RAIZ}}/ignored.php",
+        "line": 7,
+        "message": "{\"v\":1,\"kind\":\"credential.namedLiteral\",\"category\":\"CREDENCIAL_HARDCODED\",\"cwe\":798,\"severity\":\"ALTA\",\"confidence\":\"MEDIA\",\"subgroup\":null,\"details\":{\"target\":\"variable\",\"name\":\"token\"}}",
+        "identifier": "tcc.credential.namedLiteral",
+        "ignorable": false
+    },
+    {
+        "file": "{{RAIZ}}/ignored.php",
+        "line": 8,
+        "message": "{\"v\":1,\"kind\":\"crypto.weakPasswordHash\",\"category\":\"CRIPTO_INSEGURA\",\"cwe\":916,\"severity\":\"ALTA\",\"confidence\":\"MEDIA\",\"subgroup\":\"WEAK_PASSWORD_HASH\",\"details\":{\"function\":\"md5\",\"algorithm\":\"md5\",\"context\":\"argument\",\"name\":\"senha\"}}",
+        "identifier": "tcc.crypto.weakPasswordHash",
+        "ignorable": false
+    },
+    {
+        "file": "{{RAIZ}}/lib.inc",
+        "line": 2,
+        "message": "{\"v\":1,\"kind\":\"credential.namedLiteral\",\"category\":\"CREDENCIAL_HARDCODED\",\"cwe\":798,\"severity\":\"ALTA\",\"confidence\":\"MEDIA\",\"subgroup\":null,\"details\":{\"target\":\"define\",\"name\":\"LIB_TOKEN\"}}",
+        "identifier": "tcc.credential.namedLiteral",
+        "ignorable": false
+    },
+    {
+        "file": "{{RAIZ}}/limitations.php",
+        "line": 7,
+        "message": "{\"v\":1,\"kind\":\"credential.namedLiteral\",\"category\":\"CREDENCIAL_HARDCODED\",\"cwe\":798,\"severity\":\"ALTA\",\"confidence\":\"MEDIA\",\"subgroup\":null,\"details\":{\"target\":\"variable\",\"name\":\"tokenName\"}}",
+        "identifier": "tcc.credential.namedLiteral",
+        "ignorable": false
+    },
+    {
+        "file": "{{RAIZ}}/limitations.php",
+        "line": 8,
+        "message": "{\"v\":1,\"kind\":\"credential.namedLiteral\",\"category\":\"CREDENCIAL_HARDCODED\",\"cwe\":259,\"severity\":\"ALTA\",\"confidence\":\"MEDIA\",\"subgroup\":null,\"details\":{\"target\":\"variable\",\"name\":\"passwordLabel\"}}",
+        "identifier": "tcc.credential.namedLiteral",
+        "ignorable": false
+    },
+    {
+        "file": "{{RAIZ}}/limitations.php",
+        "line": 9,
+        "message": "{\"v\":1,\"kind\":\"credential.namedLiteral\",\"category\":\"CREDENCIAL_HARDCODED\",\"cwe\":259,\"severity\":\"ALTA\",\"confidence\":\"MEDIA\",\"subgroup\":null,\"details\":{\"target\":\"arrayKey\",\"name\":\"senha\"}}",
+        "identifier": "tcc.credential.namedLiteral",
+        "ignorable": false
+    },
+    {
+        "file": "{{RAIZ}}/limitations.php",
+        "line": 10,
+        "message": "{\"v\":1,\"kind\":\"credential.namedLiteral\",\"category\":\"CREDENCIAL_HARDCODED\",\"cwe\":259,\"severity\":\"ALTA\",\"confidence\":\"MEDIA\",\"subgroup\":null,\"details\":{\"target\":\"arrayKey\",\"name\":\"password\"}}",
+        "identifier": "tcc.credential.namedLiteral",
+        "ignorable": false
+    },
+    {
+        "file": "{{RAIZ}}/limitations.php",
+        "line": 11,
+        "message": "{\"v\":1,\"kind\":\"credential.namedLiteral\",\"category\":\"CREDENCIAL_HARDCODED\",\"cwe\":798,\"severity\":\"ALTA\",\"confidence\":\"MEDIA\",\"subgroup\":null,\"details\":{\"target\":\"define\",\"name\":\"AUTH_COOKIE\"}}",
+        "identifier": "tcc.credential.namedLiteral",
+        "ignorable": false
+    },
+    {
+        "file": "{{RAIZ}}/namespaced.php",
+        "line": 8,
+        "message": "{\"v\":1,\"kind\":\"crypto.weakPasswordHash\",\"category\":\"CRIPTO_INSEGURA\",\"cwe\":916,\"severity\":\"ALTA\",\"confidence\":\"MEDIA\",\"subgroup\":\"WEAK_PASSWORD_HASH\",\"details\":{\"function\":\"md5\",\"algorithm\":\"md5\",\"context\":\"argument\",\"name\":\"senha\"}}",
+        "identifier": "tcc.crypto.weakPasswordHash",
+        "ignorable": false
+    },
+    {
+        "file": "{{RAIZ}}/namespaced.php",
+        "line": 9,
+        "message": "{\"v\":1,\"kind\":\"crypto.weakPasswordHash\",\"category\":\"CRIPTO_INSEGURA\",\"cwe\":916,\"severity\":\"ALTA\",\"confidence\":\"MEDIA\",\"subgroup\":\"WEAK_PASSWORD_HASH\",\"details\":{\"function\":\"sha1\",\"algorithm\":\"sha1\",\"context\":\"argument\",\"name\":\"password\"}}",
+        "identifier": "tcc.crypto.weakPasswordHash",
+        "ignorable": false
+    },
+    {
+        "file": "{{RAIZ}}/namespaced.php",
+        "line": 11,
+        "message": "{\"v\":1,\"kind\":\"credential.connectionPassword\",\"category\":\"CREDENCIAL_HARDCODED\",\"cwe\":259,\"severity\":\"ALTA\",\"confidence\":\"ALTA\",\"subgroup\":null,\"details\":{\"call\":\"new PDO\",\"callLine\":11,\"origin\":\"literal\",\"via\":null}}",
+        "identifier": "tcc.credential.connectionPassword",
+        "ignorable": false
+    },
+    {
+        "file": "{{RAIZ}}/template.phtml",
+        "line": 1,
+        "message": "{\"v\":1,\"kind\":\"credential.namedLiteral\",\"category\":\"CREDENCIAL_HARDCODED\",\"cwe\":798,\"severity\":\"ALTA\",\"confidence\":\"MEDIA\",\"subgroup\":null,\"details\":{\"target\":\"variable\",\"name\":\"secret\"}}",
+        "identifier": "tcc.credential.namedLiteral",
+        "ignorable": false
+    },
+    {
+        "file": "{{RAIZ}}/template.phtml",
+        "line": 1,
+        "message": "{\"v\":1,\"kind\":\"crypto.weakPasswordHash\",\"category\":\"CRIPTO_INSEGURA\",\"cwe\":916,\"severity\":\"ALTA\",\"confidence\":\"MEDIA\",\"subgroup\":\"WEAK_PASSWORD_HASH\",\"details\":{\"function\":\"md5\",\"algorithm\":\"md5\",\"context\":\"argument\",\"name\":\"senha\"}}",
+        "identifier": "tcc.crypto.weakPasswordHash",
+        "ignorable": false
+    },
+    {
+        "file": "{{RAIZ}}/broken.php",
+        "line": null,
+        "message": "erro de sintaxe: Syntax error, unexpected EOF, expecting T_VARIABLE on line 5",
+        "identifier": "tcc.runner.syntaxError",
+        "ignorable": false
+    }
+]

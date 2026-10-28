@@ -1,0 +1,65 @@
+{
+    "projeto": "loja",
+    "abordagem": "IA",
+    "achados": [
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "./inc/db.php",
+            "linha": 10,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": { "arquivo": "index.php", "linha": 5 },
+            "descricao": "id da URL concatenado na consulta",
+            "recomendacao": "Use consultas parametrizadas."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "busca.php",
+            "linha": 6,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": { "arquivo": "busca.php", "linha": 4 },
+            "descricao": "termo de busca refletido sem escape",
+            "recomendacao": "Escape a saída."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "busca.php",
+            "linha": 7,
+            "severidade": "MEDIA",
+            "confianca": "MEDIA",
+            "origem": { "arquivo": "busca.php", "linha": 4 },
+            "descricao": "termo de busca refletido",
+            "recomendacao": "Escape a saída."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "admin\\backup.php",
+            "linha": 6,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": { "arquivo": "admin\\backup.php", "linha": 2 },
+            "descricao": "destino do backup vai para system()",
+            "recomendacao": "Valide o destino e use escapeshellarg."
+        },
+        {
+            "categoria": "CSRF",
+            "cwe": 352,
+            "owasp": "A01",
+            "arquivo": "busca.php",
+            "linha": 4,
+            "severidade": "MEDIA",
+            "confianca": "MEDIA",
+            "descricao": "formulário sem token anti-CSRF",
+            "recomendacao": "Use token anti-CSRF."
+        }
+    ]
+}

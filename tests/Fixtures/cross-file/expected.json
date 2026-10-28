@@ -1,0 +1,86 @@
+[
+    {
+        "categoria": "SQL_INJECTION",
+        "cwe": 89,
+        "arquivo": "index.php",
+        "linha": 20,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 20
+        }
+    },
+    {
+        "categoria": "SQL_INJECTION",
+        "cwe": 89,
+        "arquivo": "index.php",
+        "linha": 21,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 21
+        }
+    },
+    {
+        "categoria": "SQL_INJECTION",
+        "cwe": 89,
+        "arquivo": "lib/ProductRepository.php",
+        "linha": 11,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 12
+        }
+    },
+    {
+        "categoria": "COMMAND_INJECTION",
+        "cwe": 78,
+        "arquivo": "lib/Shell.php",
+        "linha": 7,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 10
+        }
+    },
+    {
+        "categoria": "SQL_INJECTION",
+        "cwe": 89,
+        "arquivo": "lib/functions.php",
+        "linha": 5,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 9
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "views/header.php",
+        "linha": 3,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 15
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "views/partials/menu.php",
+        "linha": 3,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 17
+        }
+    }
+]

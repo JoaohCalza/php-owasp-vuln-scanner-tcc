@@ -1,0 +1,15 @@
+{
+    "projeto": "portal",
+    "data": "2026-10-27T10:00:00-03:00",
+    "commit": "0123456789abcdef0123456789abcdef01234567",
+    "alteracoes_nao_commitadas": false,
+    "php": "8.3.36",
+    "versoes_ferramentas": {
+        "psalm": "Psalm 6.20.1",
+        "phpstan": "PHPStan - PHP Static Analysis Tool 2.3.2"
+    },
+    "comando": "php bin/analyze projetos/portal portal",
+    "duracao_ms": 1200,
+    "status": "SUCESSO",
+    "erro": null
+}

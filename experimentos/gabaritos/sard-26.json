@@ -1,0 +1,22 @@
+{
+  "projeto": "sard-26",
+  "fonte": "NIST SARD, PHP Vulnerability Test Suite (#103), caso 178611 v1.0.0",
+  "versao_gabarito": 1,
+  "metricas": null,
+  "vulnerabilidades": [
+    {
+      "id": "V1",
+      "categoria": "FILE_INCLUSION",
+      "cwe": 98,
+      "arquivo": "index.php",
+      "linha": 16,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "index.php",
+        "linha": 10
+      },
+      "observacao": "Rótulo do SARD: vulnerável (CWE-98). Fonte: $_GET['UserData'] lido no construtor de uma classe e devolvido por método; sem sanitização; construção: require_file_name-concatenation_simple_quote. O caminho incluído recebe aspas simples literais em volta do valor (artefato do gerador do SARD), o que restringe a exploração; anotado como vulnerável porque o nome do arquivo incluído é controlado pelo usuário sem whitelist (definição do escopo)."
+    }
+  ],
+  "casos_seguros": []
+}

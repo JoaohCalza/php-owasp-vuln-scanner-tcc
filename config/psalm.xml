@@ -1,18 +1,66 @@
 <?xml version="1.0"?>
 <!--
-    Modelo de configuração do Psalm aplicado a cada projeto analisado ({{DIRETORIO}} é trocado pela pasta dele).
-    Aqui serão declarados sources, sinks e sanitizers extras para o taint analysis.
+    Modelo da configuração do Psalm usada em cada análise (categorias 1 a 6, taint analysis).
+
+    O PsalmRunner gera uma cópia temporária FORA da pasta do projeto analisado, troca os marcadores e apaga a cópia
+    no final. Os marcadores (entre chaves duplas, só nos atributos abaixo) são:
+      DIRETORIO  pasta do projeto analisado (caminho absoluto, escapado para XML)
+      STUBS      pasta config/psalm/stubs deste repositório (regras próprias)
+
+    Segurança: nada vem do projeto analisado. O Psalm roda com o "root" numa pasta temporária vazia, e o projeto
+    entra só em <projectFiles> pelo caminho absoluto. Assim o psalm.xml, o composer.json, o vendor/autoload.php e os
+    plugins do projeto nunca são lidos nem executados (ver docs/arquitetura.md, "Cobertura medida do Psalm").
+
+    - phpVersion fixo (8.3, a versão do container) para a análise não depender do ambiente. O parser do PHP 8 também lê
+      o código 7.4 do escopo; com 7.4, arquivos com sintaxe de PHP 8 eram descartados em silêncio.
+    - threads/scanThreads = 1: execução determinística (duas análises do mesmo projeto geram o mesmo resultado).
+    - fileExtensions: .php, .phtml e .inc, as mesmas extensões de código que o app/ZipExtractor.php aceita.
+    - ignoreFiles: vendor/, node_modules/ e .git/ em qualquer nível, como no app/ZipExtractor.php.
+    - enableExtensions pdo e mysqli: carregam os stubs do próprio Psalm para essas extensões (sinks PDO::query/exec/
+      prepare, mysqli_stmt::prepare, new mysqli_stmt(..., consulta), mysqli::execute_query). Sem eles, o Psalm só
+      conhece as classes das extensões carregadas no PHP que o executa (o container não tem mysqli): o resultado
+      dependeria do ambiente.
 -->
 <psalm
     errorLevel="8"
+    phpVersion="8.3"
+    threads="1"
+    scanThreads="1"
     resolveFromConfigFile="false"
     findUnusedCode="false"
     findUnusedBaselineEntry="false"
+    usePhpStormMetaPath="false"
 >
     <projectFiles>
         <directory name="{{DIRETORIO}}" />
-        <ignoreFiles>
+        <ignoreFiles allowMissingFiles="true">
             <directory name="{{DIRETORIO}}/vendor" />
+            <directory name="{{DIRETORIO}}/**/vendor" />
+            <directory name="{{DIRETORIO}}/node_modules" />
+            <directory name="{{DIRETORIO}}/**/node_modules" />
+            <directory name="{{DIRETORIO}}/.git" />
+            <directory name="{{DIRETORIO}}/**/.git" />
         </ignoreFiles>
     </projectFiles>
+
+    <fileExtensions>
+        <extension name=".php" />
+        <extension name=".phtml" />
+        <extension name=".inc" />
+    </fileExtensions>
+
+    <enableExtensions>
+        <extension name="pdo" />
+        <extension name="mysqli" />
+    </enableExtensions>
+
+    <!-- REGRAS PRÓPRIAS (docs/escopo-vulnerabilidades.md, seções 1 a 6), executadas pelo motor do Psalm -->
+    <stubs>
+        <file name="{{STUBS}}/sinks.phpstub" />
+        <file name="{{STUBS}}/protections.phpstub" />
+    </stubs>
+
+    <plugins>
+        <pluginClass class="Tcc\Psalm\TaintPlugin" />
+    </plugins>
 </psalm>

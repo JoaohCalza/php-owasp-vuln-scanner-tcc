@@ -1,0 +1,182 @@
+[
+    {
+        "categoria": "FILE_INCLUSION",
+        "cwe": 98,
+        "arquivo": "index.php",
+        "linha": 9,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 4
+        }
+    },
+    {
+        "categoria": "FILE_INCLUSION",
+        "cwe": 98,
+        "arquivo": "index.php",
+        "linha": 27,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 4
+        }
+    },
+    {
+        "categoria": "PATH_TRAVERSAL",
+        "cwe": 22,
+        "arquivo": "index.php",
+        "linha": 40,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 35
+        }
+    },
+    {
+        "categoria": "SQL_INJECTION",
+        "cwe": 89,
+        "arquivo": "todas-categorias.php",
+        "linha": 31,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "todas-categorias.php",
+            "linha": 11
+        }
+    },
+    {
+        "categoria": "SQL_INJECTION",
+        "cwe": 89,
+        "arquivo": "todas-categorias.php",
+        "linha": 34,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "todas-categorias.php",
+            "linha": 11
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "todas-categorias.php",
+        "linha": 58,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "todas-categorias.php",
+            "linha": 38
+        }
+    },
+    {
+        "categoria": "XSS",
+        "cwe": 79,
+        "arquivo": "todas-categorias.php",
+        "linha": 61,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "todas-categorias.php",
+            "linha": 38
+        }
+    },
+    {
+        "categoria": "COMMAND_INJECTION",
+        "cwe": 78,
+        "arquivo": "todas-categorias.php",
+        "linha": 85,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "todas-categorias.php",
+            "linha": 65
+        }
+    },
+    {
+        "categoria": "COMMAND_INJECTION",
+        "cwe": 78,
+        "arquivo": "todas-categorias.php",
+        "linha": 88,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "todas-categorias.php",
+            "linha": 65
+        }
+    },
+    {
+        "categoria": "CODE_INJECTION",
+        "cwe": 94,
+        "arquivo": "todas-categorias.php",
+        "linha": 116,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "todas-categorias.php",
+            "linha": 92
+        }
+    },
+    {
+        "categoria": "CODE_INJECTION",
+        "cwe": 94,
+        "arquivo": "todas-categorias.php",
+        "linha": 119,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "todas-categorias.php",
+            "linha": 92
+        }
+    },
+    {
+        "categoria": "FILE_INCLUSION",
+        "cwe": 98,
+        "arquivo": "todas-categorias.php",
+        "linha": 143,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "todas-categorias.php",
+            "linha": 123
+        }
+    },
+    {
+        "categoria": "FILE_INCLUSION",
+        "cwe": 98,
+        "arquivo": "todas-categorias.php",
+        "linha": 146,
+        "severidade": "CRITICA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "todas-categorias.php",
+            "linha": 123
+        }
+    },
+    {
+        "categoria": "PATH_TRAVERSAL",
+        "cwe": 22,
+        "arquivo": "todas-categorias.php",
+        "linha": 170,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "todas-categorias.php",
+            "linha": 150
+        }
+    },
+    {
+        "categoria": "PATH_TRAVERSAL",
+        "cwe": 22,
+        "arquivo": "todas-categorias.php",
+        "linha": 173,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "todas-categorias.php",
+            "linha": 150
+        }
+    }
+]

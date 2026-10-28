@@ -12,8 +12,6 @@ use App\UploadException;
 use App\View;
 use App\ZipExtractor;
 use Tcc\Analyzer;
-use Tcc\Tool\PhpStanRunner;
-use Tcc\Tool\PsalmRunner;
 
 /*
  * Ponto de entrada da interface web: recebe todas as requisições, decide qual tela mostrar
@@ -68,9 +66,8 @@ function analyze(): void
             throw new UploadException('Envie o projeto compactado em .zip ou .rar.');
         }
 
-        $analyzer = new Analyzer(tools: [new PsalmRunner(), new PhpStanRunner()]);
         $upload = new UploadAnalysis(
-            $analyzer,
+            Analyzer::create(),
             repository(),
             new ZipExtractor(),
             new RarConverter(),

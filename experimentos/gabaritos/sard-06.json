@@ -1,0 +1,22 @@
+{
+  "projeto": "sard-06",
+  "fonte": "NIST SARD, PHP Vulnerability Test Suite (#103), caso 196561 v1.0.0",
+  "versao_gabarito": 1,
+  "metricas": null,
+  "vulnerabilidades": [
+    {
+      "id": "V1",
+      "categoria": "XSS",
+      "cwe": 79,
+      "arquivo": "index.php",
+      "linha": 17,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "index.php",
+        "linha": 8
+      },
+      "observacao": "Rótulo do SARD: vulnerável (CWE-79). Fonte: $_GET['UserData'] devolvido diretamente por método de uma classe; preg_replace que só remove aspas simples (não neutraliza HTML); construção: Use_untrusted_data-body."
+    }
+  ],
+  "casos_seguros": []
+}

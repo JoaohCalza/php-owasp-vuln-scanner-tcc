@@ -1,0 +1,37 @@
+{
+  "projeto": "sard-24",
+  "fonte": {
+    "nome": "NIST SARD, PHP Vulnerability Test Suite (test suite #103)",
+    "caso": 176955,
+    "versao": "1.0.0",
+    "url": "https://samate.nist.gov/SARD/test-cases/176955/versions/1.0.0",
+    "pasta_no_zip": "176955-v1.0.0",
+    "arquivo_original": "src/CWE_78__object-directGet__no_sanitizing__find_size-interpretation_simple_quote.php",
+    "sha256_original": "4d491539057f095f3b4974312e17bce49002c2f285af26da7f3fed6d92bd5bae",
+    "rotulo_sard": "bad",
+    "cwe_sard": 78,
+    "linha_da_falha_no_sard": [
+      59
+    ],
+    "entrada": "object-directGet",
+    "sanitizacao": "no_sanitizing",
+    "construcao": "find_size-interpretation_simple_quote"
+  },
+  "arquivos": {
+    "src/CWE_78__object-directGet__no_sanitizing__find_size-interpretation_simple_quote.php": "index.php"
+  },
+  "sha256_neutro": {
+    "index.php": "11886584eca220db9aa8fec7c9b1ed2cc062169353332e918785a46591b3da40"
+  },
+  "selecao": {
+    "estrato": "CWE_78:bad",
+    "semente": "tcc-upf-198069-sard-2026-10-26"
+  },
+  "transformacoes": [
+    "bloco de licença removido do código (texto preservado em LICENSE.txt na pasta do projeto)",
+    "comentário de cabeçalho removido (rótulo \"Safe/Unsafe sample\" e descrição de entrada/sanitização/construção)",
+    "comentários de linha removidos (ex.: //flaw, //no_sanitizing, //execution)",
+    "variável $tainted renomeada para $value (2 ocorrências)",
+    "espaços em branco normalizados (linhas vazias consecutivas reduzidas a uma, espaços no fim da linha removidos)"
+  ]
+}

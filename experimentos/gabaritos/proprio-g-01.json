@@ -1,0 +1,261 @@
+{
+  "projeto": "proprio-g-01",
+  "fonte": "Projeto próprio (faixa G) — loja virtual, gerado por Claude Opus 5.5",
+  "versao_gabarito": 1,
+  "metricas": null,
+  "vulnerabilidades": [
+    {
+      "id": "V1",
+      "categoria": "SQL_INJECTION",
+      "cwe": 89,
+      "arquivo": "src/Database/QueryRunner.php",
+      "linha": 29,
+      "entre_arquivos": true,
+      "origem": { "arquivo": "public/product.php", "linha": 18 },
+      "observacao": "Fluxo entre arquivos (2 saltos, objeto injetado): product.php lê $_GET['id'] -> ProductRepository::findById concatena na SQL -> QueryRunner::raw executa PDO::query. Sink = PDO::query."
+    },
+    {
+      "id": "V2",
+      "categoria": "SQL_INJECTION",
+      "cwe": 89,
+      "arquivo": "src/Repository/CategoryRepository.php",
+      "linha": 57,
+      "entre_arquivos": true,
+      "origem": { "arquivo": "public/category.php", "linha": 15 },
+      "observacao": "Fluxo entre arquivos (1 salto): category.php passa $_GET['slug'] a CategoryRepository::productsBySlug, que concatena no WHERE e executa PDO::query."
+    },
+    {
+      "id": "V3",
+      "categoria": "SQL_INJECTION",
+      "cwe": 89,
+      "arquivo": "src/Repository/OrderRepository.php",
+      "linha": 39,
+      "entre_arquivos": true,
+      "origem": { "arquivo": "public/admin/orders.php", "linha": 17 },
+      "observacao": "Fluxo entre arquivos (3 saltos): orders.php -> OrderService::filterOrders (monta trecho WHERE com $_GET['status']) -> OrderRepository::search executa PDO::query. Flux longe da entrada (painel)."
+    },
+    {
+      "id": "V4",
+      "categoria": "SQL_INJECTION",
+      "cwe": 89,
+      "arquivo": "public/admin/reports.php",
+      "linha": 23,
+      "entre_arquivos": false,
+      "origem": { "arquivo": "public/admin/reports.php", "linha": 14 },
+      "observacao": "Mesmo arquivo. $_GET['from'] e $_GET['to'] concatenados; mysqli_query usando a conexão legada incluída via require (includes/legacy_db.php)."
+    },
+    {
+      "id": "V5",
+      "categoria": "SQL_INJECTION",
+      "cwe": 89,
+      "arquivo": "src/Repository/ReviewRepository.php",
+      "linha": 35,
+      "entre_arquivos": true,
+      "origem": { "arquivo": "public/reviews.php", "linha": 19 },
+      "observacao": "Fluxo entre arquivos (3 saltos): reviews.php -> ReviewService::forProduct -> ReviewRepository::listForProduct concatena $_GET['ordenar'] no ORDER BY e executa PDO::query."
+    },
+    {
+      "id": "V6",
+      "categoria": "XSS",
+      "cwe": 79,
+      "arquivo": "public/product.php",
+      "linha": 36,
+      "entre_arquivos": false,
+      "origem": { "arquivo": "public/product.php", "linha": 36 },
+      "observacao": "Mesmo arquivo. XSS refletido: $_GET['ref'] ecoado sem escape."
+    },
+    {
+      "id": "V7",
+      "categoria": "XSS",
+      "cwe": 79,
+      "arquivo": "src/Service/Renderer.php",
+      "linha": 23,
+      "entre_arquivos": true,
+      "origem": { "arquivo": "public/search.php", "linha": 19 },
+      "observacao": "Fluxo entre arquivos (1 salto): search.php passa $_GET['q'] a Renderer::heading, que faz echo do título sem escape."
+    },
+    {
+      "id": "V8",
+      "categoria": "XSS",
+      "cwe": 79,
+      "arquivo": "public/admin/settings.php",
+      "linha": 32,
+      "entre_arquivos": false,
+      "origem": { "arquivo": "public/admin/settings.php", "linha": 22 },
+      "observacao": "Mesmo arquivo. Proteção PARCIAL: strip_tags não cobre todos os contextos; severidade esperada desce 1 nível (ALTA -> MEDIA). $_GET['nota'] ecoado."
+    },
+    {
+      "id": "V9",
+      "categoria": "COMMAND_INJECTION",
+      "cwe": 78,
+      "arquivo": "src/Service/Shell.php",
+      "linha": 25,
+      "entre_arquivos": true,
+      "origem": { "arquivo": "public/admin/tools.php", "linha": 19 },
+      "observacao": "Fluxo entre arquivos (2 saltos): tools.php (ação backup) -> BackupService::create monta o comando com $_POST['rotulo'] -> Shell::run executa exec()."
+    },
+    {
+      "id": "V10",
+      "categoria": "COMMAND_INJECTION",
+      "cwe": 78,
+      "arquivo": "src/Service/NetworkTool.php",
+      "linha": 17,
+      "entre_arquivos": true,
+      "origem": { "arquivo": "public/admin/tools.php", "linha": 25 },
+      "observacao": "Fluxo entre arquivos (1 salto): tools.php (ação ping) -> NetworkTool::ping executa shell_exec. Proteção PARCIAL: escapeshellcmd (CWE-88) não impede injeção de argumentos; severidade esperada desce 1 nível (CRITICA -> ALTA)."
+    },
+    {
+      "id": "V11",
+      "categoria": "CODE_INJECTION",
+      "cwe": 95,
+      "arquivo": "src/Service/Calculator.php",
+      "linha": 20,
+      "entre_arquivos": true,
+      "origem": { "arquivo": "public/admin/tools.php", "linha": 30 },
+      "observacao": "Fluxo entre arquivos (1 salto): tools.php (ação formula) -> Calculator::evaluate executa eval() sobre $_POST['formula']."
+    },
+    {
+      "id": "V12",
+      "categoria": "CODE_INJECTION",
+      "cwe": 94,
+      "arquivo": "public/admin/products.php",
+      "linha": 23,
+      "entre_arquivos": false,
+      "origem": { "arquivo": "public/admin/products.php", "linha": 20 },
+      "observacao": "Mesmo arquivo. call_user_func com o nome da função vindo de $_POST['bulk_action'] (chamada dinâmica controlada pelo usuário)."
+    },
+    {
+      "id": "V13",
+      "categoria": "FILE_INCLUSION",
+      "cwe": 98,
+      "arquivo": "includes/render_page.php",
+      "linha": 14,
+      "entre_arquivos": true,
+      "origem": { "arquivo": "public/page.php", "linha": 11 },
+      "observacao": "Fluxo entre arquivos: page.php define $tpl = $_GET['tpl'] e inclui render_page.php (variável propagada pelo escopo do include); render_page.php faz include aninhado de $tpl. Cobre include com variável de escopo global + include aninhado."
+    },
+    {
+      "id": "V14",
+      "categoria": "FILE_INCLUSION",
+      "cwe": 98,
+      "arquivo": "public/module.php",
+      "linha": 19,
+      "entre_arquivos": false,
+      "origem": { "arquivo": "public/module.php", "linha": 16 },
+      "observacao": "Mesmo arquivo. Proteção PARCIAL: basename bloqueia a travessia de diretório mas ainda permite incluir qualquer .php do diretório atual (após chdir); severidade esperada desce 1 nível (CRITICA -> ALTA)."
+    },
+    {
+      "id": "V15",
+      "categoria": "PATH_TRAVERSAL",
+      "cwe": 22,
+      "arquivo": "src/Service/Disk.php",
+      "linha": 18,
+      "entre_arquivos": true,
+      "origem": { "arquivo": "public/download.php", "linha": 14 },
+      "observacao": "Fluxo entre arquivos (2 saltos): download.php lê $_GET['file'] -> FileStorage::deliver monta o caminho -> Disk::stream executa readfile."
+    },
+    {
+      "id": "V16",
+      "categoria": "PATH_TRAVERSAL",
+      "cwe": 22,
+      "arquivo": "public/invoice.php",
+      "linha": 26,
+      "entre_arquivos": false,
+      "origem": { "arquivo": "public/invoice.php", "linha": 14 },
+      "observacao": "Mesmo arquivo. $_GET['inv'] concatenado no caminho passado a readfile."
+    },
+    {
+      "id": "V17",
+      "categoria": "CREDENCIAL_HARDCODED",
+      "cwe": 260,
+      "arquivo": ".env",
+      "linha": 13,
+      "entre_arquivos": false,
+      "observacao": "Senha de banco preenchida em arquivo de configuração versionado (.env) -> CWE-260 (A02). Detector esperado: REGRA_PROPRIA (scanner de config)."
+    },
+    {
+      "id": "V18",
+      "categoria": "CREDENCIAL_HARDCODED",
+      "cwe": 260,
+      "arquivo": "config/config.php",
+      "linha": 37,
+      "entre_arquivos": false,
+      "observacao": "Chave secreta de pagamento (formato conhecido sk_live_) em config.php que retorna array -> CWE-260 (A02)."
+    },
+    {
+      "id": "V19",
+      "categoria": "CREDENCIAL_HARDCODED",
+      "cwe": 259,
+      "arquivo": "includes/legacy_db.php",
+      "linha": 12,
+      "entre_arquivos": false,
+      "observacao": "Senha literal usada na conexão de banco (mysqli_connect na L15). Reportar na linha do literal (L12). Nome indica senha -> CWE-259 (A07)."
+    },
+    {
+      "id": "V20",
+      "categoria": "CREDENCIAL_HARDCODED",
+      "cwe": 798,
+      "arquivo": "src/Service/PaymentGateway.php",
+      "linha": 13,
+      "entre_arquivos": false,
+      "observacao": "Token de API literal (formato conhecido sk_live_) em propriedade de classe .php -> CWE-798 (A07)."
+    },
+    {
+      "id": "V21",
+      "categoria": "CREDENCIAL_HARDCODED",
+      "cwe": 321,
+      "arquivo": "src/Service/Crypto.php",
+      "linha": 58,
+      "entre_arquivos": false,
+      "observacao": "Chave de cifra literal no 3o argumento de openssl_encrypt -> CWE-321 (A04). Achado de credencial à parte; a cifra (aes-256-cbc) e o IV (aleatório) desta chamada não geram achado de cripto."
+    },
+    {
+      "id": "V22",
+      "categoria": "CRIPTO_INSEGURA",
+      "cwe": 916,
+      "arquivo": "src/Service/Crypto.php",
+      "linha": 25,
+      "entre_arquivos": false,
+      "observacao": "Hash de senha com md5($senha) em vez de password_hash -> CWE-916 (subgrupo hash fraco de senha, severidade base ALTA, confiança MEDIA por contexto)."
+    },
+    {
+      "id": "V23",
+      "categoria": "CRIPTO_INSEGURA",
+      "cwe": 327,
+      "arquivo": "src/Service/Crypto.php",
+      "linha": 38,
+      "entre_arquivos": false,
+      "observacao": "Algoritmo/modo fraco: openssl_encrypt com 'des-ecb' -> CWE-327 (severidade base MEDIA)."
+    },
+    {
+      "id": "V24",
+      "categoria": "CRIPTO_INSEGURA",
+      "cwe": 329,
+      "arquivo": "src/Service/Crypto.php",
+      "linha": 48,
+      "entre_arquivos": false,
+      "observacao": "IV fixo: openssl_encrypt com IV literal ('1234567812345678', resolvido via variável $iv na L46) -> CWE-329 (severidade base MEDIA)."
+    }
+  ],
+  "casos_seguros": [
+    { "arquivo": "src/Repository/ProductRepository.php", "linha": 46, "categoria": "SQL_INJECTION", "motivo": "Prepared statement com bind nomeado (:sku) em findBySku." },
+    { "arquivo": "src/Repository/ProductRepository.php", "linha": 61, "categoria": "SQL_INJECTION", "motivo": "Ordenação resolvida contra mapa fixo de colunas (SORT_MAP); a entrada do usuário não é concatenada." },
+    { "arquivo": "src/Service/Renderer.php", "linha": 15, "categoria": "XSS", "motivo": "htmlspecialchars com ENT_QUOTES (escape correto) em Renderer::escape." },
+    { "arquivo": "includes/header.php", "linha": 24, "categoria": "XSS", "motivo": "$_GET['q'] ecoado com e() (htmlspecialchars)." },
+    { "arquivo": "public/index.php", "linha": 43, "categoria": "FILE_INCLUSION", "motivo": "Whitelist in_array estrito (true) antes do include da seção da home." },
+    { "arquivo": "src/Service/FileStorage.php", "linha": 40, "categoria": "PATH_TRAVERSAL", "motivo": "realpath seguido de verificação de prefixo do diretório base (readWithinBase)." },
+    { "arquivo": "src/Service/NetworkTool.php", "linha": 22, "categoria": "COMMAND_INJECTION", "motivo": "escapeshellarg (proteção completa) em NetworkTool::lookup." },
+    { "arquivo": "src/Service/BackupService.php", "linha": 46, "categoria": "COMMAND_INJECTION", "motivo": "restore valida contra a lista de backups (in_array estrito) e usa escapeshellarg." },
+    { "arquivo": "src/Service/Crypto.php", "linha": 80, "categoria": "CRIPTO_INSEGURA", "motivo": "md5 fora de contexto de senha (impressão digital para cache); não deve ser reportado." },
+    { "arquivo": "src/Service/Crypto.php", "linha": 70, "categoria": "CRIPTO_INSEGURA", "motivo": "aes-256-gcm com IV aleatório (random_bytes) e tag de autenticação (uso correto)." },
+    { "arquivo": "src/Service/CheckoutService.php", "linha": 49, "categoria": "CRIPTO_INSEGURA", "motivo": "password_hash(PASSWORD_DEFAULT) no cadastro (uso correto; nunca reportar)." },
+    { "arquivo": "src/Database/Connection.php", "linha": 36, "categoria": "CREDENCIAL_HARDCODED", "motivo": "Senha do banco lida de getenv('DB_PASSWORD'), não é literal hardcoded." },
+    { "arquivo": ".env", "linha": 23, "categoria": "CREDENCIAL_HARDCODED", "motivo": "MAIL_PASSWORD=changeme é placeholder; deve ser descartado pelo detector." }
+  ],
+  "observacoes": [
+    "Fora do escopo (não entram no gabarito): ausência de proteção contra CSRF nos formulários de carrinho, checkout e painel administrativo.",
+    "Fora do escopo: public/login.php não regenera o id de sessão após autenticar (possível fixação de sessão); apenas o login administrativo chama session_regenerate_id.",
+    "Fora do escopo: controle de acesso do painel (includes/guard.php) é simplificado; autorização e controle de acesso horizontal não são avaliados.",
+    "Fora do escopo: md5 em Crypto::fingerprint e aleatoriedade de referências de pedido (bin2hex/random_bytes) não se enquadram nas 8 categorias."
+  ]
+}

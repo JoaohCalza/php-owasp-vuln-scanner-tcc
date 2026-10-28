@@ -18,18 +18,34 @@ final class ProcessRunner
      */
     public static function run(array $command, ?string $workingDir = null): array
     {
-        $descriptors = [1 => ['pipe', 'w'], 2 => ['pipe', 'w']];
-        $process = proc_open($command, $descriptors, $pipes, $workingDir);
+        // O stderr vai para um arquivo temporário: se fosse um pipe lido só depois do stdout, um stderr grande
+        // encheria o buffer e travaria os dois processos.
+        $stderrFile = tempnam(sys_get_temp_dir(), 'tcc-stderr-');
 
-        if (!is_resource($process)) {
-            throw new RuntimeException('Falha ao executar: ' . implode(' ', $command));
+        if ($stderrFile === false) {
+            throw new RuntimeException('Não foi possível criar um arquivo temporário.');
         }
 
-        $stdout = stream_get_contents($pipes[1]);
-        $stderr = stream_get_contents($pipes[2]);
-        fclose($pipes[1]);
-        fclose($pipes[2]);
+        try {
+            $descriptors = [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['file', $stderrFile, 'w']];
+            $process = proc_open($command, $descriptors, $pipes, $workingDir);
 
-        return ['stdout' => (string) $stdout, 'stderr' => (string) $stderr, 'exitCode' => proc_close($process)];
+            if (!is_resource($process)) {
+                throw new RuntimeException('Falha ao executar: ' . implode(' ', $command));
+            }
+
+            fclose($pipes[0]); // nada é enviado pela entrada padrão
+            $stdout = stream_get_contents($pipes[1]);
+            fclose($pipes[1]);
+            $exitCode = proc_close($process);
+
+            return [
+                'stdout' => (string) $stdout,
+                'stderr' => (string) file_get_contents($stderrFile),
+                'exitCode' => $exitCode,
+            ];
+        } finally {
+            unlink($stderrFile);
+        }
     }
 }

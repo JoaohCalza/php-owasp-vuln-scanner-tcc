@@ -7,6 +7,8 @@ services:
       - "8000:8000"
     volumes:
       - .:/app
+      # Pasta FORA do repositório para a consulta manual da IA: os exports (/ia/export) e as respostas coladas do chat.
+      - ${HOME}/tcc-ia:/ia
     env_file:
       - .env
     depends_on:

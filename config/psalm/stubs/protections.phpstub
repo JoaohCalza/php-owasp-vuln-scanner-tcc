@@ -1,0 +1,210 @@
+<?php
+
+/*
+ * REGRAS PRÓPRIAS do algoritmo, executadas pelo motor de taint do Psalm: sanitizers e proteções parciais do escopo
+ * (docs/escopo-vulnerabilidades.md, "Severidade" e seções 1 a 6).
+ *
+ * Proteção parcial: no Psalm 6.20.1 essas funções ou apagavam o achado (mysqli_real_escape_string, escapeshellcmd,
+ * basename em include) ou não deixavam sinal nenhum (addslashes, PDO::quote). O escopo manda REPORTAR com a
+ * severidade um nível abaixo. Aqui elas passam a:
+ *   1. deixar o dado sujo seguir até o sink (@psalm-flow), para o achado continuar existindo;
+ *   2. acrescentar o tipo de taint marcador "tcc_protecao_parcial" (@psalm-taint-unescape). Nenhum sink verifica esse
+ *      tipo; ele só existe para o caminho protegido parcialmente nunca se fundir, no grafo do Psalm, com um caminho
+ *      sem proteção que chegue ao mesmo sink. Assim cada caminho gera o seu próprio issue, e o PsalmIssueMapper
+ *      reconhece a proteção parcial pelo nome da função no taint_trace (e só desce a severidade se TODOS os caminhos
+ *      até o sink tiverem proteção parcial).
+ * Os stubs de função substituem por inteiro a declaração do Psalm; @psalm-pure / @psalm-taint-specialize fazem cada
+ * chamada ser tratada separadamente (sem isso, um dado sujo numa chamada "contaminaria" todas as outras).
+ *
+ * mysqli::real_escape_string e mysqli::escape_string ficam no plugin (src/Psalm/MysqliEscapeFlows.php): métodos
+ * redeclarados em stub acumulam os escapes do stub do Psalm, que trata esses métodos como sanitizer completo.
+ */
+
+// ---------------------------------------------------------------------------------------------------------------
+// 1. SQL Injection: proteções parciais (só protegem dentro de aspas)
+// ---------------------------------------------------------------------------------------------------------------
+
+/**
+ * @psalm-taint-specialize
+ * @psalm-flow ($string) -> return
+ * @psalm-taint-unescape tcc_protecao_parcial
+ */
+function mysqli_real_escape_string(mysqli $mysql, string $string): string {}
+
+/**
+ * Apelido de mysqli_real_escape_string (mesma página do manual do PHP).
+ *
+ * @psalm-taint-specialize
+ * @psalm-flow ($string) -> return
+ * @psalm-taint-unescape tcc_protecao_parcial
+ */
+function mysqli_escape_string(mysqli $mysql, string $string): string {}
+
+/**
+ * @psalm-pure
+ * @psalm-flow ($string) -> return
+ * @psalm-taint-unescape tcc_protecao_parcial
+ */
+function addslashes(string $string): string {}
+
+class PDO
+{
+    /**
+     * O stub de PDO do Psalm não tinha fluxo (o dado sujo sumia).
+     *
+     * @return string|false
+     *
+     * @psalm-taint-specialize
+     * @psalm-flow ($string) -> return
+     * @psalm-taint-unescape tcc_protecao_parcial
+     */
+    public function quote(string $string, int $type = PDO::PARAM_STR) {}
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// 2. XSS
+//    - Sanitizers completos: htmlspecialchars e htmlentities, com quaisquer flags. O escopo não analisa o contexto
+//      fino (atributo, JS, URL); sem isto, o Psalm reportava htmlspecialchars sem ENT_QUOTES.
+//    - Proteção parcial: strip_tags (o próprio Psalm já remove só "html" e mantém "has_quotes") e filter_var com
+//      FILTER_SANITIZE_* (abaixo). O PsalmIssueMapper reconhece o achado de XSS com proteção parcial por só existir
+//      "has_quotes" (TaintedTextWithQuotes) no sink, sem "html" (TaintedHtml).
+// ---------------------------------------------------------------------------------------------------------------
+
+/**
+ * @psalm-pure
+ * @psalm-flow ($string) -> return
+ * @psalm-taint-escape html
+ * @psalm-taint-escape has_quotes
+ * @psalm-return (
+ *     $string is non-empty-string
+ *     ? non-empty-string
+ *     : string
+ * )
+ */
+function htmlspecialchars(string $string, int $flags = ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401, ?string $encoding = null, bool $double_encode = true): string {}
+
+/**
+ * @psalm-pure
+ * @psalm-flow ($string) -> return
+ * @psalm-taint-escape html
+ * @psalm-taint-escape has_quotes
+ */
+function htmlentities(string $string, int $flags = ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401, ?string $encoding = null, bool $double_encode = true): string {}
+
+/**
+ * Igual ao stub do Psalm, com uma mudança (regra própria): FILTER_SANITIZE_STRING (513), ENCODED (514),
+ * SPECIAL_CHARS (515), EMAIL (517), URL (518), FULL_SPECIAL_CHARS (522) e ADD_SLASHES (523) removem "html" e mantêm
+ * "has_quotes": XSS com proteção parcial.
+ * FILTER_VALIDATE_INT (257), BOOLEAN (258), FLOAT (259), FILTER_SANITIZE_NUMBER_INT (519) e NUMBER_FLOAT (520) são
+ * sanitizers completos, como no Psalm e como o cast numérico (decisão 1 de 27/10/2026 no escopo).
+ * O filter_input() segue a mesma regra (src/Psalm/HttpInputSources.php; um teste confere que as duas concordam).
+ *
+ * @psalm-pure
+ *
+ * @psalm-taint-escape ($filter is 257 ? 'callable' : null)
+ * @psalm-taint-escape ($filter is 257 ? 'unserialize' : null)
+ * @psalm-taint-escape ($filter is 257 ? 'include' : null)
+ * @psalm-taint-escape ($filter is 257 ? 'eval' : null)
+ * @psalm-taint-escape ($filter is 257 ? 'ldap' : null)
+ * @psalm-taint-escape ($filter is 257 ? 'sql' : null)
+ * @psalm-taint-escape ($filter is 257 ? 'html' : null)
+ * @psalm-taint-escape ($filter is 257 ? 'has_quotes' : null)
+ * @psalm-taint-escape ($filter is 257 ? 'shell' : null)
+ * @psalm-taint-escape ($filter is 257 ? 'ssrf' : null)
+ * @psalm-taint-escape ($filter is 257 ? 'file' : null)
+ * @psalm-taint-escape ($filter is 257 ? 'cookie' : null)
+ * @psalm-taint-escape ($filter is 257 ? 'header' : null)
+ *
+ * @psalm-taint-escape ($filter is 258 ? 'callable' : null)
+ * @psalm-taint-escape ($filter is 258 ? 'unserialize' : null)
+ * @psalm-taint-escape ($filter is 258 ? 'include' : null)
+ * @psalm-taint-escape ($filter is 258 ? 'eval' : null)
+ * @psalm-taint-escape ($filter is 258 ? 'ldap' : null)
+ * @psalm-taint-escape ($filter is 258 ? 'sql' : null)
+ * @psalm-taint-escape ($filter is 258 ? 'html' : null)
+ * @psalm-taint-escape ($filter is 258 ? 'has_quotes' : null)
+ * @psalm-taint-escape ($filter is 258 ? 'shell' : null)
+ * @psalm-taint-escape ($filter is 258 ? 'ssrf' : null)
+ * @psalm-taint-escape ($filter is 258 ? 'file' : null)
+ * @psalm-taint-escape ($filter is 258 ? 'cookie' : null)
+ * @psalm-taint-escape ($filter is 258 ? 'header' : null)
+ *
+ * @psalm-taint-escape ($filter is 259 ? 'callable' : null)
+ * @psalm-taint-escape ($filter is 259 ? 'unserialize' : null)
+ * @psalm-taint-escape ($filter is 259 ? 'include' : null)
+ * @psalm-taint-escape ($filter is 259 ? 'eval' : null)
+ * @psalm-taint-escape ($filter is 259 ? 'ldap' : null)
+ * @psalm-taint-escape ($filter is 259 ? 'sql' : null)
+ * @psalm-taint-escape ($filter is 259 ? 'html' : null)
+ * @psalm-taint-escape ($filter is 259 ? 'has_quotes' : null)
+ * @psalm-taint-escape ($filter is 259 ? 'shell' : null)
+ * @psalm-taint-escape ($filter is 259 ? 'ssrf' : null)
+ * @psalm-taint-escape ($filter is 259 ? 'file' : null)
+ * @psalm-taint-escape ($filter is 259 ? 'cookie' : null)
+ * @psalm-taint-escape ($filter is 259 ? 'header' : null)
+ *
+ * @psalm-taint-escape ($filter is 519 ? 'callable' : null)
+ * @psalm-taint-escape ($filter is 519 ? 'unserialize' : null)
+ * @psalm-taint-escape ($filter is 519 ? 'include' : null)
+ * @psalm-taint-escape ($filter is 519 ? 'eval' : null)
+ * @psalm-taint-escape ($filter is 519 ? 'ldap' : null)
+ * @psalm-taint-escape ($filter is 519 ? 'sql' : null)
+ * @psalm-taint-escape ($filter is 519 ? 'html' : null)
+ * @psalm-taint-escape ($filter is 519 ? 'has_quotes' : null)
+ * @psalm-taint-escape ($filter is 519 ? 'shell' : null)
+ * @psalm-taint-escape ($filter is 519 ? 'ssrf' : null)
+ * @psalm-taint-escape ($filter is 519 ? 'file' : null)
+ * @psalm-taint-escape ($filter is 519 ? 'cookie' : null)
+ * @psalm-taint-escape ($filter is 519 ? 'header' : null)
+ *
+ * @psalm-taint-escape ($filter is 520 ? 'callable' : null)
+ * @psalm-taint-escape ($filter is 520 ? 'unserialize' : null)
+ * @psalm-taint-escape ($filter is 520 ? 'include' : null)
+ * @psalm-taint-escape ($filter is 520 ? 'eval' : null)
+ * @psalm-taint-escape ($filter is 520 ? 'ldap' : null)
+ * @psalm-taint-escape ($filter is 520 ? 'sql' : null)
+ * @psalm-taint-escape ($filter is 520 ? 'html' : null)
+ * @psalm-taint-escape ($filter is 520 ? 'has_quotes' : null)
+ * @psalm-taint-escape ($filter is 520 ? 'shell' : null)
+ * @psalm-taint-escape ($filter is 520 ? 'ssrf' : null)
+ * @psalm-taint-escape ($filter is 520 ? 'file' : null)
+ * @psalm-taint-escape ($filter is 520 ? 'cookie' : null)
+ * @psalm-taint-escape ($filter is 520 ? 'header' : null)
+ *
+ * @psalm-taint-escape ($filter is 513 ? 'html' : null)
+ * @psalm-taint-escape ($filter is 514 ? 'html' : null)
+ * @psalm-taint-escape ($filter is 515 ? 'html' : null)
+ * @psalm-taint-escape ($filter is 517 ? 'html' : null)
+ * @psalm-taint-escape ($filter is 518 ? 'html' : null)
+ * @psalm-taint-escape ($filter is 522 ? 'html' : null)
+ * @psalm-taint-escape ($filter is 523 ? 'html' : null)
+ *
+ * @psalm-flow ($value, $filter, $options) -> return
+ */
+function filter_var(mixed $value, int $filter = FILTER_DEFAULT, array|int $options = 0): mixed {}
+
+// ---------------------------------------------------------------------------------------------------------------
+// 3. Command Injection: escapeshellcmd é proteção parcial (permite injeção de argumentos, CWE-88).
+//    escapeshellarg segue como sanitizer completo (no Psalm, o dado sujo não passa por ele).
+// ---------------------------------------------------------------------------------------------------------------
+
+/**
+ * @psalm-pure
+ * @psalm-flow ($command) -> return
+ * @psalm-taint-unescape tcc_protecao_parcial
+ */
+function escapeshellcmd(string $command): string {}
+
+// ---------------------------------------------------------------------------------------------------------------
+// 5/6. basename: sanitizer completo de Path Traversal (remove "file"), mas só proteção parcial de File Inclusion
+//      (ainda permite incluir qualquer arquivo do diretório atual). Os demais tipos seguem, porque basename não
+//      protege contra SQL Injection, XSS etc.
+// ---------------------------------------------------------------------------------------------------------------
+
+/**
+ * @psalm-pure
+ * @psalm-flow ($path) -> return
+ * @psalm-taint-escape file
+ * @psalm-taint-unescape tcc_protecao_parcial
+ */
+function basename(string $path, string $suffix = ''): string {}

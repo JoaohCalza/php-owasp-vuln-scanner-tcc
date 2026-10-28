@@ -1,4 +1,48 @@
-# Configuração do PHPStan usada ao analisar os projetos enviados (apoio às categorias 7 e 8).
-# As regras customizadas (credenciais, criptografia) serão registradas aqui.
+# Modelo da configuração do PHPStan usada em cada análise (categorias 7 e 8: credenciais hardcoded e criptografia insegura).
+#
+# O PhpStanRunner gera uma cópia temporária FORA da pasta do projeto analisado, troca os marcadores abaixo e apaga a cópia
+# no final. Os marcadores (entre chaves duplas, só nos valores) são:
+#   TMP_DIR       pasta temporária do PHPStan (cache e contêiner), nova a cada execução
+#   PROJECT_ROOT  raiz do projeto analisado (caminho absoluto), para as regras calcularem caminhos relativos
+#   PATHS         um arquivo PHP do projeto por linha (a lista de ProjectFiles, sem vendor/ e sem arquivos com erro de sintaxe)
+# Todos os valores entram como strings NEON entre aspas, com "%" duplicado (o Nette DI trata %nome% como parâmetro).
+#
+# Segurança: nada vem do projeto analisado. O PHPStan roda com o diretório de trabalho numa pasta temporária vazia e com
+# esta configuração passada por -c: o phpstan.neon, o composer.json, o vendor/autoload.php e os bootstrapFiles do projeto
+# nunca são lidos nem executados (ver docs/arquitetura.md, "PHPStan: execução segura").
+#
+# Só rodam as REGRAS PRÓPRIAS abaixo: não há "level" (nenhuma regra embutida do PHPStan), por isso customRulesetUsed.
+# A inferência de tipos do PHPStan, que resolve cifra, IV e senhas através de variáveis e constantes, não depende do level.
+#
+# - phpVersion fixo (8.3, a versão do container) para a análise não depender do ambiente.
+# - Um processo só (maximumNumberOfProcesses: 1): execução determinística e sem processos filhos.
 parameters:
-    level: 0
+    customRulesetUsed: true
+    phpVersion: 80300
+    tmpDir: {{TMP_DIR}}
+    reportUnmatchedIgnoredErrors: false
+    parallel:
+        maximumNumberOfProcesses: 1
+    paths:
+{{PATHS}}
+
+services:
+    # Infraestrutura das regras
+    -
+        class: Tcc\PhpStan\ProjectContext
+        arguments: [{{PROJECT_ROOT}}]
+    - Tcc\PhpStan\FileFactsProvider
+
+    # REGRAS PRÓPRIAS (docs/escopo-vulnerabilidades.md, seções 7 e 8), executadas pelo motor do PHPStan
+    -
+        class: Tcc\PhpStan\Rule\HardcodedLiteralRule
+        tags: [phpstan.rules.rule]
+    -
+        class: Tcc\PhpStan\Rule\FunctionCallRule
+        tags: [phpstan.rules.rule]
+    -
+        class: Tcc\PhpStan\Rule\NewObjectRule
+        tags: [phpstan.rules.rule]
+    -
+        class: Tcc\PhpStan\Rule\MethodCallRule
+        tags: [phpstan.rules.rule]

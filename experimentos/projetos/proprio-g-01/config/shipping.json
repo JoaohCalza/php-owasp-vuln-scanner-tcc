@@ -1,0 +1,17 @@
+{
+    "origin_zip": "99000000",
+    "free_above": 299.90,
+    "default_days": 7,
+    "carriers": [
+        { "code": "pac", "label": "Econômico", "days": 9, "base": 19.90, "per_kg": 2.5 },
+        { "code": "sedex", "label": "Expresso", "days": 3, "base": 32.50, "per_kg": 4.0 },
+        { "code": "retira", "label": "Retirada na loja", "days": 0, "base": 0.0, "per_kg": 0.0 }
+    ],
+    "regions": {
+        "S": { "label": "Sul", "factor": 1.0 },
+        "SE": { "label": "Sudeste", "factor": 1.1 },
+        "CO": { "label": "Centro-Oeste", "factor": 1.3 },
+        "NE": { "label": "Nordeste", "factor": 1.5 },
+        "N": { "label": "Norte", "factor": 1.8 }
+    }
+}

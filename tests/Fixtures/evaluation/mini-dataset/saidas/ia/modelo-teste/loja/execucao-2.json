@@ -1,0 +1,53 @@
+{
+    "projeto": "loja",
+    "abordagem": "IA",
+    "achados": [
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "inc/db.php",
+            "linha": 9,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": { "arquivo": "inc/db.php", "linha": 8 },
+            "descricao": "parâmetro concatenado na consulta",
+            "recomendacao": "Use consultas parametrizadas."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "busca.php",
+            "linha": 10,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": { "arquivo": "busca.php", "linha": 4 },
+            "descricao": "saída sem escape",
+            "recomendacao": "Escape a saída."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 798,
+            "owasp": "A07",
+            "arquivo": "inc/config.php",
+            "linha": 4,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "senha no código",
+            "recomendacao": "Use variáveis de ambiente."
+        },
+        {
+            "categoria": "CODE_INJECTION",
+            "cwe": 94,
+            "owasp": "A05",
+            "arquivo": "admin/backup.php",
+            "linha": 6,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": { "arquivo": "admin/backup.php", "linha": 2 },
+            "descricao": "comando montado com dado do usuário",
+            "recomendacao": "Valide a entrada."
+        }
+    ]
+}

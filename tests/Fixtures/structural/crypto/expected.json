@@ -1,0 +1,245 @@
+[
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 327,
+        "arquivo": "ciphers.php",
+        "linha": 8,
+        "severidade": "MEDIA",
+        "confianca": "ALTA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 327,
+        "arquivo": "ciphers.php",
+        "linha": 10,
+        "severidade": "MEDIA",
+        "confianca": "ALTA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 327,
+        "arquivo": "ciphers.php",
+        "linha": 18,
+        "severidade": "MEDIA",
+        "confianca": "ALTA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 327,
+        "arquivo": "ciphers.php",
+        "linha": 22,
+        "severidade": "MEDIA",
+        "confianca": "ALTA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 327,
+        "arquivo": "ciphers.php",
+        "linha": 23,
+        "severidade": "MEDIA",
+        "confianca": "ALTA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 329,
+        "arquivo": "ciphers.php",
+        "linha": 24,
+        "severidade": "MEDIA",
+        "confianca": "ALTA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 329,
+        "arquivo": "ciphers.php",
+        "linha": 25,
+        "severidade": "MEDIA",
+        "confianca": "ALTA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 329,
+        "arquivo": "ciphers.php",
+        "linha": 26,
+        "severidade": "MEDIA",
+        "confianca": "ALTA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 329,
+        "arquivo": "ciphers.php",
+        "linha": 28,
+        "severidade": "MEDIA",
+        "confianca": "ALTA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 327,
+        "arquivo": "ciphers.php",
+        "linha": 29,
+        "severidade": "MEDIA",
+        "confianca": "ALTA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CREDENCIAL_HARDCODED",
+        "cwe": 321,
+        "arquivo": "ciphers.php",
+        "linha": 30,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 327,
+        "arquivo": "ciphers.php",
+        "linha": 30,
+        "severidade": "MEDIA",
+        "confianca": "ALTA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 327,
+        "arquivo": "ciphers.php",
+        "linha": 31,
+        "severidade": "MEDIA",
+        "confianca": "ALTA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 327,
+        "arquivo": "ciphers.php",
+        "linha": 32,
+        "severidade": "MEDIA",
+        "confianca": "ALTA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 327,
+        "arquivo": "ciphers.php",
+        "linha": 33,
+        "severidade": "MEDIA",
+        "confianca": "ALTA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 916,
+        "arquivo": "hashes.php",
+        "linha": 8,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 916,
+        "arquivo": "hashes.php",
+        "linha": 9,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 916,
+        "arquivo": "hashes.php",
+        "linha": 10,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 916,
+        "arquivo": "hashes.php",
+        "linha": 11,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 916,
+        "arquivo": "hashes.php",
+        "linha": 13,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 916,
+        "arquivo": "hashes.php",
+        "linha": 14,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 916,
+        "arquivo": "hashes.php",
+        "linha": 15,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 916,
+        "arquivo": "hashes.php",
+        "linha": 16,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 916,
+        "arquivo": "hashes.php",
+        "linha": 18,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 759,
+        "arquivo": "hashes.php",
+        "linha": 19,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 916,
+        "arquivo": "hashes.php",
+        "linha": 20,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "PHPSTAN"
+    },
+    {
+        "categoria": "CRIPTO_INSEGURA",
+        "cwe": 916,
+        "arquivo": "hashes.php",
+        "linha": 21,
+        "severidade": "ALTA",
+        "confianca": "MEDIA",
+        "detector": "PHPSTAN"
+    }
+]

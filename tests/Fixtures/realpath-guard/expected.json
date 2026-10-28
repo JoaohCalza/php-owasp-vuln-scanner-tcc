@@ -1,0 +1,38 @@
+[
+    {
+        "categoria": "PATH_TRAVERSAL",
+        "cwe": 22,
+        "arquivo": "index.php",
+        "linha": 35,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 33
+        }
+    },
+    {
+        "categoria": "PATH_TRAVERSAL",
+        "cwe": 22,
+        "arquivo": "index.php",
+        "linha": 38,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 37
+        }
+    },
+    {
+        "categoria": "PATH_TRAVERSAL",
+        "cwe": 22,
+        "arquivo": "index.php",
+        "linha": 41,
+        "severidade": "ALTA",
+        "confianca": "ALTA",
+        "origem": {
+            "arquivo": "index.php",
+            "linha": 39
+        }
+    }
+]

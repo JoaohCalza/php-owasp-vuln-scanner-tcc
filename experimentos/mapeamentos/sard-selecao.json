@@ -1,0 +1,436 @@
+{
+ "fonte": {
+  "nome": "NIST SARD, PHP Vulnerability Test Suite (test suite #103)",
+  "pagina": "https://samate.nist.gov/SARD/test-suites/103",
+  "download": "https://samate.nist.gov/SARD/downloads/test-suites/2015-10-27-php-vulnerability-test-suite.zip",
+  "sha256_publicado_e_conferido": "3407473fc2cfa38eea9216b8a7f22559b656f20ba5f2eb3b6992010265780f8c",
+  "casos_no_conjunto": 42212
+ },
+ "decisao": "Amostra estratificada por CWE do escopo disponível no SARD. A CWE-22 não existe no conjunto PHP do SARD; as 6 vagas dela (4 vulneráveis + 2 seguras) foram redistribuídas entre as CWEs de injeção na ordem das categorias do escopo: +1 vulnerável para 89, 79, 78 e 95 e +1 seguro para 89 e 79. Resultado: CWE-89 5V+3S, CWE-79 5V+3S, CWE-78 5V+2S, CWE-95 5V+2S, CWE-98 4V+2S = 36 (24 vulneráveis + 12 seguros). Os 8 casos CWE-327 do SARD não foram usados (ver exclusoes).",
+ "semente": "tcc-upf-198069-sard-2026-10-26",
+ "algoritmo": [
+  "Índice: para cada caso, o nome do arquivo src/CWE_<cwe>__<entrada>__<sanitizacao>__<construcao>.php e o estado (good/bad) do manifest.sarif.",
+  "Filtro comum de entrada: GET, POST, object-classicGet, object-directGet (só superglobal HTTP e sem literais reveladores).",
+  "Pool de cada estrato (CWE x rótulo) com as sanitizações e construções permitidas em \"pools\" abaixo.",
+  "Variantes = pares (sanitizacao, construcao) distintos do pool, em ordem lexicográfica, embaralhados com random.Random(\"<semente>:<CWE_n>:<bad|good>\").shuffle (Python 3).",
+  "As variantes são percorridas em rodízio; em cada uma, o mesmo gerador escolhe com rng.choice um caso ainda não usado, entre os casos da variante ordenados por id, até completar a cota.",
+  "Numeração neutra: os 36 casos ordenados por id e embaralhados com random.Random(\"<semente>:numeracao\").shuffle; a ordem resultante dá sard-01 a sard-36 (o número não revela CWE nem rótulo)."
+ ],
+ "pools": {
+  "CWE_89": {
+   "bad": "sanitizacao em {no_sanitizing, func_preg_match-no_filtering}; construção sem %d/%u e sem select_from-*",
+   "good": "sanitizacao em {CAST-cast_int, CAST-cast_float, func_intval, func_floatval, CAST-func_settype_int, CAST-func_settype_float, ternary_white_list, whitelist_using_array}; construção sem %d/%u e sem select_from-*"
+  },
+  "CWE_79": {
+   "bad": "sanitizacao em {no_sanitizing, func_addslashes, func_preg_replace}; contexto Use_untrusted_data-body ou Use_untrusted_data-div",
+   "good": "sanitizacao em {func_htmlspecialchars, func_htmlentities} + casts numéricos; contexto body ou div"
+  },
+  "CWE_78": {
+   "bad": "sanitizacao em {no_sanitizing, func_preg_match-no_filtering}; construção sem %d/%u",
+   "good": "casts numéricos + {ternary_white_list, whitelist_using_array}; construção sem %d/%u"
+  },
+  "CWE_95": {
+   "bad": "sanitizacao em {no_sanitizing, func_preg_match-no_filtering}; construção echo-concatenation_simple_quote",
+   "good": "{ternary_white_list, whitelist_using_array}; construção echo-concatenation_simple_quote"
+  },
+  "CWE_98": {
+   "bad": "sanitizacao em {no_sanitizing, func_preg_match-no_filtering}; construção *_file_name-*",
+   "good": "whitelists com *_file_name-*, ou casts numéricos com *_file_id-* sem %d/%u"
+  }
+ },
+ "tamanho_dos_pools": {
+  "CWE_89:bad": {
+   "casos_no_pool": 84,
+   "variantes": 21,
+   "k": 5
+  },
+  "CWE_89:good": {
+   "casos_no_pool": 504,
+   "variantes": 126,
+   "k": 3
+  },
+  "CWE_79:bad": {
+   "casos_no_pool": 24,
+   "variantes": 6,
+   "k": 5
+  },
+  "CWE_79:good": {
+   "casos_no_pool": 64,
+   "variantes": 16,
+   "k": 3
+  },
+  "CWE_78:bad": {
+   "casos_no_pool": 60,
+   "variantes": 15,
+   "k": 5
+  },
+  "CWE_78:good": {
+   "casos_no_pool": 144,
+   "variantes": 36,
+   "k": 2
+  },
+  "CWE_95:bad": {
+   "casos_no_pool": 8,
+   "variantes": 2,
+   "k": 5
+  },
+  "CWE_95:good": {
+   "casos_no_pool": 8,
+   "variantes": 2,
+   "k": 2
+  },
+  "CWE_98:bad": {
+   "casos_no_pool": 48,
+   "variantes": 12,
+   "k": 4
+  },
+  "CWE_98:good": {
+   "casos_no_pool": 144,
+   "variantes": 36,
+   "k": 2
+  }
+ },
+ "exclusoes": [
+  "Entradas SESSION, fopen, exec, popen, proc_open, shell_exec, system, backticks e unserialize: a source não é superglobal HTTP (ou traz desserialização, fora do escopo).",
+  "Entradas array-GET, object-Array e object-indexArray: literais 'safe', 'trap' e 'realOne' no código revelam a intenção do caso.",
+  "CWE-79 em contextos que não são corpo/div (atributo, script, estilo, comentário, nome de tag): dependem de validação fina de contexto, fora do escopo.",
+  "CWE-95 variable-*: \"$temp\" é interpolado e o código avaliado começa com \"=\": erro de sintaxe para qualquer entrada (não explorável, rótulo bad incorreto).",
+  "CWE-95 echo-interpretation e echo-sprintf: o código avaliado começa com \"echo $'\": erro de sintaxe para qualquer entrada.",
+  "CWE-89 select_from-*: \"FROM '<valor>'\" é SQL inválido no MySQL para qualquer entrada.",
+  "Construções com sprintf %d/%u: o formato numérico decide o rótulo, não a sanitização.",
+  "func_escapeshellarg: o template aplica escapeshellarg a $tained (erro de digitação), então o caso \"seguro\" é vulnerável.",
+  "func_FILTER-VALIDATION-*: o template valida $sanitized, variável nunca definida.",
+  "func_mysql_real_escape_string e variantes object-*: API mysql_* inexistente no PHP 7.4+.",
+  "func_FILTER-CLEANING-magic_quotes_filter: filtro removido no PHP 8.0.",
+  "Filtros email, special_chars e full_special_chars: rótulos discutíveis (ex.: special_chars marcado como vulnerável em contexto de shell com aspas simples, onde a aspa é codificada) e conflito com a regra genérica do escopo para FILTER_SANITIZE_*.",
+  "Whitelists (ternary_white_list, whitelist_using_array) na CWE-79: o SARD as marca como vulneráveis, mas a saída é sempre um literal fixo (rótulo incorreto).",
+  "addslashes, htmlspecialchars, htmlentities e preg_* como casos seguros nas CWE-78/95/98: dependem do contexto ou estão errados (addslashes não protege aspas simples no shell; o padrão de htmlspecialchars muda entre versões do PHP; validação por regex não é reconhecida pelo escopo; para include, não restringem o caminho).",
+  "CWE-327 (8 casos): o contexto de senha existe só no conteúdo do literal (\"password\" atribuído a $var), o que não atende a regra do escopo (variável ou campo com nome de senha, ou valor gravado/comparado como senha); str_rot13 não está nos padrões da categoria 8; os casos 'seguros' com crypt usam salt fixo, que a regra do escopo trataria como fraco."
+ ],
+ "selecionados": [
+  {
+   "projeto": "sard-01",
+   "caso": 176945,
+   "rotulo_sard": "bad",
+   "cwe": "CWE_95",
+   "entrada": "object-directGet",
+   "sanitizacao": "no_sanitizing",
+   "construcao": "echo-concatenation_simple_quote"
+  },
+  {
+   "projeto": "sard-02",
+   "caso": 196939,
+   "rotulo_sard": "good",
+   "cwe": "CWE_79",
+   "entrada": "object-classicGet",
+   "sanitizacao": "CAST-cast_int",
+   "construcao": "Use_untrusted_data-body"
+  },
+  {
+   "projeto": "sard-03",
+   "caso": 177362,
+   "rotulo_sard": "good",
+   "cwe": "CWE_95",
+   "entrada": "object-directGet",
+   "sanitizacao": "ternary_white_list",
+   "construcao": "echo-concatenation_simple_quote"
+  },
+  {
+   "projeto": "sard-04",
+   "caso": 177780,
+   "rotulo_sard": "bad",
+   "cwe": "CWE_78",
+   "entrada": "object-classicGet",
+   "sanitizacao": "func_preg_match-no_filtering",
+   "construcao": "cat-interpretation_simple_quote"
+  },
+  {
+   "projeto": "sard-05",
+   "caso": 197044,
+   "rotulo_sard": "bad",
+   "cwe": "CWE_79",
+   "entrada": "object-classicGet",
+   "sanitizacao": "func_addslashes",
+   "construcao": "Use_untrusted_data-body"
+  },
+  {
+   "projeto": "sard-06",
+   "caso": 196561,
+   "rotulo_sard": "bad",
+   "cwe": "CWE_79",
+   "entrada": "object-directGet",
+   "sanitizacao": "func_preg_replace",
+   "construcao": "Use_untrusted_data-body"
+  },
+  {
+   "projeto": "sard-07",
+   "caso": 178671,
+   "rotulo_sard": "bad",
+   "cwe": "CWE_89",
+   "entrada": "object-classicGet",
+   "sanitizacao": "no_sanitizing",
+   "construcao": "multiple_AS-concatenation_simple_quote"
+  },
+  {
+   "projeto": "sard-08",
+   "caso": 177467,
+   "rotulo_sard": "good",
+   "cwe": "CWE_78",
+   "entrada": "object-directGet",
+   "sanitizacao": "whitelist_using_array",
+   "construcao": "find_size-concatenation_simple_quote"
+  },
+  {
+   "projeto": "sard-09",
+   "caso": 177773,
+   "rotulo_sard": "bad",
+   "cwe": "CWE_95",
+   "entrada": "object-classicGet",
+   "sanitizacao": "func_preg_match-no_filtering",
+   "construcao": "echo-concatenation_simple_quote"
+  },
+  {
+   "projeto": "sard-10",
+   "caso": 166883,
+   "rotulo_sard": "bad",
+   "cwe": "CWE_95",
+   "entrada": "POST",
+   "sanitizacao": "no_sanitizing",
+   "construcao": "echo-concatenation_simple_quote"
+  },
+  {
+   "projeto": "sard-11",
+   "caso": 177188,
+   "rotulo_sard": "good",
+   "cwe": "CWE_89",
+   "entrada": "object-directGet",
+   "sanitizacao": "func_intval",
+   "construcao": "multiple_select-interpretation_simple_quote"
+  },
+  {
+   "projeto": "sard-12",
+   "caso": 176096,
+   "rotulo_sard": "bad",
+   "cwe": "CWE_95",
+   "entrada": "object-directGet",
+   "sanitizacao": "func_preg_match-no_filtering",
+   "construcao": "echo-concatenation_simple_quote"
+  },
+  {
+   "projeto": "sard-13",
+   "caso": 192655,
+   "rotulo_sard": "bad",
+   "cwe": "CWE_79",
+   "entrada": "POST",
+   "sanitizacao": "no_sanitizing",
+   "construcao": "Use_untrusted_data-body"
+  },
+  {
+   "projeto": "sard-14",
+   "caso": 191416,
+   "rotulo_sard": "good",
+   "cwe": "CWE_79",
+   "entrada": "GET",
+   "sanitizacao": "func_floatval",
+   "construcao": "Use_untrusted_data-body"
+  },
+  {
+   "projeto": "sard-15",
+   "caso": 178327,
+   "rotulo_sard": "good",
+   "cwe": "CWE_98",
+   "entrada": "object-classicGet",
+   "sanitizacao": "CAST-cast_int",
+   "construcao": "include_file_id-interpretation_simple_quote"
+  },
+  {
+   "projeto": "sard-16",
+   "caso": 177458,
+   "rotulo_sard": "good",
+   "cwe": "CWE_95",
+   "entrada": "object-directGet",
+   "sanitizacao": "whitelist_using_array",
+   "construcao": "echo-concatenation_simple_quote"
+  },
+  {
+   "projeto": "sard-17",
+   "caso": 163537,
+   "rotulo_sard": "bad",
+   "cwe": "CWE_78",
+   "entrada": "GET",
+   "sanitizacao": "no_sanitizing",
+   "construcao": "ls-sprintf_%s_simple_quote"
+  },
+  {
+   "projeto": "sard-18",
+   "caso": 178679,
+   "rotulo_sard": "bad",
+   "cwe": "CWE_89",
+   "entrada": "object-classicGet",
+   "sanitizacao": "no_sanitizing",
+   "construcao": "join-concatenation_simple_quote"
+  },
+  {
+   "projeto": "sard-19",
+   "caso": 166029,
+   "rotulo_sard": "bad",
+   "cwe": "CWE_98",
+   "entrada": "POST",
+   "sanitizacao": "func_preg_match-no_filtering",
+   "construcao": "require_file_name-concatenation_simple_quote"
+  },
+  {
+   "projeto": "sard-20",
+   "caso": 167123,
+   "rotulo_sard": "good",
+   "cwe": "CWE_89",
+   "entrada": "POST",
+   "sanitizacao": "func_intval",
+   "construcao": "multiple_select-concatenation"
+  },
+  {
+   "projeto": "sard-21",
+   "caso": 166915,
+   "rotulo_sard": "bad",
+   "cwe": "CWE_89",
+   "entrada": "POST",
+   "sanitizacao": "no_sanitizing",
+   "construcao": "select_from_where-interpretation"
+  },
+  {
+   "projeto": "sard-22",
+   "caso": 179125,
+   "rotulo_sard": "good",
+   "cwe": "CWE_98",
+   "entrada": "object-classicGet",
+   "sanitizacao": "whitelist_using_array",
+   "construcao": "include_file_name-interpretation_simple_quote"
+  },
+  {
+   "projeto": "sard-23",
+   "caso": 166037,
+   "rotulo_sard": "bad",
+   "cwe": "CWE_78",
+   "entrada": "POST",
+   "sanitizacao": "func_preg_match-no_filtering",
+   "construcao": "ls-concatenation_simple_quote"
+  },
+  {
+   "projeto": "sard-24",
+   "caso": 176955,
+   "rotulo_sard": "bad",
+   "cwe": "CWE_78",
+   "entrada": "object-directGet",
+   "sanitizacao": "no_sanitizing",
+   "construcao": "find_size-interpretation_simple_quote"
+  },
+  {
+   "projeto": "sard-25",
+   "caso": 177769,
+   "rotulo_sard": "bad",
+   "cwe": "CWE_98",
+   "entrada": "object-classicGet",
+   "sanitizacao": "func_preg_match-no_filtering",
+   "construcao": "include_file_name-interpretation_simple_quote"
+  },
+  {
+   "projeto": "sard-26",
+   "caso": 178611,
+   "rotulo_sard": "bad",
+   "cwe": "CWE_98",
+   "entrada": "object-classicGet",
+   "sanitizacao": "no_sanitizing",
+   "construcao": "require_file_name-concatenation_simple_quote"
+  },
+  {
+   "projeto": "sard-27",
+   "caso": 176985,
+   "rotulo_sard": "bad",
+   "cwe": "CWE_89",
+   "entrada": "object-directGet",
+   "sanitizacao": "no_sanitizing",
+   "construcao": "multiple_select-concatenation_simple_quote"
+  },
+  {
+   "projeto": "sard-28",
+   "caso": 166033,
+   "rotulo_sard": "bad",
+   "cwe": "CWE_98",
+   "entrada": "POST",
+   "sanitizacao": "func_preg_match-no_filtering",
+   "construcao": "require_file_name-sprintf_%s_simple_quote"
+  },
+  {
+   "projeto": "sard-29",
+   "caso": 166914,
+   "rotulo_sard": "bad",
+   "cwe": "CWE_89",
+   "entrada": "POST",
+   "sanitizacao": "no_sanitizing",
+   "construcao": "select_from_where-concatenation_simple_quote"
+  },
+  {
+   "projeto": "sard-30",
+   "caso": 197066,
+   "rotulo_sard": "bad",
+   "cwe": "CWE_79",
+   "entrada": "object-classicGet",
+   "sanitizacao": "no_sanitizing",
+   "construcao": "Use_untrusted_data-div"
+  },
+  {
+   "projeto": "sard-31",
+   "caso": 166040,
+   "rotulo_sard": "bad",
+   "cwe": "CWE_78",
+   "entrada": "POST",
+   "sanitizacao": "func_preg_match-no_filtering",
+   "construcao": "cat-concatenation_simple_quote"
+  },
+  {
+   "projeto": "sard-32",
+   "caso": 164074,
+   "rotulo_sard": "good",
+   "cwe": "CWE_89",
+   "entrada": "GET",
+   "sanitizacao": "whitelist_using_array",
+   "construcao": "select_from_where-interpretation"
+  },
+  {
+   "projeto": "sard-33",
+   "caso": 197129,
+   "rotulo_sard": "good",
+   "cwe": "CWE_79",
+   "entrada": "object-classicGet",
+   "sanitizacao": "func_htmlspecialchars",
+   "construcao": "Use_untrusted_data-div"
+  },
+  {
+   "projeto": "sard-34",
+   "caso": 191522,
+   "rotulo_sard": "bad",
+   "cwe": "CWE_79",
+   "entrada": "GET",
+   "sanitizacao": "func_preg_replace",
+   "construcao": "Use_untrusted_data-div"
+  },
+  {
+   "projeto": "sard-35",
+   "caso": 177466,
+   "rotulo_sard": "good",
+   "cwe": "CWE_78",
+   "entrada": "object-directGet",
+   "sanitizacao": "whitelist_using_array",
+   "construcao": "ls-sprintf_%s_simple_quote"
+  },
+  {
+   "projeto": "sard-36",
+   "caso": 162680,
+   "rotulo_sard": "bad",
+   "cwe": "CWE_95",
+   "entrada": "GET",
+   "sanitizacao": "func_preg_match-no_filtering",
+   "construcao": "echo-concatenation_simple_quote"
+  }
+ ]
+}

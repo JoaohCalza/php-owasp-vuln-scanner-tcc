@@ -1,0 +1,76 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/*
+ * Experimentos: calcula as métricas do artigo (algoritmo x IA) a partir dos gabaritos e das saídas, com as regras de
+ * docs/metodologia-avaliacao.md (seções 2, 3 e 7). Lê só arquivos JSON; não executa o algoritmo nem a IA.
+ *
+ * Uso: php bin/evaluate [--base <pasta>] [--rotulo <nome>] [--saida <pasta>] [--projetos a,b] [--modelos m1,m2]
+ *   --base      pasta dos experimentos (padrão: experimentos/)
+ *   --rotulo    nome do conjunto de resultados (padrão: padrao); grava em <base>/metricas/<rotulo>/
+ *   --saida     grava em outra pasta
+ *   --projetos  avalia só estes projetos (as abordagens precisam ter saída para todos eles)
+ *   --modelos   avalia só estes modelos de IA (pastas de saidas/ia/)
+ * Código de saída: 0 com sucesso; 1 se algo impede a avaliação (a lista de problemas vai para o stderr).
+ */
+
+require __DIR__ . '/../vendor/autoload.php';
+
+use Tcc\Evaluation\CommandLine;
+use Tcc\Evaluation\EvaluationException;
+use Tcc\Evaluation\Evaluator;
+use Tcc\Evaluation\Report\ReportWriter;
+
+const USAGE = "Uso: php bin/evaluate [--base <pasta>] [--rotulo <nome>] [--saida <pasta>] [--projetos a,b] "
+    . "[--modelos m1,m2]\n";
+
+try {
+    [$options, $positional] = CommandLine::parse(
+        array_slice($argv, 1),
+        ['base', 'rotulo', 'saida', 'projetos', 'modelos'],
+    );
+    $label = $options['rotulo'] ?? 'padrao';
+
+    if ($positional !== []) {
+        throw new InvalidArgumentException('Argumento inesperado: ' . $positional[0]);
+    }
+
+    if (preg_match('/^[a-z0-9][a-z0-9._-]*$/', $label) !== 1) {
+        throw new InvalidArgumentException('O rótulo deve ter só letras minúsculas, dígitos, ".", "_" e "-".');
+    }
+} catch (InvalidArgumentException $e) {
+    fwrite(STDERR, $e->getMessage() . "\n" . USAGE);
+    exit(2);
+}
+
+$base = rtrim($options['base'] ?? dirname(__DIR__) . '/experimentos', '/');
+$outputDir = rtrim($options['saida'] ?? "$base/metricas/$label", '/');
+
+try {
+    $result = (new Evaluator())->evaluate(
+        $base,
+        CommandLine::list($options, 'projetos'),
+        CommandLine::list($options, 'modelos'),
+    );
+} catch (EvaluationException $e) {
+    fwrite(STDERR, $e->getMessage() . "\n");
+    exit(1);
+}
+
+$files = (new ReportWriter())->write($result, $outputDir, $label);
+
+printf(
+    "%d projeto(s); abordagens: %s.\n",
+    count($result->projects),
+    implode(', ', array_map(
+        fn ($approach) => $approach->label() . ' (' . count($result->executionsOf($approach)) . ' execução(ões))',
+        $result->approaches,
+    )),
+);
+printf("Gravados em %s: %s\n", $outputDir, implode(', ', $files));
+
+if ($result->warnings !== []) {
+    printf("%d aviso(s) (lista no resumo.md):\n- %s\n", count($result->warnings), implode("\n- ", $result->warnings));
+}

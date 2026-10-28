@@ -41,8 +41,8 @@ final class AnalysisRepository
     {
         $stmt = $this->db->prepare(
             'INSERT INTO analises (nome_projeto, status, duracao_ms, score, total_arquivos, total_linhas,
-                                   fluxos_entre_arquivos, versoes_ferramentas, resultado)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id',
+                                   fluxos_entre_arquivos, versoes_ferramentas, saida_psalm, saida_phpstan, resultado)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id',
         );
         $stmt->execute([
             $result->project,
@@ -53,6 +53,8 @@ final class AnalysisRepository
             $stats['total_linhas'],
             $stats['fluxos_entre_arquivos'],
             json_encode($toolVersions, JSON_THROW_ON_ERROR),
+            $this->rawOutput($result, 'psalm'),
+            $this->rawOutput($result, 'phpstan'),
             $result->toJson(),
         ]);
         $id = (int) $stmt->fetchColumn();
@@ -82,6 +84,25 @@ final class AnalysisRepository
         }
 
         return $id;
+    }
+
+    /** Saída bruta da ferramenta (auditoria), ou null se ela não rodou nesta análise. */
+    private function rawOutput(AnalysisResult $result, string $tool): ?string
+    {
+        $output = $result->toolOutput($tool);
+
+        if ($output === null) {
+            return null;
+        }
+
+        // O jsonb do PostgreSQL recusa o caractere NUL (\u0000), que pode aparecer nos trechos de código citados
+        array_walk_recursive($output, function (mixed &$value): void {
+            if (is_string($value)) {
+                $value = str_replace("\0", '', $value);
+            }
+        });
+
+        return json_encode($output, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR);
     }
 
     public function saveError(string $project, string $message, int $durationMs): int

@@ -1,0 +1,22 @@
+{
+  "projeto": "sard-09",
+  "fonte": "NIST SARD, PHP Vulnerability Test Suite (#103), caso 177773 v1.0.0",
+  "versao_gabarito": 1,
+  "metricas": null,
+  "vulnerabilidades": [
+    {
+      "id": "V1",
+      "categoria": "CODE_INJECTION",
+      "cwe": 95,
+      "arquivo": "index.php",
+      "linha": 26,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "index.php",
+        "linha": 10
+      },
+      "observacao": "Rótulo do SARD: vulnerável (CWE-95). Fonte: $_GET['UserData'] lido no construtor de uma classe e devolvido por método; preg_match com a regex /^.*$/, que aceita qualquer valor (validação inócua); construção: echo-concatenation_simple_quote."
+    }
+  ],
+  "casos_seguros": []
+}

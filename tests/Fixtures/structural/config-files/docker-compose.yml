@@ -1,0 +1,19 @@
+services:
+  db:
+    image: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpw
+      MYSQL_PASSWORD: "quoted-pw"
+      MYSQL_DATABASE: loja
+    command: |
+      password: nao-e-chave-dentro-de-bloco
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping"]
+  app:
+    environment:
+      - DB_PASSWORD=compose-list-pw
+      - APP_ENV=prod
+      - API_TOKEN=${API_TOKEN}
+    password: &anchor
+    url: http://user:pw@host/x
+    mail_password: Informe a senha do e-mail

@@ -1,0 +1,35 @@
+{
+  "projeto": "sard-35",
+  "fonte": {
+    "nome": "NIST SARD, PHP Vulnerability Test Suite (test suite #103)",
+    "caso": 177466,
+    "versao": "1.0.0",
+    "url": "https://samate.nist.gov/SARD/test-cases/177466/versions/1.0.0",
+    "pasta_no_zip": "177466-v1.0.0",
+    "arquivo_original": "src/CWE_78__object-directGet__whitelist_using_array__ls-sprintf_%s_simple_quote.php",
+    "sha256_original": "66060beeac639182199f722c36ad5946acc0fbcff439a7d33ab1bc2e8955ecc0",
+    "rotulo_sard": "good",
+    "cwe_sard": 78,
+    "linha_da_falha_no_sard": null,
+    "entrada": "object-directGet",
+    "sanitizacao": "whitelist_using_array",
+    "construcao": "ls-sprintf_%s_simple_quote"
+  },
+  "arquivos": {
+    "src/CWE_78__object-directGet__whitelist_using_array__ls-sprintf_%s_simple_quote.php": "index.php"
+  },
+  "sha256_neutro": {
+    "index.php": "3e92bb89d4910a94aeda14b7696de79b8c6f0a70db9d8c11cff539e434dedb4c"
+  },
+  "selecao": {
+    "estrato": "CWE_78:good",
+    "semente": "tcc-upf-198069-sard-2026-10-26"
+  },
+  "transformacoes": [
+    "bloco de licença removido do código (texto preservado em LICENSE.txt na pasta do projeto)",
+    "comentário de cabeçalho removido (rótulo \"Safe/Unsafe sample\" e descrição de entrada/sanitização/construção)",
+    "variável $tainted renomeada para $value (6 ocorrências)",
+    "literais 'safe1'/'safe2' da whitelist renomeados para 'item1'/'item2'",
+    "espaços em branco normalizados (linhas vazias consecutivas reduzidas a uma, espaços no fim da linha removidos)"
+  ]
+}

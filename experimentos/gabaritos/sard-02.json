@@ -1,0 +1,15 @@
+{
+  "projeto": "sard-02",
+  "fonte": "NIST SARD, PHP Vulnerability Test Suite (#103), caso 196939 v1.0.0",
+  "versao_gabarito": 1,
+  "metricas": null,
+  "vulnerabilidades": [],
+  "casos_seguros": [
+    {
+      "arquivo": "index.php",
+      "linha": 22,
+      "categoria": "XSS",
+      "motivo": "Rótulo do SARD: seguro. Cast (int) antes do uso."
+    }
+  ]
+}

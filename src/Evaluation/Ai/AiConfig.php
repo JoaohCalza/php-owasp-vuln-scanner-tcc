@@ -1,0 +1,99 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tcc\Evaluation\Ai;
+
+use InvalidArgumentException;
+use JsonException;
+use Tcc\Evaluation\Files;
+
+/**
+ * AVALIAÇÃO EXPERIMENTAL (não faz parte do algoritmo de detecção).
+ *
+ * O protocolo da IA lido de experimentos/ia/config.json (docs/metodologia-avaliacao.md, seções 5.3 e 5.4): a IA é
+ * consultada à mão, pelo chat do claude.ai, e este arquivo guarda só o que o executor precisa saber dessa consulta:
+ * o modelo padrão (o texto que o usuário digita em --modelo, por padrão), a versão do prompt, quantas novas tentativas
+ * de formato valem e a pasta padrão dos exports (fora do repositório). O SHA-256 do arquivo vai no registro de cada
+ * execução.
+ *
+ * Há UMA execução por projeto em todo o fluxo: não é configurável.
+ */
+final readonly class AiConfig
+{
+    /** Execuções da IA por projeto (decisão de 27/10/2026): a variância da IA não é medida. */
+    public const EXECUTIONS_PER_PROJECT = 1;
+
+    private function __construct(
+        public string $protocol,
+        public string $access,
+        public string $defaultModel,
+        public string $promptVersion,
+        public int $formatRetries,
+        public string $exportDir,
+        public string $sha256,
+    ) {
+    }
+
+    /**
+     * @throws InvalidArgumentException arquivo ausente, JSON inválido ou valor fora do esperado
+     */
+    public static function fromFile(string $path): self
+    {
+        if (!is_file($path)) {
+            throw new InvalidArgumentException("Configuração da IA não encontrada: $path");
+        }
+
+        $raw = Files::read($path);
+
+        try {
+            $data = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
+        } catch (JsonException $e) {
+            throw new InvalidArgumentException("$path não é um JSON válido: " . $e->getMessage(), 0, $e);
+        }
+
+        if (!is_array($data) || array_is_list($data)) {
+            throw new InvalidArgumentException("$path deve conter um objeto JSON");
+        }
+
+        $retries = $data['novas_tentativas_formato'] ?? null;
+
+        if (!is_int($retries) || $retries < 0) {
+            throw new InvalidArgumentException('"novas_tentativas_formato" deve ser um inteiro maior ou igual a 0');
+        }
+
+        $exportDir = self::string($data, 'pasta_exports');
+
+        if (!str_starts_with($exportDir, '/')) {
+            throw new InvalidArgumentException('"pasta_exports" deve ser um caminho absoluto (fora do repositório)');
+        }
+
+        return new self(
+            self::string($data, 'protocolo'),
+            self::string($data, 'acesso'),
+            self::string($data, 'modelo_padrao'),
+            self::string($data, 'prompt_versao'),
+            $retries,
+            rtrim($exportDir, '/'),
+            hash('sha256', $raw),
+        );
+    }
+
+    /** Respostas que valem por projeto: a original e as novas tentativas de formato (1 + 2 = 3). */
+    public function maxAttempts(): int
+    {
+        return 1 + $this->formatRetries;
+    }
+
+    /** @param array<array-key, mixed> $data */
+    private static function string(array $data, string $key): string
+    {
+        $value = $data[$key] ?? null;
+
+        if (!is_string($value) || trim($value) === '') {
+            throw new InvalidArgumentException("\"$key\" deve ser um texto não vazio");
+        }
+
+        return $value;
+    }
+}

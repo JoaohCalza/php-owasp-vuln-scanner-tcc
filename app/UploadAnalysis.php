@@ -9,6 +9,7 @@ use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use Tcc\AnalysisResult;
 use Tcc\Analyzer;
+use Tcc\ProjectFiles;
 use Throwable;
 
 /**
@@ -81,10 +82,11 @@ final class UploadAnalysis
         $files = 0;
         $lines = 0;
 
-        foreach ($this->files($root) as $file) {
-            if (in_array(strtolower($file->getExtension()), ['php', 'phtml', 'inc'], true)) {
+        // Mesmo filtro e mesma contagem de linhas do bin/project-stats (Tcc\ProjectFiles)
+        foreach (ProjectFiles::list($root) as $path) {
+            if (ProjectFiles::isPhp($path)) {
                 $files++;
-                $lines += substr_count((string) file_get_contents($file->getPathname()), "\n") + 1;
+                $lines += ProjectFiles::countLines((string) file_get_contents("$root/$path"));
             }
         }
 
@@ -97,14 +99,6 @@ final class UploadAnalysis
         }
 
         return ['total_arquivos' => $files, 'total_linhas' => $lines, 'fluxos_entre_arquivos' => $crossFile];
-    }
-
-    /** @return iterable<\SplFileInfo> */
-    private function files(string $dir): iterable
-    {
-        return new RecursiveIteratorIterator(
-            new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS),
-        );
     }
 
     private function remove(string $dir): void

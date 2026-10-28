@@ -1,0 +1,5 @@
+# ARMADILHA: mesma coisa com o nome .dist, que o PHPStan também procura no diretório de trabalho.
+parameters:
+    level: 0
+    bootstrapFiles:
+        - bootstrap.php

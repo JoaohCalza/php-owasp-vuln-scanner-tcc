@@ -1,0 +1,15 @@
+{
+  "projeto": "sard-35",
+  "fonte": "NIST SARD, PHP Vulnerability Test Suite (#103), caso 177466 v1.0.0",
+  "versao_gabarito": 1,
+  "metricas": null,
+  "vulnerabilidades": [],
+  "casos_seguros": [
+    {
+      "arquivo": "index.php",
+      "linha": 20,
+      "categoria": "COMMAND_INJECTION",
+      "motivo": "Rótulo do SARD: seguro. Whitelist com in_array estrito (true) sobre array literal: o valor final é sempre um literal da lista."
+    }
+  ]
+}

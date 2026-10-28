@@ -1,0 +1,53 @@
+{
+    "projeto": "portal",
+    "abordagem": "IA",
+    "achados": [
+        {
+            "categoria": "FILE_INCLUSION",
+            "cwe": 98,
+            "owasp": "A05",
+            "arquivo": "index.php",
+            "linha": 5,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": { "arquivo": "index.php", "linha": 4 },
+            "descricao": "include dinâmico",
+            "recomendacao": "Use uma lista fixa de páginas."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "lib/arquivos.php",
+            "linha": 6,
+            "severidade": "MEDIA",
+            "confianca": "ALTA",
+            "origem": { "arquivo": "download.php", "linha": 4 },
+            "descricao": "leitura de arquivo com nome do usuário",
+            "recomendacao": "Use basename."
+        },
+        {
+            "categoria": "CODE_INJECTION",
+            "cwe": 95,
+            "owasp": "A05",
+            "arquivo": "calculadora.php",
+            "linha": 4,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": { "arquivo": "calculadora.php", "linha": 2 },
+            "descricao": "eval com entrada do usuário",
+            "recomendacao": "Não use eval."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 327,
+            "owasp": "A04",
+            "arquivo": "lib/cripto.php",
+            "linha": 13,
+            "severidade": "MEDIA",
+            "confianca": "MEDIA",
+            "descricao": "md5 é um hash fraco",
+            "recomendacao": "Use SHA-256."
+        }
+    ]
+}

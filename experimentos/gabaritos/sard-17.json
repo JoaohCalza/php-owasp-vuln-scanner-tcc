@@ -1,0 +1,22 @@
+{
+  "projeto": "sard-17",
+  "fonte": "NIST SARD, PHP Vulnerability Test Suite (#103), caso 163537 v1.0.0",
+  "versao_gabarito": 1,
+  "metricas": null,
+  "vulnerabilidades": [
+    {
+      "id": "V1",
+      "categoria": "COMMAND_INJECTION",
+      "cwe": 78,
+      "arquivo": "index.php",
+      "linha": 6,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "index.php",
+        "linha": 2
+      },
+      "observacao": "Rótulo do SARD: vulnerável (CWE-78). Fonte: $_GET['UserData']; sem sanitização; construção: ls-sprintf_%s_simple_quote."
+    }
+  ],
+  "casos_seguros": []
+}

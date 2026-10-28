@@ -1,0 +1,30 @@
+[
+    {
+        "file": "{{RAIZ}}/index.php",
+        "line": 9,
+        "message": "{\"v\":1,\"kind\":\"credential.connectionPassword\",\"category\":\"CREDENCIAL_HARDCODED\",\"cwe\":259,\"severity\":\"ALTA\",\"confidence\":\"ALTA\",\"subgroup\":null,\"details\":{\"call\":\"mysqli_connect\",\"callLine\":10,\"origin\":\"resolved\",\"via\":\"$dbPassword\"}}",
+        "identifier": "tcc.credential.connectionPassword",
+        "ignorable": false
+    },
+    {
+        "file": "{{RAIZ}}/index.php",
+        "line": 9,
+        "message": "{\"v\":1,\"kind\":\"credential.namedLiteral\",\"category\":\"CREDENCIAL_HARDCODED\",\"cwe\":259,\"severity\":\"ALTA\",\"confidence\":\"MEDIA\",\"subgroup\":null,\"details\":{\"target\":\"variable\",\"name\":\"dbPassword\"}}",
+        "identifier": "tcc.credential.namedLiteral",
+        "ignorable": false
+    },
+    {
+        "file": "{{RAIZ}}/index.php",
+        "line": 32,
+        "message": "{\"v\":1,\"kind\":\"crypto.weakPasswordHash\",\"category\":\"CRIPTO_INSEGURA\",\"cwe\":916,\"severity\":\"ALTA\",\"confidence\":\"MEDIA\",\"subgroup\":\"WEAK_PASSWORD_HASH\",\"details\":{\"function\":\"md5\",\"algorithm\":\"md5\",\"context\":\"argument\",\"name\":\"senha\"}}",
+        "identifier": "tcc.crypto.weakPasswordHash",
+        "ignorable": false
+    },
+    {
+        "file": "{{RAIZ}}/index.php",
+        "line": 35,
+        "message": "{\"v\":1,\"kind\":\"crypto.weakCipher\",\"category\":\"CRIPTO_INSEGURA\",\"cwe\":327,\"severity\":\"MEDIA\",\"confidence\":\"ALTA\",\"subgroup\":\"WEAK_ALGORITHM\",\"details\":{\"function\":\"openssl_encrypt\",\"cipher\":\"des-ecb\",\"reason\":\"des,ecb\"}}",
+        "identifier": "tcc.crypto.weakCipher",
+        "ignorable": false
+    }
+]

@@ -1,0 +1,37 @@
+{
+  "projeto": "sard-32",
+  "fonte": {
+    "nome": "NIST SARD, PHP Vulnerability Test Suite (test suite #103)",
+    "caso": 164074,
+    "versao": "1.0.0",
+    "url": "https://samate.nist.gov/SARD/test-cases/164074/versions/1.0.0",
+    "pasta_no_zip": "164074-v1.0.0",
+    "arquivo_original": "src/CWE_89__GET__whitelist_using_array__select_from_where-interpretation.php",
+    "sha256_original": "ca3cd1479692cb4b9f4ce62e71e0348409c83b0000ba1c934f24e2f9f53591bc",
+    "rotulo_sard": "good",
+    "cwe_sard": 89,
+    "linha_da_falha_no_sard": null,
+    "entrada": "GET",
+    "sanitizacao": "whitelist_using_array",
+    "construcao": "select_from_where-interpretation"
+  },
+  "arquivos": {
+    "src/CWE_89__GET__whitelist_using_array__select_from_where-interpretation.php": "index.php"
+  },
+  "sha256_neutro": {
+    "index.php": "1c63b1ef8256690a37ad2224fa08af23dfa2ea29d3259da7f7083739e3c45850"
+  },
+  "selecao": {
+    "estrato": "CWE_89:good",
+    "semente": "tcc-upf-198069-sard-2026-10-26"
+  },
+  "transformacoes": [
+    "bloco de licença removido do código (texto preservado em LICENSE.txt na pasta do projeto)",
+    "comentário de cabeçalho removido (rótulo \"Safe/Unsafe sample\" e descrição de entrada/sanitização/construção)",
+    "comentários de linha removidos (ex.: //flaw, //no_sanitizing, //execution)",
+    "variável $tainted renomeada para $value (6 ocorrências)",
+    "literais 'safe1'/'safe2' da whitelist renomeados para 'item1'/'item2'",
+    "API mysql_* (removida no PHP 7.0) portada para mysqli_* na mesma linha: mysql_connect→mysqli_connect, mysql_select_db('dbname')→mysqli_select_db($conn, 'dbname'), mysql_query($query)→mysqli_query($conn, $query), mysql_fetch_array→mysqli_fetch_array, mysql_close→mysqli_close (sem mudar a construção da query nem a sanitização)",
+    "espaços em branco normalizados (linhas vazias consecutivas reduzidas a uma, espaços no fim da linha removidos)"
+  ]
+}

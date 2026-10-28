@@ -4,27 +4,46 @@
 declare(strict_types=1);
 
 /*
- * Linha de comando: analisa a pasta de um projeto PHP e imprime o resultado em JSON.
+ * Linha de comando: analisa a pasta de um projeto PHP e imprime o resultado em JSON (docs/formato-saida.md).
  * É a forma usada nos experimentos (roda em lote, sem web e sem banco).
- * Uso: php bin/analyze <pasta-do-projeto> [nome-do-projeto] > resultado.json
+ * Uso: php bin/analyze [--debug] <pasta-do-projeto> [nome-do-projeto] > resultado.json
+ *   --debug  imprime no stderr o log de depuração inteiro (issues descartados e por quê); sem ele, só os avisos
+ *            (ex.: arquivo com erro de sintaxe, que as ferramentas não analisam)
+ * O stdout recebe só o JSON; avisos e erros vão para o stderr.
  */
 
 require __DIR__ . '/../vendor/autoload.php';
 
 use Tcc\Analyzer;
-use Tcc\Tool\PhpStanRunner;
-use Tcc\Tool\PsalmRunner;
 
-$dir = $argv[1] ?? null;
+$args = array_slice($argv, 1);
+$debug = in_array('--debug', $args, true);
+$args = array_values(array_filter($args, fn (string $arg) => $arg !== '--debug'));
+$dir = $args[0] ?? null;
 
 if ($dir === null || !is_dir($dir)) {
-    fwrite(STDERR, "Uso: php bin/analyze <pasta-do-projeto> [nome-do-projeto]\n");
+    fwrite(STDERR, "Uso: php bin/analyze [--debug] <pasta-do-projeto> [nome-do-projeto]\n");
     exit(1);
 }
 
-$dir = realpath($dir);
-$name = $argv[2] ?? basename($dir);
+$dir = (string) realpath($dir);
+$name = $args[1] ?? basename($dir);
 
-$analyzer = new Analyzer(tools: [new PsalmRunner(), new PhpStanRunner()]);
+try {
+    $result = Analyzer::create()->analyze($dir, $name);
+} catch (Throwable $e) {
+    fwrite(STDERR, 'Erro na análise: ' . $e->getMessage() . PHP_EOL);
+    exit(1);
+}
 
-echo $analyzer->analyze($dir, $name)->toJson(), PHP_EOL;
+echo $result->toJson(), PHP_EOL;
+
+if ($debug) {
+    foreach ($result->debugLog->messages() as $message) {
+        fwrite(STDERR, "[debug] $message" . PHP_EOL);
+    }
+} else {
+    foreach ($result->debugLog->warnings() as $warning) {
+        fwrite(STDERR, "Aviso: $warning" . PHP_EOL);
+    }
+}

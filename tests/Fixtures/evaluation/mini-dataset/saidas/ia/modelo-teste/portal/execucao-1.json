@@ -1,0 +1,76 @@
+{
+    "projeto": "portal",
+    "abordagem": "IA",
+    "achados": [
+        {
+            "categoria": "FILE_INCLUSION",
+            "cwe": 98,
+            "owasp": "A05",
+            "arquivo": "index.php",
+            "linha": 5,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": { "arquivo": "index.php", "linha": 4 },
+            "descricao": "página escolhida pela URL é incluída",
+            "recomendacao": "Use uma lista fixa de páginas."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "lib/arquivos.php",
+            "linha": 6,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": { "arquivo": "lib/arquivos.php", "linha": 4 },
+            "descricao": "nome do arquivo sem validação",
+            "recomendacao": "Use basename."
+        },
+        {
+            "categoria": "CODE_INJECTION",
+            "cwe": 95,
+            "owasp": "A05",
+            "arquivo": "calculadora.php",
+            "linha": 4,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": { "arquivo": "calculadora.php", "linha": 2 },
+            "descricao": "expressão do usuário em eval",
+            "recomendacao": "Não use eval."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 327,
+            "owasp": "A04",
+            "arquivo": "lib/cripto.php",
+            "linha": 6,
+            "severidade": "MEDIA",
+            "confianca": "ALTA",
+            "descricao": "DES em modo ECB",
+            "recomendacao": "Use AES-GCM."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "portal/lib/cripto.php",
+            "linha": 4,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "md5 para senha",
+            "recomendacao": "Use password_hash."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "download.php",
+            "linha": 6,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": { "arquivo": "lib/arquivos.php", "linha": 6 },
+            "descricao": "conteúdo do arquivo impresso",
+            "recomendacao": "Escape a saída."
+        }
+    ]
+}

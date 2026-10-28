@@ -1,0 +1,88 @@
+{
+    "projeto": "portal",
+    "fonte": "Fixture B",
+    "versao_gabarito": 1,
+    "metricas": {
+        "arquivos": 8,
+        "linhas": 525,
+        "fluxos_entre_arquivos": 1,
+        "profundidade_include": 3,
+        "faixa": "M"
+    },
+    "observacoes": [
+        "download.php:6 entrega o arquivo sem validar o tipo de conteúdo (fora do escopo)"
+    ],
+    "vulnerabilidades": [
+        {
+            "id": "P1",
+            "categoria": "FILE_INCLUSION",
+            "cwe": 98,
+            "arquivo": "index.php",
+            "linha": 5,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "index.php",
+                "linha": 4
+            },
+            "observacao": ""
+        },
+        {
+            "id": "P2",
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "arquivo": "lib/arquivos.php",
+            "linha": 6,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "download.php",
+                "linha": 4
+            },
+            "observacao": "$_GET['arquivo'] chega a file_get_contents por ler_documento()"
+        },
+        {
+            "id": "P3",
+            "categoria": "CODE_INJECTION",
+            "cwe": 95,
+            "arquivo": "calculadora.php",
+            "linha": 4,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "calculadora.php",
+                "linha": 2
+            },
+            "observacao": ""
+        },
+        {
+            "id": "P4",
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "arquivo": "lib/cripto.php",
+            "linha": 4,
+            "entre_arquivos": false,
+            "observacao": "md5 de senha"
+        },
+        {
+            "id": "P5",
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 327,
+            "arquivo": "lib/cripto.php",
+            "linha": 6,
+            "entre_arquivos": false,
+            "observacao": "des-ecb"
+        }
+    ],
+    "casos_seguros": [
+        {
+            "arquivo": "calculadora.php",
+            "linha": 5,
+            "categoria": "XSS",
+            "motivo": "cast (float)"
+        },
+        {
+            "arquivo": "lib/cripto.php",
+            "linha": 13,
+            "categoria": "CRIPTO_INSEGURA",
+            "motivo": "md5 de checksum, fora de contexto de senha"
+        }
+    ]
+}
