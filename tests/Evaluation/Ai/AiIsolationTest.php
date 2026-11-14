@@ -108,7 +108,15 @@ final class AiIsolationTest extends TestCase
                     continue;
                 }
 
-                self::assertStringNotContainsString('ANTHROPIC', (string) file_get_contents($file->getPathname()), $file->getPathname());
+                $text = (string) file_get_contents($file->getPathname());
+
+                // O executor do agente cita a variável só para RECUSAR rodar com chave de API (usa o plano do claude.ai).
+                if ($file->getPathname() === "$root/bin/run-ai-agente") {
+                    self::assertStringContainsString('Recuso rodar: há uma chave de API no ambiente', $text);
+                    $text = str_replace(['ANTHROPIC_API_KEY', 'ANTHROPIC_AUTH_TOKEN'], '', $text);
+                }
+
+                self::assertStringNotContainsString('ANTHROPIC', $text, $file->getPathname());
             }
         }
     }

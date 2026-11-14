@@ -9,7 +9,7 @@ require BASE_PATH . '/includes/functions.php';
 
 session_start();
 
-/** @var CustomerRepository $customers */
+
 $customers = app(CustomerRepository::class);
 
 $error = null;

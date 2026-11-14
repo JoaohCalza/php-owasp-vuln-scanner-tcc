@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-/**
- * Autoloader PSR-4 para o namespace Loja\ mapeado em src/. Evita a dependência de
- * um autoloader externo neste projeto de demonstração.
- */
+
+
+
+
 
 spl_autoload_register(static function (string $class): void {
     $prefix = 'Loja\\';

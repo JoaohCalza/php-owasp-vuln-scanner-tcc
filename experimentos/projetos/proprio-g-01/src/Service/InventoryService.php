@@ -6,10 +6,10 @@ namespace Loja\Service;
 
 use Loja\Database\QueryRunner;
 
-/**
- * Controle de estoque: registra movimentações (entrada, saída, ajuste) e mantém o
- * saldo do produto consistente dentro de uma transação. Usa consultas parametrizadas.
- */
+
+
+
+
 final class InventoryService
 {
     public const IN = 'entrada';
@@ -23,9 +23,9 @@ final class InventoryService
         $this->runner = $runner;
     }
 
-    /**
-     * Registra uma movimentação e atualiza o saldo do produto.
-     */
+
+
+
     public function move(int $productId, string $type, int $quantity, string $note = ''): void
     {
         $delta = match ($type) {
@@ -54,9 +54,9 @@ final class InventoryService
         );
     }
 
-    /**
-     * @return array<int, array<string, mixed>>
-     */
+
+
+
     public function lowStock(int $threshold = 5): array
     {
         return $this->runner->select(
@@ -65,9 +65,9 @@ final class InventoryService
         );
     }
 
-    /**
-     * @return array<int, array<string, mixed>>
-     */
+
+
+
     public function history(int $productId, int $limit = 50): array
     {
         return $this->runner->select(

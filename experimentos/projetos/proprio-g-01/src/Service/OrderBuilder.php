@@ -7,16 +7,16 @@ namespace Loja\Service;
 use Loja\Model\Cart;
 use Loja\Model\Product;
 
-/**
- * Converte um carrinho em linhas de pedido, congelando o preço e o nome dos produtos
- * no momento da compra. Lógica pura, sem acesso a banco.
- */
+
+
+
+
 final class OrderBuilder
 {
-    /**
-     * @param array<int, Product> $catalog mapa id => Product
-     * @return array<int, array{product_id:int, name:string, quantity:int, unit_cents:int}>
-     */
+
+
+
+
     public function lines(Cart $cart, array $catalog): array
     {
         $lines = [];
@@ -38,9 +38,9 @@ final class OrderBuilder
         return $lines;
     }
 
-    /**
-     * @param array<int, array{quantity:int, unit_cents:int}> $lines
-     */
+
+
+
     public function subtotalCents(array $lines): int
     {
         $total = 0;
@@ -52,12 +52,12 @@ final class OrderBuilder
         return $total;
     }
 
-    /**
-     * Valida se há estoque suficiente para cada item do carrinho.
-     *
-     * @param array<int, Product> $catalog
-     * @return array<int, string> mensagens de erro por produto sem estoque
-     */
+
+
+
+
+
+
     public function stockIssues(Cart $cart, array $catalog): array
     {
         $issues = [];

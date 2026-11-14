@@ -6,10 +6,10 @@ namespace Loja\Service;
 
 use Loja\Database\QueryRunner;
 
-/**
- * Indicadores agregados para o painel administrativo. Todas as consultas são
- * parametrizadas e somente de leitura.
- */
+
+
+
+
 final class StatsService
 {
     private QueryRunner $runner;
@@ -35,9 +35,9 @@ final class StatsService
         );
     }
 
-    /**
-     * @return array<int, array<string, mixed>>
-     */
+
+
+
     public function topProducts(int $limit = 5): array
     {
         return $this->runner->select(

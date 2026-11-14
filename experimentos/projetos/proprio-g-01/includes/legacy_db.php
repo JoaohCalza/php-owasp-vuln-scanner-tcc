@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-/**
- * Conexão legada em mysqli, mantida apenas para o módulo de relatórios antigo que
- * ainda não foi migrado para a camada PDO. Expõe $legacyLink no escopo global.
- */
+
+
+
+
 
 $legacyHost = '127.0.0.1';
 $legacyUser = 'loja_report';

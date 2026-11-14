@@ -12,11 +12,11 @@ require BASE_PATH . '/includes/functions.php';
 session_start();
 require __DIR__ . '/guard.php';
 
-/** @var ProductRepository $products */
+
 $products = app(ProductRepository::class);
-/** @var OrderRepository $orders */
+
 $orders = app(OrderRepository::class);
-/** @var OrderService $orderService */
+
 $orderService = app(OrderService::class);
 
 $recent = $orders->search('', 'created_at');

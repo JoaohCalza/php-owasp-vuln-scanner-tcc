@@ -12,10 +12,10 @@ use Loja\Repository\OrderRepository;
 use Loja\Repository\ProductRepository;
 use Loja\Support\Money;
 
-/**
- * Orquestra o fechamento do pedido: valida o carrinho, calcula totais, grava o pedido
- * e dá baixa no estoque dentro de uma transação.
- */
+
+
+
+
 final class CheckoutService
 {
     private Connection $connection;
@@ -35,11 +35,11 @@ final class CheckoutService
         $this->customers = $customers;
     }
 
-    /**
-     * Cadastra um novo cliente, protegendo a senha com o algoritmo recomendado do PHP.
-     *
-     * @param array<string, mixed> $data
-     */
+
+
+
+
+
     public function register(array $data): int
     {
         return $this->customers->insert([
@@ -51,11 +51,11 @@ final class CheckoutService
         ]);
     }
 
-    /**
-     * Fecha o pedido a partir do carrinho e do frete calculado.
-     *
-     * @param array<int, Product> $catalog
-     */
+
+
+
+
+
     public function placeOrder(int $customerId, Cart $cart, array $catalog, Money $shipping): int
     {
         $subtotal = $cart->subtotal($catalog);

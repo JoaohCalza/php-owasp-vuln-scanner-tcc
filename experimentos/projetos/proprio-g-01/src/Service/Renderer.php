@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Loja\Service;
 
-/**
- * Pequeno auxiliar de apresentação para as páginas do catálogo. Concentra a montagem
- * de títulos, trilhas de navegação e etiquetas de estoque.
- */
+
+
+
+
 final class Renderer
 {
     public function escape(string $value): string
@@ -15,19 +15,19 @@ final class Renderer
         return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
     }
 
-    /**
-     * Imprime o título principal da página de resultados.
-     */
+
+
+
     public function heading(string $title): void
     {
         echo '<h1 class="page-title">' . $title . '</h1>';
     }
 
-    /**
-     * Imprime a trilha de navegação já escapada.
-     *
-     * @param array<int, string> $crumbs
-     */
+
+
+
+
+
     public function breadcrumb(array $crumbs): void
     {
         $parts = array_map(fn (string $c) => $this->escape($c), $crumbs);

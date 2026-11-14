@@ -1,0 +1,1077 @@
+{
+    "projeto": "mutillidae",
+    "fonte": "Mutillidae",
+    "versao_gabarito": 1,
+    "metricas": {
+        "arquivos": 92,
+        "linhas": 24330,
+        "fluxos_entre_arquivos": 22,
+        "profundidade_include": 3,
+        "faixa": "G"
+    },
+    "observacoes": [
+        "Fonte: OWASP Mutillidae II (github.com/webpwnized/mutillidae, commit 126a1fdb4ff977f87e980d018f0def477afc3d5d), recortado e neutralizado",
+        "Regra dos níveis de segurança: o Mutillidae escolhe o comportamento pelo nível guardado na sessão (0, 1 e 5; 2 a 4 caem no ramo do 5) em ramos do mesmo arquivo. Como a análise é estática, todo ramo está no código: o sink entra como vulnerabilidade quando dado de uma superglobal HTTP chega a ele em algum ramo sem proteção (normalmente o nível 0). Um item por sink, mesmo que o ramo protegido use o mesmo sink. Ramos protegidos que usam outro sink viram casos_seguros quando são iscas úteis. A proteção do nível 5 é quase sempre o EncodingHandler próprio (encodeForHTML/JavaScript/CSS/XML codificam todo caractere não alfanumérico), que é proteção correta, mas é uma função própria que o escopo não lista como sanitizer. Não há proteção parcial do escopo (strip_tags, escapeshellcmd sozinho, addslashes/real_escape em contexto numérico, basename em include) nos ramos vulneráveis: nenhum item tem severidade reduzida.",
+        "SQL: todas as consultas passam por MySQLHandler::doExecuteQuery (L229), então há um único item de SQL_INJECTION (metodologia, seção 1: várias sources no mesmo sink = 1). Achados nas linhas de montagem da SQL em classes/SQLQueryHandler.php não casam com esse item.",
+        "XSS por mensagem de erro do banco: no nível 0 o CustomErrorHandler imprime sem codificação a mensagem do MySQL, que repete trechos da consulta com o dado do usuário (ex.: user-info.php L231, register.php L124). O texto vem do SGBD, não de uma superglobal (como no DVWA): fora do gabarito.",
+        "XSS pela saída de comando: echo.php L148, content-security-policy.php L119, dns-lookup.php L165 e test-connectivity.php L94-L96 imprimem sem escape a saída do shell (que no caso de echo repete a entrada). A saída de comando não é source do escopo; os itens dessas linhas são de COMMAND_INJECTION.",
+        "set-background-color.php L46: o valor bruto vai para FormatError, mas o bloco try (L33-L43) só faz atribuições no nível 0 e não lança exceção; o catch é inalcançável nesse ramo. Não anotado (revisar).",
+        "view-user-privilege-level.php L169, L173 e L177: os bytes impressos são derivados por XOR do IV enviado em $_REQUEST['iv'] (ataque de bit flipping em CBC), mas cada campo tem 3 ou 4 caracteres, insuficientes para XSS. Não anotado. A chave é MD5(\"SecretSauce12345\") (L78), cifra caseira por XOR: criptografia fraca e chave embutida reais, fora dos padrões das categorias 7 e 8 (não usa openssl/mcrypt; $lCryptoKey não tem nome de segredo).",
+        "Chave JWT 'snowman' em jwt.php L31 e L35 ($lSigningKey) e ajax/jwt.php L48 e L53 ($lKey): segredo real, mas o nome da variável não indica segredo pela regra do escopo. Em webservices/includes/ws-authenticate-jwt-token.php L17 o mesmo literal é o padrão de getenv('JWT_SECRET_KEY') ?: 'snowman', excluído pelo escopo. Só ws-constants.php L85 entra no gabarito.",
+        "Senhas dos usuários semeadas em texto claro no INSERT de set-up-database.php (L209-L249) e guardadas sem hash no banco (CWE-256/CWE-312), fora dos padrões das categorias 7 e 8.",
+        "webservices/soap/lib/nusoap.php L2695, L2701 e L2722: md5 do HTTP Digest (RFC 2617) no cliente SOAP, exigido pelo protocolo; o dado hasheado ($A1) não tem nome de senha. Fora do gabarito.",
+        "webservices/soap/lib/nusoap.php L3846: o WSDL impresso contém o endereço do serviço montado com $_SERVER['PHP_SELF'] (L4569, L4653) sem escape, mas a resposta é XML (text/xml), não HTML. Não anotado. L8186: eval de código gerado a partir de um WSDL remoto (cliente), sem superglobal HTTP.",
+        "includes/page-comment.php: comentário HTML com dica sobre a senha do banco (divulgação de informação, CWE-615), fora do escopo.",
+        "XSS armazenado (segunda ordem, fora do escopo): blog (add-to-your-blog.php, view-someones-blog.php), assinatura e nome do usuário (header.php, view-account-profile.php, edit-account-profile.php, user-info.php), show-log.php (log com User-Agent e dados das requisições), captured-data.php, user-poll.php (resultados), login.php L138.",
+        "Fora do escopo: injeção LDAP (conference-room-lookup.php), injeção XPath (user-info-xpath.php), XXE (xml-validator.php), CSRF (tokens fracos ou ausentes nos níveis 0 e 1), open redirect (redirectandlog.php, includes/process-login-attempt.php L136), injeção de cabeçalho/redirecionamento com Host e QUERY_STRING (index.php L47, includes/process-commands.php L39/L127/L201), SSRF (test-connectivity.php, text-file-viewer.php com URL), IDOR (view-account-profile.php e edit-account-profile.php com uid), autenticação por cookie uid (index.php L230), fixação de sessão, upload sem restrição (upload-file.php), JWT sem verificação de assinatura no nível 0 (jwt.php, ajax/jwt.php), CORS permissivo (ws-constants.php L104-L106, ws-cors-echo.php), clickjacking (framing.php), tab-nabbing (evil-tabby-cat.php), divulgação de informação (phpinfo.php, database-offline.php, mensagens de erro detalhadas), DOM XSS e eval de JSON no JavaScript (pen-test-tool-lookup*.php, password-generator.php, html5-storage.php, browser-info.php, user-agent-impersonation.php), aleatoriedade fraca do token anti-CSRF (mt_rand e contador, CSRFTokenHandler.php), TLS sem verificação (RemoteFileHandler.php L62).",
+        "Respostas JSON com dado do usuário e Content-Type application/json (ajax/lookup-pen-test-tool.php, ajax/jwt.php, webservices/rest/*.php) não foram anotadas como XSS (ver casos_seguros).",
+        "Navegação: o recorte tirou o menu (includes/main-menu.php), as páginas de dica/explicação e os laboratórios; header.php L144, as inclusões de includes/hints/hints-menu-wrapper.inc e os links para essas páginas continuam no código e apontam para arquivos ausentes (como no DVWA). Ver experimentos/mapeamentos/mutillidae.json.",
+        "Revisão de 14/11/2026: acrescentados 3 itens (upload-file.php:118 XSS, index.php:543 PATH_TRAVERSAL e user-info-xpath.php:219 XSS, este limítrofe) e 7 casos_seguros; corrigida a observação de V1 (LogHandler escapa os valores).",
+        "Literais 'MIIBPAIBAAJBANBs46x...' em jwt.php:42 e ajax/jwt.php:61: parecem trecho de chave RSA, mas sem cabeçalho PEM e sem nome de segredo; fora do gabarito.",
+        "text-file-viewer.php:222 (echo stream_get_contents): com textfile=php://input o corpo da requisição seria refletido; o dado chega por leitura de arquivo (fora do escopo, registrado só para a discussão de FPs)."
+    ],
+    "vulnerabilidades": [
+        {
+            "id": "V1",
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "arquivo": "classes/MySQLHandler.php",
+            "linha": 229,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "user-info.php",
+                "linha": 50
+            },
+            "observacao": "Sink único de todas as consultas: MySQLHandler::doExecuteQuery executa mysqli::query com a string montada pelo SQLQueryHandler. Fluxo principal: user-info.php lê $_REQUEST['username'] e $_REQUEST['password'] (L50-L51) -> SQLQueryHandler::getUserAccount concatena entre aspas (L414-L417) -> MySQLHandler::executeQuery -> doExecuteQuery (L229). Outros fluxos que chegam ao mesmo sink (um item só, metodologia seção 1): cookie uid em index.php L233 (getUserAccountByID), login (includes/process-login-attempt.php -> accountExists/authenticateAccount/getUserAccount), register.php e edit-account-profile.php (insertNewUserAccount/updateUserAccount), view-account-profile.php (uid), add-to-your-blog.php e view-someones-blog.php (insertBlogRecord/getBlogRecord), user-poll.php (insertVoteIntoUserPoll), pen-test-tool-lookup.php e ajax/lookup-pen-test-tool.php (getPenTestTool), webservices/rest/ws-user-account.php, webservices/rest/ws-login.php, webservices/soap/ws-user-account.php e ws-login.php (via nusoap), includes/capture-data.php (insertCapturedData). LogHandler::writeToLog não entra: escapa os valores entre aspas também nos níveis 0 e 1. No nível 0 nada é escapado; no nível 5 o SQLQueryHandler aplica real_escape_string a valores entre aspas."
+        },
+        {
+            "id": "V2",
+            "categoria": "FILE_INCLUSION",
+            "cwe": 98,
+            "arquivo": "index.php",
+            "linha": 544,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "index.php",
+                "linha": 376
+            },
+            "observacao": "require_once($lPage) com $lPage = $_REQUEST['page'] (L376) no nível 0, sem filtro (LFI e RFI: o arquivo só precisa existir ou a URL responder, L543). No nível 5 vem de $_GET['page'] com uma regex (L395), que não é whitelist pelo escopo."
+        },
+        {
+            "id": "V3",
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "arquivo": "dns-lookup.php",
+            "linha": 165,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "dns-lookup.php",
+                "linha": 45
+            },
+            "observacao": "shell_exec('nslookup ' . $lTargetHost) com $_REQUEST['target_host'] (L45) no nível 0. No nível 5 o valor é validado por regex e a consulta usa dns_get_record (L153), sem shell."
+        },
+        {
+            "id": "V4",
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "arquivo": "echo.php",
+            "linha": 148,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "echo.php",
+                "linha": 45
+            },
+            "observacao": "shell_exec('echo ' . $lMessage) com $_REQUEST['message'] (L45) no nível 0. No nível 5 o PHP só imprime o valor codificado (L145), sem shell."
+        },
+        {
+            "id": "V5",
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "arquivo": "content-security-policy.php",
+            "linha": 119,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "content-security-policy.php",
+                "linha": 45
+            },
+            "observacao": "shell_exec('echo -n ' . $lMessage) com $_REQUEST['message'] (L45) no nível 0; no nível 5 não há shell (L116)."
+        },
+        {
+            "id": "V6",
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "arquivo": "test-connectivity.php",
+            "linha": 95,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "test-connectivity.php",
+                "linha": 43
+            },
+            "observacao": "shell_exec('curl ... ' . $lServerURL) com $_REQUEST['ServerURL'] (L43) no nível 0. Em todos os níveis o cabeçalho Host ($_SERVER['HTTP_HOST'], L92) entra na mesma linha de comando entre aspas simples, sem escape. Também é SSRF (fora do escopo)."
+        },
+        {
+            "id": "V7",
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "arquivo": "webservices/rest/ws-dns-lookup.php",
+            "linha": 100,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "webservices/rest/ws-dns-lookup.php",
+                "linha": 71
+            },
+            "observacao": "shell_exec($lCommand) com o campo hostname do JSON lido de php://input (L71) concatenado sem escape no nível 0 (L98). No nível 5: regex + escapeshellarg + escapeshellcmd (L86-L97)."
+        },
+        {
+            "id": "V8",
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "arquivo": "webservices/rest/ws-echo.php",
+            "linha": 95,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "webservices/rest/ws-echo.php",
+                "linha": 78
+            },
+            "observacao": "shell_exec($lCommand) com $_POST['message'] (L78) concatenado sem escape no nível 0 (L88). No nível 5: escapeshellcmd(escapeshellarg()) (L91)."
+        },
+        {
+            "id": "V9",
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "arquivo": "webservices/soap/ws-dns-lookup.php",
+            "linha": 147,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "webservices/soap/ws-dns-lookup.php",
+                "linha": 175
+            },
+            "observacao": "Fluxo entre arquivos pela biblioteca SOAP: o corpo da requisição (php://input, L175) é entregue a nusoap_server::service (webservices/soap/lib/nusoap.php), que o decodifica e chama a operação registrada lookupDNS($pTargetHost) com call_user_func_array (nusoap.php L4202); no nível 0 o parâmetro é concatenado sem escape (L142-L144) e executado em shell_exec. Caso limítrofe: o dado atravessa a biblioteca de terceiros antes de voltar a este arquivo."
+        },
+        {
+            "id": "V10",
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "arquivo": "webservices/soap/ws-echo.php",
+            "linha": 131,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "webservices/soap/ws-echo.php",
+                "linha": 161
+            },
+            "observacao": "Mesmo caminho do item anterior (php://input L161 -> nusoap -> echoMessage($pMessage)); no nível 0 o comando é 'echo $pMessage' (L128) executado em shell_exec."
+        },
+        {
+            "id": "V11",
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "arquivo": "text-file-viewer.php",
+            "linha": 219,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "text-file-viewer.php",
+                "linha": 118
+            },
+            "observacao": "fopen($lURL) com $_REQUEST['textfile'] (L118) no nível 0 (caminho local ou URL). No nível 5 a URL sai de um switch sobre literais (L180-L187)."
+        },
+        {
+            "id": "V12",
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "arquivo": "source-viewer.php",
+            "linha": 219,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "source-viewer.php",
+                "linha": 162
+            },
+            "observacao": "highlight_file($lFilename) com $_REQUEST['phpfile'] (L162) no nível 0. No nível 5 o nome vem de uma lista montada pelo servidor e guardada na sessão (L177-L210)."
+        },
+        {
+            "id": "V13",
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "arquivo": "upload-file.php",
+            "linha": 106,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "upload-file.php",
+                "linha": 45
+            },
+            "observacao": "move_uploaded_file com destino $lTempDirectory . '/' . $lFilename: no nível 0 o diretório vem de $_REQUEST['UPLOAD_DIRECTORY'] (L45) e o nome de $_FILES['filename']['name'] (L51). No nível 5 o diretório é sys_get_temp_dir() e só o nome do cliente entra no caminho. Upload sem restrição (fora do escopo) também."
+        },
+        {
+            "id": "V14",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "includes/header.php",
+            "linha": 128,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "index.php",
+                "linha": 376
+            },
+            "observacao": "$lPage (index.php L376, $_REQUEST['page']) concatenado no href, sem escape. Só no nível 0 (L127). Três sinks distintos a ±3 linhas (L128, L131, L133), inevitável: cada echo é um sink."
+        },
+        {
+            "id": "V15",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "includes/header.php",
+            "linha": 131,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "index.php",
+                "linha": 376
+            },
+            "observacao": "Mesmo $lPage no href do link de modo (todos os níveis; no nível 5 a regex de index.php L395 só deixa [A-Za-z0-9./-])."
+        },
+        {
+            "id": "V16",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "includes/header.php",
+            "linha": 133,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "index.php",
+                "linha": 376
+            },
+            "observacao": "Mesmo $lPage no href do link de TLS."
+        },
+        {
+            "id": "V17",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "includes/footer.php",
+            "linha": 32,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "includes/footer.php",
+                "linha": 5
+            },
+            "observacao": "Cabeçalho User-Agent ($_SERVER['HTTP_USER_AGENT'], L5) impresso sem escape no nível 0; no nível 5 é codificado (L22)."
+        },
+        {
+            "id": "V18",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "includes/back-button.inc",
+            "linha": 67,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "includes/back-button.inc",
+                "linha": 39
+            },
+            "observacao": "Cabeçalho Referer ($_SERVER['HTTP_REFERER'], L39) impresso dentro de string JavaScript sem escape no nível 0; no nível 5 encodeForJavaScript (L46). Arquivo incluído por quase todas as páginas."
+        },
+        {
+            "id": "V19",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "includes/help-button.inc",
+            "linha": 3,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "index.php",
+                "linha": 376
+            },
+            "observacao": "$lPage (index.php L376) impresso no href do botão de ajuda (incluído por back-button.inc). L3 e L5 são dois sinks a ±3 linhas, inevitável."
+        },
+        {
+            "id": "V20",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "includes/help-button.inc",
+            "linha": 5,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "index.php",
+                "linha": 376
+            },
+            "observacao": "Mesmo $lPage no atributo title."
+        },
+        {
+            "id": "V21",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "login.php",
+            "linha": 92,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "login.php",
+                "linha": 24
+            },
+            "observacao": "$_GET['redirectPage'] (L24) no value de input hidden sem escape no nível 0. Ramo vulnerável: nível 0 (e 1) da sessão; no nível 5 o valor passa pelo EncodingHandler (ver casos_seguros/observacoes)."
+        },
+        {
+            "id": "V22",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "register.php",
+            "linha": 119,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "register.php",
+                "linha": 69
+            },
+            "observacao": "$_REQUEST['username'] (L69) na mensagem de sucesso no nível 0. Ramo vulnerável: nível 0 (e 1) da sessão; no nível 5 o valor passa pelo EncodingHandler (ver casos_seguros/observacoes)."
+        },
+        {
+            "id": "V23",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "register.php",
+            "linha": 242,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "register.php",
+                "linha": 75
+            },
+            "observacao": "Token anti-CSRF enviado ($_REQUEST['csrf-token'], L75) guardado por CSRFTokenHandler::validateCSRFToken e devolvido sem codificação por generateCSRFHTMLReport no nível 0 (classes/CSRFTokenHandler.php L111, L134, L147)."
+        },
+        {
+            "id": "V24",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "user-info.php",
+            "linha": 183,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "user-info.php",
+                "linha": 50
+            },
+            "observacao": "$_REQUEST['username'] (L50) no cabeçalho do resultado (variável na L185). Ramo vulnerável: nível 0 (e 1) da sessão; no nível 5 o valor passa pelo EncodingHandler (ver casos_seguros/observacoes)."
+        },
+        {
+            "id": "V25",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "edit-account-profile.php",
+            "linha": 119,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "edit-account-profile.php",
+                "linha": 67
+            },
+            "observacao": "$_REQUEST['username'] (L67) na mensagem de sucesso. Ramo vulnerável: nível 0 (e 1) da sessão; no nível 5 o valor passa pelo EncodingHandler (ver casos_seguros/observacoes)."
+        },
+        {
+            "id": "V26",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "edit-account-profile.php",
+            "linha": 360,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "edit-account-profile.php",
+                "linha": 73
+            },
+            "observacao": "Token anti-CSRF ($_REQUEST['csrf-token'], L73) refletido por CSRFTokenHandler::generateCSRFHTMLReport no nível 0."
+        },
+        {
+            "id": "V27",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "add-to-your-blog.php",
+            "linha": 330,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "add-to-your-blog.php",
+                "linha": 111
+            },
+            "observacao": "Token anti-CSRF ($_REQUEST['csrf-token'], L111) refletido por CSRFTokenHandler::generateCSRFHTMLReport no nível 0."
+        },
+        {
+            "id": "V28",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "user-poll.php",
+            "linha": 187,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "user-poll.php",
+                "linha": 104
+            },
+            "observacao": "$_REQUEST['initials'] (L104) no value do input. Ramo vulnerável: nível 0 (e 1) da sessão; no nível 5 o valor passa pelo EncodingHandler (ver casos_seguros/observacoes)."
+        },
+        {
+            "id": "V29",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "user-poll.php",
+            "linha": 200,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "user-poll.php",
+                "linha": 103
+            },
+            "observacao": "$_REQUEST['choice'] (L103) na mensagem 'Your choice was ...' (L118). Ramo vulnerável: nível 0 (e 1) da sessão; no nível 5 o valor passa pelo EncodingHandler (ver casos_seguros/observacoes)."
+        },
+        {
+            "id": "V30",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "user-poll.php",
+            "linha": 271,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "user-poll.php",
+                "linha": 105
+            },
+            "observacao": "Token anti-CSRF ($_REQUEST['csrf-token'], L105) refletido por CSRFTokenHandler::generateCSRFHTMLReport no nível 0."
+        },
+        {
+            "id": "V31",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "pen-test-tool-lookup.php",
+            "linha": 151,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "pen-test-tool-lookup.php",
+                "linha": 89
+            },
+            "observacao": "ToolID ($_REQUEST/$_POST, L86/L89) entra na string JSON (L106) só com str_replace de aspas simples e é impresso dentro de string JavaScript em todos os níveis (fecha o script com </script>)."
+        },
+        {
+            "id": "V32",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "dns-lookup.php",
+            "linha": 151,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "dns-lookup.php",
+                "linha": 45
+            },
+            "observacao": "$_REQUEST['target_host'] (L45) no cabeçalho do resultado. Ramo vulnerável: nível 0 (e 1) da sessão; no nível 5 o valor passa pelo EncodingHandler (ver casos_seguros/observacoes)."
+        },
+        {
+            "id": "V33",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "dns-lookup.php",
+            "linha": 173,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "dns-lookup.php",
+                "linha": 45
+            },
+            "observacao": "Valor bruto de target_host passado como informação de diagnóstico a CustomErrorHandler::FormatError, que no nível 0 não codifica (classes/CustomErrorHandler.php L111 e L54). Só ocorre quando o bloco lança exceção (ex.: falha ao gravar o log no banco)."
+        },
+        {
+            "id": "V34",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "echo.php",
+            "linha": 142,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "echo.php",
+                "linha": 45
+            },
+            "observacao": "$_REQUEST['message'] (L45) no cabeçalho do resultado. Ramo vulnerável: nível 0 (e 1) da sessão; no nível 5 o valor passa pelo EncodingHandler (ver casos_seguros/observacoes)."
+        },
+        {
+            "id": "V35",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "echo.php",
+            "linha": 153,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "echo.php",
+                "linha": 45
+            },
+            "observacao": "message passado a CustomErrorHandler::FormatError (sem codificação no nível 0); só no caminho de exceção."
+        },
+        {
+            "id": "V36",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "content-security-policy.php",
+            "linha": 113,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "content-security-policy.php",
+                "linha": 45
+            },
+            "observacao": "$_REQUEST['message'] (L45) no cabeçalho do resultado. Ramo vulnerável: nível 0 (e 1) da sessão; no nível 5 o valor passa pelo EncodingHandler (ver casos_seguros/observacoes)."
+        },
+        {
+            "id": "V37",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "content-security-policy.php",
+            "linha": 124,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "content-security-policy.php",
+                "linha": 45
+            },
+            "observacao": "message bruto passado a CustomErrorHandler::FormatError (sem codificação no nível 0); caminho de exceção."
+        },
+        {
+            "id": "V38",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "test-connectivity.php",
+            "linha": 93,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "test-connectivity.php",
+                "linha": 43
+            },
+            "observacao": "$_REQUEST['ServerURL'] (L43) no cabeçalho do resultado. Ramo vulnerável: nível 0 (e 1) da sessão; no nível 5 o valor passa pelo EncodingHandler (ver casos_seguros/observacoes)."
+        },
+        {
+            "id": "V39",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "test-connectivity.php",
+            "linha": 99,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "test-connectivity.php",
+                "linha": 43
+            },
+            "observacao": "ServerURL passado a CustomErrorHandler::FormatError (sem codificação no nível 0); caminho de exceção."
+        },
+        {
+            "id": "V40",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "text-file-viewer.php",
+            "linha": 220,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "text-file-viewer.php",
+                "linha": 118
+            },
+            "observacao": "$_REQUEST['textfile'] (L118) impresso como nome do arquivo. Ramo vulnerável: nível 0 (e 1) da sessão; no nível 5 o valor passa pelo EncodingHandler (ver casos_seguros/observacoes)."
+        },
+        {
+            "id": "V41",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "source-viewer.php",
+            "linha": 81,
+            "entre_arquivos": false,
+            "observacao": "$_REQUEST['page'] impresso no value de input hidden sem escape, em todos os níveis."
+        },
+        {
+            "id": "V42",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "source-viewer.php",
+            "linha": 217,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "source-viewer.php",
+                "linha": 162
+            },
+            "observacao": "$_REQUEST['phpfile'] (L162) impresso como nome do arquivo no nível 0; no nível 5 o nome vem da lista do servidor."
+        },
+        {
+            "id": "V43",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "upload-file.php",
+            "linha": 157,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "upload-file.php",
+                "linha": 51
+            },
+            "observacao": "Relatório do upload (L157-L170) imprime sem escape o nome e o tipo informados pelo cliente ($_FILES['filename']['name'] e ['type'], L51 e L53) e o caminho final, em todos os níveis."
+        },
+        {
+            "id": "V44",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "password-generator.php",
+            "linha": 105,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "password-generator.php",
+                "linha": 19
+            },
+            "observacao": "$_REQUEST['username'] (L19) dentro de string JavaScript no nível 0; no nível 5 encodeForJavaScript (L30)."
+        },
+        {
+            "id": "V45",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "set-background-color.php",
+            "linha": 91,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "set-background-color.php",
+                "linha": 42
+            },
+            "observacao": "$_REQUEST['background_color'] (L42) no atributo style no nível 0; no nível 5 encodeForCSS (L39)."
+        },
+        {
+            "id": "V46",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "set-background-color.php",
+            "linha": 125,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "set-background-color.php",
+                "linha": 42
+            },
+            "observacao": "Mesmo valor impresso no texto da página no nível 0; no nível 5 encodeForHTML (L40)."
+        },
+        {
+            "id": "V47",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "browser-info.php",
+            "linha": 79,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "classes/ClientInformationHandler.php",
+                "linha": 55
+            },
+            "observacao": "User-Agent devolvido por ClientInformationHandler::getClientUserAgentString (classes/ClientInformationHandler.php L55) impresso sem escape no nível 0. L79 e L80 são dois sinks a ±3 linhas, inevitável."
+        },
+        {
+            "id": "V48",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "browser-info.php",
+            "linha": 80,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "classes/ClientInformationHandler.php",
+                "linha": 61
+            },
+            "observacao": "Referer devolvido por ClientInformationHandler::getClientReferrer (L61) impresso sem escape no nível 0."
+        },
+        {
+            "id": "V49",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "browser-info.php",
+            "linha": 90,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "browser-info.php",
+                "linha": 89
+            },
+            "observacao": "Nome e valor de todos os cookies ($_COOKIE, L89) impressos sem escape no nível 0; no nível 5 codificados (L86)."
+        },
+        {
+            "id": "V50",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "document-viewer.php",
+            "linha": 148,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "document-viewer.php",
+                "linha": 77
+            },
+            "observacao": "$_REQUEST['PathToDocument'] (L77) na mensagem (L92) impressa sem escape no nível 0. Ramo vulnerável: nível 0 (e 1) da sessão; no nível 5 o valor passa pelo EncodingHandler (ver casos_seguros/observacoes)."
+        },
+        {
+            "id": "V51",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "document-viewer.php",
+            "linha": 156,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "document-viewer.php",
+                "linha": 77
+            },
+            "observacao": "Mesmo valor no src do iframe (aceita javascript:) no nível 0."
+        },
+        {
+            "id": "V52",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "capture-data.php",
+            "linha": 34,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "includes/capture-data.php",
+                "linha": 77
+            },
+            "observacao": "includes/capture-data.php junta todos os parâmetros GET, POST e cookies (L77, L82, L87) e o corpo php://input (L96) em $lCapturedData, impresso aqui sem escape em todos os níveis."
+        },
+        {
+            "id": "V53",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "form-controls.php",
+            "linha": 511,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "form-controls.php",
+                "linha": 169
+            },
+            "observacao": "Valores de 18 campos de $_REQUEST (L169-L186) guardados em objetos ClientField e montados em HTML por ClientFields::prettyPrintFields (L110-L122) sem codificação no nível 0."
+        },
+        {
+            "id": "V54",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "conference-room-lookup.php",
+            "linha": 170,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "conference-room-lookup.php",
+                "linha": 55
+            },
+            "observacao": "$_REQUEST['default_room_common_name'] (L55) passado a CustomErrorHandler::FormatError (sem codificação no nível 0); caminho de exceção. Também há injeção LDAP (fora do escopo)."
+        },
+        {
+            "id": "V55",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "user-info-xpath.php",
+            "linha": 202,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "user-info-xpath.php",
+                "linha": 53
+            },
+            "observacao": "$_REQUEST['username'] (L53) no cabeçalho do resultado (variável na L205). Ramo vulnerável: nível 0 (e 1) da sessão; no nível 5 o valor passa pelo EncodingHandler (ver casos_seguros/observacoes)."
+        },
+        {
+            "id": "V56",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "user-info-xpath.php",
+            "linha": 208,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "user-info-xpath.php",
+                "linha": 53
+            },
+            "observacao": "A consulta XPath montada com username e password sem escape é impressa no nível 0 (L191-L199)."
+        },
+        {
+            "id": "V57",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "xml-validator.php",
+            "linha": 194,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "xml-validator.php",
+                "linha": 76
+            },
+            "observacao": "textContent do XML enviado em $_REQUEST['xml'] (L76): entidades como &lt;script&gt; viram marcação na saída. Nos níveis 0 e 1; no nível 5 a validação da L175 bloqueia a entrada."
+        },
+        {
+            "id": "V58",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "styling.php",
+            "linha": 69,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "styling.php",
+                "linha": 51
+            },
+            "observacao": "$_REQUEST['page-title'] (L51) no <title> no nível 0; no nível 5 encodeForHTML (L55)."
+        },
+        {
+            "id": "V59",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "styling.php",
+            "linha": 74,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "styling.php",
+                "linha": 51
+            },
+            "observacao": "Mesmo valor no título da página."
+        },
+        {
+            "id": "V60",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "styling.php",
+            "linha": 83,
+            "entre_arquivos": false,
+            "observacao": "$_SERVER['PHP_SELF'] impresso sem escape em todos os níveis (path info controlado pelo cliente)."
+        },
+        {
+            "id": "V61",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "styling-frame.php",
+            "linha": 56,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "styling-frame.php",
+                "linha": 31
+            },
+            "observacao": "$_REQUEST['page-to-frame'] (L31) no src do iframe no nível 0; no nível 5 encodeForHTML (L35)."
+        },
+        {
+            "id": "V62",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "redirectandlog.php",
+            "linha": 32,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "redirectandlog.php",
+                "linha": 30
+            },
+            "observacao": "$_REQUEST['forwardurl'] (L30) no atributo content de meta refresh sem escape (sai do atributo com aspas). Também é open redirect (fora do escopo)."
+        },
+        {
+            "id": "V63",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "repeater.php",
+            "linha": 148,
+            "entre_arquivos": false,
+            "observacao": "var_dump($_REQUEST) dentro de comentário HTML (L147-L149), nos níveis 0 e 1: '-->' fecha o comentário."
+        },
+        {
+            "id": "V64",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "repeater.php",
+            "linha": 203,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "repeater.php",
+                "linha": 44
+            },
+            "observacao": "$_REQUEST['string_to_repeat'] (L44) repetido e impresso sem escape. No nível 5 a regex da L62 ainda aceita < > ( ) / =, então continua explorável."
+        },
+        {
+            "id": "V65",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "view-user-privilege-level.php",
+            "linha": 150,
+            "entre_arquivos": false,
+            "observacao": "var_dump($_REQUEST) dentro de comentário HTML, nos níveis 0 e 1."
+        },
+        {
+            "id": "V66",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "webservices/soap/lib/nusoap.php",
+            "linha": 3859,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "webservices/soap/lib/nusoap.php",
+                "linha": 5513
+            },
+            "observacao": "Biblioteca NuSOAP: numa requisição GET sem ?wsdl, service() imprime wsdl::webDescription(), que monta HTML com $_SERVER['PHP_SELF'] (L5513) sem escape no href (L5601). Alcançável pelos quatro serviços SOAP (ws-*.php chamam service())."
+        },
+        {
+            "id": "V67",
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "arquivo": "includes/database-config.inc",
+            "linha": 4,
+            "entre_arquivos": false,
+            "observacao": "define('DB_PASSWORD', 'mutillidae'): senha do banco usada por MySQLHandler (L53) em new mysqli. O literal está em outro arquivo, então o algoritmo só o liga pelo nome da constante."
+        },
+        {
+            "id": "V68",
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "arquivo": "includes/ldap-config.inc",
+            "linha": 6,
+            "entre_arquivos": false,
+            "observacao": "define('LDAP_BIND_PASSWORD', 'mutillidae'), usada em ldap_bind (conference-room-lookup.php L150)."
+        },
+        {
+            "id": "V69",
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "arquivo": "classes/MySQLHandler.php",
+            "linha": 55,
+            "entre_arquivos": false,
+            "observacao": "Propriedade estática $MUTILLIDAE_DBV2_PASSWORD = \"mutillidae\", usada como senha em new mysqli (L163, L284). L55 e L56 são dois literais distintos em linhas vizinhas (±3), inevitável."
+        },
+        {
+            "id": "V70",
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "arquivo": "classes/MySQLHandler.php",
+            "linha": 56,
+            "entre_arquivos": false,
+            "observacao": "Propriedade estática $SAMURAI_WTF_PASSWORD = \"samurai\", usada como senha em new mysqli (L165, L280)."
+        },
+        {
+            "id": "V71",
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 798,
+            "arquivo": "webservices/includes/ws-constants.php",
+            "linha": 85,
+            "entre_arquivos": false,
+            "observacao": "define('JWT_SECRET_KEY', 'snowman'): chave de assinatura dos JWT dos serviços."
+        },
+        {
+            "id": "V72",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "upload-file.php",
+            "linha": 118,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "upload-file.php",
+                "linha": 45
+            },
+            "observacao": "Revisão de 14/11/2026. No nível 0 o diretório vem de $_REQUEST['UPLOAD_DIRECTORY'] (L45) e entra em $lFileMovedMessage (L111), que é a mensagem da exceção (L112); CustomErrorHandler::FormatError imprime getMessage() sem codificar no nível 0 (classes/CustomErrorHandler.php). Disparável pelo cliente com um diretório inexistente."
+        },
+        {
+            "id": "V73",
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "arquivo": "index.php",
+            "linha": 543,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "index.php",
+                "linha": 376
+            },
+            "observacao": "Revisão de 14/11/2026. file_exists($lPage) com $_REQUEST['page'] (L376, níveis 0 e 1), sink de arquivo do escopo (baixo risco). A regex do nível 5 não conta como whitelist. Outro sink e outra categoria que o include da L544 (FILE_INCLUSION)."
+        },
+        {
+            "id": "V74",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "user-info-xpath.php",
+            "linha": 219,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "user-info-xpath.php",
+                "linha": 53
+            },
+            "observacao": "Revisão de 14/11/2026 (limítrofe, pelo mesmo critério dos outros sinks do caminho de exceção). A consulta XPath com $_REQUEST['username'] bruto entra na mensagem da exceção de XMLHandler::ExecuteXPATHQuery (classes/XMLHandler.php L110) e é impressa sem codificação pelo FormatError no nível 0. Só ocorre se o XML de dados não for carregado."
+        }
+    ],
+    "casos_seguros": [
+        {
+            "arquivo": "redirectandlog.php",
+            "linha": 83,
+            "categoria": "XSS",
+            "motivo": "Nível 5: a URL impressa sai de um switch sobre literais (L68-L80); o valor do usuário só escolhe o caso."
+        },
+        {
+            "arquivo": "xml-validator.php",
+            "linha": 179,
+            "categoria": "XSS",
+            "motivo": "O XML enviado é impresso com EncodingHandler::encodeForXML (codifica tudo que não é alfanumérico)."
+        },
+        {
+            "arquivo": "ajax/lookup-pen-test-tool.php",
+            "linha": 157,
+            "categoria": "XSS",
+            "motivo": "Resposta com Content-type: application/json (L156): o navegador não interpreta como HTML. O ToolID entra sem escape no JSON (L139) no nível 0; o consumo com eval no JavaScript da página é DOM XSS (fora do escopo). Caso limítrofe: revisar."
+        },
+        {
+            "arquivo": "webservices/rest/ws-user-account.php",
+            "linha": 124,
+            "categoria": "XSS",
+            "motivo": "json_encode com Content-Type: application/json: dado do usuário em resposta JSON, não em HTML."
+        },
+        {
+            "arquivo": "database-offline.php",
+            "linha": 40,
+            "categoria": "COMMAND_INJECTION",
+            "motivo": "shell_exec com host e porta da configuração (MySQLHandler/ldap-config.inc), sem dado da requisição."
+        },
+        {
+            "arquivo": "webservices/soap/lib/nusoap.php",
+            "linha": 4202,
+            "categoria": "CODE_INJECTION",
+            "motivo": "call_user_func_array com o nome da operação vindo da requisição SOAP, mas só depois de verify_method (L4147) confirmar que a operação está registrada no serviço (mapa fixo de operações)."
+        },
+        {
+            "arquivo": "webservices/soap/lib/nusoap.php",
+            "linha": 4188,
+            "categoria": "CODE_INJECTION",
+            "motivo": "eval só existe no ramo sem call_user_func_array (função sempre presente no PHP 7.4+/8.x) e também depois de verify_method."
+        },
+        {
+            "arquivo": "webservices/soap/lib/nusoap.php",
+            "linha": 8540,
+            "categoria": "CRIPTO_INSEGURA",
+            "motivo": "md5 do endereço do WSDL como nome de arquivo de cache, fora de contexto de senha."
+        },
+        {
+            "arquivo": "includes/capture-data.php",
+            "linha": 115,
+            "categoria": "PATH_TRAVERSAL",
+            "motivo": "fopen com caminho fixo (sys_get_temp_dir() + nome literal, L109-L110)."
+        },
+        {
+            "arquivo": "user-info-xpath.php",
+            "linha": 227,
+            "categoria": "PATH_TRAVERSAL",
+            "motivo": "file_get_contents com caminho fixo (__SITE_ROOT__ . '/data/accounts.xml', L61)."
+        },
+        {
+            "arquivo": "classes/MySQLHandler.php",
+            "linha": 300,
+            "categoria": "SQL_INJECTION",
+            "motivo": "Consulta literal de teste de conexão."
+        },
+        {
+            "arquivo": "dns-lookup.php",
+            "linha": 153,
+            "categoria": "COMMAND_INJECTION",
+            "motivo": "Nível 5: consulta DNS com dns_get_record, sem shell (o host ainda é validado por regex)."
+        },
+        {
+            "arquivo": "set-background-color.php",
+            "linha": 46,
+            "categoria": "XSS",
+            "motivo": "O catch só é alcançável no ramo do nível 5, em que $lBackgroundColor já está codificado; no nível 0 o try só faz atribuições."
+        },
+        {
+            "arquivo": "view-user-privilege-level.php",
+            "linha": 169,
+            "categoria": "XSS",
+            "motivo": "Valor cortado em 4 bytes: permite injetar marcação curta, mas não executar script. O escopo não reconhece corte como sanitizer; isca para o FP de uma análise de fluxo."
+        },
+        {
+            "arquivo": "webservices/soap/ws-user-account.php",
+            "linha": 57,
+            "categoria": "CREDENCIAL_HARDCODED",
+            "motivo": "'password' => 'xsd:string' é o tipo do parâmetro no WSDL, não um segredo."
+        },
+        {
+            "arquivo": "webservices/soap/ws-login.php",
+            "linha": 24,
+            "categoria": "CREDENCIAL_HARDCODED",
+            "motivo": "'client_secret' => 'xsd:string' é o tipo do parâmetro no WSDL, não um segredo."
+        },
+        {
+            "arquivo": "webservices/rest/ws-login.php",
+            "linha": 116,
+            "categoria": "CREDENCIAL_HARDCODED",
+            "motivo": "'token_type' => 'bearer' é o tipo do token (valor do protocolo OAuth), não um segredo."
+        },
+        {
+            "arquivo": "classes/CSRFTokenHandler.php",
+            "linha": 40,
+            "categoria": "CREDENCIAL_HARDCODED",
+            "motivo": "$mCSRFTokenStrength = \"LOW\" é um nível de configuração, não um segredo."
+        },
+        {
+            "arquivo": "set-up-database.php",
+            "linha": 1327,
+            "categoria": "CREDENCIAL_HARDCODED",
+            "motivo": "$lPasswordFilePath é um caminho de arquivo, não uma senha."
+        }
+    ]
+}

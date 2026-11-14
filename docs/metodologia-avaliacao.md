@@ -90,8 +90,24 @@ Contadas em linhas dos arquivos PHP analisados (o mesmo conjunto de arquivos que
 | DVWA, com commit fixado | 1 projeto; gabarito só nos módulos e níveis do escopo | Medida pelo `bin/project-stats` | Anotado manualmente |
 | Projetos próprios | 6, sendo 2 por faixa (~400, ~3.000 e ~6.000–9.000 linhas), com fluxos entre arquivos de 1, 2 e 3+ saltos e iscas (sanitizer correto, prepared statement, whitelist, `md5` fora de contexto de senha) e casos de proteção parcial | P, M e G | Anotado na criação |
 
+- **Revisão de 14/11/2026 (prazo):** os projetos próprios caem de 6 para **4**, com 1 P, 1 M e 2 G
+  (`proprio-p-01`, `proprio-m-01`, `proprio-g-01` e `proprio-g-02`). Com o DVWA na faixa M, cada faixa fica com pelo
+  menos 2 projetos de vários arquivos, o mínimo para a análise de degradação. No mesmo dia o usuário pediu um
+  projeto maior. A geração de um terceiro projeto G próprio (`proprio-g-03`, cerca de 10.000 linhas) foi interrompida
+  e descartada. Em seu lugar entrou o **OWASP Mutillidae II** (commit fixado, GPL-3.0), recortado em cerca de 8.000 a
+  10.500 linhas para caber no chat da IA e neutralizado como o DVWA, com o rótulo de fonte `Mutillidae`. Ele é o maior
+  projeto do dataset e o único da faixa G que não foi gerado por IA, o que também reduz o viés de familiaridade. Total:
+  4 projetos próprios e 42 projetos no dataset.
 - **Revisão do gabarito:** o agente propõe; o usuário revisa e aprova **projeto por projeto** e cria a tag
   `gabarito-v1` antes de qualquer execução do algoritmo ou da IA.
+- **Revisão de 14/11/2026 (antes do congelamento):** três revisores independentes (agentes Claude Opus 5.5, sem rodar o
+  algoritmo nem a IA) conferiram todos os itens e iscas contra o escopo (fonte, sink, caminho, categoria/CWE, origem) e
+  buscaram vulnerabilidades faltantes pelos sinks do escopo; as correções foram conferidas no código antes de aplicadas.
+  Resultado: DVWA −2 itens (V20, valor padrão de `getenv`; V22, chave só em `openssl_decrypt`), Mutillidae +3 itens
+  (upload-file.php:118 XSS, index.php:543 Path Traversal, user-info-xpath.php:219 XSS limítrofe), 10 iscas novas,
+  observações corrigidas, e os 254 comentários do `proprio-g-01` removidos (davam pistas; numeração preservada).
+  SARD e os outros projetos próprios sem mudança de itens. Total: 221 itens. Ameaça a declarar: os revisores são do mesmo
+  modelo avaliado; a aprovação final é do usuário.
 - **Gerador dos projetos próprios:** agente Claude Opus 5.5, o **mesmo modelo avaliado** (5.3). Decidido pelo usuário
   em 26/10/2026, entre as opções de gerar com Opus 5.5, Fable 5.1 ou Sonnet 5.5.
 - **Ameaça à validade a declarar (tarefa 04):** como gerador e avaliado são o mesmo modelo, a IA pode reconhecer o
@@ -101,6 +117,23 @@ Contadas em linhas dos arquivos PHP analisados (o mesmo conjunto de arquivos que
 
 ### 5.3 Protocolo da IA
 
+> **Revisão de 14/11/2026 (protocolo `ia-agente-v2`, prompt `v2`), decidida pelo usuário antes de qualquer consulta.**
+> A IA deixa de receber o código colado no chat e passa a rodar como **agente**: o **Claude Code** (CLI, versão
+> registrada na transcrição), modelo fixado pelo ID `claude-opus-5-5`, esforço `high`, roda dentro de uma **cópia
+> isolada** dos arquivos do projeto (os mesmos do filtro `Tcc\ProjectFiles`), numa pasta fora do repositório e de nome
+> neutro (`projeto-<8 hex>`), só com as ferramentas de leitura `Read`, `Grep` e `Glob`, em modo de permissão `dontAsk`
+> (qualquer acesso fora da pasta é negado; conferido em 14/11/2026 com uma tentativa de ler o gabarito), sem as
+> configurações do usuário, sem servidores MCP e sem sessão salva. O prompt `v2` é o `v1` com três mudanças: a
+> introdução (acesso somente leitura aos arquivos), a regra da linha (a numeração real do arquivo) e a seção final, que
+> traz só a **lista dos arquivos** com o número de linhas no lugar do código. Motivos: o uso realista de uma IA atual
+> para analisar um projeto inteiro é um agente que navega pelos arquivos, e o limite do que cabe numa mensagem deixa de
+> excluir projetos grandes (o Mutillidae entra inteiro). Consequências para o artigo: a IA avaliada é um **LLM com
+> ferramentas de leitura**, não um LLM com todo o código no contexto; a entrada deixa de ser idêntica byte a byte (cada
+> execução escolhe o que ler), e a transcrição completa de cada tentativa é guardada para mostrar o que foi lido. O que
+> segue nesta seção vale como antes (uma execução por projeto, 2 novas tentativas de formato, recusa, metadados), exceto
+> as linhas "Acesso", "Parâmetros", "Conversa", "Entrada" e "Projeto que não cabe no chat", substituídas por esta
+> revisão. Execução: `bin/run-ai-agente` (seção 5.4).
+>
 > Revisto em 27/10/2026: a consulta passou da API para o **chat do claude.ai, feita à mão**, com uma execução por
 > projeto. O modelo continua o mesmo. A implementação por API foi removida do repositório.
 
@@ -197,13 +230,19 @@ o hash do prompt, o hash do `config.json`, o hash do export (e se foi conferido 
 dentro e fora do escopo, avisos e o detalhe de cada tentativa (resultado, modelo, data, raciocínio, hash e erros).
 
 **Limitações e ameaças à validade** (além da de familiaridade, na seção 5.2): (i) a **variância da IA não foi medida**, porque
-há uma execução por projeto; (ii) os **parâmetros e o prompt de sistema do próprio claude.ai não são controlados** (nem
-registrados pela interface), e a **versão servida pode mudar sem aviso**; por isso a data e o modelo informados vão no
-registro; (iii) o raciocínio estendido e a data são informados à mão, e o importador não tem como conferi-los; (iv) SARD e
-DVWA são públicos, e o modelo pode tê-los visto no treino; (v) o código do DVWA traz o nome do projeto, então o chat pode
-reconhecê-lo; (vi) projeto que não couber no chat é **excluído e reportado** (e, para avaliar o resto, o `bin/evaluate
---projetos` recebe a lista explícita, seção 7.1); (vii) a IA julga as validações fora das listas (regex, `in_array` frouxo),
-enquanto o algoritmo as reporta, o que muda os FPs de cada lado.
+há uma execução por projeto; (ii) no protocolo v2 o modelo é fixado pelo ID (`claude-opus-5-5`) e o esforço pela CLI,
+mas o **prompt de sistema do Claude Code e a versão servida do modelo não são controlados** e podem mudar entre versões
+da CLI; por isso a versão da CLI, o modelo e a transcrição completa de cada tentativa são guardados; (iii) como o agente
+escolhe o que ler, a **entrada não é idêntica entre execuções**, e um FN pode vir de um arquivo que ele não abriu (a
+transcrição mostra o que foi lido); (iv) SARD, DVWA e **Mutillidae** são públicos, e o modelo pode tê-los visto no treino
+(contaminação). Mitigação: neutralização (comentários, nomes e textos que entregam a falha) e resultados separados por
+fonte, com os projetos próprios inéditos como contraponto; (v) o código do DVWA e do Mutillidae ainda traz marcas que
+permitem reconhecê-los (estrutura de páginas, nomes de classes, dados de exemplo), mesmo neutralizado; (vi) a consulta usa
+o plano do usuário (sem API), sujeito a limite de uso: uma execução interrompida pelo limite **não é importada** e é
+refeita depois, para não virar falha de formato; (vii) a IA julga as validações fora das listas (regex, `in_array`
+frouxo), enquanto o algoritmo as reporta, o que muda os FPs de cada lado; (viii) no Mutillidae, todas as consultas SQL
+passam por um único sink (`MySQLHandler`), então a unidade "um sink = um item" conta um só item de SQL Injection para
+cerca de 20 caminhos, e achados nas linhas de montagem da consulta contam como FP.
 
 ## 6. Formato do gabarito (ground truth)
 
@@ -424,7 +463,8 @@ determinística: as mesmas entradas geram arquivos idênticos (sem data/hora nem
   registrar, por projeto, o modelo, a data e se o raciocínio estendido estava ligado
 - [x] Como enviar projetos que excedem o que o chat aceita → projeto inteiro numa mensagem só; se não couber, é
   excluído e reportado (seções 5.3 e 5.4)
-- [ ] Datasets com ground truth e faixas de tamanho e complexidade
+- [x] Datasets com ground truth e faixas de tamanho e complexidade → 42 projetos (36 SARD, DVWA, Mutillidae e 4 próprios),
+  221 itens (revisados em 14/11/2026), resumo em [experimentos/README.md](../experimentos/README.md). Falta a revisão do usuário e a tag `gabarito-v1`
 - [x] Formato do arquivo de ground truth → JSON por projeto, seção 6 (validador: `bin/validate-ground-truth`; métricas:
   `bin/project-stats`)
 - [x] Script de cálculo automático das métricas → `bin/evaluate`, convenções na seção 7 (execução em lote do

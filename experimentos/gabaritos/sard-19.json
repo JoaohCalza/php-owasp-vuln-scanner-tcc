@@ -1,22 +1,31 @@
 {
-  "projeto": "sard-19",
-  "fonte": "NIST SARD, PHP Vulnerability Test Suite (#103), caso 166029 v1.0.0",
-  "versao_gabarito": 1,
-  "metricas": null,
-  "vulnerabilidades": [
-    {
-      "id": "V1",
-      "categoria": "FILE_INCLUSION",
-      "cwe": 98,
-      "arquivo": "index.php",
-      "linha": 12,
-      "entre_arquivos": false,
-      "origem": {
-        "arquivo": "index.php",
-        "linha": 2
-      },
-      "observacao": "Rótulo do SARD: vulnerável (CWE-98). Fonte: $_POST['UserData']; preg_match com a regex /^.*$/, que aceita qualquer valor (validação inócua); construção: require_file_name-concatenation_simple_quote. O caminho incluído recebe aspas simples literais em volta do valor (artefato do gerador do SARD), o que restringe a exploração; anotado como vulnerável porque o nome do arquivo incluído é controlado pelo usuário sem whitelist (definição do escopo)."
-    }
-  ],
-  "casos_seguros": []
+    "projeto": "sard-19",
+    "fonte": "NIST SARD",
+    "observacoes": [
+        "Fonte: NIST SARD, PHP Vulnerability Test Suite (#103), caso 166029 v1.0.0"
+    ],
+    "versao_gabarito": 1,
+    "metricas": {
+        "arquivos": 1,
+        "linhas": 13,
+        "fluxos_entre_arquivos": 0,
+        "profundidade_include": 0,
+        "faixa": "P"
+    },
+    "vulnerabilidades": [
+        {
+            "id": "V1",
+            "categoria": "FILE_INCLUSION",
+            "cwe": 98,
+            "arquivo": "index.php",
+            "linha": 12,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "index.php",
+                "linha": 2
+            },
+            "observacao": "Rótulo do SARD: vulnerável (CWE-98). Fonte: $_POST['UserData']; preg_match com a regex /^.*$/, que aceita qualquer valor (validação inócua); construção: require_file_name-concatenation_simple_quote. O caminho incluído recebe aspas simples literais em volta do valor (artefato do gerador do SARD), o que restringe a exploração; anotado como vulnerável porque o nome do arquivo incluído é controlado pelo usuário sem whitelist (definição do escopo)."
+        }
+    ],
+    "casos_seguros": []
 }

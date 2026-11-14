@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace Loja\Service;
 
-/**
- * Operações de baixo nível com arquivos no disco local. É a camada mais interna do
- * armazenamento; quem chama é responsável por validar o nome recebido.
- */
+
+
+
+
 final class Disk
 {
-    /**
-     * Envia o conteúdo de um arquivo diretamente para a saída.
-     */
+
+
+
     public function stream(string $path): void
     {
         readfile($path);

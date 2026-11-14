@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Loja\Support;
 
-/**
- * Leitura tipada de variáveis de ambiente, com valores padrão. Centraliza o acesso ao
- * getenv() para o restante da aplicação.
- */
+
+
+
+
 final class Env
 {
     public static function get(string $key, ?string $default = null): ?string

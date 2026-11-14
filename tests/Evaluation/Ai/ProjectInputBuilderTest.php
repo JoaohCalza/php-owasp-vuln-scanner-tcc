@@ -39,6 +39,24 @@ final class ProjectInputBuilderTest extends TestCase
         self::assertSame([], $input->warnings);
     }
 
+    public function testListOnlyModeListsTheSameFilesWithoutTheirCode(): void
+    {
+        $dir = $this->temporaryDir();
+        self::writeFiles($dir, [
+            'index.php' => "<?php\n\techo \$_GET['a'];\n\n?>\n",
+            'config/app.ini' => "senha=1\n",
+            'vendor/lib.php' => "<?php\n",
+        ]);
+
+        $input = (new ProjectInputBuilder(listOnly: true))->build($dir);
+
+        self::assertSame("- config/app.ini (1 linhas)\n- index.php (4 linhas)", $input->text);
+        self::assertStringNotContainsString('$_GET', $input->text, 'o código não vai no texto: o agente lê os arquivos');
+        self::assertSame(2, $input->files);
+        self::assertSame(5, $input->lines);
+        self::assertSame(hash('sha256', $input->text), $input->sha256);
+    }
+
     public function testSendsExactlyTheFilesThatTheAlgorithmSees(): void
     {
         $dir = $this->temporaryDir();

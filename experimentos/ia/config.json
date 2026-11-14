@@ -1,8 +1,18 @@
 {
-    "protocolo": "ia-chat-v1",
-    "acesso": "chat claude.ai",
-    "modelo_padrao": "Claude Opus 5.5",
-    "prompt_versao": "v1",
+    "protocolo": "ia-agente-v2",
+    "acesso": "Claude Code (agente, somente leitura: Read, Grep, Glob)",
+    "modelo_padrao": "claude-opus-5-5",
+    "prompt_versao": "v2",
     "novas_tentativas_formato": 2,
-    "pasta_exports": "/ia/export"
+    "pasta_exports": "/ia/export",
+    "entrada": "pasta",
+    "pasta_agente": "/ia/agente",
+    "agente": {
+        "ferramentas": ["Read", "Grep", "Glob"],
+        "modo_de_permissao": "dontAsk",
+        "esforco": "high",
+        "configuracoes_carregadas": "project (a pasta isolada não tem nenhuma)",
+        "servidores_mcp": "nenhum (--strict-mcp-config)",
+        "sessao_persistida": false
+    }
 }

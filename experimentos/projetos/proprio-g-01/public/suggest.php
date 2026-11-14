@@ -6,7 +6,7 @@ use Loja\Service\SearchSuggester;
 
 require dirname(__DIR__) . '/includes/bootstrap.php';
 
-/** @var SearchSuggester $suggester */
+
 $suggester = app(SearchSuggester::class);
 
 $term = (string) ($_GET['q'] ?? '');

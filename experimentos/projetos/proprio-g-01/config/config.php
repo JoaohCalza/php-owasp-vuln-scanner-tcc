@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-/**
- * Configuração geral da loja. Carregada por includes/bootstrap.php e disponível
- * via helper config(). Os valores de ambiente (banco, e-mail) vêm do arquivo .env.
- */
+
+
+
+
 
 return [
     'app' => [

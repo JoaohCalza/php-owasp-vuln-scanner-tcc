@@ -10,15 +10,15 @@ require BASE_PATH . '/includes/functions.php';
 
 session_start();
 
-/** @var ProductRepository $products */
+
 $products = app(ProductRepository::class);
-/** @var CategoryRepository $categories */
+
 $categories = app(CategoryRepository::class);
 
 $featured = $products->featured(config('catalog.featured_limit', 8));
 $menu = $categories->listActive();
 
-// A seção em destaque da home é escolhida por um parâmetro, validado contra a lista fixa.
+
 $section = $_GET['secao'] ?? 'destaques';
 $allowedSections = ['destaques', 'ofertas', 'novidades'];
 

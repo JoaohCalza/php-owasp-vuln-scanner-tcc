@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Loja\Service;
 
-/**
- * Diagnóstico de rede do painel: verifica a disponibilidade de serviços externos
- * (gateway de pagamento, CDN de imagens) a partir de um endereço informado pelo operador.
- */
+
+
+
+
 final class NetworkTool
 {
     public function ping(string $host): string

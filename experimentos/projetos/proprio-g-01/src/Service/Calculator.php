@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace Loja\Service;
 
-/**
- * Avaliador de fórmulas de precificação do painel. Permite que o operador defina
- * regras de margem e desconto usando expressões aritméticas sobre o custo do produto.
- */
+
+
+
+
 final class Calculator
 {
-    /**
-     * Resolve a fórmula de preço informada, com a variável $custo disponível.
-     */
+
+
+
     public function evaluate(string $formula, float $custo): float
     {
         $result = 0.0;
@@ -22,11 +22,11 @@ final class Calculator
         return (float) $result;
     }
 
-    /**
-     * Aplica uma lista de fórmulas e devolve o preço final.
-     *
-     * @param array<int, string> $steps
-     */
+
+
+
+
+
     public function pipeline(array $steps, float $custo): float
     {
         $value = $custo;

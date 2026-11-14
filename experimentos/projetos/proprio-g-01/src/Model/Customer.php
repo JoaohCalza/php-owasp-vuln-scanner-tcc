@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Loja\Model;
 
-/**
- * Cliente da loja. O hash de senha nunca é exposto pelo toArray().
- */
+
+
+
 final class Customer
 {
     public int $id;
@@ -17,7 +17,7 @@ final class Customer
     public ?string $phone;
     public string $createdAt;
 
-    /** @param array<string, mixed> $row */
+
     public static function fromRow(array $row): self
     {
         $c = new self();
@@ -39,7 +39,7 @@ final class Customer
         return $parts[0] ?? $this->name;
     }
 
-    /** @return array<string, mixed> */
+
     public function toArray(): array
     {
         return [

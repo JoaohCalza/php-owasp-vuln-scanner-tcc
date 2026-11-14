@@ -12,7 +12,7 @@ require BASE_PATH . '/includes/functions.php';
 session_start();
 require __DIR__ . '/guard.php';
 
-/** @var QueryRunner $runner */
+
 $runner = app(QueryRunner::class);
 
 $term = trim((string) ($_GET['q'] ?? ''));

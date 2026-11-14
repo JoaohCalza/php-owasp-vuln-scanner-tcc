@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Loja\Support;
 
-/**
- * Utilidades de string usadas no catálogo (slugs, truncamento, normalização).
- */
+
+
+
 final class Str
 {
     public static function slug(string $value): string

@@ -6,16 +6,16 @@ namespace Loja\Service;
 
 use Loja\Model\Order;
 
-/**
- * Composição e envio de e-mails transacionais da loja (confirmação de pedido, redefinição
- * de senha). O transporte real é injetado; por padrão as mensagens são apenas enfileiradas.
- */
+
+
+
+
 final class Mailer
 {
     private string $fromName;
     private string $fromAddress;
 
-    /** @var array<int, array{to:string, subject:string, body:string}> */
+
     private array $queue = [];
 
     public function __construct(string $fromName, string $fromAddress)
@@ -55,7 +55,7 @@ final class Mailer
         $this->queue($to, '[Contato] ' . $subject, $body);
     }
 
-    /** @param array<string, string> $vars */
+
     private function render(string $template, array $vars): string
     {
         $templates = [
@@ -78,7 +78,7 @@ final class Mailer
         $this->queue[] = ['to' => $to, 'subject' => $subject, 'body' => $body];
     }
 
-    /** @return array<int, array{to:string, subject:string, body:string}> */
+
     public function pending(): array
     {
         return $this->queue;

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Loja\Model;
 
-/**
- * Representa um cupom de desconto aplicável ao carrinho.
- */
+
+
+
 final class Coupon
 {
     public const TYPE_PERCENT = 'percent';

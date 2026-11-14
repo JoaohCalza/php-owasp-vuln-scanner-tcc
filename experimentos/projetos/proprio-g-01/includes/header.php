@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-/**
- * Cabeçalho comum das páginas públicas. Espera a variável $pageTitle definida pela página.
- */
+
+
+
 
 $pageTitle = $pageTitle ?? config('app.name');
 ?>

@@ -8,10 +8,10 @@ use Loja\Database\Connection;
 use Loja\Model\Order;
 use PDO;
 
-/**
- * Acesso aos pedidos. A listagem administrativa aceita filtros montados pela camada
- * de serviço; a gravação usa consultas parametrizadas.
- */
+
+
+
+
 final class OrderRepository
 {
     private PDO $pdo;
@@ -21,11 +21,11 @@ final class OrderRepository
         $this->pdo = $connection->pdo();
     }
 
-    /**
-     * Pesquisa pedidos aplicando um trecho de WHERE já montado pelo serviço de pedidos.
-     *
-     * @return array<int, Order>
-     */
+
+
+
+
+
     public function search(string $whereClause, string $orderColumn): array
     {
         $sql = 'SELECT * FROM orders';
@@ -50,7 +50,7 @@ final class OrderRepository
         return $row ? Order::fromRow($row) : null;
     }
 
-    /** @return array<int, Order> */
+
     public function findByCustomer(int $customerId): array
     {
         $stmt = $this->pdo->prepare('SELECT * FROM orders WHERE customer_id = :c ORDER BY created_at DESC');
@@ -65,7 +65,7 @@ final class OrderRepository
         $stmt->execute(['s' => $status, 'id' => $orderId]);
     }
 
-    /** @param array<string, mixed> $data */
+
     public function insert(array $data): int
     {
         $stmt = $this->pdo->prepare(

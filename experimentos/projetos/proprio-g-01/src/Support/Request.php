@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Loja\Support;
 
-/**
- * Leitura conveniente dos dados da requisição. Oferece acessores tipados sobre as
- * superglobais, sem alterar o conteúdo (a validação e o escape ficam a cargo de quem usa).
- */
+
+
+
+
 final class Request
 {
     public function method(): string
@@ -42,7 +42,7 @@ final class Request
         return isset($_POST[$key]) || isset($_GET[$key]);
     }
 
-    /** @return array<string, mixed> */
+
     public function all(): array
     {
         return array_merge($_GET, $_POST);

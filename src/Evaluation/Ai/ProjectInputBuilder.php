@@ -20,10 +20,18 @@ use Tcc\ProjectFiles;
  *
  * O texto é determinístico: a mesma pasta gera sempre os mesmos bytes (e o mesmo SHA-256). Um arquivo que não é UTF-8
  * válido é convertido de ISO-8859-1 (o texto colado no chat tem de ser UTF-8) e isso vai para os avisos do registro.
+ *
+ * Com $listOnly (protocolo v2, entrada "pasta": o agente lê os arquivos sozinho), o texto traz só a lista dos mesmos
+ * arquivos, uma linha "- <caminho> (<n> linhas)" por arquivo, na mesma ordem. Arquivos, linhas e avisos são contados
+ * da mesma forma, para o registro.
  */
 final class ProjectInputBuilder
 {
     private const MIN_NUMBER_WIDTH = 4;
+
+    public function __construct(private readonly bool $listOnly = false)
+    {
+    }
 
     public function build(string $projectDir): ProjectInput
     {
@@ -47,6 +55,13 @@ final class ProjectInputBuilder
 
             $lines = ProjectFiles::splitLines($contents);
             $totalLines += count($lines);
+
+            if ($this->listOnly) {
+                $blocks[] = "- $path (" . count($lines) . ' linhas)';
+
+                continue;
+            }
+
             $width = max(self::MIN_NUMBER_WIDTH, strlen((string) count($lines)));
             $block = "=== arquivo: $path ===";
 
@@ -57,7 +72,7 @@ final class ProjectInputBuilder
             $blocks[] = $block;
         }
 
-        $text = implode("\n\n", $blocks);
+        $text = implode($this->listOnly ? "\n" : "\n\n", $blocks);
 
         return new ProjectInput(
             $text,

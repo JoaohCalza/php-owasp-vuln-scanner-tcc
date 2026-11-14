@@ -6,9 +6,9 @@ namespace Loja\Model;
 
 use Loja\Support\Money;
 
-/**
- * Produto do catálogo. É um objeto de valor hidratado a partir de uma linha do banco.
- */
+
+
+
 final class Product
 {
     public int $id;
@@ -23,7 +23,7 @@ final class Product
     public bool $active;
     public ?string $image;
 
-    /** @param array<string, mixed> $row */
+
     public static function fromRow(array $row): self
     {
         $p = new self();
@@ -64,7 +64,7 @@ final class Product
         return $this->price()->subtract($discount);
     }
 
-    /** @return array<string, mixed> */
+
     public function toArray(): array
     {
         return [

@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Loja\Model;
 
-/**
- * Registro de uma movimentação de estoque (entrada, saída ou ajuste).
- */
+
+
+
 final class StockMovement
 {
     public int $id;
@@ -16,7 +16,7 @@ final class StockMovement
     public string $note;
     public string $createdAt;
 
-    /** @param array<string, mixed> $row */
+
     public static function fromRow(array $row): self
     {
         $m = new self();

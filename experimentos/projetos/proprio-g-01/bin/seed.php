@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 use Loja\Database\Connection;
 
-/**
- * Popula o banco com dados de demonstração (categorias, produtos e um operador).
- * Uso: php bin/seed.php   (requer as variáveis de ambiente do banco configuradas).
- * Todas as inserções são parametrizadas.
- */
+
+
+
+
+
 
 require dirname(__DIR__) . '/includes/bootstrap.php';
 

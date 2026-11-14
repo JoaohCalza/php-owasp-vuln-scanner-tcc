@@ -8,9 +8,9 @@ use Loja\Database\Connection;
 use Loja\Model\Customer;
 use PDO;
 
-/**
- * Acesso aos clientes. Todas as consultas são parametrizadas.
- */
+
+
+
 final class CustomerRepository
 {
     private PDO $pdo;
@@ -46,7 +46,7 @@ final class CustomerRepository
         return (int) $stmt->fetchColumn() > 0;
     }
 
-    /** @param array<string, mixed> $data */
+
     public function insert(array $data): int
     {
         $stmt = $this->pdo->prepare(

@@ -6,16 +6,16 @@ namespace Loja\Service;
 
 use Loja\Support\Money;
 
-/**
- * Cálculo de frete a partir da tabela de transportadoras (config/shipping.json),
- * do peso total do carrinho e da região de destino derivada do CEP.
- */
+
+
+
+
 final class ShippingCalculator
 {
-    /** @var array<string, mixed> */
+
     private array $table;
 
-    /** @param array<string, mixed> $table */
+
     public function __construct(array $table)
     {
         $this->table = $table;
@@ -30,9 +30,9 @@ final class ShippingCalculator
         return new self($data);
     }
 
-    /**
-     * Calcula o custo de frete para uma transportadora e um CEP de destino.
-     */
+
+
+
     public function quote(string $carrierCode, float $weightKg, string $destinationZip, Money $subtotal): Money
     {
         $carrier = $this->carrier($carrierCode);
@@ -65,7 +65,7 @@ final class ShippingCalculator
         return (int) ($carrier['days'] ?? ($this->table['default_days'] ?? 7)) + $extra;
     }
 
-    /** @return array<string, mixed>|null */
+
     private function carrier(string $code): ?array
     {
         foreach ((array) ($this->table['carriers'] ?? []) as $carrier) {
@@ -77,9 +77,9 @@ final class ShippingCalculator
         return null;
     }
 
-    /**
-     * Mapeia o CEP para uma macrorregião usando o primeiro dígito.
-     */
+
+
+
     public function regionFromZip(string $zip): string
     {
         $digits = preg_replace('/\D+/', '', $zip) ?? '';
@@ -94,7 +94,7 @@ final class ShippingCalculator
         };
     }
 
-    /** @return array<int, array{code:string, label:string, days:int}> */
+
     public function availableCarriers(): array
     {
         $out = [];

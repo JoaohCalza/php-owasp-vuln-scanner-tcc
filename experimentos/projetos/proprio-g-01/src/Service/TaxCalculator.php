@@ -6,13 +6,13 @@ namespace Loja\Service;
 
 use Loja\Support\Money;
 
-/**
- * Cálculo simplificado de tributos por estado de destino, para exibição no resumo
- * do pedido. Os percentuais ficam num mapa fixo.
- */
+
+
+
+
 final class TaxCalculator
 {
-    /** @var array<string, float> alíquota efetiva por UF (percentual) */
+
     private const RATES = [
         'AC' => 17.0, 'AL' => 18.0, 'AP' => 18.0, 'AM' => 18.0, 'BA' => 19.0,
         'CE' => 18.0, 'DF' => 18.0, 'ES' => 17.0, 'GO' => 17.0, 'MA' => 20.0,
@@ -34,11 +34,11 @@ final class TaxCalculator
         return $amount->percentage($this->rateFor($state));
     }
 
-    /**
-     * Decompõe um valor em base e tributo embutido, para fins de nota.
-     *
-     * @return array{base: Money, tax: Money}
-     */
+
+
+
+
+
     public function breakdown(Money $gross, string $state): array
     {
         $rate = $this->rateFor($state);

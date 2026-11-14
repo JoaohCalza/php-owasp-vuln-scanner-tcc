@@ -62,7 +62,7 @@ final class ChatImporter
     ) {
         $this->baseDir = rtrim(str_replace('\\', '/', $baseDir), '/');
         $this->store = new ExecutionStore($this->baseDir);
-        $this->exporter = new PromptExporter("$this->baseDir/projetos", $prompt, $inputBuilder ?? new ProjectInputBuilder());
+        $this->exporter = new PromptExporter("$this->baseDir/projetos", $prompt, $inputBuilder ?? new ProjectInputBuilder($config->readsFolder()));
         $this->now = $now ?? static fn (): DateTimeImmutable => new DateTimeImmutable();
     }
 

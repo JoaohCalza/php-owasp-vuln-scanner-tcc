@@ -1,0 +1,496 @@
+{
+    "projeto": "proprio-g-02",
+    "fonte": "Projeto próprio",
+    "versao_gabarito": 1,
+    "metricas": {
+        "arquivos": 143,
+        "linhas": 7883,
+        "fluxos_entre_arquivos": 21,
+        "profundidade_include": 3,
+        "faixa": "G"
+    },
+    "vulnerabilidades": [
+        {
+            "id": "V1",
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "arquivo": "src/Infra/Database/Connection.php",
+            "linha": 96,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/pacientes/busca.php",
+                "linha": 12
+            },
+            "observacao": "Fluxo entre arquivos (5 saltos, objeto Request): busca.php encapsula $_GET em Request -> Request::get('q') devolve o termo ao PatientController::search -> PatientService::search (só desvia para o CPF quando o termo é um CPF válido) -> PatientRepository::searchByName concatena o termo no LIKE -> Connection::rows executa PDO::query. Sink = PDO::query em Connection::rows."
+        },
+        {
+            "id": "V2",
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "arquivo": "src/Repository/AppointmentRepository.php",
+            "linha": 36,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/agenda/index.php",
+                "linha": 12
+            },
+            "observacao": "Fluxo entre arquivos (4 saltos, objeto Request): agenda/index.php -> Request -> AppointmentController::day (get('data') e get('sala')) -> ScheduleService::dayAgenda monta o WHERE com aspas -> AppointmentRepository::listByFilter executa PDO::query. Duas sources (data e sala) chegam ao mesmo sink: 1 item. medico passa por (int)."
+        },
+        {
+            "id": "V3",
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "arquivo": "src/Repository/InvoiceRepository.php",
+            "linha": 39,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/faturamento/index.php",
+                "linha": 16
+            },
+            "observacao": "Fluxo entre arquivos (2 saltos): faturamento/index.php lê $_GET['competencia'] -> BillingService::invoicesFor (só trim) -> InvoiceRepository::byCompetence concatena entre aspas e executa PDO::query. O convênio passa por (int)."
+        },
+        {
+            "id": "V4",
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "arquivo": "includes/legacy/convenios.php",
+            "linha": 11,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/convenios/ver.php",
+                "linha": 12
+            },
+            "observacao": "Fluxo entre arquivos (1 salto): convenios/ver.php aplica mysqli_real_escape_string a $_GET['id'] -> convenio_por_id concatena em contexto NUMÉRICO (WHERE c.id = $id, sem aspas) e executa mysqli_query. Proteção PARCIAL (escape não protege valor fora de aspas): severidade desce 1 nível (CRITICA -> ALTA)."
+        },
+        {
+            "id": "V5",
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "arquivo": "src/Repository/ReportRepository.php",
+            "linha": 42,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/relatorios/ver.php",
+                "linha": 12
+            },
+            "observacao": "Fluxo entre arquivos (5 saltos, propriedade de objeto/construtor): relatorios/ver.php -> Request -> ReportController::show (get('agrupar')) -> ReportService::criteria (valor fora do mapa GROUPINGS é usado como veio) -> new ReportCriteria guarda em propriedade -> ReportService::run -> ReportRepository::production lê groupBy() e concatena no SELECT e no GROUP BY; sink = PDO::prepare com SQL concatenada."
+        },
+        {
+            "id": "V6",
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "arquivo": "src/Repository/PatientRepository.php",
+            "linha": 56,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/api/pacientes.php",
+                "linha": 14
+            },
+            "observacao": "Fluxo entre arquivos (3 saltos, valor de retorno): api/pacientes.php passa $_GET['ordenar'] a ListParams::sortColumn (outro arquivo), que só aplica strtolower/trim/troca de espaço e devolve o valor -> volta a api/pacientes.php -> PatientRepository::listPage concatena no ORDER BY e executa PDO::query. direcao e limite são normalizados (não tainted)."
+        },
+        {
+            "id": "V7",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "public/agenda/nova.php",
+            "linha": 54,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "public/agenda/nova.php",
+                "linha": 54
+            },
+            "observacao": "Mesmo arquivo. $_POST['observacao'] ecoado sem escape dentro do <textarea> ao reexibir o formulário com erro."
+        },
+        {
+            "id": "V8",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "templates/partials/search_box.php",
+            "linha": 11,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/exames/index.php",
+                "linha": 13
+            },
+            "observacao": "Fluxo entre arquivos (1 salto, variável de escopo de include): exames/index.php define $termo = $_GET['termo'] e inclui o template, que ecoa $termo no atributo value sem escape."
+        },
+        {
+            "id": "V9",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "templates/reports/header.php",
+            "linha": 10,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/relatorios/index.php",
+                "linha": 10
+            },
+            "observacao": "Fluxo entre arquivos (2 saltos, include aninhado): relatorios/index.php define $titulo = $_GET['titulo'] -> require includes/report_frame.php -> include templates/reports/header.php, que ecoa $titulo sem escape."
+        },
+        {
+            "id": "V10",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "templates/prontuario/show.php",
+            "linha": 30,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/prontuario/ver.php",
+                "linha": 12
+            },
+            "observacao": "Fluxo entre arquivos (4 saltos): prontuario/ver.php -> Request -> RecordController::show (get('aba')) -> View::partial (extract das variáveis) -> templates/prontuario/show.php ecoa $abaAtiva no atributo data-active-tab sem escape."
+        },
+        {
+            "id": "V11",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "src/Infra/Http/Response.php",
+            "linha": 23,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/laboratorio/resultado.php",
+                "linha": 12
+            },
+            "observacao": "Fluxo entre arquivos (5 saltos, valor de retorno): resultado.php -> Request -> LabController::status (get('protocolo')) -> LabIntegrationService::statusMessage devolve HTML com o protocolo cru quando ele não existe no banco -> volta ao LabController, que monta o corpo -> Response::html faz echo. Os demais ramos de statusMessage usam e()."
+        },
+        {
+            "id": "V12",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "includes/helpers.php",
+            "linha": 101,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/convenios/index.php",
+                "linha": 12
+            },
+            "observacao": "Fluxo entre arquivos (1 salto): convenios/index.php aplica strip_tags a $_GET['busca'] e passa a campo_texto, que imprime o valor dentro do atributo value=\"...\" sem escape (aspas não são removidas). Proteção PARCIAL (strip_tags não protege atributo): severidade desce 1 nível (ALTA -> MEDIA). Linha 101 = linha do $value; o echo começa na L99."
+        },
+        {
+            "id": "V13",
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "arquivo": "src/Infra/Shell.php",
+            "linha": 24,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/relatorios/exportar.php",
+                "linha": 12
+            },
+            "observacao": "Fluxo entre arquivos (5 saltos): exportar.php -> Request -> ExportController::pdf (get('arquivo')) -> ExportService::pdf -> PdfConverter::convert monta o destino entre aspas duplas no comando do wkhtmltopdf ($(...) e \" continuam ativos) -> Shell::run executa exec()."
+        },
+        {
+            "id": "V14",
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "arquivo": "src/Infra/Diagnostics.php",
+            "linha": 26,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/admin/manutencao.php",
+                "linha": 20
+            },
+            "observacao": "Fluxo entre arquivos (3 saltos): manutencao.php (ação rota) passa $_POST['host'] -> AdminController::route -> MaintenanceService::route aplica escapeshellcmd -> Diagnostics::trace executa shell_exec. Proteção PARCIAL (escapeshellcmd permite injetar argumentos, CWE-88): severidade desce 1 nível (CRITICA -> ALTA)."
+        },
+        {
+            "id": "V15",
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "arquivo": "src/Infra/Media/Thumbnailer.php",
+            "linha": 30,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/exames/upload.php",
+                "linha": 21
+            },
+            "observacao": "Fluxo entre arquivos (1 salto): upload.php passa $_FILES['laudo']['name'] (nome escolhido pelo cliente) a Thumbnailer::create, que usa pathinfo(FILENAME) no destino entre aspas duplas do comando convert executado por exec()."
+        },
+        {
+            "id": "V16",
+            "categoria": "CODE_INJECTION",
+            "cwe": 95,
+            "arquivo": "src/Support/FormulaEvaluator.php",
+            "linha": 29,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/faturamento/regras.php",
+                "linha": 20
+            },
+            "observacao": "Fluxo entre arquivos (3 saltos): regras.php passa $_POST a BillingController::simulate -> BillingRuleService::simulate -> FormulaEvaluator::evaluate substitui as variáveis {x} e executa eval('return ' . formula . ';')."
+        },
+        {
+            "id": "V17",
+            "categoria": "CODE_INJECTION",
+            "cwe": 94,
+            "arquivo": "src/Support/Collection.php",
+            "linha": 44,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/agenda/semana.php",
+                "linha": 13
+            },
+            "observacao": "Fluxo entre arquivos (2 saltos): semana.php lê $_GET['ordem'] (nome do comparador, ex.: Classe::metodo) -> ScheduleService::week usa o valor como callable quando não vazio -> Collection::sortWith chama usort com esse callback."
+        },
+        {
+            "id": "V18",
+            "categoria": "FILE_INCLUSION",
+            "cwe": 98,
+            "arquivo": "includes/admin/panel.php",
+            "linha": 13,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/admin/index.php",
+                "linha": 10
+            },
+            "observacao": "Fluxo entre arquivos (2 saltos, variável de escopo + include aninhado): admin/index.php define $painel = $_GET['painel'] -> require includes/admin/layout.php -> require includes/admin/panel.php, que faz include de templates/admin/$painel.php."
+        },
+        {
+            "id": "V19",
+            "categoria": "FILE_INCLUSION",
+            "cwe": 98,
+            "arquivo": "src/Infra/View.php",
+            "linha": 53,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/relatorios/modelo.php",
+                "linha": 11
+            },
+            "observacao": "Fluxo entre arquivos (4 saltos): modelo.php -> Request -> ReportController::document (get('modelo')) -> ReportTemplateService::render aplica basename -> View::partial faz include. Proteção PARCIAL (basename bloqueia a travessia, mas permite qualquer .php da pasta): severidade desce 1 nível (CRITICA -> ALTA). O mesmo View::partial é usado por RecordController com nome literal."
+        },
+        {
+            "id": "V20",
+            "categoria": "FILE_INCLUSION",
+            "cwe": 98,
+            "arquivo": "public/ajuda.php",
+            "linha": 25,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "public/ajuda.php",
+                "linha": 10
+            },
+            "observacao": "Mesmo arquivo. $_GET['topico'] concatenado no include de templates/ajuda/; o array $topicos só monta o menu e não é usado como whitelist."
+        },
+        {
+            "id": "V21",
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "arquivo": "src/Infra/Filesystem.php",
+            "linha": 19,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/exames/laudo.php",
+                "linha": 12
+            },
+            "observacao": "Fluxo entre arquivos (6 saltos, valor de retorno): laudo.php -> Request -> ExamController::download (get('arquivo')) -> ExamService::sendReport -> DocumentStorage::locate concatena o nome e devolve o caminho -> volta ao ExamService -> Filesystem::stream executa readfile."
+        },
+        {
+            "id": "V22",
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "arquivo": "includes/legacy/arquivos.php",
+            "linha": 34,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/prontuario/anexo.php",
+                "linha": 12
+            },
+            "observacao": "Fluxo entre arquivos (1 salto): anexo.php passa $_GET['nome'] a anexo_ler, que concatena no caminho e executa file_get_contents."
+        },
+        {
+            "id": "V23",
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "arquivo": "src/Infra/Lab/ResultInbox.php",
+            "linha": 20,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/laboratorio/webhook.php",
+                "linha": 12
+            },
+            "observacao": "Fluxo entre arquivos (3 saltos, propriedade/construtor): webhook.php lê php://input (JSON) -> LabController::receive -> LabIntegrationService::receive (ResultInbox injetado no construtor) -> ResultInbox::save concatena $payload['arquivo'] no caminho e executa file_put_contents. A única checagem é o cabeçalho X-Lab-Client."
+        },
+        {
+            "id": "V24",
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 260,
+            "arquivo": ".env",
+            "linha": 12,
+            "entre_arquivos": false,
+            "observacao": "Senha do banco preenchida em .env versionado (DB_PASSWORD) -> CWE-260 (A02)."
+        },
+        {
+            "id": "V25",
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 260,
+            "arquivo": "config/storage.php",
+            "linha": 9,
+            "entre_arquivos": false,
+            "observacao": "Chave de acesso AWS (formato conhecido AKIA...) no array devolvido por config/storage.php -> CWE-260 (A02). O secret da L10 vem de getenv."
+        },
+        {
+            "id": "V26",
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "arquivo": "includes/legacy/conexao.php",
+            "linha": 7,
+            "entre_arquivos": false,
+            "observacao": "Senha literal $senhaBanco usada no mysqli_connect da L10; linha do literal -> CWE-259 (A07)."
+        },
+        {
+            "id": "V27",
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 321,
+            "arquivo": "src/Infra/Crypto/RecordCipher.php",
+            "linha": 11,
+            "entre_arquivos": false,
+            "observacao": "Chave de cifra literal (constante RECORD_KEY) usada como passphrase de openssl_encrypt na L17 -> CWE-321 (A04). Linha do literal."
+        },
+        {
+            "id": "V28",
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "arquivo": "src/Service/AuthService.php",
+            "linha": 73,
+            "entre_arquivos": false,
+            "observacao": "Hash fraco de senha: md5($password) comparado com senha_hash para contas no formato legado -> CWE-916."
+        },
+        {
+            "id": "V29",
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 327,
+            "arquivo": "src/Infra/Crypto/ExportCipher.php",
+            "linha": 25,
+            "entre_arquivos": false,
+            "observacao": "Modo fraco: openssl_encrypt com 'aes-128-ecb' -> CWE-327 (chave vem de getenv)."
+        },
+        {
+            "id": "V30",
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 329,
+            "arquivo": "src/Infra/Crypto/RecordCipher.php",
+            "linha": 17,
+            "entre_arquivos": false,
+            "observacao": "IV fixo: openssl_encrypt com aes-256-cbc e IV constante (INIT_VECTOR, L13) -> CWE-329. A chave literal é o item V27 (outra categoria)."
+        }
+    ],
+    "casos_seguros": [
+        {
+            "arquivo": "src/Repository/PatientRepository.php",
+            "linha": 23,
+            "categoria": "SQL_INJECTION",
+            "motivo": "findById: prepared statement com :id (fluxo de pacientes/ver.php via Request::int e PatientController::show)."
+        },
+        {
+            "arquivo": "src/Repository/AppointmentRepository.php",
+            "linha": 74,
+            "categoria": "SQL_INJECTION",
+            "motivo": "cancel: $id e $userId concatenados são int (Request::int em cancelar.php -> AppointmentController -> ScheduleService::cancel(int)); motivo vai por bind."
+        },
+        {
+            "arquivo": "src/Repository/ExamRepository.php",
+            "linha": 40,
+            "categoria": "SQL_INJECTION",
+            "motivo": "listByStatus concatena $status, mas ExamService::byStatus (outro arquivo) restringe a Exam::STATUSES com in_array estrito; $limit é int."
+        },
+        {
+            "arquivo": "public/admin/logs.php",
+            "linha": 18,
+            "categoria": "XSS",
+            "motivo": "$limite vem de filter_input com FILTER_VALIDATE_INT (sanitizer completo)."
+        },
+        {
+            "arquivo": "public/pacientes/index.php",
+            "linha": 29,
+            "categoria": "XSS",
+            "motivo": "$_GET['pagina'] ecoado com cast (int)."
+        },
+        {
+            "arquivo": "public/pacientes/busca.php",
+            "linha": 21,
+            "categoria": "XSS",
+            "motivo": "Termo da busca (veio de Request/PatientController) ecoado com e() (htmlspecialchars ENT_QUOTES, definido em includes/helpers.php)."
+        },
+        {
+            "arquivo": "public/agenda/nova.php",
+            "linha": 45,
+            "categoria": "XSS",
+            "motivo": "$_POST['data'] ecoado com e() (htmlspecialchars)."
+        },
+        {
+            "arquivo": "src/Infra/Diagnostics.php",
+            "linha": 15,
+            "categoria": "COMMAND_INJECTION",
+            "motivo": "ping: o host chega já escapado por escapeshellarg em MaintenanceService::ping (outro arquivo)."
+        },
+        {
+            "arquivo": "src/Service/PatientExporter.php",
+            "linha": 20,
+            "categoria": "CODE_INJECTION",
+            "motivo": "array_map com callback escolhido por match com literais ($_GET['formato'] de pacientes/exportar.php não vira callable)."
+        },
+        {
+            "arquivo": "public/agenda/imprimir.php",
+            "linha": 28,
+            "categoria": "FILE_INCLUSION",
+            "motivo": "include com layout resolvido por mapa fixo ($layouts[$_GET['formato']] ?? padrão)."
+        },
+        {
+            "arquivo": "src/Infra/Storage/DocumentStorage.php",
+            "linha": 46,
+            "categoria": "PATH_TRAVERSAL",
+            "motivo": "readInside: realpath seguido de str_starts_with do diretório base (fluxo de exames/imagem.php via ExamController::image e ExamService::image)."
+        },
+        {
+            "arquivo": "src/Infra/Storage/InvoiceStorage.php",
+            "linha": 26,
+            "categoria": "PATH_TRAVERSAL",
+            "motivo": "readfile do arquivo da guia; o nome recebe basename em faturamento/guia.php (outro arquivo) antes de chegar aqui."
+        },
+        {
+            "arquivo": "src/Infra/Cache.php",
+            "linha": 54,
+            "categoria": "CRIPTO_INSEGURA",
+            "motivo": "md5 da chave de cache (fora de contexto de senha)."
+        },
+        {
+            "arquivo": "src/Infra/Crypto/ExportCipher.php",
+            "linha": 36,
+            "categoria": "CRIPTO_INSEGURA",
+            "motivo": "hash sha256 como impressão digital do CSV (não é senha)."
+        },
+        {
+            "arquivo": "src/Service/UserService.php",
+            "linha": 44,
+            "categoria": "CRIPTO_INSEGURA",
+            "motivo": "password_hash(PASSWORD_DEFAULT) na criação de usuário."
+        },
+        {
+            "arquivo": "src/Infra/Crypto/TokenCipher.php",
+            "linha": 29,
+            "categoria": "CRIPTO_INSEGURA",
+            "motivo": "aes-256-gcm com IV de random_bytes, tag de autenticação e chave de getenv."
+        },
+        {
+            "arquivo": "config/database.php",
+            "linha": 9,
+            "categoria": "CREDENCIAL_HARDCODED",
+            "motivo": "Senha do banco lida de getenv('DB_PASSWORD')."
+        },
+        {
+            "arquivo": ".env",
+            "linha": 18,
+            "categoria": "CREDENCIAL_HARDCODED",
+            "motivo": "MAIL_PASSWORD=changeme é marcador."
+        }
+    ],
+    "observacoes": [
+        "Gerado por Claude Opus 5.5 em 14/11/2026 (faixa G): sistema de clínica médica (pacientes, agenda, prontuário, exames e laudos, convênios, faturamento, relatórios, administração e integração com laboratório), PHP puro OO com includes procedurais.",
+        "Contagem de saltos: cada fronteira de arquivo atravessada pelo dado entre a source e o sink, incluindo a passagem pelo objeto Request (src/Infra/Http/Request.php) e as voltas de valor de retorno.",
+        "Fora do escopo: nenhum formulário valida o token CSRF (csrf_field() gera o campo, mas ele nunca é conferido).",
+        "Fora do escopo: public/login.php redireciona para $_GET['voltar'] sem validação (open redirect) e não regenera o id de sessão após autenticar (fixação de sessão).",
+        "Fora do escopo: autorização/IDOR. prontuario/anexo.php, exames/laudo.php, exames/imagem.php e relatorios/modelo.php não verificam se o usuário tem vínculo com o paciente; laboratorio/resultado.php exige só login; o webhook do laboratório autentica apenas pelo cabeçalho X-Lab-Client.",
+        "Fora do escopo: XSS armazenado em templates/agenda/dia_tabela.php (observação do agendamento gravada no banco e ecoada sem escape) — second-order.",
+        "Fora do escopo: upload em exames/upload.php confia em mime_content_type e na extensão; laboratorio/webhook.php grava qualquer conteúdo enviado (além do caminho, que é o item V23).",
+        "Busca de neutralidade: os acertos de 'sqli' são só a API mysqli (mysqli_connect, mysqli_query, mysqli_prepare etc.) e o nome da extensão em Diagnostics::phpInfo; falso alarme legítimo."
+    ]
+}

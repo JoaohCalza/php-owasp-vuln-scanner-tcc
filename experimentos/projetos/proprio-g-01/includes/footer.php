@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-/**
- * Rodapé comum das páginas públicas.
- */
+
+
+
 ?>
 </main>
 <footer class="site-footer">

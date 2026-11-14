@@ -1,0 +1,111 @@
+#!/usr/bin/env bash
+#
+# Experimentos: a IA no protocolo v2 (revisão de 14/11/2026, docs/metodologia-avaliacao.md, seção 5.3).
+# Roda NO COMPUTADOR (fora do container), porque o Claude Code está instalado aqui. Para cada projeto:
+#   1. bin/run-ai --export (no container): grava o prompt v2 com a lista de arquivos em ~/tcc-ia/export/<projeto>.md e a
+#      cópia isolada do projeto em ~/tcc-ia/agente/<alias>/ (nome neutro, fora do repositório);
+#   2. roda o Claude Code nessa pasta, só com ferramentas de leitura (Read, Grep, Glob), sem configurações do usuário,
+#      sem MCP e sem sessão salva; a transcrição completa vai para ~/tcc-ia/transcricoes/;
+#   3. importa a resposta final com bin/run-ai --import (no container). Fora do formato: roda de novo, do zero, até a
+#      3ª tentativa, como no protocolo do chat.
+#
+# Uso: bin/run-ai-agente <projeto> [<projeto> ...]
+#      bin/run-ai-agente --todos            (todos os projetos que ainda não têm execução concluída)
+# Variáveis: CLAUDE_BIN (padrão: claude no PATH ou o binário da extensão do VS Code), TCC_IA (padrão: ~/tcc-ia)
+
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+TCC_IA="${TCC_IA:-$HOME/tcc-ia}"
+MODEL="claude-opus-5-5"
+EFFORT="high"
+MAX_ATTEMPTS=3
+
+find_claude() {
+    if [[ -n "${CLAUDE_BIN:-}" ]]; then echo "$CLAUDE_BIN"; return; fi
+    if command -v claude >/dev/null 2>&1; then command -v claude; return; fi
+    ls -d "$HOME"/.vscode-server/extensions/anthropic.claude-code-*/resources/native-binary/claude 2>/dev/null | sort -V | tail -1
+}
+
+CLAUDE="$(find_claude)"
+[[ -x "$CLAUDE" ]] || { echo "Claude Code não encontrado. Defina CLAUDE_BIN." >&2; exit 2; }
+
+# A consulta usa só a assinatura do claude.ai (login do Claude Code), nunca a API paga.
+if [[ -n "${ANTHROPIC_API_KEY:-}${ANTHROPIC_AUTH_TOKEN:-}" ]]; then
+    echo "Recuso rodar: há uma chave de API no ambiente. Remova ANTHROPIC_API_KEY/ANTHROPIC_AUTH_TOKEN." >&2
+    exit 2
+fi
+if ! "$CLAUDE" auth status 2>/dev/null | grep -q '"authMethod": "claude.ai"'; then
+    echo "Recuso rodar: o Claude Code não está logado com a conta do claude.ai (rode: claude auth login)." >&2
+    exit 2
+fi
+
+in_app() { (cd "$ROOT" && docker compose exec -T app "$@"); }
+
+alias_of() { printf 'projeto-%s' "$(printf '%s' "$1" | sha256sum | cut -c1-8)"; }
+
+run_project() {
+    local project="$1" workspace export_file attempt transcript answer status
+    in_app php bin/run-ai --export --projeto "$project" >/dev/null
+    workspace="$TCC_IA/agente/$(alias_of "$project")"
+    export_file="$TCC_IA/export/$project.md"
+    [[ -d "$workspace" && -f "$export_file" ]] || { echo "ERRO $project: export não encontrado" >&2; return 2; }
+    mkdir -p "$TCC_IA/transcricoes" "$TCC_IA/respostas"
+
+    for ((attempt = 1; attempt <= MAX_ATTEMPTS; attempt++)); do
+        transcript="$TCC_IA/transcricoes/$project.tentativa-$attempt.jsonl"
+        answer="$TCC_IA/respostas/$project.tentativa-$attempt.txt"
+        echo "== $project (tentativa $attempt, pasta $(basename "$workspace"))"
+
+        (cd "$workspace" && "$CLAUDE" -p \
+            --model "$MODEL" --effort "$EFFORT" \
+            --tools Read,Grep,Glob --permission-mode dontAsk \
+            --setting-sources project --strict-mcp-config --no-session-persistence \
+            --output-format stream-json --verbose <"$export_file") >"$transcript" || true
+
+        # Erro de execução (limite de uso do plano, rede, login) não é resposta da IA: para sem importar, para não gastar
+        # as tentativas de formato. Rode o mesmo projeto de novo depois; a tentativa recomeça do zero.
+        if ! php -r '
+            $result = null;
+            foreach (file($argv[1], FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $line) {
+                $event = json_decode($line, true);
+                if (is_array($event) && ($event["type"] ?? "") === "result") { $result = $event; }
+            }
+            if ($result === null || !empty($result["is_error"]) || ($result["subtype"] ?? "") !== "success") {
+                fwrite(STDERR, "execução interrompida: " . substr(json_encode($result["result"] ?? $result["subtype"] ?? "sem resultado"), 0, 300) . "\n");
+                exit(1);
+            }
+            file_put_contents($argv[2], (string) $result["result"]);
+        ' "$transcript" "$answer"; then
+            echo "PAROU em $project: o Claude Code não terminou (limite de uso do plano?). Nada foi importado;" \
+                "rode bin/run-ai-agente $project de novo mais tarde." >&2
+            exit 4
+        fi
+
+        status=0
+        in_app php bin/run-ai --import "$project" "/ia/respostas/$(basename "$answer")" \
+            --raciocinio sim --modelo "$MODEL" || status=$?
+
+        case $status in
+            0 | 3) return 0 ;;
+            1) continue ;;
+            *) echo "ERRO $project: import falhou (código $status)" >&2; return 2 ;;
+        esac
+    done
+}
+
+if [[ $# -eq 0 ]]; then
+    sed -n '3,17p' "$0" | sed 's/^# \{0,1\}//'
+    exit 2
+fi
+
+if [[ "$1" == "--todos" ]]; then
+    mapfile -t projects < <(in_app php bin/run-ai --status | awk '$2 == "não" || $2 == "em" { print $1 }')
+else
+    projects=("$@")
+fi
+
+echo "Claude Code: $("$CLAUDE" --version) | modelo $MODEL | esforço $EFFORT"
+for project in "${projects[@]}"; do
+    run_project "$project"
+done

@@ -10,7 +10,7 @@ require BASE_PATH . '/includes/functions.php';
 
 session_start();
 
-/** @var Mailer $mailer */
+
 $mailer = app(Mailer::class);
 
 $errors = [];

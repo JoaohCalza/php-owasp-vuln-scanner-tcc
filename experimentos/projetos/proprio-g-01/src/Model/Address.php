@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Loja\Model;
 
-/**
- * Endereço de entrega ou cobrança de um cliente.
- */
+
+
+
 final class Address
 {
     public int $id;
@@ -20,7 +20,7 @@ final class Address
     public string $state;
     public string $zip;
 
-    /** @param array<string, mixed> $row */
+
     public static function fromRow(array $row): self
     {
         $a = new self();

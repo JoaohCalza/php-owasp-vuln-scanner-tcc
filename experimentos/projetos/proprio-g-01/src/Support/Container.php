@@ -7,16 +7,16 @@ namespace Loja\Support;
 use Closure;
 use RuntimeException;
 
-/**
- * Contêiner de serviços minimalista com resolução preguiçosa e cache de instâncias.
- * Mantém o acoplamento baixo entre as páginas e a camada de serviços.
- */
+
+
+
+
 final class Container
 {
-    /** @var array<string, Closure> */
+
     private array $factories = [];
 
-    /** @var array<string, mixed> */
+
     private array $instances = [];
 
     public function set(string $id, Closure $factory): void

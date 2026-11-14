@@ -7,15 +7,15 @@ namespace Loja\Service;
 use Loja\Model\Order;
 use Loja\Repository\OrderRepository;
 
-/**
- * Regras de negócio dos pedidos: montagem de filtros da área administrativa e
- * transições de status. Delega a persistência ao OrderRepository.
- */
+
+
+
+
 final class OrderService
 {
     private OrderRepository $orders;
 
-    /** @var array<string, string> colunas de ordenação permitidas na listagem */
+
     private const ORDER_COLUMNS = [
         'recentes' => 'created_at',
         'valor' => 'subtotal_cents',
@@ -27,11 +27,11 @@ final class OrderService
         $this->orders = $orders;
     }
 
-    /**
-     * Lista pedidos filtrando por status e cliente, conforme o painel administrativo.
-     *
-     * @return array<int, Order>
-     */
+
+
+
+
+
     public function filterOrders(string $status, string $customerId, string $sort): array
     {
         $conditions = [];
@@ -61,10 +61,10 @@ final class OrderService
         return true;
     }
 
-    /**
-     * @param array<int, Order> $orders
-     * @return array<string, int>
-     */
+
+
+
+
     public function summarize(array $orders): array
     {
         $summary = array_fill_keys(Order::statuses(), 0);

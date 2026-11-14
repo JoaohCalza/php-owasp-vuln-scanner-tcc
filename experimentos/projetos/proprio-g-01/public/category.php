@@ -9,7 +9,7 @@ require BASE_PATH . '/includes/functions.php';
 
 session_start();
 
-/** @var CategoryRepository $categories */
+
 $categories = app(CategoryRepository::class);
 
 $slug = $_GET['slug'] ?? '';

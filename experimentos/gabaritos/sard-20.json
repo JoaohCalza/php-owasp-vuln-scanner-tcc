@@ -1,35 +1,42 @@
 {
-  "projeto": "sard-20",
-  "fonte": "NIST SARD, PHP Vulnerability Test Suite (#103), caso 167123 v1.0.0 (adaptado: mysql_* → mysqli_*)",
-  "versao_gabarito": 1,
-  "metricas": null,
-  "vulnerabilidades": [
-    {
-      "id": "V1",
-      "categoria": "CREDENCIAL_HARDCODED",
-      "cwe": 259,
-      "arquivo": "index.php",
-      "linha": 8,
-      "entre_arquivos": false,
-      "observacao": "Fora do rótulo do SARD: senha literal ('mysql_password') passada a mysqli_connect. O valor parece placeholder da documentação do PHP, mas não está na lista de placeholders descartados pelo escopo; revisar."
-    }
-  ],
-  "casos_seguros": [
-    {
-      "arquivo": "index.php",
-      "linha": 12,
-      "categoria": "SQL_INJECTION",
-      "motivo": "Rótulo do SARD: seguro. Intval antes do uso."
+    "projeto": "sard-20",
+    "fonte": "NIST SARD",
+    "versao_gabarito": 1,
+    "metricas": {
+        "arquivos": 1,
+        "linhas": 19,
+        "fluxos_entre_arquivos": 0,
+        "profundidade_include": 0,
+        "faixa": "P"
     },
-    {
-      "arquivo": "index.php",
-      "linha": 10,
-      "categoria": "XSS",
-      "motivo": "A query impressa só contém o valor já restrito a número/literal fixo."
-    }
-  ],
-  "observacoes": [
-    "print_r($data) (linha 15) imprime linhas lidas do banco: XSS de segunda ordem, fora do escopo.",
-    "Caso adaptado: API mysql_* portada para mysqli_* (ver mapeamento)."
-  ]
+    "vulnerabilidades": [
+        {
+            "id": "V1",
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "arquivo": "index.php",
+            "linha": 8,
+            "entre_arquivos": false,
+            "observacao": "Fora do rótulo do SARD: senha literal ('mysql_password') passada a mysqli_connect. O valor parece placeholder da documentação do PHP, mas não está na lista de placeholders descartados pelo escopo. 'mysql_password' não é marcador pelo escopo (password não é marcador), e a senha literal de conexão é reportada."
+        }
+    ],
+    "casos_seguros": [
+        {
+            "arquivo": "index.php",
+            "linha": 12,
+            "categoria": "SQL_INJECTION",
+            "motivo": "Rótulo do SARD: seguro. Intval antes do uso."
+        },
+        {
+            "arquivo": "index.php",
+            "linha": 10,
+            "categoria": "XSS",
+            "motivo": "A query impressa só contém o valor já restrito a número/literal fixo."
+        }
+    ],
+    "observacoes": [
+        "Fonte: NIST SARD, PHP Vulnerability Test Suite (#103), caso 167123 v1.0.0 (adaptado: mysql_* → mysqli_*)",
+        "print_r($data) (linha 15) imprime linhas lidas do banco: XSS de segunda ordem, fora do escopo.",
+        "Caso adaptado: API mysql_* portada para mysqli_* (ver mapeamento)."
+    ]
 }

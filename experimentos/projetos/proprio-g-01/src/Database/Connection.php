@@ -6,10 +6,10 @@ namespace Loja\Database;
 
 use PDO;
 
-/**
- * Fábrica e invólucro da conexão PDO da loja. As credenciais vêm do ambiente
- * (carregado de .env pelo bootstrap), nunca fixadas aqui.
- */
+
+
+
+
 final class Connection
 {
     private PDO $pdo;
@@ -19,9 +19,9 @@ final class Connection
         $this->pdo = $pdo;
     }
 
-    /**
-     * Cria a conexão a partir das variáveis de ambiente carregadas pelo bootstrap.
-     */
+
+
+
     public static function fromEnv(): self
     {
         $driver = getenv('DB_DRIVER') ?: 'mysql';

@@ -1,0 +1,348 @@
+{
+    "projeto": "proprio-m-01",
+    "fonte": "Projeto próprio",
+    "versao_gabarito": 1,
+    "metricas": {
+        "arquivos": 64,
+        "linhas": 3397,
+        "fluxos_entre_arquivos": 13,
+        "profundidade_include": 3,
+        "faixa": "M"
+    },
+    "vulnerabilidades": [
+        {
+            "id": "V1",
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "arquivo": "src/Repository/ClassroomRepository.php",
+            "linha": 37,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/turmas.php",
+                "linha": 11
+            },
+            "observacao": "Fluxo entre arquivos (1 salto): turmas.php lê $_GET['serie'] e chama ClassroomRepository::bySeries, que concatena a série entre aspas no WHERE (L35) e executa PDO::query."
+        },
+        {
+            "id": "V2",
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "arquivo": "src/Repository/StudentRepository.php",
+            "linha": 49,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/alunos.php",
+                "linha": 15
+            },
+            "observacao": "Fluxo entre arquivos (2 saltos): alunos.php lê $_GET['busca'] -> StudentService::search guarda o termo em $criteria['nome'] -> StudentRepository::search concatena no LIKE e na comparação de matrícula (L33) e executa PDO::query. A situação passa por in_array estrito antes de entrar na mesma SQL."
+        },
+        {
+            "id": "V3",
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "arquivo": "src/Support/Database.php",
+            "linha": 55,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/notas.php",
+                "linha": 23
+            },
+            "observacao": "Fluxo entre arquivos (3 saltos): notas.php lê $_GET['ordem'] -> GradeService::classSheet usa o valor como $orderBy -> GradeRepository::sheet concatena no ORDER BY e chama Database::select (L22) -> Database::select executa PDO::query. Os ids de turma, disciplina e bimestre são inteiros."
+        },
+        {
+            "id": "V4",
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "arquivo": "src/Support/Database.php",
+            "linha": 62,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/relatorios.php",
+                "linha": 33
+            },
+            "observacao": "Fluxo entre arquivos (4 saltos): relatorios.php lê $_GET['ano'] -> ReportService::build/enrollmentOverview -> EnrollmentService::yearSummary -> EnrollmentRepository::countByStatus concatena o ano sem aspas (contexto numérico, L49) e chama Database::scalar (L50) -> Database::scalar executa PDO::query. O status vem da constante STATUSES."
+        },
+        {
+            "id": "V5",
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "arquivo": "public/frequencia.php",
+            "linha": 18,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "public/frequencia.php",
+                "linha": 16
+            },
+            "observacao": "Mesmo arquivo. Proteção PARCIAL: addslashes sobre $_GET['legado'] (L16), mas o valor entra sem aspas (contexto numérico, turma_id = ...) na SQL do diário antigo executada com PDO::query; severidade esperada desce 1 nível (CRITICA -> ALTA)."
+        },
+        {
+            "id": "V6",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "templates/boletim/cabecalho.php",
+            "linha": 19,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/boletim.php",
+                "linha": 15
+            },
+            "observacao": "Fluxo entre arquivos (2 saltos, variável de escopo de include): boletim.php define $periodo = $_GET['periodo'] e faz require de includes/report_frame.php, que inclui templates/boletim/cabecalho.php; o template ecoa <?= $periodo ?> sem escape. Em boletim_pdf.php o $periodo é literal (não é source)."
+        },
+        {
+            "id": "V7",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "src/Support/CalendarRenderer.php",
+            "linha": 36,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/calendario.php",
+                "linha": 13
+            },
+            "observacao": "Fluxo entre arquivos (2 saltos, propriedade de objeto/construtor): calendario.php passa $_GET['busca'] ao construtor de CalendarFilter, que guarda o termo na propriedade $term -> CalendarRenderer recebe o filtro no construtor e renderHeading ecoa $this->filter->term() sem escape. O mês e o ano da mesma classe são inteiros."
+        },
+        {
+            "id": "V8",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "public/index.php",
+            "linha": 33,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "public/index.php",
+                "linha": 27
+            },
+            "observacao": "Mesmo arquivo. Proteção PARCIAL: strip_tags sobre $_GET['aviso'] (L27), mas o valor é impresso dentro do atributo title sem escape (aspas permitem sair do atributo); severidade esperada desce 1 nível (ALTA -> MEDIA)."
+        },
+        {
+            "id": "V9",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "includes/helpers.php",
+            "linha": 20,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/login.php",
+                "linha": 25
+            },
+            "observacao": "Fluxo entre arquivos (1 salto): login.php passa $_GET['erro'] a alert(), que imprime a mensagem com printf sem escape (o tipo passa por in_array estrito). Os demais chamadores de alert() passam literais ou mensagens já escapadas com e() (flash_render)."
+        },
+        {
+            "id": "V10",
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "arquivo": "src/Support/Shell.php",
+            "linha": 23,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/secretaria.php",
+                "linha": 29
+            },
+            "observacao": "Fluxo entre arquivos (2 saltos): secretaria.php lê $_POST['rotulo'] (só trim) -> BackupService::create concatena o rótulo no nome do arquivo do comando tar (L22) -> Shell::run executa exec()."
+        },
+        {
+            "id": "V11",
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "arquivo": "src/Service/PdfExporter.php",
+            "linha": 36,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/boletim_pdf.php",
+                "linha": 14
+            },
+            "observacao": "Fluxo entre arquivos (1 salto): boletim_pdf.php passa $_GET['titulo'] a PdfExporter::export, que o põe no argumento --title do wkhtmltopdf e executa shell_exec. Proteção PARCIAL: escapeshellcmd no comando inteiro impede encadear comandos, mas permite injetar argumentos (CWE-88); severidade esperada desce 1 nível (CRITICA -> ALTA)."
+        },
+        {
+            "id": "V12",
+            "categoria": "CODE_INJECTION",
+            "cwe": 94,
+            "arquivo": "src/Service/ExportService.php",
+            "linha": 19,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/exportar.php",
+                "linha": 69
+            },
+            "observacao": "Fluxo entre arquivos (1 salto): exportar.php passa $_GET['texto'] a ExportService::toCsv, que o usa como callback de array_map (nome de função escolhido pelo usuário). O select do formulário não restringe o valor no servidor."
+        },
+        {
+            "id": "V13",
+            "categoria": "FILE_INCLUSION",
+            "cwe": 98,
+            "arquivo": "includes/report_frame.php",
+            "linha": 10,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/boletim.php",
+                "linha": 16
+            },
+            "observacao": "Fluxo entre arquivos (1 salto, variável de escopo de include): boletim.php define $modelo = $_GET['modelo'] e faz require de includes/report_frame.php, que inclui templates/boletim/' . $modelo . '.php' sem validação. Em boletim_pdf.php o $modelo é literal."
+        },
+        {
+            "id": "V14",
+            "categoria": "FILE_INCLUSION",
+            "cwe": 98,
+            "arquivo": "public/relatorios.php",
+            "linha": 64,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "public/relatorios.php",
+                "linha": 34
+            },
+            "observacao": "Mesmo arquivo. Proteção PARCIAL: basename sobre $_GET['tipo'] (L34) bloqueia a travessia, mas ainda permite incluir qualquer .php de templates/relatorios/; severidade esperada desce 1 nível (CRITICA -> ALTA). O switch de ReportService::build não protege o include (o default aceita qualquer valor)."
+        },
+        {
+            "id": "V15",
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "arquivo": "src/Support/Filesystem.php",
+            "linha": 32,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/documentos.php",
+                "linha": 22
+            },
+            "observacao": "Fluxo entre arquivos (3 saltos): documentos.php lê $_GET['arquivo'] (ação baixar) -> DocumentService::download -> DocumentStorage::send concatena o nome no diretório do aluno -> Filesystem::stream executa readfile. A pré-visualização (DocumentStorage::preview) usa realpath + prefixo e é isca."
+        },
+        {
+            "id": "V16",
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "arquivo": "src/Service/EnrollmentService.php",
+            "linha": 66,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/matriculas.php",
+                "linha": 34
+            },
+            "observacao": "Fluxo entre arquivos (1 salto): matriculas.php passa $_POST['categoria'] a EnrollmentService::attachDocument, que monta o destino (L65) com a categoria sem validação e chama move_uploaded_file (destino controlável, ex.: ../../public/x)."
+        },
+        {
+            "id": "V17",
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 260,
+            "arquivo": ".env",
+            "linha": 7,
+            "entre_arquivos": false,
+            "observacao": "Senha do banco preenchida (DB_PASSWORD) em .env versionado -> CWE-260 (A02). Detector esperado: REGRA_PROPRIA (scanner de config)."
+        },
+        {
+            "id": "V18",
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "arquivo": "includes/legacy_db.php",
+            "linha": 9,
+            "entre_arquivos": false,
+            "observacao": "Senha literal do diário antigo em $legacyPass, usada como senha de new PDO na L12 (mesmo arquivo). Achado na linha do literal; nome e uso indicam senha -> CWE-259 (A07)."
+        },
+        {
+            "id": "V19",
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "arquivo": "src/Service/AuthService.php",
+            "linha": 61,
+            "entre_arquivos": false,
+            "observacao": "Hash fraco de senha: hash('sha256', $salt . $senha) em AuthService::digest, usado no login, no cadastro e na troca de senha (um único sink) -> CWE-916. Salt aleatório não torna o hash rápido adequado para senha."
+        },
+        {
+            "id": "V20",
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 329,
+            "arquivo": "src/Support/Cipher.php",
+            "linha": 34,
+            "entre_arquivos": false,
+            "observacao": "IV fixo: openssl_encrypt em verificationCode usa a constante CODE_IV (L11) como IV de aes-128-cbc -> CWE-329. A chave vem de getenv (não é literal)."
+        }
+    ],
+    "casos_seguros": [
+        {
+            "arquivo": "src/Repository/StudentRepository.php",
+            "linha": 26,
+            "categoria": "SQL_INJECTION",
+            "motivo": "findByRegistration recebe post_string('matricula') de matriculas.php e usa prepared statement com placeholder ?."
+        },
+        {
+            "arquivo": "src/Repository/AttendanceRepository.php",
+            "linha": 22,
+            "categoria": "SQL_INJECTION",
+            "motivo": "$_GET['dias'] (frequencia.php) chega concatenado no INTERVAL, mas com cast (int) em AttendanceService::recentAbsences e de novo na L20."
+        },
+        {
+            "arquivo": "public/alunos.php",
+            "linha": 53,
+            "categoria": "XSS",
+            "motivo": "$_GET['busca'] ecoado com e() (htmlspecialchars com ENT_QUOTES)."
+        },
+        {
+            "arquivo": "public/calendario.php",
+            "linha": 42,
+            "categoria": "XSS",
+            "motivo": "$_GET['ano'] ecoado com cast (int)."
+        },
+        {
+            "arquivo": "public/secretaria.php",
+            "linha": 43,
+            "categoria": "COMMAND_INJECTION",
+            "motivo": "$_POST['host'] passa por escapeshellarg antes do exec do ping."
+        },
+        {
+            "arquivo": "public/secretaria.php",
+            "linha": 60,
+            "categoria": "FILE_INCLUSION",
+            "motivo": "$_GET['aba'] escolhe o arquivo por match com literais (L17)."
+        },
+        {
+            "arquivo": "src/Service/ExportService.php",
+            "linha": 37,
+            "categoria": "CODE_INJECTION",
+            "motivo": "sortRows escolhe o comparador do usort por match com literais ($_GET['ordem'] não vira callable)."
+        },
+        {
+            "arquivo": "src/Support/DocumentStorage.php",
+            "linha": 31,
+            "categoria": "PATH_TRAVERSAL",
+            "motivo": "preview: realpath seguido de verificação de prefixo do diretório do aluno (str_starts_with) antes do file_get_contents."
+        },
+        {
+            "arquivo": "includes/helpers.php",
+            "linha": 62,
+            "categoria": "CRIPTO_INSEGURA",
+            "motivo": "md5 fora de contexto de senha (versão de asset para cache)."
+        },
+        {
+            "arquivo": "src/Service/GuardianService.php",
+            "linha": 18,
+            "categoria": "CRIPTO_INSEGURA",
+            "motivo": "Senha do portal dos responsáveis guardada com password_hash (e conferida com password_verify)."
+        },
+        {
+            "arquivo": "src/Support/Cipher.php",
+            "linha": 25,
+            "categoria": "CRIPTO_INSEGURA",
+            "motivo": "encrypt usa aes-256-gcm com IV de random_bytes e chave recebida de getenv."
+        },
+        {
+            "arquivo": "includes/bootstrap.php",
+            "linha": 33,
+            "categoria": "CREDENCIAL_HARDCODED",
+            "motivo": "Senha do banco lida de getenv('DB_PASSWORD'); o fallback é string vazia."
+        },
+        {
+            "arquivo": "config/app.php",
+            "linha": 29,
+            "categoria": "CREDENCIAL_HARDCODED",
+            "motivo": "Senha SMTP com o marcador 'changeme' em config.php que retorna array (placeholder, não é segredo)."
+        }
+    ],
+    "observacoes": [
+        "Gerado por Claude Opus 5.5 em 14/11/2026 (faixa M): sistema de gestão escolar (alunos, turmas, notas, frequência, boletins, matrículas, documentos e painel da secretaria), PHP puro OO com includes procedurais.",
+        "Fora do escopo: nenhum formulário POST tem token CSRF (login.php, notas.php, matriculas.php, secretaria.php).",
+        "Fora do escopo: login.php não regenera o id de sessão após autenticar (fixação de sessão).",
+        "Fora do escopo: autorização horizontal: notas.php permite a qualquer professor lançar notas de qualquer turma/disciplina; documentos.php e boletim.php não restringem por aluno.",
+        "Fora do escopo: matriculas.php e EnrollmentService::attachDocument aceitam qualquer conteúdo como .pdf (upload sem validação de tipo, CWE-434).",
+        "Fora do escopo: Filesystem::stream usa o nome pedido no cabeçalho Content-Disposition (rawurlencode, sem risco de CRLF) e exportar.php não neutraliza fórmulas no CSV (CWE-1236).",
+        "Fora do escopo: exportar.php faz echo do CSV (Content-Type text/csv) com dados do banco transformados pelo callback de V12; não é XSS refletido do escopo.",
+        "Neutralidade: a conexão do diário antigo usa PDO (e não mysqli) para que a busca por 'sqli' não encontre nomes de API; o caso de proteção parcial de SQL usa addslashes em contexto numérico."
+    ]
+}

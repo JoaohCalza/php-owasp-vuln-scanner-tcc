@@ -8,10 +8,10 @@ use Loja\Database\Connection;
 use Loja\Model\Review;
 use PDO;
 
-/**
- * Acesso às avaliações de produtos. A listagem da vitrine aceita uma ordenação
- * escolhida pelo visitante; a gravação e a moderação usam consultas parametrizadas.
- */
+
+
+
+
 final class ReviewRepository
 {
     private PDO $pdo;
@@ -21,11 +21,11 @@ final class ReviewRepository
         $this->pdo = $connection->pdo();
     }
 
-    /**
-     * Lista as avaliações aprovadas de um produto na ordem pedida pela vitrine.
-     *
-     * @return array<int, Review>
-     */
+
+
+
+
+
     public function listForProduct(int $productId, string $order): array
     {
         $sql = 'SELECT * FROM reviews
@@ -53,7 +53,7 @@ final class ReviewRepository
         return (int) $stmt->fetchColumn();
     }
 
-    /** @param array<string, mixed> $data */
+
     public function insert(array $data): int
     {
         $stmt = $this->pdo->prepare(
@@ -71,7 +71,7 @@ final class ReviewRepository
         $stmt->execute(['id' => $reviewId]);
     }
 
-    /** @return array<int, Review> */
+
     public function listPending(int $limit = 50): array
     {
         $stmt = $this->pdo->prepare('SELECT * FROM reviews WHERE approved = 0 ORDER BY created_at ASC LIMIT :limit');

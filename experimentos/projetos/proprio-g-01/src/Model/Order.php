@@ -6,9 +6,9 @@ namespace Loja\Model;
 
 use Loja\Support\Money;
 
-/**
- * Pedido fechado. Agrega itens e guarda o endereço de entrega e o status.
- */
+
+
+
 final class Order
 {
     public const STATUS_PENDING = 'pendente';
@@ -25,10 +25,10 @@ final class Order
     public string $createdAt;
     public string $reference;
 
-    /** @var array<int, array{product_id:int, name:string, quantity:int, unit_cents:int}> */
+
     public array $lines = [];
 
-    /** @param array<string, mixed> $row */
+
     public static function fromRow(array $row): self
     {
         $o = new self();
@@ -58,7 +58,7 @@ final class Order
         return $this->subtotal()->add($this->shipping());
     }
 
-    /** @return array<int, string> */
+
     public static function statuses(): array
     {
         return [

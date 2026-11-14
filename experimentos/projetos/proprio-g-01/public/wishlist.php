@@ -9,7 +9,7 @@ require BASE_PATH . '/includes/functions.php';
 
 session_start();
 
-/** @var WishlistService $wishlist */
+
 $wishlist = app(WishlistService::class);
 
 $ids = $_SESSION['wishlist'] ?? [];

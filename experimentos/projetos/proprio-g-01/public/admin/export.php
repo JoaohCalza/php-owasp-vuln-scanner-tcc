@@ -10,7 +10,7 @@ require dirname(__DIR__, 2) . '/includes/bootstrap.php';
 session_start();
 require __DIR__ . '/guard.php';
 
-/** @var QueryRunner $runner */
+
 $runner = app(QueryRunner::class);
 
 $from = (string) ($_GET['from'] ?? date('Y-m-01'));

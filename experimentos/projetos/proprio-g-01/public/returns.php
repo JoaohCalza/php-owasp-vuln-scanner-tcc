@@ -17,9 +17,9 @@ if ($customerId === 0) {
     exit;
 }
 
-/** @var ReturnRepository $returns */
+
 $returns = app(ReturnRepository::class);
-/** @var OrderRepository $orders */
+
 $orders = app(OrderRepository::class);
 
 $kinds = ['troca' => 'Troca', 'devolucao' => 'Devolução'];

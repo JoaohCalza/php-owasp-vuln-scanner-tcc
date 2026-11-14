@@ -11,7 +11,7 @@ require BASE_PATH . '/includes/functions.php';
 session_start();
 require __DIR__ . '/guard.php';
 
-/** @var CategoryRepository $categories */
+
 $categories = app(CategoryRepository::class);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

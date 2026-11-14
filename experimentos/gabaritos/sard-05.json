@@ -1,22 +1,31 @@
 {
-  "projeto": "sard-05",
-  "fonte": "NIST SARD, PHP Vulnerability Test Suite (#103), caso 197044 v1.0.0",
-  "versao_gabarito": 1,
-  "metricas": null,
-  "vulnerabilidades": [
-    {
-      "id": "V1",
-      "categoria": "XSS",
-      "cwe": 79,
-      "arquivo": "index.php",
-      "linha": 22,
-      "entre_arquivos": false,
-      "origem": {
-        "arquivo": "index.php",
-        "linha": 14
-      },
-      "observacao": "Rótulo do SARD: vulnerável (CWE-79). Fonte: $_GET['UserData'] lido no construtor de uma classe e devolvido por método; addslashes, que não neutraliza HTML; construção: Use_untrusted_data-body."
-    }
-  ],
-  "casos_seguros": []
+    "projeto": "sard-05",
+    "fonte": "NIST SARD",
+    "observacoes": [
+        "Fonte: NIST SARD, PHP Vulnerability Test Suite (#103), caso 197044 v1.0.0"
+    ],
+    "versao_gabarito": 1,
+    "metricas": {
+        "arquivos": 1,
+        "linhas": 26,
+        "fluxos_entre_arquivos": 0,
+        "profundidade_include": 0,
+        "faixa": "P"
+    },
+    "vulnerabilidades": [
+        {
+            "id": "V1",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "index.php",
+            "linha": 22,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "index.php",
+                "linha": 14
+            },
+            "observacao": "Rótulo do SARD: vulnerável (CWE-79). Fonte: $_GET['UserData'] lido no construtor de uma classe e devolvido por método; addslashes, que não neutraliza HTML; construção: Use_untrusted_data-body."
+        }
+    ],
+    "casos_seguros": []
 }

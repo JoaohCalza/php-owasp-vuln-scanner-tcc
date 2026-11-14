@@ -7,9 +7,9 @@ namespace Loja\Repository;
 use Loja\Database\Connection;
 use PDO;
 
-/**
- * Acesso às solicitações de troca e devolução. Todas as consultas são parametrizadas.
- */
+
+
+
 final class ReturnRepository
 {
     private PDO $pdo;
@@ -19,7 +19,7 @@ final class ReturnRepository
         $this->pdo = $connection->pdo();
     }
 
-    /** @param array<string, mixed> $data */
+
     public function insert(array $data): int
     {
         $stmt = $this->pdo->prepare(
@@ -31,7 +31,7 @@ final class ReturnRepository
         return (int) $this->pdo->lastInsertId();
     }
 
-    /** @return array<int, array<string, mixed>> */
+
     public function byCustomer(int $customerId): array
     {
         $stmt = $this->pdo->prepare('SELECT * FROM returns WHERE customer_id = :c ORDER BY created_at DESC');
@@ -40,7 +40,7 @@ final class ReturnRepository
         return $stmt->fetchAll();
     }
 
-    /** @return array<int, array<string, mixed>> */
+
     public function pending(): array
     {
         $stmt = $this->pdo->prepare("SELECT * FROM returns WHERE status = 'aberta' ORDER BY created_at ASC");

@@ -4,19 +4,19 @@ declare(strict_types=1);
 
 namespace Loja\Support;
 
-/**
- * Validação de dados de formulário (cadastro, checkout). Acumula mensagens de erro
- * por campo. Não escapa saída: isso é responsabilidade da camada de template.
- */
+
+
+
+
 final class Validator
 {
-    /** @var array<string, string[]> */
+
     private array $errors = [];
 
-    /** @var array<string, mixed> */
+
     private array $data;
 
-    /** @param array<string, mixed> $data */
+
     public function __construct(array $data)
     {
         $this->data = $data;
@@ -107,7 +107,7 @@ final class Validator
         return !$this->passes();
     }
 
-    /** @return array<string, string[]> */
+
     public function errors(): array
     {
         return $this->errors;

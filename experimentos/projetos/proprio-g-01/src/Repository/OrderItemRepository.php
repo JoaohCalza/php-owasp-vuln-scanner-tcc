@@ -8,9 +8,9 @@ use Loja\Database\Connection;
 use Loja\Model\OrderItem;
 use PDO;
 
-/**
- * Acesso aos itens de pedido. Gravação e leitura parametrizadas.
- */
+
+
+
 final class OrderItemRepository
 {
     private PDO $pdo;
@@ -20,7 +20,7 @@ final class OrderItemRepository
         $this->pdo = $connection->pdo();
     }
 
-    /** @return array<int, OrderItem> */
+
     public function findByOrder(int $orderId): array
     {
         $stmt = $this->pdo->prepare('SELECT * FROM order_items WHERE order_id = :o ORDER BY id ASC');
@@ -29,7 +29,7 @@ final class OrderItemRepository
         return array_map([OrderItem::class, 'fromRow'], $stmt->fetchAll());
     }
 
-    /** @param array<int, array<string, mixed>> $items */
+
     public function insertMany(int $orderId, array $items): void
     {
         $stmt = $this->pdo->prepare(

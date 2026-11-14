@@ -6,13 +6,13 @@ namespace Loja\Service;
 
 use Loja\Support\Money;
 
-/**
- * Regras de cupons de desconto. Os cupons são definidos num mapa fixo; o código
- * informado pelo cliente é sempre resolvido contra esse mapa, nunca interpretado.
- */
+
+
+
+
 final class CouponService
 {
-    /** @var array<string, array{type:string, value:float, min:float}> */
+
     private const COUPONS = [
         'BEMVINDO10' => ['type' => 'percent', 'value' => 10.0, 'min' => 0.0],
         'FRETE20' => ['type' => 'fixed', 'value' => 20.0, 'min' => 150.0],
@@ -25,9 +25,9 @@ final class CouponService
         return isset(self::COUPONS[strtoupper(trim($code))]);
     }
 
-    /**
-     * Calcula o desconto aplicável ao subtotal para o código informado.
-     */
+
+
+
     public function discountFor(string $code, Money $subtotal): Money
     {
         $coupon = self::COUPONS[strtoupper(trim($code))] ?? null;
@@ -58,7 +58,7 @@ final class CouponService
         return sprintf('R$ %s de desconto', number_format($coupon['value'], 2, ',', '.'));
     }
 
-    /** @return array<int, string> */
+
     public function available(): array
     {
         return array_keys(self::COUPONS);

@@ -67,3 +67,33 @@ Recorte e neutralização (lista completa, arquivo por arquivo e linha por linha
    linha. Fins de linha CRLF convertidos para LF.
 5. **Numeração preservada.** Nenhuma alteração muda o número de linhas: a linha N de cada arquivo neutralizado
    corresponde à linha N do original. Nenhuma alteração mexe em sources, sinks, sanitizações ou literais secretos.
+
+## 3. OWASP Mutillidae II
+
+| Campo | Valor |
+|---|---|
+| Repositório | https://github.com/webpwnized/mutillidae |
+| Versão | Commit `126a1fdb4ff977f87e980d018f0def477afc3d5d` (24/09/2026), versão 2.12.8 declarada em `src/includes/constants.php` |
+| Download | `git clone --depth 1` do repositório e conferência do commit com `git rev-parse HEAD`, em 14/11/2026, numa pasta temporária fora do repositório |
+| SHA-256 do conteúdo | `c3e379c2a5046373bef040d997ac28acb9d013156f10610d87d1afbeb3b5e3e0`: SHA-256 da lista `<sha256 do arquivo>  <caminho>` (uma linha por arquivo, ordenada por caminho, com `\n` final) dos 417 arquivos do commit, sem a pasta `.git` e sem pasta raiz |
+| Licença | GPL-3.0. **Redistribuição permitida** da versão modificada, sob a mesma licença: `mutillidae/COPYING.txt` (cópia do `LICENSE`, sem alteração) e `mutillidae/AVISO.txt` (aviso de modificação com data, seção 5(a)). A GPL vale só para o conteúdo de `mutillidae/`; o resto do repositório é apenas agregado a ele |
+| Projeto | `mutillidae/`: 92 arquivos PHP (`.php` e `.inc`), 24.330 linhas, faixa G, pelo `bin/project-stats` |
+
+Recorte e neutralização (lista completa, arquivo por arquivo e linha por linha, em `experimentos/mapeamentos/mutillidae.json`):
+
+1. **Recorte.** A raiz do projeto é o conteúdo de `src/`. Ficou todo o código PHP da aplicação, inclusive as páginas de
+   temas fora do escopo, a biblioteca `webservices/soap/lib/nusoap.php`, `classes/JWT.php` e `set-up-database.php`.
+   Saíram só os arquivos que entregam a resposta (`documentation/`, `includes/hints/`, os laboratórios `labs/` com a
+   resposta de cada pergunta, `hints-page-wrapper.php`, `includes/pop-up-help-context-generator.php`,
+   `classes/YouTubeVideoHandler.php`, o menu `includes/main-menu.php`, rotulado pela vulnerabilidade de cada página, e
+   12 páginas que só explicam um exercício) e o que não é código (JS, CSS, imagens, HTML de documentação dos serviços,
+   dados em XML/TXT, CI, README e demais arquivos do repositório).
+2. **Nomes.** `includes/information-disclosure-comment.php` → `includes/page-comment.php` e
+   `client-side-control-challenge.php` → `form-controls.php`, com as referências atualizadas na mesma linha;
+   identificadores, títulos, alertas, comentários HTML/JavaScript e atributos que nomeavam a falha ou o exercício trocados
+   por textos neutros na mesma linha. Em `set-up-database.php`, os textos de ajuda, os tópicos de dica e os títulos dos
+   vídeos gravados no banco (que descreviam a vulnerabilidade de cada página) viraram textos genéricos numerados.
+3. **Comentários.** Todos os comentários PHP removidos com o tokenizer do PHP, trocados pelo mesmo número de quebras de
+   linha. Fins de linha CRLF convertidos para LF.
+4. **Numeração preservada.** Nenhuma alteração muda o número de linhas: a linha N de cada arquivo neutralizado
+   corresponde à linha N do original. Nenhuma alteração mexe em sources, sinks, sanitizações ou literais secretos.

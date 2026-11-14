@@ -8,9 +8,9 @@ use Loja\Database\Connection;
 use Loja\Model\Address;
 use PDO;
 
-/**
- * Acesso aos endereços dos clientes. Todas as consultas são parametrizadas.
- */
+
+
+
 final class AddressRepository
 {
     private PDO $pdo;
@@ -20,7 +20,7 @@ final class AddressRepository
         $this->pdo = $connection->pdo();
     }
 
-    /** @return array<int, Address> */
+
     public function findByCustomer(int $customerId): array
     {
         $stmt = $this->pdo->prepare('SELECT * FROM addresses WHERE customer_id = :c ORDER BY id DESC');
@@ -38,7 +38,7 @@ final class AddressRepository
         return $row ? Address::fromRow($row) : null;
     }
 
-    /** @param array<string, mixed> $data */
+
     public function insert(array $data): int
     {
         $stmt = $this->pdo->prepare(
@@ -50,7 +50,7 @@ final class AddressRepository
         return (int) $this->pdo->lastInsertId();
     }
 
-    /** @param array<string, mixed> $data */
+
     public function update(int $id, array $data): void
     {
         $data['id'] = $id;

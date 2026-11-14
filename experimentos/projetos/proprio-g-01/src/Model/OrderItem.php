@@ -6,9 +6,9 @@ namespace Loja\Model;
 
 use Loja\Support\Money;
 
-/**
- * Item de um pedido, já com o preço congelado no momento da compra.
- */
+
+
+
 final class OrderItem
 {
     public int $id;
@@ -18,7 +18,7 @@ final class OrderItem
     public int $quantity;
     public int $unitCents;
 
-    /** @param array<string, mixed> $row */
+
     public static function fromRow(array $row): self
     {
         $i = new self();
@@ -42,7 +42,7 @@ final class OrderItem
         return $this->unitPrice()->multiply($this->quantity);
     }
 
-    /** @return array<string, mixed> */
+
     public function toArray(): array
     {
         return [

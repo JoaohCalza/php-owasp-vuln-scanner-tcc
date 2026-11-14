@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Loja\Support;
 
-/**
- * Logger simples em arquivo, com níveis. O caminho do arquivo é fixo (definido no
- * construtor), nunca controlado pela requisição.
- */
+
+
+
+
 final class Logger
 {
     public const DEBUG = 'debug';
@@ -18,7 +18,7 @@ final class Logger
     private string $file;
     private string $minLevel;
 
-    /** @var array<string, int> */
+
     private const WEIGHTS = [
         self::DEBUG => 10,
         self::INFO => 20,
@@ -52,7 +52,7 @@ final class Logger
         $this->log(self::ERROR, $message, $context);
     }
 
-    /** @param array<string, mixed> $context */
+
     public function log(string $level, string $message, array $context = []): void
     {
         if ((self::WEIGHTS[$level] ?? 0) < (self::WEIGHTS[$this->minLevel] ?? 0)) {

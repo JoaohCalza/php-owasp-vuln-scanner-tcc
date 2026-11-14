@@ -12,7 +12,7 @@ require BASE_PATH . '/includes/header.php';
 
 chdir(BASE_PATH . '/templates/widgets');
 
-// Carrega o widget da coluna lateral indicado na query string.
+
 $module = $_GET['m'] ?? 'promocoes';
 
 echo '<aside class="sidebar-widget">';

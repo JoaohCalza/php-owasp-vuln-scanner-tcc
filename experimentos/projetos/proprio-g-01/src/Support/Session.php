@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Loja\Support;
 
-/**
- * Invólucro orientado a objetos sobre o array de sessão do PHP, com suporte a mensagens
- * efêmeras (flash) e valores tipados.
- */
+
+
+
+
 final class Session
 {
     public function start(): void
@@ -47,7 +47,7 @@ final class Session
         $_SESSION['flash'][] = ['type' => $type, 'message' => $message];
     }
 
-    /** @return array<int, array{type:string, message:string}> */
+
     public function takeFlash(): array
     {
         $messages = $_SESSION['flash'] ?? [];

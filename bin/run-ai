@@ -38,12 +38,14 @@ declare(strict_types=1);
 
 require __DIR__ . '/../vendor/autoload.php';
 
+use Tcc\Evaluation\Ai\AgentWorkspace;
 use Tcc\Evaluation\Ai\AiConfig;
 use Tcc\Evaluation\Ai\ChatImporter;
 use Tcc\Evaluation\Ai\ExportWriter;
 use Tcc\Evaluation\Ai\ImportRequest;
 use Tcc\Evaluation\Ai\ImportResult;
 use Tcc\Evaluation\Ai\ProjectCatalog;
+use Tcc\Evaluation\Ai\ProjectInputBuilder;
 use Tcc\Evaluation\Ai\PromptExporter;
 use Tcc\Evaluation\Ai\PromptVersion;
 use Tcc\Evaluation\CommandLine;
@@ -135,7 +137,9 @@ function runExport(string $base, string $root, AiConfig $config, PromptVersion $
     $writer = new ExportWriter($root);
     $directory ??= $config->exportDir;
     $resolved = $writer->resolve($directory);
-    $exporter = new PromptExporter("$base/projetos", $prompt);
+    $exporter = new PromptExporter("$base/projetos", $prompt, new ProjectInputBuilder($config->readsFolder()));
+    $workspace = $config->readsFolder() ? new AgentWorkspace("$base/projetos") : null;
+    $workspaceDir = $workspace === null ? null : $writer->resolve((string) $config->agentWorkspaceDir);
     $failed = [];
     $written = 0;
 
@@ -159,9 +163,31 @@ function runExport(string $base, string $root, AiConfig $config, PromptVersion $
             number_format(mb_strlen($export->text), 0, ',', '.'),
         );
 
+        if ($workspace !== null) {
+            echo '  pasta do agente: ' . $workspace->write((string) $workspaceDir, $project) . "\n";
+        }
+
         foreach ([...$export->input->warnings, ...$export->warnings] as $warning) {
             echo "  aviso: $warning\n";
         }
+    }
+
+    if ($workspace !== null) {
+        printf(
+            "\n%d export(s) gravado(s) em %s e as pastas do agente em %s. Prompt %s (sha256 %s).\n"
+            . "Rode o agente no computador (fora do container) com bin/run-ai-agente.\n",
+            $written,
+            $resolved,
+            $workspaceDir,
+            $prompt->version,
+            $prompt->sha256,
+        );
+
+        foreach ($failed as $failure) {
+            fwrite(STDERR, "ERRO $failure\n");
+        }
+
+        return $failed === [] ? 0 : 1;
     }
 
     printf(

@@ -7,10 +7,10 @@ namespace Loja\Service;
 use Loja\Model\Product;
 use Loja\Repository\ProductRepository;
 
-/**
- * Lista de desejos mantida na sessão do visitante. Guarda apenas identificadores;
- * os produtos são sempre recarregados do catálogo para exibição.
- */
+
+
+
+
 final class WishlistService
 {
     private ProductRepository $products;
@@ -20,10 +20,10 @@ final class WishlistService
         $this->products = $products;
     }
 
-    /**
-     * @param array<int, int> $current
-     * @return array<int, int>
-     */
+
+
+
+
     public function toggle(array $current, int $productId): array
     {
         $index = array_search($productId, $current, true);
@@ -37,10 +37,10 @@ final class WishlistService
         return array_values($current);
     }
 
-    /**
-     * @param array<int, int> $ids
-     * @return array<int, Product>
-     */
+
+
+
+
     public function hydrate(array $ids): array
     {
         $products = [];
@@ -55,7 +55,7 @@ final class WishlistService
         return $products;
     }
 
-    /** @param array<int, int> $ids */
+
     public function count(array $ids): int
     {
         return count(array_unique($ids));

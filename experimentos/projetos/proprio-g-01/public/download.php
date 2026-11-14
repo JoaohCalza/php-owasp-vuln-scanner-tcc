@@ -8,7 +8,7 @@ require dirname(__DIR__) . '/includes/bootstrap.php';
 
 session_start();
 
-/** @var FileStorage $storage */
+
 $storage = app(FileStorage::class);
 
 $name = (string) ($_GET['file'] ?? '');

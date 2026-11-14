@@ -10,13 +10,13 @@ require BASE_PATH . '/includes/functions.php';
 session_start();
 require __DIR__ . '/guard.php';
 
-/** @var ProductRepository $products */
+
 $products = app(ProductRepository::class);
 
 $message = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Operação em lote escolhida na barra de ações do grid de produtos.
+
     $operation = (string) ($_POST['bulk_action'] ?? '');
     $ids = array_map('intval', (array) ($_POST['ids'] ?? []));
 

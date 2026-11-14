@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Loja\Support;
 
-/**
- * Valores monetários em centavos para evitar erros de ponto flutuante.
- * Toda a loja trabalha com inteiros internamente e formata só na exibição.
- */
+
+
+
+
 final class Money
 {
     private int $cents;

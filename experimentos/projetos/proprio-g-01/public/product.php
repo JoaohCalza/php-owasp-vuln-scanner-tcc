@@ -10,9 +10,9 @@ require BASE_PATH . '/includes/functions.php';
 
 session_start();
 
-/** @var ProductRepository $products */
+
 $products = app(ProductRepository::class);
-/** @var Renderer $renderer */
+
 $renderer = app(Renderer::class);
 
 $id = $_GET['id'] ?? '0';

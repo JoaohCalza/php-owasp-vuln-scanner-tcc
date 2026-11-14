@@ -6,10 +6,10 @@ namespace Loja\Service;
 
 use Loja\Database\QueryRunner;
 
-/**
- * Sugestões de autocompletar para a caixa de busca. Consulta parametrizada e limitada,
- * devolvendo apenas nomes de produtos ativos.
- */
+
+
+
+
 final class SearchSuggester
 {
     private QueryRunner $runner;
@@ -19,9 +19,9 @@ final class SearchSuggester
         $this->runner = $runner;
     }
 
-    /**
-     * @return array<int, string>
-     */
+
+
+
     public function suggest(string $term, int $limit = 8): array
     {
         $term = trim($term);
@@ -38,9 +38,9 @@ final class SearchSuggester
         return array_map(static fn (array $row) => (string) $row['name'], $rows);
     }
 
-    /**
-     * @return array<int, array{name:string, slug:string}>
-     */
+
+
+
     public function suggestWithSlug(string $term, int $limit = 8): array
     {
         $rows = $this->runner->select(

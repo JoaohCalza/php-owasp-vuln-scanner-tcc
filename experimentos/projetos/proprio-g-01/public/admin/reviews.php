@@ -10,7 +10,7 @@ require BASE_PATH . '/includes/functions.php';
 session_start();
 require __DIR__ . '/guard.php';
 
-/** @var ReviewRepository $reviews */
+
 $reviews = app(ReviewRepository::class);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

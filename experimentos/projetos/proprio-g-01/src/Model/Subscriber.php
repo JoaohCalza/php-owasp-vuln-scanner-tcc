@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Loja\Model;
 
-/**
- * Assinante da newsletter.
- */
+
+
+
 final class Subscriber
 {
     public int $id;
@@ -14,7 +14,7 @@ final class Subscriber
     public bool $confirmed;
     public string $createdAt;
 
-    /** @param array<string, mixed> $row */
+
     public static function fromRow(array $row): self
     {
         $s = new self();

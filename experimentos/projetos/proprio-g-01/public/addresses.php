@@ -17,7 +17,7 @@ if ($customerId === 0) {
     exit;
 }
 
-/** @var AddressRepository $addresses */
+
 $addresses = app(AddressRepository::class);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

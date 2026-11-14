@@ -17,9 +17,9 @@ if ($customerId === 0) {
     exit;
 }
 
-/** @var OrderRepository $orders */
+
 $orders = app(OrderRepository::class);
-/** @var OrderItemRepository $items */
+
 $items = app(OrderItemRepository::class);
 
 $orderId = (int) ($_GET['id'] ?? 0);

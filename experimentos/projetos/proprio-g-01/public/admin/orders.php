@@ -11,7 +11,7 @@ require BASE_PATH . '/includes/functions.php';
 session_start();
 require __DIR__ . '/guard.php';
 
-/** @var OrderService $orderService */
+
 $orderService = app(OrderService::class);
 
 $status = $_GET['status'] ?? '';

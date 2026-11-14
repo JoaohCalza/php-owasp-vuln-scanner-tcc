@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 
-/**
- * Exibe uma nota de 0 a 5 em estrelas. Espera $rating (float) e, opcionalmente, $count.
- *
- * @var float $rating
- * @var int $count
- */
+
+
+
+
+
+
 $rating = isset($rating) ? (float) $rating : 0.0;
 $count = isset($count) ? (int) $count : 0;
 $full = (int) floor($rating);

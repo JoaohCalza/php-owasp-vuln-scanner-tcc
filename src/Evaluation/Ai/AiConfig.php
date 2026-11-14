@@ -24,6 +24,15 @@ final readonly class AiConfig
     /** Execuções da IA por projeto (decisão de 27/10/2026): a variância da IA não é medida. */
     public const EXECUTIONS_PER_PROJECT = 1;
 
+    /** Entrada do protocolo v1: o código inteiro vai no texto do prompt, colado no chat. */
+    public const INPUT_CODE = 'codigo';
+
+    /**
+     * Entrada do protocolo v2 (revisão de 14/11/2026): o prompt traz só a lista de arquivos, e o agente lê o código numa
+     * cópia isolada da pasta do projeto (agentWorkspaceDir).
+     */
+    public const INPUT_FOLDER = 'pasta';
+
     private function __construct(
         public string $protocol,
         public string $access,
@@ -32,7 +41,14 @@ final readonly class AiConfig
         public int $formatRetries,
         public string $exportDir,
         public string $sha256,
+        public string $input = self::INPUT_CODE,
+        public ?string $agentWorkspaceDir = null,
     ) {
+    }
+
+    public function readsFolder(): bool
+    {
+        return $this->input === self::INPUT_FOLDER;
     }
 
     /**
@@ -68,6 +84,24 @@ final readonly class AiConfig
             throw new InvalidArgumentException('"pasta_exports" deve ser um caminho absoluto (fora do repositório)');
         }
 
+        $input = $data['entrada'] ?? self::INPUT_CODE;
+
+        if (!in_array($input, [self::INPUT_CODE, self::INPUT_FOLDER], true)) {
+            throw new InvalidArgumentException('"entrada" deve ser "' . self::INPUT_CODE . '" ou "' . self::INPUT_FOLDER . '"');
+        }
+
+        $workspace = null;
+
+        if ($input === self::INPUT_FOLDER) {
+            $workspace = self::string($data, 'pasta_agente');
+
+            if (!str_starts_with($workspace, '/')) {
+                throw new InvalidArgumentException('"pasta_agente" deve ser um caminho absoluto (fora do repositório)');
+            }
+
+            $workspace = rtrim($workspace, '/');
+        }
+
         return new self(
             self::string($data, 'protocolo'),
             self::string($data, 'acesso'),
@@ -76,6 +110,8 @@ final readonly class AiConfig
             $retries,
             rtrim($exportDir, '/'),
             hash('sha256', $raw),
+            $input,
+            $workspace,
         );
     }
 

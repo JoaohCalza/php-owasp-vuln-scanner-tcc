@@ -10,7 +10,7 @@ require BASE_PATH . '/includes/functions.php';
 session_start();
 require __DIR__ . '/guard.php';
 
-/** @var InventoryService $inventory */
+
 $inventory = app(InventoryService::class);
 
 $message = null;

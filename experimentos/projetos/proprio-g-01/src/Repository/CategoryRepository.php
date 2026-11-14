@@ -9,10 +9,10 @@ use Loja\Model\Category;
 use Loja\Model\Product;
 use PDO;
 
-/**
- * Acesso às categorias e aos produtos de uma categoria. Usa a conexão PDO diretamente,
- * pois é um módulo mais antigo que o restante do catálogo.
- */
+
+
+
+
 final class CategoryRepository
 {
     private PDO $pdo;
@@ -22,7 +22,7 @@ final class CategoryRepository
         $this->pdo = $connection->pdo();
     }
 
-    /** @return array<int, Category> */
+
     public function listActive(): array
     {
         $stmt = $this->pdo->prepare('SELECT * FROM categories WHERE active = 1 ORDER BY position ASC');
@@ -40,11 +40,11 @@ final class CategoryRepository
         return $row ? Category::fromRow($row) : null;
     }
 
-    /**
-     * Lista os produtos de uma categoria identificada pelo slug vindo da rota amigável.
-     *
-     * @return array<int, Product>
-     */
+
+
+
+
+
     public function productsBySlug(string $slug, string $order): array
     {
         $direction = strtoupper($order) === 'DESC' ? 'DESC' : 'ASC';
@@ -67,7 +67,7 @@ final class CategoryRepository
         return (int) $stmt->fetchColumn();
     }
 
-    /** @param array<string, mixed> $data */
+
     public function insert(array $data): int
     {
         $stmt = $this->pdo->prepare(
@@ -79,7 +79,7 @@ final class CategoryRepository
         return (int) $this->pdo->lastInsertId();
     }
 
-    /** @param array<string, mixed> $data */
+
     public function update(int $id, array $data): void
     {
         $data['id'] = $id;

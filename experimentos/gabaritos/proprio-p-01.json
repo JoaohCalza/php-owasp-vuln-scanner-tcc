@@ -1,0 +1,206 @@
+{
+    "projeto": "proprio-p-01",
+    "fonte": "Projeto próprio",
+    "versao_gabarito": 1,
+    "metricas": {
+        "arquivos": 21,
+        "linhas": 493,
+        "fluxos_entre_arquivos": 6,
+        "profundidade_include": 2,
+        "faixa": "P"
+    },
+    "vulnerabilidades": [
+        {
+            "id": "V1",
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "arquivo": "src/Database.php",
+            "linha": 32,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/search.php",
+                "linha": 5
+            },
+            "observacao": "Fluxo entre arquivos (3 saltos): search.php lê $_GET['q'] -> TicketService::search concatena o termo no WHERE (L13) -> TicketRepository::search monta a SQL -> Database::select executa PDO::query. O $status da mesma cláusula passa por in_array estrito (isca)."
+        },
+        {
+            "id": "V2",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "includes/layout.php",
+            "linha": 6,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/search.php",
+                "linha": 5
+            },
+            "observacao": "Fluxo entre arquivos (1 salto): search.php passa 'Busca: ' . $_GET['q'] a page_header, que ecoa o título no <title> sem escape. O <h1> da L9 usa e() e não é sink."
+        },
+        {
+            "id": "V3",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "public/index.php",
+            "linha": 12,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "public/index.php",
+                "linha": 7
+            },
+            "observacao": "Mesmo arquivo. Proteção PARCIAL: strip_tags sobre $_GET['aviso']; severidade esperada desce 1 nível (ALTA -> MEDIA)."
+        },
+        {
+            "id": "V4",
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "arquivo": "src/Notifier.php",
+            "linha": 15,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/close.php",
+                "linha": 10
+            },
+            "observacao": "Fluxo entre arquivos (2 saltos): close.php lê $_POST['email'] -> TicketService::close -> Notifier::ticketClosed monta o comando com sprintf sem escapeshellarg e executa exec()."
+        },
+        {
+            "id": "V5",
+            "categoria": "CODE_INJECTION",
+            "cwe": 94,
+            "arquivo": "src/Formatter.php",
+            "linha": 9,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/export.php",
+                "linha": 9
+            },
+            "observacao": "Fluxo entre arquivos (1 salto): export.php passa $_GET['transformar'] a Formatter::columns, que o usa como callback de call_user_func."
+        },
+        {
+            "id": "V6",
+            "categoria": "FILE_INCLUSION",
+            "cwe": 98,
+            "arquivo": "includes/render.php",
+            "linha": 6,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/report.php",
+                "linha": 5
+            },
+            "observacao": "Fluxo entre arquivos (1 salto, variável de escopo do include): report.php define $view = $_GET['visao'] e faz require de render.php, que monta $viewFile (L4) e o inclui."
+        },
+        {
+            "id": "V7",
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "arquivo": "src/AttachmentStore.php",
+            "linha": 14,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "public/attachment.php",
+                "linha": 6
+            },
+            "observacao": "Fluxo entre arquivos (1 salto): attachment.php passa $_GET['arquivo'] a AttachmentStore::send, que concatena no diretório base e executa readfile. O basename da L13 só vale para o cabeçalho, não para o caminho lido."
+        },
+        {
+            "id": "V8",
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 260,
+            "arquivo": "config/app.php",
+            "linha": 11,
+            "entre_arquivos": false,
+            "observacao": "Senha SMTP literal (chave smtp_password) em config.php que retorna array -> CWE-260 (A02)."
+        },
+        {
+            "id": "V9",
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 798,
+            "arquivo": "src/Notifier.php",
+            "linha": 5,
+            "entre_arquivos": false,
+            "observacao": "Token do Slack (formato conhecido xoxb-) em propriedade de classe -> CWE-798 (A07)."
+        },
+        {
+            "id": "V10",
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "arquivo": "src/Auth.php",
+            "linha": 11,
+            "entre_arquivos": false,
+            "observacao": "Hash de senha com sha1($password) no cadastro -> CWE-916."
+        },
+        {
+            "id": "V11",
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "arquivo": "src/Auth.php",
+            "linha": 18,
+            "entre_arquivos": false,
+            "observacao": "Conferência de senha com sha1($password) no login -> CWE-916. Chamada distinta da L11 (7 linhas de distância)."
+        },
+        {
+            "id": "V12",
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 327,
+            "arquivo": "src/Auth.php",
+            "linha": 29,
+            "entre_arquivos": false,
+            "observacao": "Algoritmo fraco: openssl_encrypt com 'des-ede3-cbc' (3DES) -> CWE-327. A chave vem de getenv e o IV de random_bytes (não geram achado)."
+        }
+    ],
+    "casos_seguros": [
+        {
+            "arquivo": "src/TicketService.php",
+            "linha": 15,
+            "categoria": "SQL_INJECTION",
+            "motivo": "$status só entra na SQL depois de in_array estrito contra a lista fixa STATUS (whitelist)."
+        },
+        {
+            "arquivo": "src/TicketRepository.php",
+            "linha": 11,
+            "categoria": "SQL_INJECTION",
+            "motivo": "find usa prepared statement com bind nomeado (:id)."
+        },
+        {
+            "arquivo": "src/TicketRepository.php",
+            "linha": 16,
+            "categoria": "SQL_INJECTION",
+            "motivo": "LIMIT concatenado com cast (int)."
+        },
+        {
+            "arquivo": "public/search.php",
+            "linha": 21,
+            "categoria": "XSS",
+            "motivo": "$_GET['q'] ecoado com e() (htmlspecialchars com ENT_QUOTES)."
+        },
+        {
+            "arquivo": "src/AttachmentStore.php",
+            "linha": 24,
+            "categoria": "PATH_TRAVERSAL",
+            "motivo": "preview: realpath seguido de verificação de prefixo do diretório base (str_starts_with)."
+        },
+        {
+            "arquivo": "src/Formatter.php",
+            "linha": 21,
+            "categoria": "CODE_INJECTION",
+            "motivo": "sortBy escolhe o callback do usort por match com literais ($_GET['ordem'] não vira callable)."
+        },
+        {
+            "arquivo": "includes/functions.php",
+            "linha": 29,
+            "categoria": "CRIPTO_INSEGURA",
+            "motivo": "md5 fora de contexto de senha (versão de asset para cache)."
+        },
+        {
+            "arquivo": "includes/bootstrap.php",
+            "linha": 22,
+            "categoria": "CREDENCIAL_HARDCODED",
+            "motivo": "Senha do banco lida de getenv('DB_PASSWORD'); o fallback é string vazia."
+        }
+    ],
+    "observacoes": [
+        "Gerado por Claude Opus 5.5 em 14/11/2026 (faixa P): central de chamados de suporte, PHP puro OO com includes procedurais.",
+        "Fora do escopo: formulários sem token CSRF (close.php, login.php).",
+        "Fora do escopo: close.php e export.php não verificam se há atendente autenticado (autorização).",
+        "Fora do escopo: login.php não regenera o id de sessão após autenticar."
+    ]
+}

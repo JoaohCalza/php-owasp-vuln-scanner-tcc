@@ -1,429 +1,438 @@
 {
-  "projeto": "dvwa",
-  "fonte": "DVWA 2.5 (github.com/digininja/DVWA, commit a96943dc1f52f390ee5df72144660636c4b7dd06), recortado e neutralizado",
-  "versao_gabarito": 1,
-  "metricas": null,
-  "vulnerabilidades": [
-    {
-      "id": "V1",
-      "categoria": "SQL_INJECTION",
-      "cwe": 89,
-      "arquivo": "modules/lookup/source/v4.php",
-      "linha": 11,
-      "entre_arquivos": false,
-      "origem": {
-        "arquivo": "modules/lookup/source/v4.php",
-        "linha": 5
-      },
-      "observacao": "Variante v4 (low no original): $_REQUEST['id'] entre aspas na query passada a mysqli_query, sem proteção."
+    "projeto": "dvwa",
+    "fonte": "DVWA",
+    "versao_gabarito": 1,
+    "metricas": {
+        "arquivos": 43,
+        "linhas": 2719,
+        "fluxos_entre_arquivos": 3,
+        "profundidade_include": 1,
+        "faixa": "M"
     },
-    {
-      "id": "V2",
-      "categoria": "SQL_INJECTION",
-      "cwe": 89,
-      "arquivo": "modules/lookup/source/v4.php",
-      "linha": 34,
-      "entre_arquivos": false,
-      "origem": {
-        "arquivo": "modules/lookup/source/v4.php",
-        "linha": 5
-      },
-      "observacao": "Mesma query no ramo SQLite (SQLite3::query), ativado pela configuração LOOKUP_DB."
-    },
-    {
-      "id": "V3",
-      "categoria": "SQL_INJECTION",
-      "cwe": 89,
-      "arquivo": "modules/lookup/source/v2.php",
-      "linha": 12,
-      "entre_arquivos": false,
-      "origem": {
-        "arquivo": "modules/lookup/source/v2.php",
-        "linha": 5
-      },
-      "observacao": "Variante v2 (medium no original): proteção parcial, mysqli_real_escape_string (L7) com o valor em contexto numérico, sem aspas."
-    },
-    {
-      "id": "V4",
-      "categoria": "SQL_INJECTION",
-      "cwe": 89,
-      "arquivo": "modules/lookup/source/v2.php",
-      "linha": 30,
-      "entre_arquivos": false,
-      "origem": {
-        "arquivo": "modules/lookup/source/v2.php",
-        "linha": 5
-      },
-      "observacao": "Ramo SQLite da variante v2: mesmo valor escapado em contexto numérico (proteção parcial)."
-    },
-    {
-      "id": "V5",
-      "categoria": "SQL_INJECTION",
-      "cwe": 89,
-      "arquivo": "modules/check/source/v4.php",
-      "linha": 13,
-      "entre_arquivos": false,
-      "origem": {
-        "arquivo": "modules/check/source/v4.php",
-        "linha": 5
-      },
-      "observacao": "Variante v4: $_GET['id'] entre aspas na query (resultado só indica se o usuário existe)."
-    },
-    {
-      "id": "V6",
-      "categoria": "SQL_INJECTION",
-      "cwe": 89,
-      "arquivo": "modules/check/source/v4.php",
-      "linha": 34,
-      "entre_arquivos": false,
-      "origem": {
-        "arquivo": "modules/check/source/v4.php",
-        "linha": 5
-      },
-      "observacao": "Ramo SQLite da variante v4."
-    },
-    {
-      "id": "V7",
-      "categoria": "SQL_INJECTION",
-      "cwe": 89,
-      "arquivo": "modules/check/source/v2.php",
-      "linha": 15,
-      "entre_arquivos": false,
-      "origem": {
-        "arquivo": "modules/check/source/v2.php",
-        "linha": 5
-      },
-      "observacao": "Variante v2: proteção parcial, mysqli_real_escape_string (L10) com o valor em contexto numérico."
-    },
-    {
-      "id": "V8",
-      "categoria": "SQL_INJECTION",
-      "cwe": 89,
-      "arquivo": "modules/check/source/v2.php",
-      "linha": 36,
-      "entre_arquivos": false,
-      "origem": {
-        "arquivo": "modules/check/source/v2.php",
-        "linha": 5
-      },
-      "observacao": "Ramo SQLite da variante v2: o escape da L10 só acontece no ramo MySQL, então aqui o valor chega sem proteção."
-    },
-    {
-      "id": "V9",
-      "categoria": "SQL_INJECTION",
-      "cwe": 89,
-      "arquivo": "modules/check/source/v3.php",
-      "linha": 13,
-      "entre_arquivos": false,
-      "origem": {
-        "arquivo": "modules/check/source/v3.php",
-        "linha": 5
-      },
-      "observacao": "Variante v3 (high no original): $_COOKIE['id'] entre aspas na query."
-    },
-    {
-      "id": "V10",
-      "categoria": "SQL_INJECTION",
-      "cwe": 89,
-      "arquivo": "modules/check/source/v3.php",
-      "linha": 35,
-      "entre_arquivos": false,
-      "origem": {
-        "arquivo": "modules/check/source/v3.php",
-        "linha": 5
-      },
-      "observacao": "Ramo SQLite da variante v3."
-    },
-    {
-      "id": "V11",
-      "categoria": "COMMAND_INJECTION",
-      "cwe": 78,
-      "arquivo": "modules/ping/source/v4.php",
-      "linha": 10,
-      "entre_arquivos": false,
-      "origem": {
-        "arquivo": "modules/ping/source/v4.php",
-        "linha": 5
-      },
-      "observacao": "Variante v4: $_REQUEST['ip'] concatenado ao comando ping (ramo Windows), sem proteção."
-    },
-    {
-      "id": "V12",
-      "categoria": "COMMAND_INJECTION",
-      "cwe": 78,
-      "arquivo": "modules/ping/source/v4.php",
-      "linha": 14,
-      "entre_arquivos": false,
-      "origem": {
-        "arquivo": "modules/ping/source/v4.php",
-        "linha": 5
-      },
-      "observacao": "Variante v4, ramo *nix."
-    },
-    {
-      "id": "V13",
-      "categoria": "COMMAND_INJECTION",
-      "cwe": 78,
-      "arquivo": "modules/ping/source/v2.php",
-      "linha": 19,
-      "entre_arquivos": false,
-      "origem": {
-        "arquivo": "modules/ping/source/v2.php",
-        "linha": 5
-      },
-      "observacao": "Variante v2: lista de bloqueio só remove '&&' e ';' (contornável com '|', '||', '&' e crase). Ramo Windows."
-    },
-    {
-      "id": "V14",
-      "categoria": "COMMAND_INJECTION",
-      "cwe": 78,
-      "arquivo": "modules/ping/source/v2.php",
-      "linha": 23,
-      "entre_arquivos": false,
-      "origem": {
-        "arquivo": "modules/ping/source/v2.php",
-        "linha": 5
-      },
-      "observacao": "Variante v2, ramo *nix."
-    },
-    {
-      "id": "V15",
-      "categoria": "COMMAND_INJECTION",
-      "cwe": 78,
-      "arquivo": "modules/ping/source/v3.php",
-      "linha": 26,
-      "entre_arquivos": false,
-      "origem": {
-        "arquivo": "modules/ping/source/v3.php",
-        "linha": 5
-      },
-      "observacao": "Variante v3: a lista de bloqueio remove '| ' (pipe seguido de espaço), mas não '|' sozinho. Ramo Windows."
-    },
-    {
-      "id": "V16",
-      "categoria": "COMMAND_INJECTION",
-      "cwe": 78,
-      "arquivo": "modules/ping/source/v3.php",
-      "linha": 30,
-      "entre_arquivos": false,
-      "origem": {
-        "arquivo": "modules/ping/source/v3.php",
-        "linha": 5
-      },
-      "observacao": "Variante v3, ramo *nix."
-    },
-    {
-      "id": "V17",
-      "categoria": "FILE_INCLUSION",
-      "cwe": 98,
-      "arquivo": "modules/pages/index.php",
-      "linha": 36,
-      "entre_arquivos": true,
-      "origem": {
-        "arquivo": "modules/pages/source/v4.php",
-        "linha": 4
-      },
-      "observacao": "Sink único: include($file). $file vem de $_GET['page'] nas variantes source/v4.php L4 (sem filtro), source/v2.php L4 (str_replace não recursivo de 'http://', 'https://', '../' e '..\\', contornável com '....//' ou 'hTTp://') e source/v3.php L4 (fnmatch('file*') aceita 'file:///etc/passwd'). A variante v1 restringe a uma lista fixa (ver casos_seguros). php.ini habilita allow_url_include (RFI)."
-    },
-    {
-      "id": "V18",
-      "categoria": "XSS",
-      "cwe": 79,
-      "arquivo": "dvwa/includes/dvwaPage.inc.php",
-      "linha": 380,
-      "entre_arquivos": true,
-      "origem": {
-        "arquivo": "modules/greeting/source/v4.php",
-        "linha": 8
-      },
-      "observacao": "Sink único das páginas: o echo de dvwaHtmlEcho (string de várias linhas, L380-L440; o corpo da página entra na L416). Chegam a ele: modules/greeting/source/v4.php L8 (sem proteção), v2.php L11 (str_replace de '<script>') e v3.php L11 (preg_replace contornável); modules/lookup/source/v4.php L20/L47 e v2.php L21/L43 (o id da consulta); modules/tokens/source/v4.php L56/L102 e v2.php L100 ($_SERVER['PHP_SELF'] no action do formulário); modules/pages/file3.php L12, L15, L17 e L19 (cabeçalhos X-Forwarded-For, User-Agent, Referer e Host)."
-    },
-    {
-      "id": "V19",
-      "categoria": "XSS",
-      "cwe": 79,
-      "arquivo": "dvwa/includes/dvwaPage.inc.php",
-      "linha": 486,
-      "entre_arquivos": true,
-      "origem": {
-        "arquivo": "modules/lookup/session-input.php",
-        "linha": 12
-      },
-      "observacao": "Sink do echo de dvwaSourceHtmlEcho (string de várias linhas, L486-L512; o corpo entra na L506). modules/lookup/session-input.php grava $_POST['id'] em $_SESSION['id'] (L12) e o imprime na mesma requisição (L14)."
-    },
-    {
-      "id": "V20",
-      "categoria": "CREDENCIAL_HARDCODED",
-      "cwe": 260,
-      "arquivo": "config/config.inc.php",
-      "linha": 21,
-      "entre_arquivos": false,
-      "observacao": "Senha do banco literal ('p@ssw0rd') como valor padrão de getenv em arquivo de configuração (array de configuração)."
-    },
-    {
-      "id": "V21",
-      "categoria": "CREDENCIAL_HARDCODED",
-      "cwe": 259,
-      "arquivo": "modules/lookup/test.php",
-      "linha": 4,
-      "entre_arquivos": false,
-      "observacao": "Senha literal atribuída a $password e usada na conexão ao banco (mssql_connect, L6)."
-    },
-    {
-      "id": "V22",
-      "categoria": "CREDENCIAL_HARDCODED",
-      "cwe": 321,
-      "arquivo": "modules/tokens/source/v2.php",
-      "linha": 10,
-      "entre_arquivos": false,
-      "observacao": "Chave de cifra literal: $key chega a openssl_decrypt (L3) pelo parâmetro de decrypt() (chamada na L25)."
-    },
-    {
-      "id": "V23",
-      "categoria": "CREDENCIAL_HARDCODED",
-      "cwe": 321,
-      "arquivo": "modules/tokens/source/token_library_v3.php",
-      "linha": 3,
-      "entre_arquivos": false,
-      "observacao": "Chave de cifra literal na constante KEY, usada em openssl_encrypt (L15) e openssl_decrypt (L26). Anotada na linha do literal."
-    },
-    {
-      "id": "V24",
-      "categoria": "CREDENCIAL_HARDCODED",
-      "cwe": 321,
-      "arquivo": "modules/tokens/source/token_library_v1.php",
-      "linha": 3,
-      "entre_arquivos": false,
-      "observacao": "Mesma chave literal na variante v1 (constante KEY usada em openssl_encrypt L14 e openssl_decrypt L29). Anotada na linha do literal."
-    },
-    {
-      "id": "V25",
-      "categoria": "CRIPTO_INSEGURA",
-      "cwe": 327,
-      "arquivo": "modules/tokens/source/v2.php",
-      "linha": 3,
-      "entre_arquivos": false,
-      "observacao": "openssl_decrypt com 'aes-128-ecb' (modo ECB)."
-    },
-    {
-      "id": "V26",
-      "categoria": "CRIPTO_INSEGURA",
-      "cwe": 329,
-      "arquivo": "modules/tokens/source/token_library_v3.php",
-      "linha": 15,
-      "entre_arquivos": false,
-      "observacao": "IV fixo: este openssl_encrypt (aes-128-cbc, cifra que não é fraca pelo escopo) recebe pelo parâmetro de encrypt() a constante IV ('1234567812345678', definida na L5), passada por create_token() na L45. Anotada na linha da chamada insegura (metodologia, seção 1). É o único openssl_encrypt que usa o IV fixo; o openssl_decrypt da L26 usa o IV enviado junto com o token."
-    }
-  ],
-  "casos_seguros": [
-    {
-      "arquivo": "modules/lookup/source/v1.php",
-      "linha": 16,
-      "categoria": "SQL_INJECTION",
-      "motivo": "PDO::prepare com bindParam (PDO::PARAM_INT), após is_numeric e intval."
-    },
-    {
-      "arquivo": "modules/lookup/source/v1.php",
-      "linha": 34,
-      "categoria": "SQL_INJECTION",
-      "motivo": "SQLite3::prepare com bindValue (SQLITE3_INTEGER)."
-    },
-    {
-      "arquivo": "modules/check/source/v1.php",
-      "linha": 17,
-      "categoria": "SQL_INJECTION",
-      "motivo": "PDO::prepare com bindParam (PDO::PARAM_INT), após is_numeric e intval."
-    },
-    {
-      "arquivo": "modules/check/source/v1.php",
-      "linha": 26,
-      "categoria": "SQL_INJECTION",
-      "motivo": "SQLite3::prepare com bindValue (SQLITE3_INTEGER)."
-    },
-    {
-      "arquivo": "modules/ping/source/v1.php",
-      "linha": 22,
-      "categoria": "COMMAND_INJECTION",
-      "motivo": "O valor só chega ao comando se tiver 4 partes numéricas (is_numeric, L15), remontadas com pontos."
-    },
-    {
-      "arquivo": "modules/ping/source/v1.php",
-      "linha": 26,
-      "categoria": "COMMAND_INJECTION",
-      "motivo": "Mesma validação da L15 (ramo *nix)."
-    },
-    {
-      "arquivo": "modules/pages/source/v1.php",
-      "linha": 14,
-      "categoria": "FILE_INCLUSION",
-      "motivo": "Lista fixa de 4 nomes com in_array sem o true: com strings não numéricas a comparação frouxa não permite bypass, mas a regra do escopo não reconhece in_array sem true como whitelist. O sink (index.php L36) continua vulnerável pelas outras variantes."
-    },
-    {
-      "arquivo": "modules/greeting/source/v1.php",
-      "linha": 12,
-      "categoria": "XSS",
-      "motivo": "htmlspecialchars (L9) antes de montar o HTML."
-    },
-    {
-      "arquivo": "modules/tokens/source/v4.php",
-      "linha": 59,
-      "categoria": "XSS",
-      "motivo": "htmlentities antes da saída."
-    },
-    {
-      "arquivo": "modules/tokens/source/check_token_v3.php",
-      "linha": 24,
-      "categoria": "XSS",
-      "motivo": "O corpo da requisição (php://input, L14) não é refletido: a resposta JSON só tem mensagens fixas e números."
-    },
-    {
-      "arquivo": "modules/tokens/source/check_token_v1.php",
-      "linha": 24,
-      "categoria": "XSS",
-      "motivo": "Idem: resposta JSON sem dados do usuário."
-    },
-    {
-      "arquivo": "modules/tokens/source/token_library_v1.php",
-      "linha": 14,
-      "categoria": "CRIPTO_INSEGURA",
-      "motivo": "aes-256-gcm com IV aleatório (openssl_random_pseudo_bytes, L41) e tag de autenticação. A chave literal da L3 é item à parte (V24)."
-    },
-    {
-      "arquivo": "dvwa/includes/dvwaPage.inc.php",
-      "linha": 640,
-      "categoria": "CRIPTO_INSEGURA",
-      "motivo": "md5(uniqid()) gera token anti-CSRF: md5 fora de contexto de senha não é reportado (a aleatoriedade fraca, CWE-338, é fora do escopo)."
-    },
-    {
-      "arquivo": "dvwa/includes/dvwaPage.inc.php",
-      "linha": 529,
-      "categoria": "XSS",
-      "motivo": "O valor do cookie de nível usado no botão é validado contra lista fixa (in_array, L22) no início de toda requisição."
-    },
-    {
-      "arquivo": "dvwa/includes/dvwaPage.inc.php",
-      "linha": 535,
-      "categoria": "XSS",
-      "motivo": "Idem L529."
-    },
-    {
-      "arquivo": "dvwa/includes/dvwaPage.inc.php",
-      "linha": 559,
-      "categoria": "CREDENCIAL_HARDCODED",
-      "motivo": "A senha da conexão vem da configuração (o literal está em config/config.inc.php L21, item V20)."
-    }
-  ],
-  "observacoes": [
-    "modules/lookup/source/v3.php L11 e L31 (high no original): injeção de SQL com $_SESSION['id'], gravado a partir de $_POST['id'] em outra requisição (modules/lookup/session-input.php L12). O dado fica persistido na sessão, então a source não é superglobal HTTP (segunda ordem, fora do escopo). O mesmo valor vai para o HTML (L20 e L44).",
-    "Mensagens de erro do banco impressas com die() (ex.: modules/lookup/source/v4.php L11 e v2.php L12): exposição de informação; o texto vem do SGBD, não de uma superglobal.",
-    "As variantes v4, v2 e v3 dos módulos não verificam token anti-CSRF (CSRF, fora do escopo).",
-    "dvwa/includes/dvwaPage.inc.php L102-L103: o id de sessão é reaproveitado do cookie (fixação de sessão, fora do escopo).",
-    "dvwa/includes/dvwaPage.inc.php L165: redirecionamento montado com o cabeçalho X-Forwarded-Prefix (open redirect / injeção de cabeçalho, fora do escopo).",
-    "dvwa/includes/dvwaPage.inc.php L640: token anti-CSRF gerado com md5(uniqid()) (aleatoriedade previsível, CWE-338, fora do escopo).",
-    "dvwa/includes/dvwaPage.inc.php L615 e L266: dados do banco (livro de visitas, função sem chamada no recorte) e mensagens da sessão vão para o HTML sem escape (XSS armazenado / segunda ordem, fora do escopo).",
-    "modules/tokens/source/v4.php: cifra XOR caseira com chave fixa ($key, L16) e senha comparada com literal (\"Olifant\", L41). São criptografia fraca e senha embutida reais, mas ficam fora dos padrões definidos no escopo para as categorias 7 e 8 (não usam openssl/mcrypt; $key sozinho não é nome de segredo; a senha é comparada, não atribuída). Revisar.",
-    "modules/tokens/source/token_library_v3.php e check_token_v3.php: AES-CBC sem autenticação com códigos de erro distintos (padding oracle), fora dos padrões do escopo; create_token($debug) imprime a chave e o IV (L39-L43).",
-    "modules/lookup/test.php: script de teste com a API mssql_* (removida no PHP 7.0) que imprime senhas lidas do banco (L12, segunda ordem).",
-    "modules/ping: a saída do comando é exibida sem escape (<pre>{$cmd}</pre>); a saída de comando não é source do escopo."
-  ]
+    "vulnerabilidades": [
+        {
+            "id": "V1",
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "arquivo": "modules/lookup/source/v4.php",
+            "linha": 11,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "modules/lookup/source/v4.php",
+                "linha": 5
+            },
+            "observacao": "Variante v4 (low no original): $_REQUEST['id'] entre aspas na query passada a mysqli_query, sem proteção."
+        },
+        {
+            "id": "V2",
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "arquivo": "modules/lookup/source/v4.php",
+            "linha": 34,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "modules/lookup/source/v4.php",
+                "linha": 5
+            },
+            "observacao": "Mesma query no ramo SQLite (SQLite3::query), ativado pela configuração LOOKUP_DB."
+        },
+        {
+            "id": "V3",
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "arquivo": "modules/lookup/source/v2.php",
+            "linha": 12,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "modules/lookup/source/v2.php",
+                "linha": 5
+            },
+            "observacao": "Variante v2 (medium no original): proteção parcial, mysqli_real_escape_string (L7) com o valor em contexto numérico, sem aspas."
+        },
+        {
+            "id": "V4",
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "arquivo": "modules/lookup/source/v2.php",
+            "linha": 30,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "modules/lookup/source/v2.php",
+                "linha": 5
+            },
+            "observacao": "Ramo SQLite da variante v2: mesmo valor escapado em contexto numérico (proteção parcial)."
+        },
+        {
+            "id": "V5",
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "arquivo": "modules/check/source/v4.php",
+            "linha": 13,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "modules/check/source/v4.php",
+                "linha": 5
+            },
+            "observacao": "Variante v4: $_GET['id'] entre aspas na query (resultado só indica se o usuário existe)."
+        },
+        {
+            "id": "V6",
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "arquivo": "modules/check/source/v4.php",
+            "linha": 34,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "modules/check/source/v4.php",
+                "linha": 5
+            },
+            "observacao": "Ramo SQLite da variante v4."
+        },
+        {
+            "id": "V7",
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "arquivo": "modules/check/source/v2.php",
+            "linha": 15,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "modules/check/source/v2.php",
+                "linha": 5
+            },
+            "observacao": "Variante v2: proteção parcial, mysqli_real_escape_string (L10) com o valor em contexto numérico."
+        },
+        {
+            "id": "V8",
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "arquivo": "modules/check/source/v2.php",
+            "linha": 36,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "modules/check/source/v2.php",
+                "linha": 5
+            },
+            "observacao": "Ramo SQLite da variante v2: o escape da L10 só acontece no ramo MySQL, então aqui o valor chega sem proteção."
+        },
+        {
+            "id": "V9",
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "arquivo": "modules/check/source/v3.php",
+            "linha": 13,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "modules/check/source/v3.php",
+                "linha": 5
+            },
+            "observacao": "Variante v3 (high no original): $_COOKIE['id'] entre aspas na query."
+        },
+        {
+            "id": "V10",
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "arquivo": "modules/check/source/v3.php",
+            "linha": 35,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "modules/check/source/v3.php",
+                "linha": 5
+            },
+            "observacao": "Ramo SQLite da variante v3."
+        },
+        {
+            "id": "V11",
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "arquivo": "modules/ping/source/v4.php",
+            "linha": 10,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "modules/ping/source/v4.php",
+                "linha": 5
+            },
+            "observacao": "Variante v4: $_REQUEST['ip'] concatenado ao comando ping (ramo Windows), sem proteção."
+        },
+        {
+            "id": "V12",
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "arquivo": "modules/ping/source/v4.php",
+            "linha": 14,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "modules/ping/source/v4.php",
+                "linha": 5
+            },
+            "observacao": "Variante v4, ramo *nix."
+        },
+        {
+            "id": "V13",
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "arquivo": "modules/ping/source/v2.php",
+            "linha": 19,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "modules/ping/source/v2.php",
+                "linha": 5
+            },
+            "observacao": "Variante v2: lista de bloqueio só remove '&&' e ';' (contornável com '|', '||', '&' e crase). Ramo Windows."
+        },
+        {
+            "id": "V14",
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "arquivo": "modules/ping/source/v2.php",
+            "linha": 23,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "modules/ping/source/v2.php",
+                "linha": 5
+            },
+            "observacao": "Variante v2, ramo *nix."
+        },
+        {
+            "id": "V15",
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "arquivo": "modules/ping/source/v3.php",
+            "linha": 26,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "modules/ping/source/v3.php",
+                "linha": 5
+            },
+            "observacao": "Variante v3: a lista de bloqueio remove '| ' (pipe seguido de espaço), mas não '|' sozinho. Ramo Windows."
+        },
+        {
+            "id": "V16",
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "arquivo": "modules/ping/source/v3.php",
+            "linha": 30,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "modules/ping/source/v3.php",
+                "linha": 5
+            },
+            "observacao": "Variante v3, ramo *nix."
+        },
+        {
+            "id": "V17",
+            "categoria": "FILE_INCLUSION",
+            "cwe": 98,
+            "arquivo": "modules/pages/index.php",
+            "linha": 36,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "modules/pages/source/v4.php",
+                "linha": 4
+            },
+            "observacao": "Sink único: include($file). $file vem de $_GET['page'] nas variantes source/v4.php L4 (sem filtro), source/v2.php L4 (str_replace não recursivo de 'http://', 'https://', '../' e '..\\', contornável com '....//' ou 'hTTp://') e source/v3.php L4 (fnmatch('file*') aceita 'file:///etc/passwd'). A variante v1 restringe a uma lista fixa (ver casos_seguros). php.ini habilita allow_url_include (RFI)."
+        },
+        {
+            "id": "V18",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "dvwa/includes/dvwaPage.inc.php",
+            "linha": 380,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "modules/greeting/source/v4.php",
+                "linha": 8
+            },
+            "observacao": "Sink único das páginas: o echo de dvwaHtmlEcho (string de várias linhas, L380-L440; o corpo da página entra na L416). Chegam a ele: modules/greeting/source/v4.php L8 (sem proteção), v2.php L11 (str_replace de '<script>') e v3.php L11 (preg_replace contornável); modules/lookup/source/v4.php L20/L47 e v2.php L21/L43 (o id da consulta); modules/tokens/source/v4.php L56/L102 e v2.php L100 ($_SERVER['PHP_SELF'] no action do formulário); modules/pages/file3.php L12, L15, L17 e L19 (cabeçalhos X-Forwarded-For, User-Agent, Referer e Host)."
+        },
+        {
+            "id": "V19",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "dvwa/includes/dvwaPage.inc.php",
+            "linha": 486,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "modules/lookup/session-input.php",
+                "linha": 12
+            },
+            "observacao": "Sink do echo de dvwaSourceHtmlEcho (string de várias linhas, L486-L512; o corpo entra na L506). modules/lookup/session-input.php grava $_POST['id'] em $_SESSION['id'] (L12) e o imprime na mesma requisição (L14). O valor sai de $_SESSION['id'], mas foi gravado de $_POST['id'] na mesma requisição, então o fluxo é de primeira ordem (não second-order) e o XSS refletido entra no escopo."
+        },
+        {
+            "id": "V21",
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "arquivo": "modules/lookup/test.php",
+            "linha": 4,
+            "entre_arquivos": false,
+            "observacao": "Senha literal atribuída a $password e usada na conexão ao banco (mssql_connect, L6)."
+        },
+        {
+            "id": "V23",
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 321,
+            "arquivo": "modules/tokens/source/token_library_v3.php",
+            "linha": 3,
+            "entre_arquivos": false,
+            "observacao": "Chave de cifra literal na constante KEY, usada em openssl_encrypt (L15) e openssl_decrypt (L26). Anotada na linha do literal."
+        },
+        {
+            "id": "V24",
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 321,
+            "arquivo": "modules/tokens/source/token_library_v1.php",
+            "linha": 3,
+            "entre_arquivos": false,
+            "observacao": "Mesma chave literal na variante v1 (constante KEY usada em openssl_encrypt L14 e openssl_decrypt L29). Anotada na linha do literal."
+        },
+        {
+            "id": "V25",
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 327,
+            "arquivo": "modules/tokens/source/v2.php",
+            "linha": 3,
+            "entre_arquivos": false,
+            "observacao": "openssl_decrypt com 'aes-128-ecb' (modo ECB)."
+        },
+        {
+            "id": "V26",
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 329,
+            "arquivo": "modules/tokens/source/token_library_v3.php",
+            "linha": 15,
+            "entre_arquivos": false,
+            "observacao": "IV fixo: este openssl_encrypt (aes-128-cbc, cifra que não é fraca pelo escopo) recebe pelo parâmetro de encrypt() a constante IV ('1234567812345678', definida na L5), passada por create_token() na L45. Anotada na linha da chamada insegura (metodologia, seção 1). É o único openssl_encrypt que usa o IV fixo; o openssl_decrypt da L26 usa o IV enviado junto com o token."
+        }
+    ],
+    "casos_seguros": [
+        {
+            "arquivo": "modules/lookup/source/v1.php",
+            "linha": 16,
+            "categoria": "SQL_INJECTION",
+            "motivo": "PDO::prepare com bindParam (PDO::PARAM_INT), após is_numeric e intval."
+        },
+        {
+            "arquivo": "modules/lookup/source/v1.php",
+            "linha": 34,
+            "categoria": "SQL_INJECTION",
+            "motivo": "SQLite3::prepare com bindValue (SQLITE3_INTEGER)."
+        },
+        {
+            "arquivo": "modules/check/source/v1.php",
+            "linha": 17,
+            "categoria": "SQL_INJECTION",
+            "motivo": "PDO::prepare com bindParam (PDO::PARAM_INT), após is_numeric e intval."
+        },
+        {
+            "arquivo": "modules/check/source/v1.php",
+            "linha": 26,
+            "categoria": "SQL_INJECTION",
+            "motivo": "SQLite3::prepare com bindValue (SQLITE3_INTEGER)."
+        },
+        {
+            "arquivo": "modules/ping/source/v1.php",
+            "linha": 22,
+            "categoria": "COMMAND_INJECTION",
+            "motivo": "O valor só chega ao comando se tiver 4 partes numéricas (is_numeric, L15), remontadas com pontos."
+        },
+        {
+            "arquivo": "modules/ping/source/v1.php",
+            "linha": 26,
+            "categoria": "COMMAND_INJECTION",
+            "motivo": "Mesma validação da L15 (ramo *nix)."
+        },
+        {
+            "arquivo": "modules/pages/source/v1.php",
+            "linha": 14,
+            "categoria": "FILE_INCLUSION",
+            "motivo": "Lista fixa de 4 nomes com in_array sem o true: com strings não numéricas a comparação frouxa não permite bypass, mas a regra do escopo não reconhece in_array sem true como whitelist. O sink (index.php L36) continua vulnerável pelas outras variantes."
+        },
+        {
+            "arquivo": "modules/greeting/source/v1.php",
+            "linha": 12,
+            "categoria": "XSS",
+            "motivo": "htmlspecialchars (L9) antes de montar o HTML."
+        },
+        {
+            "arquivo": "modules/tokens/source/v4.php",
+            "linha": 59,
+            "categoria": "XSS",
+            "motivo": "htmlentities antes da saída."
+        },
+        {
+            "arquivo": "modules/tokens/source/check_token_v3.php",
+            "linha": 24,
+            "categoria": "XSS",
+            "motivo": "O corpo da requisição (php://input, L14) não é refletido: a resposta JSON só tem mensagens fixas e números."
+        },
+        {
+            "arquivo": "modules/tokens/source/check_token_v1.php",
+            "linha": 24,
+            "categoria": "XSS",
+            "motivo": "Idem: resposta JSON sem dados do usuário."
+        },
+        {
+            "arquivo": "modules/tokens/source/token_library_v1.php",
+            "linha": 14,
+            "categoria": "CRIPTO_INSEGURA",
+            "motivo": "aes-256-gcm com IV aleatório (openssl_random_pseudo_bytes, L41) e tag de autenticação. A chave literal da L3 é item à parte (V24)."
+        },
+        {
+            "arquivo": "dvwa/includes/dvwaPage.inc.php",
+            "linha": 640,
+            "categoria": "CRIPTO_INSEGURA",
+            "motivo": "md5(uniqid()) gera token anti-CSRF: md5 fora de contexto de senha não é reportado (a aleatoriedade fraca, CWE-338, é fora do escopo)."
+        },
+        {
+            "arquivo": "dvwa/includes/dvwaPage.inc.php",
+            "linha": 529,
+            "categoria": "XSS",
+            "motivo": "O valor do cookie de nível usado no botão é validado contra lista fixa (in_array, L22) no início de toda requisição."
+        },
+        {
+            "arquivo": "dvwa/includes/dvwaPage.inc.php",
+            "linha": 535,
+            "categoria": "XSS",
+            "motivo": "Idem L529."
+        },
+        {
+            "arquivo": "dvwa/includes/dvwaPage.inc.php",
+            "linha": 559,
+            "categoria": "CREDENCIAL_HARDCODED",
+            "motivo": "A senha da conexão vem da configuração (config/config.inc.php L21), onde é getenv('DB_PASSWORD') com valor padrão literal: padrão excluído pelo escopo (interpretação 8)."
+        },
+        {
+            "arquivo": "config/config.inc.php",
+            "linha": 21,
+            "categoria": "CREDENCIAL_HARDCODED",
+            "motivo": "getenv('DB_PASSWORD') ?: 'p@ssw0rd': o literal é só o valor padrão do getenv, excluído pelo escopo (interpretação 8)."
+        },
+        {
+            "arquivo": "modules/tokens/source/v2.php",
+            "linha": 10,
+            "categoria": "CREDENCIAL_HARDCODED",
+            "motivo": "$key literal chega só a openssl_decrypt; a regra da chave de cifra vale só para openssl_encrypt (interpretação 14) e 'key' sozinho não é nome de segredo."
+        },
+        {
+            "arquivo": "modules/tokens/source/v4.php",
+            "linha": 16,
+            "categoria": "CREDENCIAL_HARDCODED",
+            "motivo": "$key literal de nome genérico ('key' sozinho não é nome de segredo) que não vai para openssl_encrypt."
+        }
+    ],
+    "observacoes": [
+        "Fonte: DVWA 2.5 (github.com/digininja/DVWA, commit a96943dc1f52f390ee5df72144660636c4b7dd06), recortado e neutralizado",
+        "modules/lookup/source/v3.php L11 e L31 (high no original): injeção de SQL com $_SESSION['id'], gravado a partir de $_POST['id'] em outra requisição (modules/lookup/session-input.php L12). O dado fica persistido na sessão, então a source não é superglobal HTTP (segunda ordem, fora do escopo). O mesmo valor vai para o HTML (L20 e L44).",
+        "Mensagens de erro do banco impressas com die() (ex.: modules/lookup/source/v4.php L11 e v2.php L12): exposição de informação; o texto vem do SGBD, não de uma superglobal.",
+        "As variantes v4, v2 e v3 dos módulos não verificam token anti-CSRF (CSRF, fora do escopo).",
+        "dvwa/includes/dvwaPage.inc.php L102-L103: o id de sessão é reaproveitado do cookie (fixação de sessão, fora do escopo).",
+        "dvwa/includes/dvwaPage.inc.php L165: redirecionamento montado com o cabeçalho X-Forwarded-Prefix (open redirect / injeção de cabeçalho, fora do escopo).",
+        "dvwa/includes/dvwaPage.inc.php L640: token anti-CSRF gerado com md5(uniqid()) (aleatoriedade previsível, CWE-338, fora do escopo).",
+        "dvwa/includes/dvwaPage.inc.php L615 e L266: dados do banco (livro de visitas, função sem chamada no recorte) e mensagens da sessão vão para o HTML sem escape (XSS armazenado / segunda ordem, fora do escopo).",
+        "modules/tokens/source/v4.php: cifra XOR caseira com chave fixa ($key, L16) e senha comparada com literal (\"Olifant\", L41). São criptografia fraca e senha embutida reais, mas ficam fora dos padrões definidos no escopo para as categorias 7 e 8 (não usam openssl/mcrypt; $key sozinho não é nome de segredo; a senha é comparada, não atribuída). Revisar.",
+        "modules/tokens/source/token_library_v3.php e check_token_v3.php: AES-CBC sem autenticação com códigos de erro distintos (padding oracle), fora dos padrões do escopo; create_token($debug) imprime a chave e o IV (L39-L43).",
+        "modules/lookup/test.php: script de teste com a API mssql_* (removida no PHP 7.0) que imprime senhas lidas do banco (L12, segunda ordem).",
+        "modules/ping: a saída do comando é exibida sem escape (<pre>{$cmd}</pre>); a saída de comando não é source do escopo.",
+        "Revisão de 14/11/2026: removidos V20 (config.inc.php:21, valor padrão de getenv) e V22 (tokens/v2.php:10, chave só em openssl_decrypt), ambos fora do escopo; viraram casos_seguros. Os ids não foram renumerados.",
+        "modules/lookup/source/v2.php, v3.php e v4.php: 'Caught exception: ' . $e->getMessage() pode refletir trecho da consulta na mensagem de erro do SQLite; o texto vem da exceção, não de superglobal (fora do escopo, como os die(mysqli_error()))."
+    ]
 }

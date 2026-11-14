@@ -9,7 +9,7 @@ require BASE_PATH . '/includes/functions.php';
 
 session_start();
 
-/** @var QueryRunner $runner */
+
 $runner = app(QueryRunner::class);
 
 $error = null;

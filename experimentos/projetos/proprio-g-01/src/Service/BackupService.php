@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace Loja\Service;
 
-/**
- * Gera pacotes de backup da loja (banco exportado + arquivos de mídia). O operador
- * escolhe o rótulo do pacote; o serviço monta o comando e delega ao Shell.
- */
+
+
+
+
 final class BackupService
 {
     private Shell $shell;
@@ -19,9 +19,9 @@ final class BackupService
         $this->backupDir = rtrim($backupDir, '/');
     }
 
-    /**
-     * Cria o pacote de backup com o rótulo informado pelo operador.
-     */
+
+
+
     public function create(string $label): string
     {
         $target = $this->backupDir . '/' . $label . '.tar.gz';
@@ -32,9 +32,9 @@ final class BackupService
         return $target;
     }
 
-    /**
-     * Restaura a partir de um pacote previamente validado contra a lista de backups.
-     */
+
+
+
     public function restore(string $file): bool
     {
         $allowed = $this->listBackups();
@@ -49,7 +49,7 @@ final class BackupService
         return $this->shell->succeeded();
     }
 
-    /** @return array<int, string> */
+
     public function listBackups(): array
     {
         $files = glob($this->backupDir . '/*.tar.gz') ?: [];

@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
 
-/**
- * Cartão de produto reutilizável. Espera a variável $product (Loja\Model\Product).
- *
- * @var \Loja\Model\Product $product
- */
+
+
+
+
+
 ?>
 <article class="product-card">
     <a class="product-link" href="/public/product.php?id=<?= (int) $product->id ?>">

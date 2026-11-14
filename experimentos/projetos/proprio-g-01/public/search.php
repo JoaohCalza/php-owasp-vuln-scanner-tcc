@@ -11,9 +11,9 @@ require BASE_PATH . '/includes/functions.php';
 
 session_start();
 
-/** @var Renderer $renderer */
+
 $renderer = app(Renderer::class);
-/** @var QueryRunner $runner */
+
 $runner = app(QueryRunner::class);
 
 $q = trim((string) ($_GET['q'] ?? ''));

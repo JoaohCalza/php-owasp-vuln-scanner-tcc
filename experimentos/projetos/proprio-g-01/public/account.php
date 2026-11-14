@@ -17,9 +17,9 @@ if ($customerId === 0) {
     exit;
 }
 
-/** @var CustomerRepository $customers */
+
 $customers = app(CustomerRepository::class);
-/** @var OrderRepository $orders */
+
 $orders = app(OrderRepository::class);
 
 $customer = $customers->findById($customerId);

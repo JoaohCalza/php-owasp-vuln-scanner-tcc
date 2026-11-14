@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Loja\Support;
 
-/**
- * Paginador com janela deslizante de páginas, usado nas listagens do catálogo e do painel.
- */
+
+
+
 final class Pagination
 {
     private int $total;
@@ -45,11 +45,11 @@ final class Pagination
         return $this->current() < $this->pages();
     }
 
-    /**
-     * Devolve a janela de páginas visível ao redor da página atual.
-     *
-     * @return array<int, int>
-     */
+
+
+
+
+
     public function window(int $size = 5): array
     {
         $pages = $this->pages();
@@ -61,7 +61,7 @@ final class Pagination
         return range($start, $end);
     }
 
-    /** @return array<string, int> */
+
     public function toArray(): array
     {
         return [

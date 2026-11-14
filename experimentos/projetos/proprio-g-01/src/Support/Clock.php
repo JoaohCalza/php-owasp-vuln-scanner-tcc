@@ -6,9 +6,9 @@ namespace Loja\Support;
 
 use DateTimeImmutable;
 
-/**
- * Abstração de tempo, para tornar previsíveis os cálculos de prazo e os testes.
- */
+
+
+
 final class Clock
 {
     private DateTimeImmutable $now;

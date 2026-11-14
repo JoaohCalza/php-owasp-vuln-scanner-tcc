@@ -13,9 +13,9 @@ require BASE_PATH . '/includes/functions.php';
 
 session_start();
 
-/** @var ProductRepository $products */
+
 $products = app(ProductRepository::class);
-/** @var CheckoutService $checkout */
+
 $checkout = app(CheckoutService::class);
 
 $cart = new Cart($_SESSION['cart'] ?? []);

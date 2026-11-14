@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Loja\Model;
 
-/**
- * Avaliação de um produto feita por um cliente.
- */
+
+
+
 final class Review
 {
     public int $id;
@@ -18,7 +18,7 @@ final class Review
     public bool $approved;
     public string $createdAt;
 
-    /** @param array<string, mixed> $row */
+
     public static function fromRow(array $row): self
     {
         $r = new self();

@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace Loja\Service;
 
-/**
- * Monta a trilha de navegação (breadcrumb) a partir de segmentos nomeados.
- */
+
+
+
 final class Breadcrumbs
 {
-    /** @var array<int, array{label:string, url:?string}> */
+
     private array $items = [];
 
     public function __construct()
@@ -24,7 +24,7 @@ final class Breadcrumbs
         return $this;
     }
 
-    /** @return array<int, array{label:string, url:?string}> */
+
     public function items(): array
     {
         return $this->items;

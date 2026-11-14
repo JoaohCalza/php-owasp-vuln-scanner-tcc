@@ -57,23 +57,43 @@ php bin/validate-ground-truth
 # 3. Rodar o algoritmo em lote (pula o que já tem saída; --force refaz; --projetos a,b)
 php bin/run-algorithm
 
-# 4. IA, passo 1: exportar o texto de cada projeto (prompt + código), um <projeto>.md por projeto, para colar no chat.
-#    A pasta padrão é /ia/export (a ~/tcc-ia do computador); o comando recusa gravar dentro do repositório.
-php bin/run-ai --export                        # todos os projetos; ou --projeto a,b; ou --saida <pasta>
-
-# 5. IA, passo 2 (feito pelo usuário, no navegador): abrir um chat NOVO do claude.ai (Claude Opus 5.5, sem Projetos,
-#    memória desligada, sem anexos), colar o conteúdo do .md como a primeira mensagem, copiar a resposta, sem editá-la, para
-#    um arquivo (ex.: /ia/respostas/<projeto>.txt) e anotar se o raciocínio estendido estava ligado.
-
-# 6. IA, passo 3: importar a resposta (uma tentativa por chamada; --modelo, --data e --recusa são opcionais)
-php bin/run-ai --import <projeto> /ia/respostas/<projeto>.txt --raciocinio sim
-php bin/run-ai --status                        # concluídos, em andamento e não iniciados
+# 4-6. IA (protocolo v2, agente): rodar NO COMPUTADOR, fora do container (o Claude Code está instalado no host).
+#    Para cada projeto: exporta o prompt v2 + a cópia isolada (~/tcc-ia/agente/projeto-<hex>/), roda o Claude Code só com
+#    Read/Grep/Glob nessa pasta, guarda a transcrição em ~/tcc-ia/transcricoes/ e importa a resposta (até 3 tentativas).
+bin/run-ai-agente proprio-p-01                 # um projeto (comece por um pequeno)
+bin/run-ai-agente --todos                      # todos os que ainda não têm execução concluída
+docker compose exec -T app php bin/run-ai --status   # concluídos, em andamento e não iniciados
 
 # 7. Calcular as métricas (grava em experimentos/metricas/<rotulo>/; --projetos e --modelos restringem)
 php bin/evaluate --rotulo gabarito-v1
 ```
 
+### Resumo do dataset (14/11/2026, depois da revisão e antes do congelamento)
+
+Gerado dos gabaritos, com as métricas do `bin/project-stats`. Colunas de categoria: itens do gabarito (SQL Injection, XSS,
+comando, código, inclusão, path traversal, credencial, criptografia).
+
+| Projeto | Fonte | Faixa | Arquivos PHP | Linhas | Fluxos entre arquivos | Itens | SQL | XSS | CMD | COD | INC | PATH | CRED | CRIPTO | Iscas |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| sard-01 a sard-36 | NIST SARD | P | 1 cada | 707 no total | 0 | 37 (27 projetos vulneráveis, 9 seguros) | 5 | 10 | 5 | 5 | 4 | 0 | 8 | 0 | 15 |
+| proprio-p-01 | Projeto próprio | P | 21 | 493 | 6 | 12 | 1 | 2 | 1 | 1 | 1 | 1 | 2 | 3 | 8 |
+| dvwa | DVWA | M | 43 | 2.719 | 3 | 24 | 10 | 2 | 6 | 0 | 1 | 0 | 3 | 2 | 19 |
+| proprio-m-01 | Projeto próprio | M | 64 | 3.397 | 13 | 20 | 5 | 4 | 2 | 1 | 2 | 2 | 2 | 2 | 13 |
+| proprio-g-01 | Projeto próprio | G | 111 | 6.264 | 10 | 24 | 5 | 3 | 2 | 2 | 2 | 2 | 5 | 3 | 13 |
+| proprio-g-02 | Projeto próprio | G | 143 | 7.883 | 21 | 30 | 6 | 6 | 3 | 2 | 3 | 3 | 4 | 3 | 18 |
+| mutillidae | Mutillidae | G | 92 | 24.330 | 22 | 74 | 1 | 55 | 8 | 0 | 1 | 4 | 5 | 0 | 19 |
+| **Total (42 projetos)** | | | | | **75** | **221** | 33 | 82 | 27 | 11 | 14 | 12 | 29 | 13 | 105 |
+
+- O SARD não tem casos PHP de CWE-22 (`mapeamentos/sard-selecao.json`); Path Traversal vem dos projetos de vários arquivos.
+- O Mutillidae tem 74 dos 221 itens (55 das 82 XSS). Como as métricas totais somam as contagens (micro), ele pesa muito no
+  total: no artigo, leia também os recortes por fonte e por faixa.
+
 ### A IA (tarefa 05)
+
+> **Revisão de 14/11/2026:** o protocolo em uso é o `ia-agente-v2` (prompt `v2`): a IA roda como agente (Claude Code,
+> `claude-opus-5-5`, só `Read`/`Grep`/`Glob`) numa cópia isolada do projeto, pelo `bin/run-ai-agente`. Detalhes em
+> [docs/metodologia-avaliacao.md](../docs/metodologia-avaliacao.md), seção 5.3. O texto abaixo descreve o protocolo do
+> chat (v1), que não chegou a ser usado; o importador, as tentativas e os registros continuam os mesmos.
 
 A IA **não é chamada por API**: a consulta é manual, pelo chat do claude.ai (Claude Opus 5.5), com **uma execução por
 projeto**. O `bin/run-ai` só prepara o texto que o usuário cola e importa a resposta colada.

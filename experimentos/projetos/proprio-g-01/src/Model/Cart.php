@@ -6,16 +6,16 @@ namespace Loja\Model;
 
 use Loja\Support\Money;
 
-/**
- * Carrinho de compras mantido em sessão. Guarda apenas ids e quantidades; os preços
- * são sempre relidos do catálogo na hora de calcular o total, para evitar adulteração.
- */
+
+
+
+
 final class Cart
 {
-    /** @var array<int, int> mapa id do produto => quantidade */
+
     private array $items = [];
 
-    /** @param array<int, int> $items */
+
     public function __construct(array $items = [])
     {
         foreach ($items as $productId => $quantity) {
@@ -55,7 +55,7 @@ final class Cart
         return $this->items === [];
     }
 
-    /** @return array<int, int> */
+
     public function items(): array
     {
         return $this->items;
@@ -66,11 +66,11 @@ final class Cart
         return array_sum($this->items);
     }
 
-    /**
-     * Calcula o subtotal usando os preços atuais dos produtos informados.
-     *
-     * @param array<int, Product> $catalog mapa id => Product
-     */
+
+
+
+
+
     public function subtotal(array $catalog): Money
     {
         $total = Money::zero();
@@ -84,7 +84,7 @@ final class Cart
         return $total;
     }
 
-    /** @return array<int, int> */
+
     public function toArray(): array
     {
         return $this->items;

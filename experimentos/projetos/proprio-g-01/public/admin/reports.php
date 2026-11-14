@@ -8,7 +8,7 @@ require BASE_PATH . '/includes/functions.php';
 session_start();
 require __DIR__ . '/guard.php';
 
-// O módulo de relatórios usa a conexão mysqli legada.
+
 require BASE_PATH . '/includes/legacy_db.php';
 
 $from = $_GET['from'] ?? date('Y-m-01');

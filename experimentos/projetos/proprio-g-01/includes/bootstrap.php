@@ -32,10 +32,10 @@ use Loja\Service\Shell;
 use Loja\Service\WishlistService;
 use Loja\Support\Container;
 
-/**
- * Inicialização comum a todas as páginas: autoloader, variáveis de ambiente, configuração
- * e registro dos serviços no contêiner. Incluído no topo de cada arquivo de public/.
- */
+
+
+
+
 
 define('BASE_PATH', dirname(__DIR__));
 
@@ -46,9 +46,9 @@ loja_load_env(BASE_PATH . '/.env');
 $GLOBALS['loja_config'] = require BASE_PATH . '/config/config.php';
 $GLOBALS['loja_container'] = loja_build_container();
 
-/**
- * Carrega o arquivo .env para o ambiente do processo.
- */
+
+
+
 function loja_load_env(string $path): void
 {
     if (!is_file($path)) {
@@ -114,25 +114,25 @@ function loja_build_container(): Container
     return $c;
 }
 
-/**
- * Atalho para resolver um serviço do contêiner.
- */
+
+
+
 function app(string $id): mixed
 {
     return $GLOBALS['loja_container']->get($id);
 }
 
-/**
- * Atalho de configuração com notação de ponto.
- */
+
+
+
 function config(string $key, mixed $default = null): mixed
 {
     return \Loja\Support\Arr::get($GLOBALS['loja_config'], $key, $default);
 }
 
-/**
- * Escapa um valor para saída em HTML.
- */
+
+
+
 function e(mixed $value): string
 {
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');

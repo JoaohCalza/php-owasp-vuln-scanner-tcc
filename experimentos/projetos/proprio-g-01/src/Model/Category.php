@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Loja\Model;
 
-/**
- * Categoria do catálogo. Suporta hierarquia simples (categoria pai) para o menu.
- */
+
+
+
 final class Category
 {
     public int $id;
@@ -16,7 +16,7 @@ final class Category
     public int $position;
     public bool $active;
 
-    /** @param array<string, mixed> $row */
+
     public static function fromRow(array $row): self
     {
         $c = new self();
@@ -35,12 +35,12 @@ final class Category
         return $this->parentId === null;
     }
 
-    /**
-     * Monta a árvore de categorias a partir de uma lista plana.
-     *
-     * @param array<int, self> $categories
-     * @return array<int, array{category: self, children: array<int, self>}>
-     */
+
+
+
+
+
+
     public static function tree(array $categories): array
     {
         $tree = [];

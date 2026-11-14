@@ -7,7 +7,7 @@ require BASE_PATH . '/includes/functions.php';
 
 session_start();
 
-// Nome do bloco institucional escolhido pelo menu (sobre, trocas, privacidade...).
+
 $tpl = $_GET['tpl'] ?? 'sobre';
 
 $pageTitle = 'Institucional';
