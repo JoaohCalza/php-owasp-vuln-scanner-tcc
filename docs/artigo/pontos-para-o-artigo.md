@@ -33,7 +33,21 @@ prompt da IA → `experimentos/ia/prompts/v2/prompt.md`. Confira o número na fo
    fontes, perguntar ao usuário.
 8. Não alterar gabarito, saídas, métricas nem o prompt v2: estão congelados. O artigo descreve o que foi feito.
 
-**Ainda a definir com o usuário:** template do artigo (SBC ou ABNT/UPF), limite de páginas e onde o texto será escrito.
+**Artigo em LaTeX (15/11/2026):** a primeira versão completa está em `docs/artigo/latex/artigo.tex`, no modelo da UPF
+(classe `CC-EC_TF-TC.cls`, original em `C:\Users\joaoh\Downloads\Tcc`), com `references.bib` e o logo. O usuário
+compila no **TeXPage** (não há LaTeX instalado no WSL). Padrão do modelo: duas colunas, corpo em 9 pt, **10 a 15
+páginas** (meta: cerca de 11), Abstract e Resumo com até 180 palavras, 3 a 5 palavras-chave em ordem alfabética,
+título em inglês obrigatório, legenda de tabela em cima e de figura embaixo, código como figura (`lstlisting`),
+citação autor-ano (`\citep`, `\citet`), DOI e URL no campo `note` do `.bib` (nunca `url` ou `doi`), sites com data de
+acesso. Gráficos em pgfplots dentro do `.tex`. Decidido pelo usuário: o orientador (Carlos A. L. Schaeffer) é o
+segundo autor; a defesa é em **dezembro de 2026**; a entrega é em **PDF online** (por isso o papel carta da classe foi
+mantido como no modelo).
+
+**Referência corrigida:** a entrada "Sajadi, S., Kumar, R. e Patel, A. (2025)" da proposta estava errada. O trabalho real
+é Sajadi, A. et al., "Do LLMs Consider Security? An Empirical Study on Responses to Programming Questions", Empirical
+Software Engineering (Springer), DOI 10.1007/s10664-025-10658-6. Lin e Mohaisen (arXiv:2502.00064), Kaniewski et al.
+(arXiv:2507.22659) e Sheng et al. (arXiv:2502.07049) foram conferidos e são citados como arXiv (o evento ou periódico
+informado na proposta não foi confirmado).
 
 ## 1. Introdução e pergunta de pesquisa
 

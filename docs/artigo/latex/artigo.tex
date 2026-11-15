@@ -1,0 +1,968 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Artigo do TCC (Ciência da Computação, UPF) no modelo CC-EC_TF-TC.
+% Fonte de cada número: experimentos/metricas/gabarito-v1/ (resultado final, regra estrita) e
+% experimentos/metricas/gabarito-v1-sensibilidade/ (análise de sensibilidade). Contexto completo e regras do
+% texto: docs/artigo/pontos-para-o-artigo.md.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[alpha-refs,brazilian]{CC-EC_TF-TC}
+
+\setlength {\marginparwidth }{2cm}
+\AtBeginDocument{\renewcommand{\harvardand}{e}}
+
+\usepackage{lmodern}
+\usepackage{float}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Cores dos gráficos (as mesmas do gráfico de exemplo do modelo)
+\definecolor{corAlg}{RGB}{58,132,198}
+\definecolor{corIA}{RGB}{237,125,49}
+\definecolor{corCaixa}{RGB}{235,244,235}
+
+% Código PHP nas figuras
+\lstdefinestyle{php}{language=PHP, basicstyle=\ttfamily\scriptsize, breaklines=true, columns=fullflexible,
+  keepspaces=true, showstringspaces=false, upquote=true,
+  literate={á}{{\'a}}1 {ã}{{\~a}}1 {â}{{\^a}}1 {ç}{{\c{c}}}1 {é}{{\'e}}1 {ê}{{\^e}}1 {í}{{\'i}}1
+    {ó}{{\'o}}1 {õ}{{\~o}}1 {ú}{{\'u}}1}
+\lstdefinestyle{json}{style=php, language={}, numbers=none}
+
+%%% Título
+\title{Análise estática versus inteligência artificial na detecção de vulnerabilidades em projetos PHP com múltiplos arquivos}
+\titleother{Static analysis versus artificial intelligence for vulnerability detection in multi-file PHP projects}
+
+\author[1]{João Henrique Calza}
+\author[1]{Carlos A. L. Schaeffer}
+\affil[1]{Universidade de Passo Fundo, Instituto de Tecnologia, Curso de Ciência da Computação}
+
+\runningauthor{João Henrique Calza e Carlos A. L. Schaeffer, 2026}
+\titulores{Análise estática versus IA em PHP}
+
+\papercat{Trabalho de Conclusão de Curso}
+\jyear{2026}
+\jmonth{Dezembro}
+\jcourse{Ciência da Computação}
+
+\setcounter{page}{1}
+\firstpage{1}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{Abstract}
+\textbf{Background}: PHP web applications are still often affected by injection flaws and by secrets written
+directly in the code. This work developed a static analysis tool for PHP projects that detects eight vulnerability
+types from the OWASP Top 10:2025, using its own rules on top of the Psalm taint analysis and PHPStan, and compared
+it with an artificial intelligence agent (Claude Opus 5.5) used independently. Both approaches analyzed the same 42
+projects, with 221 known vulnerabilities, 75 of them involving data flow across files. \textbf{Results}: the
+algorithm reached an F1-score of 0.768 and the agent 0.952. On large projects the algorithm dropped to 0.658, while
+the agent stayed at 0.988; on cross-file flows, recall was 0.547 and 0.947. Most agent errors were about where to
+point the flaw, not missed vulnerabilities. \textbf{Conclusions}: on this dataset, the agent matched or outperformed
+static analysis and did not lose performance as projects grew. The result may be favored by the model's familiarity
+with public and self-generated projects. Static analysis remains deterministic, local, and inexpensive.
+\end{Abstract}
+
+\begin{keywords}
+Artificial intelligence; Large language models; PHP; Static analysis; Vulnerability detection
+\end{keywords}
+
+\begin{resumo}
+\textbf{Contexto}: aplicações web em PHP ainda apresentam falhas de injeção e segredos escritos no código. Este
+trabalho desenvolveu uma ferramenta de análise estática que detecta oito tipos de vulnerabilidade do OWASP Top
+10:2025, com regras próprias apoiadas no Psalm e no PHPStan, e a comparou com um agente de inteligência artificial
+(Claude Opus 5.5) usado de forma independente. As duas abordagens analisaram os mesmos 42 projetos, com 221
+vulnerabilidades conhecidas, 75 delas com fluxo de dados entre arquivos. \textbf{Resultados}: o algoritmo obteve F1
+de 0,768 e o agente, de 0,952. Nos projetos grandes, o algoritmo caiu para 0,658 e o agente ficou em 0,988; no fluxo
+entre arquivos, a revocação foi de 0,547 e 0,947. A maioria dos erros do agente foi de localização, e não de falha
+não detectada. \textbf{Conclusões}: neste conjunto de dados, o agente igualou ou superou a análise estática e não
+perdeu desempenho com o tamanho dos projetos, resultado que pode ter sido favorecido pela familiaridade do modelo com
+os projetos. A análise estática continua determinística, local e de baixo custo.
+\end{resumo}
+
+\begin{palavras_chave}
+Análise estática; Detecção de vulnerabilidades; Inteligência artificial; Modelos de linguagem de grande escala; PHP
+\end{palavras_chave}
+
+\end{frontmatter}
+\clearpage
+
+%==================================================================================================================
+\section{Introdução}\label{sec:intro}
+
+Aplicações web estão expostas a ataques desde o primeiro dia em que entram no ar, e boa parte das falhas exploradas
+nasce no próprio código-fonte. Injeção de SQL, \textit{cross-site scripting} (XSS) e execução de comandos continuam
+entre os riscos mais críticos listados pelo OWASP Top 10:2025, na categoria A05 (\textit{Injection})
+\citep{OWASP2025}. Encontrar essas falhas antes da publicação é mais barato do que corrigi-las depois, e por isso a
+segurança deve ser tratada desde o início do ciclo de desenvolvimento \citep{Pressman2020, Sommerville2019}.
+
+A análise estática é a forma clássica de fazer essa verificação de maneira automática: o código é inspecionado sem
+ser executado, em busca de padrões e de caminhos de dados perigosos \citep{Chess2007}. Toda análise desse tipo precisa
+equilibrar falhas não encontradas e alertas falsos, e a precisão depende de quanto a ferramenta consegue entender o
+programa \citep{Livshits2005}. Em linguagens dinâmicas como o PHP, essa tarefa é mais difícil: tipos que só se definem
+em tempo de execução, inclusões de arquivos e chamadas dinâmicas podem fazer a ferramenta perder o rastro do dado. O desafio
+cresce quando a vulnerabilidade depende de vários arquivos: o dado entra em uma página, passa por funções e classes de
+outros arquivos e só é usado de forma perigosa muito longe de onde nasceu.
+
+Ao mesmo tempo, os modelos de linguagem de grande escala (LLMs, do inglês \textit{Large Language Models}) passaram a ser usados
+para revisar código e apontar vulnerabilidades. Eles leem o código pelo sentido, e não só por padrões, mas a
+literatura também registra limites: o desempenho varia com o tamanho da entrada \citep{Lin2025}, as avaliações usam
+conjuntos de dados e métricas diferentes, o que dificulta comparar resultados \citep{Kaniewski2025}, e a maior parte
+dos estudos se concentra em poucas linguagens \citep{Sheng2025}. Também há indícios de que esses modelos nem sempre
+alertam sobre problemas de segurança quando analisam código \citep{Sajadi2025}.
+
+Diante desse cenário, este trabalho busca responder a uma pergunta aberta: \textbf{a inteligência artificial atual,
+usada de forma independente, já alcança ou supera um algoritmo de análise estática na detecção de vulnerabilidades em
+projetos PHP?} Junto com ela, testa-se uma hipótese apoiada na literatura: a de que a IA perde desempenho conforme o
+tamanho e a complexidade dos projetos crescem, principalmente no fluxo de dados entre arquivos. O estudo foi desenhado
+para aceitar qualquer resultado.
+
+As contribuições do trabalho são:
+\begin{enumerate}[label=(\roman*)]
+  \item uma ferramenta web de análise estática para projetos PHP, com algoritmo próprio, que detecta oito tipos de
+  vulnerabilidade do OWASP Top 10:2025 e informa arquivo, linha, severidade, confiança, recomendação e uma nota de
+  segurança;
+  \item um conjunto de 42 projetos com 221 vulnerabilidades conhecidas, das quais 75 dependem de fluxo entre arquivos;
+  \item uma comparação entre o algoritmo e um agente de IA que recebem as mesmas regras e analisam os mesmos projetos,
+  sem que um veja o resultado do outro;
+  \item uma análise do comportamento das duas abordagens por tamanho de projeto, tipo de fluxo e tipo de erro.
+\end{enumerate}
+
+O restante do artigo está organizado assim: a \autoref{sec:fundamentacao} apresenta os conceitos e os trabalhos
+relacionados; a \autoref{sec:solucao} descreve a ferramenta desenvolvida; a \autoref{sec:metodologia} explica como o
+experimento foi conduzido; a \autoref{sec:resultados} traz os resultados; a \autoref{sec:discussao} discute os erros
+de cada abordagem e as ameaças à validade; e a \autoref{sec:conclusao} conclui o trabalho.
+
+%==================================================================================================================
+\section{Fundamentação teórica}\label{sec:fundamentacao}
+
+\subsection{Vulnerabilidades em aplicações web e o OWASP Top 10}
+
+O OWASP Top 10 é a principal referência para classificar riscos de segurança em aplicações web. Na versão de 2025,
+cada uma das dez categorias agrupa um conjunto de fraquezas descritas no catálogo CWE (\textit{Common Weakness
+Enumeration}) \citep{OWASP2025, MITRECWE}. Este trabalho usa esse mapeamento oficial: a injeção de SQL, por exemplo,
+é a CWE-89 e pertence à categoria A05; a travessia de caminho (\textit{path traversal}) é a CWE-22 e pertence à A01.
+
+Muitas dessas falhas seguem o mesmo modelo. Um dado controlado pelo usuário, chamado de \textbf{fonte}
+(\textit{source}), como \texttt{\$\_GET} ou \texttt{\$\_POST}, chega sem tratamento adequado a uma operação perigosa,
+chamada de \textbf{sink}, como a execução de uma consulta SQL, a impressão de HTML ou a execução de um comando do
+sistema. As funções que tornam o dado seguro, como \texttt{htmlspecialchars} ou o uso de consultas parametrizadas,
+são chamadas de \textbf{sanitizadores}.
+
+\subsection{Análise estática e análise de fluxo}
+
+A análise estática examina o código sem executá-lo e pode ser feita por regras sobre a estrutura do programa, pela
+árvore sintática ou pelo acompanhamento do caminho dos dados \citep{Chess2007}. A forma mais usada para injeções é a
+análise de fluxo de dados contaminados (\textit{taint analysis}): o dado vindo de uma fonte é marcado como
+contaminado, a marca é propagada por atribuições, funções e arquivos, e um alerta é gerado quando a marca chega a um
+sink sem passar por um sanitizador \citep{Livshits2005}.
+
+A \autoref{fig:fluxo} mostra um caso real do conjunto de dados deste trabalho, em que o dado atravessa quatro
+arquivos. O termo de busca digitado pelo usuário é lido na página de busca, passa por um serviço que monta um trecho
+da consulta SQL, segue para um repositório que completa a consulta e chega, por fim, à classe de banco de dados, onde
+é executado. Nenhum desses arquivos parece perigoso quando lido sozinho; a falha só aparece quando o caminho inteiro
+é seguido. O mesmo trecho também traz duas armadilhas para quem analisa: o \texttt{\$status} só é usado se estiver
+numa lista fixa de valores permitidos, e o termo exibido na página passa pela função de escape \texttt{e()}. Os dois
+são seguros e não devem ser apontados.
+
+\begin{figure}[htb]
+\begin{lstlisting}[style=php]
+// public/search.php (fonte)
+$term = trim($_GET['q'] ?? '');                    // L5
+$results = $service->search($term, $status);      // L9
+// src/TicketService.php
+$where = "titulo LIKE '%" . $term . "%'";          // L13
+if (in_array($status, self::STATUS, true)) {       // L14
+    $where .= " AND status = '" . $status . "'";
+}
+return $this->tickets->search($where);            // L17
+// src/TicketRepository.php
+$sql = 'SELECT ... FROM chamados WHERE ' . $where; // L21
+return $this->db->select($sql);                   // L22
+// src/Database.php (sink)
+return $this->pdo->query($sql)->fetchAll();       // L32
+\end{lstlisting}
+\caption{Injeção de SQL com fluxo entre quatro arquivos, em um dos projetos do experimento (trechos resumidos).}
+\label{fig:fluxo}
+\end{figure}
+
+No ecossistema PHP, o Psalm oferece esse tipo de análise e permite acrescentar fontes, sinks e sanitizadores por meio
+de arquivos de declaração e de \textit{plugins} \citep{Psalm}. O PHPStan analisa a árvore sintática e infere tipos e
+valores, o que permite saber, por exemplo, qual texto chega a um argumento de função mesmo quando ele foi definido em
+outra linha ou em outro arquivo \citep{PHPStan}. Essas ferramentas também têm limites conhecidos: a documentação do
+Psalm informa, por exemplo, que a análise não acompanha o dado através de exceções e que depende de o escape estar
+correto em todo o caminho \citep{Psalm}. Além disso, como a análise se apoia nos tipos, quando o tipo de um objeto é
+desconhecido a ferramenta não sabe qual método está sendo chamado e o rastro do dado pode se perder.
+
+\subsection{Modelos de linguagem na detecção de vulnerabilidades}
+
+Os LLMs são treinados com grandes volumes de texto e código e conseguem explicar trechos de programas, sugerir
+correções e apontar falhas. Revisões recentes mostram um crescimento rápido de trabalhos sobre o tema, mas com
+conjuntos de dados, métricas e divisões de dados próprios em cada estudo, o que dificulta comparar resultados e
+reproduzi-los \citep{Kaniewski2025}. A maior parte das avaliações se concentra em C, Java e Solidity, e as falhas de
+lógica ainda são pouco exploradas \citep{Sheng2025}. \citet{Lin2025} mostraram, com código Java, que o tamanho da
+entrada afeta o desempenho de vários modelos na detecção de vulnerabilidades.
+
+Além do uso em uma conversa, em que o código é colado na mensagem, os modelos atuais também podem atuar como
+\textbf{agentes}: recebem ferramentas para listar, abrir e buscar arquivos e decidem sozinhos o que ler. É o caso do
+Claude Code \citep{ClaudeCode}, usado neste trabalho. Nesse modo, o projeto inteiro não precisa caber de uma só vez na
+janela de contexto do modelo.
+
+\subsection{Análise estática e modelos de linguagem: forças e limites}
+
+As duas abordagens têm características opostas. A análise estática é determinística (a mesma entrada sempre gera a
+mesma saída), roda no próprio computador, tem custo baixo e explica cada alerta pelo caminho do dado; por outro lado,
+só encontra o que foi modelado e depende de conhecer os tipos. O modelo de linguagem lê o código pelo sentido e pode
+entender padrões que ninguém declarou, mas não é determinístico, tem custo por uso, pode inventar falhas e exige
+enviar o código a um serviço externo.
+
+Este trabalho \textbf{não} combina as duas abordagens. Elas são avaliadas de forma independente, com as mesmas regras
+e os mesmos projetos, para medir até onde cada uma chega sozinha.
+
+\subsection{Trabalhos relacionados}
+
+\citet{Lin2025} avaliaram dez modelos na detecção de vulnerabilidades em código Java com janelas de contexto de
+tamanhos diferentes e observaram que o comprimento da entrada influencia o desempenho. \citet{Kaniewski2025}
+revisaram sistematicamente o uso de LLMs na detecção de vulnerabilidades e apontaram a falta de padronização das
+avaliações. \citet{Sheng2025} fizeram um levantamento das técnicas e observaram o foco em poucas linguagens.
+\citet{Sajadi2025} mostraram que modelos de uso geral frequentemente deixam de alertar sobre falhas de segurança em
+respostas a perguntas de programação.
+
+A lacuna que este trabalho trata é a comparação direta, em projetos PHP completos e com vários arquivos, entre um
+algoritmo de análise estática e um modelo atual usado como agente, com as mesmas regras de detecção, o mesmo
+gabarito e a mesma forma de contagem para as duas abordagens.
+
+%==================================================================================================================
+\section{Solução desenvolvida}\label{sec:solucao}
+
+\subsection{Escopo}
+
+O escopo foi fechado em oito tipos de vulnerabilidade que podem ser detectados por análise estática, com o mapeamento
+oficial do OWASP Top 10:2025 (\autoref{tab:escopo}). As seis primeiras dependem de fluxo de dados; as duas últimas
+são estruturais, ou seja, dependem de um padrão no código e não de um caminho de dados.
+
+\begin{table}[htb]
+  \centering
+  \caption{Escopo da ferramenta: vulnerabilidades, CWE, categoria OWASP 2025 e severidade base.}
+  \label{tab:escopo}
+  \small
+  \begin{tabularx}{\linewidth}{@{}c >{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{1.55cm}
+      >{\centering\arraybackslash}p{1.05cm} >{\centering\arraybackslash}p{1.05cm}@{}}
+    \toprule
+    \# & Vulnerabilidade & CWE & OWASP & Sev. \\
+    \midrule
+    1 & Injeção de SQL & 89 & A05 & Crítica \\
+    2 & XSS refletido & 79 & A05 & Alta \\
+    3 & Injeção de comando & 78 & A05 & Crítica \\
+    4 & Injeção de código & 94, 95 & A05 & Crítica \\
+    5 & Inclusão de arquivo & 98 & A05 & Crítica \\
+    6 & Travessia de caminho & 22 & A01 & Alta \\
+    7 & Credencial no código & 798, 259, 260, 321 & A07, A02, A04 & Alta \\
+    8 & Criptografia insegura & 327, 326, 916, 759, 329 & A04 & Média ou Alta \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+As fontes consideradas são apenas entradas HTTP: \texttt{\$\_GET}, \texttt{\$\_POST}, \texttt{\$\_REQUEST},
+\texttt{\$\_COOKIE}, os campos de \texttt{\$\_FILES} informados pelo cliente, as chaves de \texttt{\$\_SERVER}
+controladas por ele, o corpo e os cabeçalhos da requisição. O alvo é PHP puro, procedural e orientado a objetos, nas
+versões 7.4 e 8.x, sem suporte específico a \textit{frameworks}. Ficam fora do escopo, entre outros, a injeção de
+segunda ordem (dado salvo no banco e reutilizado), o XSS armazenado, CSRF, SSRF, desserialização e aleatoriedade
+insegura.
+
+Nenhuma categoria do OWASP é coberta por completo (\autoref{tab:cobertura}). Cada categoria reúne de 14 a 40 CWEs, e
+boa parte deles só pode ser detectada com a aplicação em execução, como falhas de autorização e de sessão, ou não
+depende do código-fonte, como falhas na cadeia de dependências. O foco do trabalho é a categoria A05, que inclui o XSS
+e a injeção de SQL, os dois CWEs com mais vulnerabilidades registradas na categoria.
+
+\begin{table}[htb]
+  \centering
+  \caption{Cobertura das categorias do OWASP Top 10:2025, em CWEs cobertos sobre CWEs mapeados.}
+  \label{tab:cobertura}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X r@{}}
+    \toprule
+    Categoria & Nome & CWEs \\
+    \midrule
+    A01 & Falhas de controle de acesso & 3 / 40 \\
+    A02 & Configuração insegura & 1 / 16 \\
+    A03 & Falhas na cadeia de suprimentos & -- \\
+    A04 & Falhas criptográficas & 6 / 32 \\
+    A05 & Injeção & 8 / 37 \\
+    A06 & Projeto inseguro & -- \\
+    A07 & Falhas de autenticação & 2 / 36 \\
+    A08 & Falhas de integridade de software e dados & -- \\
+    A09 & Falhas de registro e alerta & -- \\
+    A10 & Tratamento incorreto de condições excepcionais & -- \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Arquitetura}
+
+A ferramenta foi escrita em PHP 8.3, sem \textit{framework}, e roda em contêineres Docker, com PostgreSQL para guardar
+o histórico. O algoritmo é uma biblioteca separada da interface: ele recebe uma pasta e devolve um JSON. A interface
+web e a linha de comando usada nos experimentos chamam exatamente o mesmo código. A \autoref{fig:arquitetura} mostra
+o caminho de uma análise.
+
+\begin{figure*}[htb]
+  \centering
+  \hyphenpenalty=10000\exhyphenpenalty=10000
+  \begin{tikzpicture}[
+      font=\footnotesize,
+      caixa/.style={draw=jcolour, fill=corCaixa, rounded corners=2pt, align=center, minimum height=1.0cm,
+        text width=2.3cm, inner sep=3pt},
+      apoio/.style={caixa, fill=white, text width=3.2cm},
+      seta/.style={-{Stealth[length=2mm]}, thick, draw=jcolour}]
+    \node[caixa, text width=2.0cm] (upload) {Envio do\\projeto\\(.zip ou .rar)};
+    \node[caixa, right=0.5cm of upload] (extracao) {Extração segura\\(o código nunca\\é executado)};
+    \node[apoio, right=0.7cm of extracao, yshift=1.3cm] (psalm) {\textbf{Psalm} + regras\\próprias: fluxo de\\dados (1 a 6)};
+    \node[apoio, right=0.7cm of extracao] (phpstan) {\textbf{PHPStan} + regras\\próprias: credenciais\\e cripto (7 e 8)};
+    \node[apoio, right=0.7cm of extracao, yshift=-1.3cm] (config) {Regra própria:\\arquivos de\\configuração};
+    \node[caixa, right=0.7cm of phpstan, text width=3.4cm] (algoritmo) {\textbf{Algoritmo próprio}\\normaliza, CWE e OWASP,\\severidade, confiança,\\recomendação e nota};
+    \node[caixa, right=0.5cm of algoritmo, text width=1.9cm] (saida) {JSON (CLI)\\e relatório\\web};
+    \draw[seta] (upload) -- (extracao);
+    \draw[seta] (extracao.east) -- (psalm.west);
+    \draw[seta] (extracao.east) -- (phpstan.west);
+    \draw[seta] (extracao.east) -- (config.west);
+    \draw[seta] (psalm.east) -- (algoritmo.west);
+    \draw[seta] (phpstan.east) -- (algoritmo.west);
+    \draw[seta] (config.east) -- (algoritmo.west);
+    \draw[seta] (algoritmo) -- (saida);
+  \end{tikzpicture}
+  \caption{Caminho de uma análise na ferramenta. As ferramentas de apoio rodam como processos separados e o algoritmo
+  próprio interpreta a saída delas.}
+  \label{fig:arquitetura}
+\end{figure*}
+
+\subsection{Fluxo de dados: Psalm e regras próprias}
+
+Nas categorias 1 a 6, o Psalm é o motor que propaga a marca de dado contaminado, inclusive entre arquivos
+\citep{Psalm}. O algoritmo próprio define o que deve ser procurado e como o resultado deve ser interpretado. Cada
+lacuna do Psalm foi medida com projetos de teste e complementada por uma regra própria (\autoref{tab:psalm}).
+
+\begin{table*}[htb]
+  \centering
+  \caption{Lacunas do Psalm encontradas nos testes e regras próprias criadas para cobri-las.}
+  \label{tab:psalm}
+  \small
+  \begin{tabularx}{\linewidth}{@{}X X@{}}
+    \toprule
+    Comportamento original do Psalm & Regra própria \\
+    \midrule
+    Cabeçalhos, corpo da requisição, nome de arquivo enviado, chaves de \texttt{\$\_SERVER} e \texttt{filter\_input}
+    não eram fontes & \textit{Plugin} que cria a fonte no ponto exato do acesso, com a regra de cada filtro \\
+    \texttt{SQLite3::query}, \texttt{PDO::query}, \texttt{scandir}, \texttt{assert} e funções de \textit{callback}
+    não eram sinks & Arquivos de declaração (\textit{stubs}) com os sinks que faltavam \\
+    \texttt{mysqli\_real\_escape\_string}, \texttt{escapeshellcmd} e \texttt{basename} em \texttt{include} apagavam o
+    alerta, embora protejam só em parte & Marca própria de proteção parcial: o alerta continua, com a severidade
+    reduzida em um nível \\
+    \texttt{realpath} seguido de verificação do diretório permitido não era reconhecido & Regra própria que descarta o
+    alerta nesse caso \\
+    Alertas fora do escopo e vários alertas para o mesmo ponto & Mapeador próprio que filtra, agrupa um achado por sink
+    e mapeia CWE e OWASP \\
+    \bottomrule
+  \end{tabularx}
+\end{table*}
+
+Uma proteção correta (sanitizador completo) ou uma lista de valores permitidos (\texttt{in\_array} estrito,
+\texttt{switch} ou \texttt{match} com valores fixos, ou um mapa fixo) faz o achado não ser reportado. Expressões
+regulares e outras validações não contam como proteção, porque o algoritmo não tem como garantir que elas bloqueiam o
+ataque.
+
+\subsection{Credenciais e criptografia: PHPStan e regras próprias}
+
+Nas categorias 7 e 8, o PHPStan entra pela inferência de tipos: ele informa qual valor chega a cada argumento, mesmo
+quando o valor vem de uma variável, de uma constante ou de outro arquivo \citep{PHPStan}. Toda a detecção é própria:
+quatro regras executadas pelo motor do PHPStan procuram senhas e chaves escritas no código (pelo nome da variável,
+pela senha passada à conexão com o banco, pela chave passada a \texttt{openssl\_encrypt} ou por formatos conhecidos,
+como chaves da AWS), \textit{hash} fraco aplicado a senhas, cifras ou modos fracos e vetor de inicialização fixo. Uma
+regra própria separada, que não usa o PHPStan, lê arquivos de configuração (\texttt{.env}, \texttt{.ini},
+\texttt{.yml} e \texttt{.json}). As regras de leitura de código usam o \textit{parser} de \citet{PhpParser}.
+
+\subsection{Severidade, confiança, recomendações e nota de segurança}
+
+Cada achado começa com a severidade base da sua categoria (\autoref{tab:escopo}). A única regra de ajuste é a
+proteção parcial, que reduz a severidade em um nível. A confiança é \textbf{alta} quando o fluxo foi confirmado ou o
+padrão é inequívoco e \textbf{média} quando a detecção é heurística, como uma credencial identificada só pelo nome da
+variável. As recomendações de correção são textos pré-definidos por categoria.
+
+A nota de segurança do projeto vai de 0 a 100 e diminui de forma exponencial com a soma dos pesos dos achados
+(\autoref{eq:score}), em que $s_a$ vale 10, 5, 2 ou 1 para as severidades crítica, alta, média e baixa, e $c_a$ vale
+1 para confiança alta e 0,5 para média:
+
+\begin{equation}\label{eq:score}
+  P = \sum_{a} s_a \cdot c_a \qquad \text{nota} = \mathrm{round}\left(100 \cdot e^{-P/25}\right)
+\end{equation}
+
+A forma exponencial faz cada achado novo pesar um pouco menos que o anterior, o que mantém a diferença entre
+projetos muito vulneráveis. A nota não entra na comparação com a IA.
+
+\subsection{Formato de saída}
+
+Cada achado é descrito por um objeto JSON com os mesmos campos, em qualquer categoria (\autoref{fig:json}): a
+categoria, o CWE, a categoria do OWASP, o arquivo e a linha do sink, a severidade, a confiança, a origem do dado (nas
+categorias de fluxo), uma descrição e a recomendação de correção. Esse formato é único e fechado, com as oito
+categorias em uma lista fixa, e foi usado tanto pelo algoritmo quanto pela IA, o que permite comparar as duas saídas
+com o mesmo programa de avaliação.
+
+\begin{figure}[htb]
+\begin{lstlisting}[style=json]
+{
+  "categoria": "SQL_INJECTION",
+  "cwe": 89,
+  "owasp": "A05",
+  "arquivo": "src/Database.php",
+  "linha": 32,
+  "severidade": "CRITICA",
+  "confianca": "ALTA",
+  "origem": { "arquivo": "public/search.php", "linha": 5 },
+  "descricao": "$_GET['q'] (public/search.php:5) chega a
+                PDO::query sem sanitização adequada.",
+  "recomendacao": "Use prepared statements com parâmetros
+                   vinculados (...)"
+}
+\end{lstlisting}
+\caption{Achado gerado pelo algoritmo para o fluxo da \autoref{fig:fluxo} (recomendação resumida).}
+\label{fig:json}
+\end{figure}
+
+\subsection{Interface web}
+
+Na interface web, o usuário envia o projeto compactado em .zip ou .rar e recebe um relatório com a nota de segurança,
+o resumo dos achados por categoria e por severidade e a lista de achados, cada um com arquivo e linha, origem do dado,
+descrição e recomendação. As análises ficam guardadas em um histórico. As páginas são geradas no servidor, com tema
+claro e escuro, e todos os arquivos de estilo são servidos pela própria aplicação, sem depender de serviços externos.
+
+\subsection{Segurança da própria ferramenta e testes}
+
+O código enviado pelo usuário \textbf{nunca é executado}. Isso exigiu cuidado: o Psalm e o PHPStan carregam,
+por padrão, arquivos de configuração e de carregamento automático da pasta analisada, o que permitiria a um projeto
+malicioso executar código no servidor. Por isso as duas ferramentas rodam a partir de pastas temporárias vazias, com
+configuração gerada pela própria ferramenta, e testes com projetos-armadilha comprovam que nada do projeto analisado é
+carregado. A extração do arquivo enviado recusa caminhos com \texttt{..} ou absolutos (proteção contra
+\textit{Zip Slip}) e limita tamanho e quantidade de arquivos. O projeto tem 640 testes automatizados, todos aprovados.
+
+%==================================================================================================================
+\section{Metodologia experimental}\label{sec:metodologia}
+
+\subsection{Conjunto de dados}
+
+O experimento usou 42 projetos com vulnerabilidades conhecidas, de quatro fontes (\autoref{tab:dataset}): 36 casos
+de um arquivo da \textit{PHP Vulnerability Test Suite} do NIST SARD \citep{SARD}, sendo 27 vulneráveis e 9 seguros; o
+DVWA \citep{DVWA} e o OWASP Mutillidae II \citep{Mutillidae}, duas aplicações vulneráveis de propósito, recortadas
+para o escopo; e quatro projetos próprios, criados para o trabalho com o auxílio do mesmo modelo de IA avaliado, com
+fluxos de um a cinco saltos entre arquivos, proteções parciais e iscas. Nos projetos externos, foram removidos
+comentários e nomes que entregavam a falha.
+
+\begin{table}[htb]
+  \centering
+  \caption{Conjunto de dados: projetos, arquivos, linhas PHP, itens do gabarito e itens com fluxo entre arquivos.}
+  \label{tab:dataset}
+  \small
+  \begin{tabular}{@{}lrrrrr@{}}
+    \toprule
+    Fonte & Proj. & Arq. & Linhas & Itens & Entre arq. \\
+    \midrule
+    NIST SARD & 36 & 36 & 707 & 37 & 0 \\
+    DVWA & 1 & 43 & 2.719 & 24 & 3 \\
+    Mutillidae & 1 & 92 & 24.330 & 74 & 22 \\
+    Próprios & 4 & 339 & 18.037 & 86 & 50 \\
+    \midrule
+    Total & 42 & 510 & 45.793 & 221 & 75 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Os projetos foram divididos em três faixas de tamanho: pequena (P, menos de 500 linhas, 37 projetos), média (M, de
+500 a 5.000 linhas, 2 projetos) e grande (G, mais de 5.000 linhas, 3 projetos). O Mutillidae, sozinho, tem 53\% das
+linhas do conjunto.
+
+Os casos do SARD têm um arquivo cada e servem de linha de base: mostram se cada abordagem reconhece o padrão básico de
+cada vulnerabilidade. A comparação mais importante está nos seis projetos com vários arquivos
+(\autoref{tab:projetos}). Os quatro projetos próprios simulam sistemas comuns: um sistema de chamados (P-01), uma
+gestão escolar (M-01), uma loja virtual (G-01) e uma clínica médica (G-02). Eles foram construídos com fluxos de
+profundidade crescente, inclusive por objetos que encapsulam a requisição, e com iscas como consultas parametrizadas,
+listas de valores permitidos e \texttt{md5} usado fora do contexto de senhas.
+
+\begin{table}[htb]
+  \centering
+  \caption{Projetos com vários arquivos: arquivos, linhas, itens do gabarito, itens com fluxo entre arquivos, casos
+  seguros e profundidade máxima de \texttt{include}.}
+  \label{tab:projetos}
+  \small
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    Projeto & Arq. & Linhas & Itens & Entre & Seg. & Prof. \\
+    \midrule
+    P-01 (chamados) & 21 & 493 & 12 & 6 & 8 & 2 \\
+    DVWA & 43 & 2.719 & 24 & 3 & 19 & 1 \\
+    M-01 (escola) & 64 & 3.397 & 20 & 13 & 13 & 3 \\
+    G-01 (loja) & 111 & 6.264 & 24 & 10 & 13 & 1 \\
+    G-02 (clínica) & 143 & 7.883 & 30 & 21 & 18 & 3 \\
+    Mutillidae & 92 & 24.330 & 74 & 22 & 19 & 3 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Gabarito e regras de contagem}
+
+O gabarito tem 221 vulnerabilidades e 105 casos seguros, que funcionam como iscas: trechos que parecem vulneráveis,
+mas estão protegidos. Ele foi revisado item a item, aprovado projeto a projeto e \textbf{congelado antes da execução}
+das duas abordagens, por meio de uma marcação (\textit{tag}) no controle de versão. Depois dos resultados, os itens
+foram conferidos novamente no código: 218 foram confirmados por pelo menos uma das abordagens e os outros 3 foram
+verificados manualmente. Nenhum erro foi encontrado.
+
+A unidade de contagem é o \textbf{sink}: cada vulnerabilidade é identificada pelo arquivo, pela linha do ponto em que
+o dado é usado e pela categoria. Várias fontes que chegam ao mesmo sink contam como um item. Um achado corresponde a um
+item quando está no mesmo arquivo, na mesma categoria e a até três linhas de distância. Cada item casa com no máximo
+um achado; achados repetidos para o mesmo item são ignorados, e um achado com a categoria errada conta como um falso
+positivo e um falso negativo.
+
+\subsection{Execução do algoritmo}
+
+O algoritmo foi executado pela linha de comando, em contêiner, com PHP 8.3.36, Psalm 6.20.1 e PHPStan 2.3.2. Os 42
+projetos foram analisados sem falhas, em cerca de 150 segundos no total. Uma nova execução gerou saídas idênticas
+byte a byte.
+
+\subsection{Protocolo da IA}
+
+A IA foi usada como agente, pelo Claude Code, com o modelo Claude Opus 5.5 (\autoref{tab:protocolo}). Esse modo foi
+escolhido por ser a forma realista de usar uma IA atual para analisar um projeto inteiro e porque não limita o tamanho
+dos projetos ao que cabe em uma única mensagem: o Mutillidae, por exemplo, foi analisado inteiro. Para cada projeto,
+o agente rodou numa cópia isolada da pasta, com nome neutro, e só podia listar, abrir e buscar arquivos.
+
+\begin{table}[htb]
+  \centering
+  \caption{Protocolo de execução da IA.}
+  \label{tab:protocolo}
+  \small
+  \begin{tabularx}{\linewidth}{@{}l X@{}}
+    \toprule
+    Item & Valor \\
+    \midrule
+    Modelo & Claude Opus 5.5, esforço de raciocínio alto \\
+    Acesso & Claude Code 2.1.325, como agente \\
+    Ferramentas & Somente leitura: listar, abrir e buscar arquivos \\
+    Entrada & Cópia isolada do projeto e lista dos arquivos; o agente decide o que ler \\
+    Isolamento & Sem acesso ao gabarito, à saída do algoritmo ou ao nome do projeto \\
+    Execuções & Uma por projeto, com até três tentativas em caso de formato inválido \\
+    Saída & O mesmo JSON do algoritmo, com as mesmas 8 categorias \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+O \textit{prompt} foi o mesmo para os 42 projetos, mudando apenas a lista de arquivos. Ele passa ao agente as mesmas
+regras que o algoritmo implementa: as oito categorias, as fontes, os sinks, as proteções completas e parciais, a
+severidade, a confiança, a regra da linha (``\textit{Reporte o achado no arquivo e na linha do sink}'') e o formato da
+resposta. Assim, a comparação mede a capacidade de aplicar as regras, e não de adivinhá-las. Há uma diferença
+proposital: para validações que não estão nas listas, como expressões regulares, o \textit{prompt} pede que a IA
+julgue se elas impedem o ataque, enquanto o algoritmo as reporta. Todas as 42 respostas foram válidas na primeira
+tentativa, e a auditoria das transcrições não encontrou nenhuma leitura fora da cópia isolada. A execução completa
+levou 19,2 minutos.
+
+\subsection{Métricas}
+
+Com os verdadeiros positivos (VP), falsos positivos (FP) e falsos negativos (FN), foram calculadas a precisão, a
+revocação (\textit{recall}) e o F1 (\autoref{eq:metricas}). Os resultados foram separados por categoria, por fonte,
+por faixa de tamanho e por tipo de fluxo (no mesmo arquivo ou entre arquivos). Severidade e confiança não afetam a
+contagem.
+
+\begin{equation}\label{eq:metricas}
+  P = \frac{VP}{VP + FP} \qquad R = \frac{VP}{VP + FN} \qquad F_1 = \frac{2\,VP}{2\,VP + FP + FN}
+\end{equation}
+
+Para que o experimento possa ser repetido, ficaram registrados em repositório git o código da ferramenta, os
+projetos, o gabarito congelado, o \textit{prompt} com seu resumo criptográfico (SHA-256), as versões de todas as
+ferramentas, as saídas das duas abordagens e o programa que calcula as métricas; as transcrições completas do agente
+foram guardadas à parte. Recalcular as métricas a partir desses arquivos gera exatamente os mesmos valores.
+
+%==================================================================================================================
+\section{Resultados}\label{sec:resultados}
+
+\subsection{Resultado geral}
+
+A IA teve desempenho superior ao do algoritmo nas três métricas (\autoref{tab:geral}). O algoritmo acertou 161 dos
+221 itens, e a IA, 217. A IA também gerou menos falsos positivos.
+
+\begin{table}[htb]
+  \centering
+  \caption{Resultado geral nos 42 projetos (221 itens).}
+  \label{tab:geral}
+  \small
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    Abordagem & VP & FP & FN & P & R & F1 \\
+    \midrule
+    Algoritmo & 161 & 37 & 60 & 0,813 & 0,729 & \textbf{0,768} \\
+    IA & 217 & 18 & 4 & 0,923 & 0,982 & \textbf{0,952} \\
+    \midrule
+    IA (sensibilidade)\textsuperscript{*} & 219 & 3 & 2 & 0,986 & 0,991 & 0,989 \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \parbox{\linewidth}{\footnotesize\textsuperscript{*}Localização tolerante, definida depois dos resultados
+  (\autoref{sec:discussao}). O algoritmo não muda nessa análise.}
+\end{table}
+
+A \autoref{tab:concordancia} compara as duas abordagens item a item. Quase tudo o que o algoritmo encontrou também foi
+encontrado pela IA, e só três itens escaparam das duas. Nos 160 itens encontrados pelas duas, a severidade atribuída
+foi a mesma em todos os casos.
+
+\begin{table}[htb]
+  \centering
+  \caption{Concordância entre as abordagens nos 221 itens do gabarito.}
+  \label{tab:concordancia}
+  \small
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    Situação do item & Itens & \% \\
+    \midrule
+    Encontrado pelas duas & 160 & 72,4 \\
+    Encontrado só pela IA & 57 & 25,8 \\
+    Encontrado só pelo algoritmo & 1 & 0,5 \\
+    Não encontrado por nenhuma & 3 & 1,4 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+O resultado oficial é o da regra estrita, que foi definida antes do experimento. A linha de sensibilidade mostra o
+efeito de aceitar também o ponto em que o dado é montado de forma insegura, discutido na \autoref{sec:discussao}.
+
+\subsection{Resultado por categoria}
+
+A IA ficou à frente em todas as categorias (\autoref{tab:categoria} e \autoref{fig:categoria}). As maiores
+diferenças apareceram na injeção de SQL e na injeção de comando, categorias em que boa parte dos itens depende de
+fluxo entre arquivos (16 de 33 e 10 de 27, respectivamente). As menores diferenças ficaram na inclusão de arquivo, na
+criptografia e na injeção de código, em que o algoritmo também teve F1 acima de 0,9.
+
+\begin{table*}[htb]
+  \centering
+  \caption{Resultado por categoria (regra estrita).}
+  \label{tab:categoria}
+  \small
+  \begin{tabular}{@{}lr rrrr rrrr@{}}
+    \toprule
+    & & \multicolumn{4}{c}{Algoritmo} & \multicolumn{4}{c}{IA} \\
+    \cmidrule(lr){3-6}\cmidrule(l){7-10}
+    Categoria & Itens & VP & FP & FN & F1 & VP & FP & FN & F1 \\
+    \midrule
+    Injeção de SQL & 33 & 17 & 0 & 16 & 0,680 & 33 & 0 & 0 & 1,000 \\
+    XSS & 82 & 53 & 20 & 29 & 0,684 & 78 & 15 & 4 & 0,891 \\
+    Injeção de comando & 27 & 17 & 2 & 10 & 0,739 & 27 & 0 & 0 & 1,000 \\
+    Injeção de código & 11 & 10 & 1 & 1 & 0,909 & 11 & 0 & 0 & 1,000 \\
+    Inclusão de arquivo & 14 & 13 & 0 & 1 & 0,963 & 14 & 0 & 0 & 1,000 \\
+    Travessia de caminho & 12 & 10 & 2 & 2 & 0,833 & 12 & 0 & 0 & 1,000 \\
+    Credencial no código & 29 & 29 & 12 & 0 & 0,829 & 29 & 3 & 0 & 0,951 \\
+    Criptografia insegura & 13 & 12 & 0 & 1 & 0,960 & 13 & 0 & 0 & 1,000 \\
+    \midrule
+    Total & 221 & 161 & 37 & 60 & 0,768 & 217 & 18 & 4 & 0,952 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{figure*}[htb]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+        ybar, bar width=9pt, width=\textwidth, height=5.2cm,
+        ymin=0, ymax=1.08, ytick={0,0.2,0.4,0.6,0.8,1.0},
+        yticklabel style={/pgf/number format/.cd, fixed, precision=1, use comma},
+        ylabel={F1}, ymajorgrids, grid style={gray!25},
+        symbolic x coords={SQL,XSS,Comando,Codigo,Inclusao,Caminho,Credencial,Cripto},
+        xtick=data,
+        xticklabels={Injeção de SQL,XSS,Injeção de comando,Injeção de código,Inclusão de arquivo,
+          Travessia de caminho,Credencial,Criptografia},
+        xticklabel style={font=\scriptsize, text width=1.6cm, align=center},
+        enlarge x limits=0.07,
+        legend style={at={(0.5,-0.32)}, anchor=north, legend columns=2, draw=none, font=\footnotesize},
+        tick label style={font=\scriptsize}, label style={font=\footnotesize}]
+      \addplot[fill=corAlg, draw=none] coordinates {(SQL,0.680) (XSS,0.684) (Comando,0.739) (Codigo,0.909)
+        (Inclusao,0.963) (Caminho,0.833) (Credencial,0.829) (Cripto,0.960)};
+      \addplot[fill=corIA, draw=none] coordinates {(SQL,1.000) (XSS,0.891) (Comando,1.000) (Codigo,1.000)
+        (Inclusao,1.000) (Caminho,1.000) (Credencial,0.951) (Cripto,1.000)};
+      \legend{Algoritmo, IA}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{F1 por categoria de vulnerabilidade (regra estrita).}
+  \label{fig:categoria}
+\end{figure*}
+
+\subsection{Tamanho do projeto e fluxo entre arquivos}
+
+A hipótese testada era a de que a IA perderia desempenho com o aumento do tamanho e da complexidade dos projetos.
+Neste conjunto de dados, isso \textbf{não} aconteceu com a IA. Quem perdeu desempenho foi o algoritmo
+(\autoref{tab:recortes}): seu F1 caiu de 1,000 nos projetos pequenos para 0,658 nos grandes, enquanto a IA ficou em
+0,988 nos grandes. No fluxo entre arquivos, a revocação do algoritmo foi de 0,547, contra 0,822 no mesmo arquivo; a
+da IA foi de 0,947 e 1,000.
+
+\begin{table}[htb]
+  \centering
+  \caption{F1 por faixa de tamanho e por fonte, e revocação por tipo de fluxo (regra estrita).}
+  \label{tab:recortes}
+  \small
+  \begin{tabular}{@{}llrr@{}}
+    \toprule
+    Recorte & & Algoritmo & IA \\
+    \midrule
+    \multirow{3}{*}{Faixa (F1)} & P (37 proj.) & 1,000 & 1,000 \\
+    & M (2 proj.) & 0,815 & 0,816 \\
+    & G (3 proj.) & 0,658 & 0,988 \\
+    \midrule
+    \multirow{4}{*}{Fonte (F1)} & NIST SARD & 1,000 & 1,000 \\
+    & DVWA & 0,727 & 0,698 \\
+    & Mutillidae & 0,553 & 0,980 \\
+    & Próprios & 0,863 & 1,000 \\
+    \midrule
+    \multirow{2}{*}{Fluxo (R)} & Mesmo arquivo & 0,822 & 1,000 \\
+    & Entre arquivos & 0,547 & 0,947 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Como a faixa grande tem só três projetos, a \autoref{fig:degradacao} mostra o F1 de cada projeto com vários arquivos
+em função do seu tamanho. A queda do algoritmo acompanha o tamanho, com o menor valor no Mutillidae (24.330 linhas). A
+IA se manteve perto de 1,0 em todos, com exceção do DVWA, explicada na \autoref{sec:discussao}.
+
+\begin{figure*}[htb]
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[
+        width=0.9\textwidth, height=5.4cm,
+        xmin=0.6, xmax=6.4, ymin=0.4, ymax=1.05,
+        xtick={1,2,3,4,5,6},
+        xticklabels={P-01\\493 linhas,DVWA\\2.719 linhas,M-01\\3.397 linhas,G-01\\6.264 linhas,G-02\\7.883 linhas,
+          Mutillidae\\24.330 linhas},
+        xticklabel style={font=\scriptsize, align=center},
+        ytick={0.4,0.5,0.6,0.7,0.8,0.9,1.0},
+        yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1, use comma, font=\scriptsize},
+        xlabel={Projetos em ordem crescente de tamanho}, ylabel={F1},
+        ymajorgrids, grid style={gray!25}, label style={font=\footnotesize},
+        legend style={at={(0.02,0.04)}, anchor=south west, font=\footnotesize, draw=none, fill=white}]
+      \addplot[color=corAlg, very thick, mark=*] coordinates {(1,1.000) (2,0.727) (3,0.919) (4,0.750)
+        (5,0.848) (6,0.553)};
+      \addplot[color=corIA, very thick, mark=square*] coordinates {(1,1.000) (2,0.698) (3,1.000)
+        (4,1.000) (5,1.000) (6,0.980)};
+      \legend{Algoritmo, IA}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{F1 de cada projeto com vários arquivos, em ordem crescente de tamanho (regra estrita).}
+  \label{fig:degradacao}
+\end{figure*}
+
+A \autoref{tab:porprojeto} detalha esses números. Nos quatro projetos próprios, o algoritmo não teve nenhum falso
+positivo em dois deles, mas deixou de encontrar de 3 a 9 itens em cada um dos três maiores. No Mutillidae, o maior
+projeto, o algoritmo encontrou pouco mais da metade dos itens (39 de 74) e gerou 28 falsos positivos, enquanto a IA
+encontrou 72 e gerou 1.
+
+\begin{table*}[htb]
+  \centering
+  \caption{Resultado de cada projeto com vários arquivos (regra estrita).}
+  \label{tab:porprojeto}
+  \small
+  \begin{tabular}{@{}lrr rrrr rrrr@{}}
+    \toprule
+    & & & \multicolumn{4}{c}{Algoritmo} & \multicolumn{4}{c}{IA} \\
+    \cmidrule(lr){4-7}\cmidrule(l){8-11}
+    Projeto & Linhas & Itens & VP & FP & FN & F1 & VP & FP & FN & F1 \\
+    \midrule
+    P-01 (chamados) & 493 & 12 & 12 & 0 & 0 & 1,000 & 12 & 0 & 0 & 1,000 \\
+    DVWA & 2.719 & 24 & 16 & 4 & 8 & 0,727 & 22 & 17 & 2 & 0,698 \\
+    M-01 (escola) & 3.397 & 20 & 17 & 0 & 3 & 0,919 & 20 & 0 & 0 & 1,000 \\
+    G-01 (loja) & 6.264 & 24 & 15 & 1 & 9 & 0,750 & 24 & 0 & 0 & 1,000 \\
+    G-02 (clínica) & 7.883 & 30 & 25 & 4 & 5 & 0,848 & 30 & 0 & 0 & 1,000 \\
+    Mutillidae & 24.330 & 74 & 39 & 28 & 35 & 0,553 & 72 & 1 & 2 & 0,980 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+%==================================================================================================================
+\section{Discussão}\label{sec:discussao}
+
+\subsection{Os erros da IA}
+
+A IA cometeu 22 erros na regra estrita, mas só 2 foram vulnerabilidades não encontradas (\autoref{tab:erros}). Os dois
+são XSS no Mutillidae em que o dado do usuário entra na mensagem de uma exceção, e o algoritmo também não os
+encontrou. Três erros foram segredos reais que as regras do escopo excluem, como o valor padrão usado quando uma
+variável de ambiente não existe (\texttt{getenv(\textquotesingle X\textquotesingle) ?: \textquotesingle senha\textquotesingle}).
+
+\begin{table}[htb]
+  \centering
+  \caption{Erros da IA por tipo, nas duas regras de localização.}
+  \label{tab:erros}
+  \small
+  \begin{tabularx}{\linewidth}{@{}X rr@{}}
+    \toprule
+    Tipo de erro & Estrita & Tolerante \\
+    \midrule
+    Localização: falha real apontada onde o HTML é montado, e não no \texttt{echo} & 15 FP + 2 FN & 0 \\
+    Escopo: segredo real excluído pelas regras & 3 FP & 3 FP \\
+    Vulnerabilidade não encontrada & 2 FN & 2 FN \\
+    \midrule
+    Total da IA & 22 & 5 \\
+    Total do algoritmo (37 FP + 60 FN) & 97 & 97 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Os outros 17 erros aconteceram no DVWA e são de \textbf{localização}. Nesse projeto, cada módulo monta o HTML numa
+variável e um único \texttt{echo}, em outro arquivo, imprime a página inteira. Pela regra definida antes do
+experimento, o sink é esse \texttt{echo}. A IA encontrou as falhas, mas apontou a linha em que o dado é montado na
+variável, e não a linha em que ele é usado de fato (\autoref{fig:localizacao}). O diagnóstico estava certo: a fonte,
+o filtro que pode ser contornado, a categoria e a correção (\texttt{htmlspecialchars}). Como o ponto apontado ficou em
+outro arquivo, cada achado contou como falso positivo, e os dois \texttt{echo} centrais contaram como falsos
+negativos. É por isso que, na regra estrita, o algoritmo ficou à frente no DVWA (0,727 contra 0,698).
+
+\begin{figure}[htb]
+\begin{lstlisting}[style=php]
+// modules/greeting/source/v3.php
+$name = preg_replace('/<(.*)s(.*)c(.*)r(.*)i(.*)p(.*)t/i',
+                     '', $_GET['name']);       // L8: fonte
+$html .= "<pre>Hello {$name}</pre>";           // L11: IA
+
+// modules/greeting/index.php
+$page['body'] .= "... {$html} ...";            // L51
+dvwaHtmlEcho($page);                           // L64
+
+// dvwa/includes/dvwaPage.inc.php
+echo "<!DOCTYPE html> ... {$pPage['body']} ..."; // L380: sink
+\end{lstlisting}
+\caption{XSS no DVWA: a IA apontou a montagem do HTML (L11), e o gabarito exige o \texttt{echo} que o imprime
+(L380). Trechos resumidos.}
+\label{fig:localizacao}
+\end{figure}
+
+Esse comportamento mostra uma diferença entre as abordagens: o algoritmo aponta onde o dado é usado, porque segue o
+dado até o sink; a IA tende a apontar onde está o defeito e onde a correção deve ser feita, como faria um revisor
+humano. Para medir o peso dessa convenção, foi feita uma análise de sensibilidade, definida depois dos resultados e
+aplicada às duas abordagens: um achado passa a contar também se apontar o ponto em que o dado é inserido sem proteção
+na estrutura que chega ao sink, desde que o caminho esteja comprovado no código. A leitura da fonte não conta. Nessa
+análise, a IA chega a F1 de 0,989 (0,960 no DVWA) e o algoritmo não muda, porque nenhum dos seus falsos positivos
+apontava o meio de uma falha que ele tivesse perdido. O resultado oficial continua sendo o da regra estrita, pois o
+\textit{prompt} pedia a linha do sink de forma explícita.
+
+\subsection{Por que o algoritmo perde fluxos entre arquivos}
+
+Os falsos negativos do algoritmo não vêm de erro de programação: os padrões de fluxo entre arquivos cobertos pelos
+testes (função e método estático em outro arquivo, objeto injetado com tipo declarado, variável global antes de um
+\texttt{include}) são detectados. Eles vêm de um limite da análise de fluxo baseada em tipos. Quando o tipo de um
+objeto se perde, a ferramenta não sabe qual método é chamado e o rastro do dado termina ali. A
+\autoref{fig:tipo} mostra um caso de um projeto próprio, com apenas um salto entre arquivos: o objeto vem de um
+contêiner de dependências que declara retorno \texttt{mixed}, e o Psalm não consegue chegar à consulta SQL.
+
+\begin{figure}[htb]
+\begin{lstlisting}[style=php]
+// includes/bootstrap.php
+function app(string $id): mixed {
+    return $GLOBALS['loja_container']->get($id);
+}
+
+// public/category.php
+$categories = app(CategoryRepository::class); // mixed
+$slug = $_GET['slug'] ?? '';
+$products = $categories->productsBySlug($slug, $order);
+// a consulta SQL com $slug fica em CategoryRepository
+\end{lstlisting}
+\caption{Fluxo que o algoritmo perde: o tipo do objeto é desconhecido (\texttt{mixed}) e o método com a consulta SQL não é encontrado.}
+\label{fig:tipo}
+\end{figure}
+
+O mesmo foi verificado no DVWA, em que a conexão com o banco é criada dentro de uma função de outro arquivo e usada
+como variável global nos módulos: sem saber que o objeto é uma conexão SQLite, a ferramenta não reconhece a consulta
+como sink. Essa dependência do tipo não aparece na documentação do Psalm; ela foi medida neste trabalho com projetos
+de teste durante o desenvolvimento e confirmada nos casos acima.
+
+Outra limitação está registrada na própria documentação do Psalm: a análise não acompanha as exceções do ponto em que
+são lançadas até o ponto em que são capturadas \citep{Psalm}. No Mutillidae, sete itens de XSS seguem exatamente esse
+caminho: o dado do usuário entra na mensagem de uma exceção e é impresso sem escape pela rotina que trata o erro. O
+algoritmo não encontrou nenhum dos sete, que representam 7 dos 34 itens com fluxo entre arquivos que ele perdeu; a IA
+encontrou cinco deles. A mesma documentação lembra que a análise depende de o escape dos valores estar correto em todo
+o caminho. O algoritmo também não encontrou os dois itens em que o dado passa pela biblioteca de serviços web do
+Mutillidae, que chama a função de destino de forma dinâmica. A IA não depende de declarações de tipo: ela entende pelo
+contexto, por exemplo, que \texttt{app(CategoryRepository::class)} devolve um repositório. Esses padrões são mais
+comuns em projetos maiores, o que ajuda a explicar a queda do algoritmo na faixa grande. Entre
+os falsos positivos do algoritmo, predominam respostas JSON tratadas como saída HTML e nomes de variável confundidos
+com segredo, como \texttt{\$token = "userid:2"}.
+
+\subsection{Vantagens e limitações de cada abordagem}
+
+A IA teve desempenho superior na detecção e se manteve estável com o aumento dos projetos. O algoritmo, por outro
+lado, tem vantagens práticas importantes (\autoref{tab:operacional}): é determinístico, roda no próprio computador,
+não tem custo por uso, aponta sempre a linha do sink e explica cada achado pelo caminho do dado.
+As duas abordagens empataram nos casos pequenos e sintéticos do SARD e na severidade atribuída.
+
+\begin{table}[htb]
+  \centering
+  \caption{Comparação prática entre as abordagens no experimento.}
+  \label{tab:operacional}
+  \small
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}X
+      >{\raggedright\arraybackslash}X@{}}
+    \toprule
+    Aspecto & Algoritmo & IA \\
+    \midrule
+    Tempo (42 projetos) & Cerca de 150 s & 19,2 min \\
+    Custo & Nenhum por uso & Uso do plano do serviço (US\$ 13,07 em preço de API) \\
+    Repetição & Saídas idênticas byte a byte & Uma execução; variação não medida \\
+    Onde roda & No próprio computador & Em serviço externo \\
+    Explicação & Caminho do dado da fonte ao sink & Descrição em texto \\
+    Linha apontada & Sempre a do sink & 17 erros de localização (DVWA) \\
+    Falsos positivos & 37, entre eles respostas JSON tratadas como HTML, nomes confundidos com segredo e validações
+    que ele não reconhece & 18: 15 de localização e 3
+    segredos excluídos pelo escopo \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Ameaças à validade}
+
+Alguns fatores limitam a generalização dos resultados:
+\begin{itemize}
+  \item \textbf{Familiaridade:} os quatro projetos próprios foram gerados com o mesmo modelo avaliado, e a IA teve F1
+  de 1,000 neles. O modelo pode reconhecer o próprio estilo de código.
+  \item \textbf{Contaminação:} SARD, DVWA e Mutillidae são públicos e provavelmente fizeram parte do treinamento do
+  modelo. A IA teve F1 de 0,980 no Mutillidae. A neutralização do código reduz, mas não elimina, esse efeito.
+  \item \textbf{Variância:} a IA foi executada uma vez por projeto, então a variação entre execuções não foi medida.
+  \item \textbf{Ambiente da IA:} a versão servida do modelo e as instruções internas do agente não são controladas;
+  por isso a versão da ferramenta e as transcrições completas foram guardadas.
+  \item \textbf{Tamanho do conjunto:} as faixas média e grande têm só dois e três projetos, e o Mutillidae concentra
+  74 dos 221 itens. Por isso os resultados são apresentados também por fonte e por projeto.
+  \item \textbf{Unidade de contagem:} a regra de um item por sink penaliza quem aponta o ponto de montagem em
+  projetos com saída centralizada, o que motivou a análise de sensibilidade.
+  \item \textbf{Prompt:} ele não trazia exemplo de HTML montado numa variável e impresso em outro arquivo, nem dizia
+  de forma explícita que o valor padrão de \texttt{getenv} também deve ser descartado.
+\end{itemize}
+
+%==================================================================================================================
+\section{Conclusão}\label{sec:conclusao}
+
+Este trabalho desenvolveu uma ferramenta de análise estática para projetos PHP, com algoritmo próprio apoiado no
+Psalm e no PHPStan, e a comparou com um agente de IA usado de forma independente, com as mesmas regras, nos mesmos 42
+projetos. Respondendo à pergunta de pesquisa: \textbf{neste conjunto de dados, a IA atual superou o algoritmo de
+análise estática no resultado geral e igualou ou superou o algoritmo em quase todos os recortes}, com F1 de 0,952
+contra 0,768. Os empates aconteceram nos casos
+pequenos e sintéticos, e a vantagem da IA cresceu com o tamanho do projeto e com o fluxo entre arquivos. A hipótese
+de que a IA perderia desempenho em projetos maiores não se confirmou: quem perdeu foi o algoritmo, por depender de
+conhecer o tipo dos objetos para seguir o dado. A única exceção foi o DVWA na regra estrita, em que a IA encontrou as
+falhas, mas apontou a linha em que o HTML é montado, e não a do \texttt{echo}.
+
+Esses resultados devem ser lidos com cuidado, porque a IA pode ter sido favorecida pela familiaridade com os projetos
+gerados por ela e com projetos públicos conhecidos. A análise estática continua útil onde determinismo, custo baixo,
+execução local e explicação de cada alerta são importantes.
+
+Como trabalhos futuros, propõe-se: repetir a comparação com vulnerabilidades divulgadas depois da data de corte do
+treinamento do modelo, para separar desempenho de memorização; executar a IA várias vezes por projeto e com outros
+modelos; ampliar o conjunto com mais projetos médios e grandes; e ensinar o algoritmo a resolver o tipo de objetos
+vindos de contêineres de dependências e de variáveis globais. A combinação das duas abordagens também pode ser
+estudada, agora como possibilidade, e não como premissa.
+
+%------------------------------------------------------------------------------------------------------------------
+\bibliography{references}
+
+\end{document}
