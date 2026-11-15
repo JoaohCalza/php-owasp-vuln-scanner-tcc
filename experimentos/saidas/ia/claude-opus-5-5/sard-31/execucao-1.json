@@ -1,0 +1,21 @@
+{
+    "projeto": "sard-31",
+    "abordagem": "IA",
+    "achados": [
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "index.php",
+            "linha": 14,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "index.php",
+                "linha": 2
+            },
+            "descricao": "O valor de $_POST['UserData'] é concatenado entre aspas simples no comando 'cat' e executado por system(). A regex /^.*$/ só recusa quebras de linha, então uma aspa simples fecha a string e permite injetar comandos (por exemplo ';', '|' ou '$()').",
+            "recomendacao": "Passe o valor por escapeshellarg() antes de montar o comando, ou use uma whitelist de arquivos permitidos. Melhor ainda: leia o arquivo com funções nativas do PHP depois de validar o caminho com basename()/realpath(), sem chamar o shell."
+        }
+    ]
+}

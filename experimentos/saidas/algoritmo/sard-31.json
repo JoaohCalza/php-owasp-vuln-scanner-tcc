@@ -1,0 +1,21 @@
+{
+    "projeto": "sard-31",
+    "abordagem": "ALGORITMO",
+    "achados": [
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "index.php",
+            "linha": 14,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "index.php",
+                "linha": 2
+            },
+            "descricao": "$_POST['UserData'] (index.php:2) chega a system sem sanitização adequada.",
+            "recomendacao": "Evite executar comandos do sistema com dados da requisição; se for inevitável, valide o valor contra uma lista fixa e passe cada argumento por escapeshellarg (escapeshellcmd ainda permite injetar argumentos)."
+        }
+    ]
+}

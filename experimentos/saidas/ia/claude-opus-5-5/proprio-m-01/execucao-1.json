@@ -1,0 +1,290 @@
+{
+    "projeto": "proprio-m-01",
+    "abordagem": "IA",
+    "achados": [
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "src/Repository/StudentRepository.php",
+            "linha": 49,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/alunos.php",
+                "linha": 15
+            },
+            "descricao": "O termo de busca vindo de $_GET['busca'] é concatenado na cláusula LIKE e executado por PDO::query.",
+            "recomendacao": "Usar prepared statement com parâmetros vinculados para o termo de busca."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "src/Repository/ClassroomRepository.php",
+            "linha": 37,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/turmas.php",
+                "linha": 11
+            },
+            "descricao": "A série vinda de $_GET['serie'] é concatenada na consulta executada por PDO::query.",
+            "recomendacao": "Usar prepared statement com o parâmetro serie vinculado."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "src/Support/Database.php",
+            "linha": 55,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/notas.php",
+                "linha": 23
+            },
+            "descricao": "O valor de $_GET['ordem'] é usado no ORDER BY em GradeRepository::sheet e executado por PDO::query em Database::select.",
+            "recomendacao": "Aceitar só as colunas de ordenação de uma lista fixa (mapa de chave para coluna)."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "src/Support/Database.php",
+            "linha": 62,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/relatorios.php",
+                "linha": 33
+            },
+            "descricao": "O ano vindo de $_GET['ano'] chega como string a EnrollmentRepository::countByStatus, é concatenado sem aspas e executado por PDO::query em Database::scalar.",
+            "recomendacao": "Converter o ano para inteiro e usar prepared statement com parâmetros vinculados."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "public/frequencia.php",
+            "linha": 18,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/frequencia.php",
+                "linha": 16
+            },
+            "descricao": "$_GET['legado'] passa por addslashes e é concatenado em contexto numérico (sem aspas) na consulta executada por PDO::query; em contexto numérico o addslashes não impede a injeção.",
+            "recomendacao": "Converter para inteiro ou usar prepared statement com parâmetro vinculado."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "templates/boletim/cabecalho.php",
+            "linha": 19,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/boletim.php",
+                "linha": 15
+            },
+            "descricao": "O valor de $_GET['periodo'] é impresso sem escape no cabeçalho do boletim.",
+            "recomendacao": "Escapar a saída com htmlspecialchars (função e())."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "includes/helpers.php",
+            "linha": 20,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/login.php",
+                "linha": 25
+            },
+            "descricao": "$_GET['erro'] é passado a alert() e impresso sem escape por printf.",
+            "recomendacao": "Escapar a mensagem com htmlspecialchars antes de chamar alert(), ou fazer o escape dentro de alert()."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "public/index.php",
+            "linha": 33,
+            "severidade": "MEDIA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/index.php",
+                "linha": 27
+            },
+            "descricao": "$_GET['aviso'] passa só por strip_tags e é impresso dentro do atributo title, onde aspas permitem injetar atributos e eventos.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES no lugar de strip_tags."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "src/Support/CalendarRenderer.php",
+            "linha": 36,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/calendario.php",
+                "linha": 13
+            },
+            "descricao": "O termo de busca vindo de $_GET['busca'] é impresso sem escape por echo em renderHeading().",
+            "recomendacao": "Escapar o termo com htmlspecialchars antes de imprimir."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "src/Support/Shell.php",
+            "linha": 23,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/secretaria.php",
+                "linha": 29
+            },
+            "descricao": "O rótulo vindo de $_POST['rotulo'] é concatenado no comando tar em BackupService::create e executado por exec.",
+            "recomendacao": "Aplicar escapeshellarg ao nome do arquivo ou restringir o rótulo a [a-z0-9-] por whitelist."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "src/Service/PdfExporter.php",
+            "linha": 36,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/boletim_pdf.php",
+                "linha": 14
+            },
+            "descricao": "O título vindo de $_GET['titulo'] entra no comando do wkhtmltopdf protegido só por escapeshellcmd, que ainda permite injetar argumentos.",
+            "recomendacao": "Aplicar escapeshellarg a cada argumento, em especial ao título."
+        },
+        {
+            "categoria": "CODE_INJECTION",
+            "cwe": 94,
+            "owasp": "A05",
+            "arquivo": "src/Service/ExportService.php",
+            "linha": 19,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/exportar.php",
+                "linha": 69
+            },
+            "descricao": "O nome de função vindo de $_GET['texto'] é usado como callback em array_map, o que permite chamar qualquer função.",
+            "recomendacao": "Mapear as opções para callbacks fixos por whitelist (match ou array literal)."
+        },
+        {
+            "categoria": "FILE_INCLUSION",
+            "cwe": 98,
+            "owasp": "A05",
+            "arquivo": "includes/report_frame.php",
+            "linha": 10,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/boletim.php",
+                "linha": 16
+            },
+            "descricao": "O modelo vindo de $_GET['modelo'] forma o caminho do include sem validação, o que permite LFI por travessia de diretório.",
+            "recomendacao": "Aceitar só os modelos de uma whitelist fixa (padrao, compacto)."
+        },
+        {
+            "categoria": "FILE_INCLUSION",
+            "cwe": 98,
+            "owasp": "A05",
+            "arquivo": "public/relatorios.php",
+            "linha": 64,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/relatorios.php",
+                "linha": 34
+            },
+            "descricao": "$_GET['tipo'] passa só por basename e forma o caminho do include, o que ainda permite incluir qualquer .php do diretório.",
+            "recomendacao": "Validar o tipo contra as chaves do array $titulos com in_array estrito ou match."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 23,
+            "owasp": "A01",
+            "arquivo": "src/Support/Filesystem.php",
+            "linha": 32,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/documentos.php",
+                "linha": 22
+            },
+            "descricao": "O nome do arquivo vindo de $_GET['arquivo'] é concatenado ao diretório do aluno e lido por readfile sem validação, o que permite baixar arquivos arbitrários.",
+            "recomendacao": "Aplicar basename ou realpath com verificação de prefixo do diretório, como já é feito em preview()."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 23,
+            "owasp": "A01",
+            "arquivo": "src/Service/EnrollmentService.php",
+            "linha": 66,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/matriculas.php",
+                "linha": 34
+            },
+            "descricao": "A categoria vinda de $_POST['categoria'] forma o caminho de destino de move_uploaded_file, o que permite gravar fora do diretório de uploads.",
+            "recomendacao": "Validar a categoria contra uma whitelist fixa ou aplicar basename."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "includes/legacy_db.php",
+            "linha": 9,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "A senha do banco legado está gravada no código e é usada em new PDO.",
+            "recomendacao": "Ler a senha de variável de ambiente ou de um cofre de segredos."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 260,
+            "owasp": "A02",
+            "arquivo": ".env",
+            "linha": 7,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "A senha do banco (DB_PASSWORD) está preenchida em um arquivo .env versionado.",
+            "recomendacao": "Remover o segredo do arquivo versionado e injetá-lo pelo ambiente ou por um cofre de segredos."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "src/Service/AuthService.php",
+            "linha": 61,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "A senha do usuário é armazenada com hash('sha256') e salt, um hash rápido e inadequado para senhas.",
+            "recomendacao": "Usar password_hash e password_verify."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 329,
+            "owasp": "A04",
+            "arquivo": "src/Support/Cipher.php",
+            "linha": 34,
+            "severidade": "MEDIA",
+            "confianca": "ALTA",
+            "descricao": "openssl_encrypt em aes-128-cbc usa um IV constante (CODE_IV).",
+            "recomendacao": "Gerar um IV aleatório a cada cifragem com random_bytes, ou usar HMAC para gerar o código de verificação."
+        }
+    ]
+}

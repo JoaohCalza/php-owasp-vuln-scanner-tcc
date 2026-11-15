@@ -1,0 +1,20 @@
+{
+    "projeto": "proprio-g-01",
+    "data": "2026-11-15T04:07:46+00:00",
+    "commit": "bc2b8f9c9393ef52b8a05566dc1d6f19cceb47a0",
+    "alteracoes_nao_commitadas": false,
+    "php": "8.3.36",
+    "versoes_ferramentas": {
+        "psalm": "Psalm 6.20.1@376425b8e67b79773add388e16b4f6be5693dc87",
+        "phpstan": "PHPStan - PHP Static Analysis Tool 2.3.2"
+    },
+    "comando": "php bin/analyze projetos/proprio-g-01 proprio-g-01",
+    "duracao_ms": 6052,
+    "codigo_saida": 0,
+    "stderr": "",
+    "status": "SUCESSO",
+    "erro": null,
+    "saida": "saidas/algoritmo/proprio-g-01.json",
+    "sha256_saida": "7e45045a7eec4351080e0b5edaec6cebd2cb34171c7e6524935e312c746dfe4c",
+    "achados": 16
+}

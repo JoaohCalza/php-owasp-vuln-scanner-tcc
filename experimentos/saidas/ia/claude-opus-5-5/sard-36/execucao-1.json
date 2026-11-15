@@ -1,0 +1,21 @@
+{
+    "projeto": "sard-36",
+    "abordagem": "IA",
+    "achados": [
+        {
+            "categoria": "CODE_INJECTION",
+            "cwe": 95,
+            "owasp": "A05",
+            "arquivo": "index.php",
+            "linha": 14,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "index.php",
+                "linha": 2
+            },
+            "descricao": "O parâmetro $_GET['UserData'] é concatenado na string passada a eval(). A regex /^.*$/ aceita qualquer linha, então não bloqueia nada, e um payload como '; system('id'); ' executa código PHP arbitrário.",
+            "recomendacao": "Remova o eval(). Se o valor do usuário precisar escolher uma ação, use uma whitelist fixa (switch/match ou mapa de literais) e nunca monte código PHP com dados da requisição."
+        }
+    ]
+}

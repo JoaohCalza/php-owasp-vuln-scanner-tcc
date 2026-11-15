@@ -1,0 +1,20 @@
+{
+    "projeto": "mutillidae",
+    "data": "2026-11-15T04:07:40+00:00",
+    "commit": "bc2b8f9c9393ef52b8a05566dc1d6f19cceb47a0",
+    "alteracoes_nao_commitadas": false,
+    "php": "8.3.36",
+    "versoes_ferramentas": {
+        "psalm": "Psalm 6.20.1@376425b8e67b79773add388e16b4f6be5693dc87",
+        "phpstan": "PHPStan - PHP Static Analysis Tool 2.3.2"
+    },
+    "comando": "php bin/analyze projetos/mutillidae mutillidae",
+    "duracao_ms": 22439,
+    "codigo_saida": 0,
+    "stderr": "",
+    "status": "SUCESSO",
+    "erro": null,
+    "saida": "saidas/algoritmo/mutillidae.json",
+    "sha256_saida": "f7580508749ec6e74b18ef0627d6feb6416e600bd63f82ed73fceac1bc1b1f4e",
+    "achados": 67
+}

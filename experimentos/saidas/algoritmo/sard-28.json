@@ -1,0 +1,21 @@
+{
+    "projeto": "sard-28",
+    "abordagem": "ALGORITMO",
+    "achados": [
+        {
+            "categoria": "FILE_INCLUSION",
+            "cwe": 98,
+            "owasp": "A05",
+            "arquivo": "index.php",
+            "linha": 12,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "index.php",
+                "linha": 2
+            },
+            "descricao": "$_POST['UserData'] (index.php:2) chega a require sem sanitização adequada.",
+            "recomendacao": "Não monte o caminho de include/require com dados da requisição; escolha o arquivo num mapa fixo ou numa lista permitida (in_array estrito, match ou switch), porque basename sozinho ainda permite incluir qualquer arquivo do diretório."
+        }
+    ]
+}

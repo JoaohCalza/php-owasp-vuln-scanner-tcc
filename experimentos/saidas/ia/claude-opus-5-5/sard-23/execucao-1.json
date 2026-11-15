@@ -1,0 +1,21 @@
+{
+    "projeto": "sard-23",
+    "abordagem": "IA",
+    "achados": [
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "index.php",
+            "linha": 14,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "index.php",
+                "linha": 2
+            },
+            "descricao": "O valor de $_POST['UserData'] entra no comando 'ls' executado por system(). A regex /^.*$/ aceita qualquer texto sem quebra de linha, então não impede fechar a aspa simples e injetar comandos (ex.: ';id;').",
+            "recomendacao": "Use escapeshellarg($value) no argumento, valide o valor com uma whitelist estrita ou troque a chamada ao shell por funções nativas do PHP (por exemplo, scandir)."
+        }
+    ]
+}

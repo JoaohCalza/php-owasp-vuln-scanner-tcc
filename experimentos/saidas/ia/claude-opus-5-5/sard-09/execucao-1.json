@@ -1,0 +1,21 @@
+{
+    "projeto": "sard-09",
+    "abordagem": "IA",
+    "achados": [
+        {
+            "categoria": "CODE_INJECTION",
+            "cwe": 95,
+            "owasp": "A05",
+            "arquivo": "index.php",
+            "linha": 26,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "index.php",
+                "linha": 10
+            },
+            "descricao": "O valor de $_GET['UserData'] passa pela classe Input e é concatenado na string executada por eval(). A regex /^.*$/ aceita qualquer entrada de uma linha, então não bloqueia a injeção (ex.: ';system('id');//).",
+            "recomendacao": "Não usar eval() com dados do usuário. Se for preciso escolher um comportamento, usar uma whitelist fixa (switch/match ou mapa literal) e tratar o valor apenas como dado."
+        }
+    ]
+}

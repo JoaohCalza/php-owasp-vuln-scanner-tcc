@@ -1,0 +1,17 @@
+{
+    "projeto": "sard-11",
+    "abordagem": "ALGORITMO",
+    "achados": [
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "index.php",
+            "linha": 15,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "Senha de banco gravada no código: o literal é a senha de mysqli_connect.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        }
+    ]
+}

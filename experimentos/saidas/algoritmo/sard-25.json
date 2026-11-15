@@ -1,0 +1,21 @@
+{
+    "projeto": "sard-25",
+    "abordagem": "ALGORITMO",
+    "achados": [
+        {
+            "categoria": "FILE_INCLUSION",
+            "cwe": 98,
+            "owasp": "A05",
+            "arquivo": "index.php",
+            "linha": 24,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "index.php",
+                "linha": 10
+            },
+            "descricao": "$_GET['UserData'] (index.php:10) chega a include sem sanitização adequada.",
+            "recomendacao": "Não monte o caminho de include/require com dados da requisição; escolha o arquivo num mapa fixo ou numa lista permitida (in_array estrito, match ou switch), porque basename sozinho ainda permite incluir qualquer arquivo do diretório."
+        }
+    ]
+}

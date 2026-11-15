@@ -1,0 +1,955 @@
+{
+    "projeto": "mutillidae",
+    "abordagem": "ALGORITMO",
+    "achados": [
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "add-to-your-blog.php",
+            "linha": 330,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "user-poll.php",
+                "linha": 109
+            },
+            "descricao": "$_GET['csrf-token'] (user-poll.php:109) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "ajax/lookup-pen-test-tool.php",
+            "linha": 157,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "ajax/lookup-pen-test-tool.php",
+                "linha": 118
+            },
+            "descricao": "$_REQUEST['ToolID'] (ajax/lookup-pen-test-tool.php:118) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "browser-info.php",
+            "linha": 79,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "classes/ClientInformationHandler.php",
+                "linha": 55
+            },
+            "descricao": "$_SERVER['HTTP_USER_AGENT'] (classes/ClientInformationHandler.php:55) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "browser-info.php",
+            "linha": 80,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "classes/ClientInformationHandler.php",
+                "linha": 61
+            },
+            "descricao": "$_SERVER['HTTP_REFERER'] (classes/ClientInformationHandler.php:61) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "browser-info.php",
+            "linha": 90,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "browser-info.php",
+                "linha": 89
+            },
+            "descricao": "$_COOKIE (browser-info.php:89) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "capture-data.php",
+            "linha": 34,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "includes/capture-data.php",
+                "linha": 96
+            },
+            "descricao": "file_get_contents('php://input') (includes/capture-data.php:96) chega a print sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 798,
+            "owasp": "A07",
+            "arquivo": "classes/CSRFTokenHandler.php",
+            "linha": 40,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Segredo gravado no código: literal atribuído à propriedade mCSRFTokenStrength, cujo nome indica um segredo.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 798,
+            "owasp": "A07",
+            "arquivo": "classes/CSRFTokenHandler.php",
+            "linha": 50,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Segredo gravado no código: literal atribuído à propriedade mCSRFTokenStrength, cujo nome indica um segredo.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "classes/MySQLHandler.php",
+            "linha": 55,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Senha gravada no código: literal atribuído à propriedade MUTILLIDAE_DBV2_PASSWORD, cujo nome indica uma senha.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "classes/MySQLHandler.php",
+            "linha": 56,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Senha gravada no código: literal atribuído à propriedade SAMURAI_WTF_PASSWORD, cujo nome indica uma senha.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "document-viewer.php",
+            "linha": 148,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "document-viewer.php",
+                "linha": 79
+            },
+            "descricao": "$_GET['PathToDocument'] (document-viewer.php:79) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "document-viewer.php",
+            "linha": 156,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "document-viewer.php",
+                "linha": 79
+            },
+            "descricao": "$_GET['PathToDocument'] (document-viewer.php:79) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "edit-account-profile.php",
+            "linha": 119,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "edit-account-profile.php",
+                "linha": 67
+            },
+            "descricao": "$_REQUEST['username'] (edit-account-profile.php:67) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "edit-account-profile.php",
+            "linha": 360,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "user-poll.php",
+                "linha": 109
+            },
+            "descricao": "$_GET['csrf-token'] (user-poll.php:109) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "includes/back-button.inc",
+            "linha": 67,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "includes/back-button.inc",
+                "linha": 39
+            },
+            "descricao": "$_SERVER['HTTP_REFERER'] (includes/back-button.inc:39) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "includes/database-config.inc",
+            "linha": 4,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Senha gravada no código: literal atribuído à constante DB_PASSWORD (define), cujo nome indica uma senha.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "includes/footer.php",
+            "linha": 32,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "includes/footer.php",
+                "linha": 5
+            },
+            "descricao": "$_SERVER['HTTP_USER_AGENT'] (includes/footer.php:5) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "includes/ldap-config.inc",
+            "linha": 6,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Senha gravada no código: literal atribuído à constante LDAP_BIND_PASSWORD (define), cujo nome indica uma senha.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "includes/log-visit.php",
+            "linha": 19,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "classes/CustomErrorHandler.php",
+                "linha": 110
+            },
+            "descricao": "$this->mTrace (classes/CustomErrorHandler.php:110) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "index.php",
+            "linha": 249,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "classes/CustomErrorHandler.php",
+                "linha": 110
+            },
+            "descricao": "$this->mTrace (classes/CustomErrorHandler.php:110) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "index.php",
+            "linha": 543,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "index.php",
+                "linha": 392
+            },
+            "descricao": "$_GET['page'] (index.php:392) chega a file_exists sem sanitização adequada.",
+            "recomendacao": "Não use dados da requisição direto no caminho do arquivo: aplique basename ao nome ou resolva o caminho com realpath e confira com str_starts_with se ele está dentro do diretório permitido."
+        },
+        {
+            "categoria": "FILE_INCLUSION",
+            "cwe": 98,
+            "owasp": "A05",
+            "arquivo": "index.php",
+            "linha": 544,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "index.php",
+                "linha": 376
+            },
+            "descricao": "$_REQUEST['page'] (index.php:376) chega a require_once sem sanitização adequada.",
+            "recomendacao": "Não monte o caminho de include/require com dados da requisição; escolha o arquivo num mapa fixo ou numa lista permitida (in_array estrito, match ou switch), porque basename sozinho ainda permite incluir qualquer arquivo do diretório."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "jwt.php",
+            "linha": 74,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "webservices/includes/ws-constants.php",
+                "linha": 90
+            },
+            "descricao": "$_SERVER['HTTP_HOST'] (webservices/includes/ws-constants.php:90) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "login.php",
+            "linha": 92,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "login.php",
+                "linha": 24
+            },
+            "descricao": "$_GET['redirectPage'] (login.php:24) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "password-generator.php",
+            "linha": 105,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "password-generator.php",
+                "linha": 19
+            },
+            "descricao": "$_REQUEST['username'] (password-generator.php:19) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "redirectandlog.php",
+            "linha": 32,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "redirectandlog.php",
+                "linha": 30
+            },
+            "descricao": "$_REQUEST['forwardurl'] (redirectandlog.php:30) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "register.php",
+            "linha": 119,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "register.php",
+                "linha": 69
+            },
+            "descricao": "$_REQUEST['username'] (register.php:69) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "register.php",
+            "linha": 242,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "user-poll.php",
+                "linha": 109
+            },
+            "descricao": "$_GET['csrf-token'] (user-poll.php:109) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "repeater.php",
+            "linha": 148,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "repeater.php",
+                "linha": 148
+            },
+            "descricao": "$_REQUEST (repeater.php:148) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "set-background-color.php",
+            "linha": 91,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "set-background-color.php",
+                "linha": 42
+            },
+            "descricao": "$_REQUEST['background_color'] (set-background-color.php:42) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "set-background-color.php",
+            "linha": 125,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "set-background-color.php",
+                "linha": 42
+            },
+            "descricao": "$_REQUEST['background_color'] (set-background-color.php:42) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "set-up-database.php",
+            "linha": 83,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "classes/CustomErrorHandler.php",
+                "linha": 110
+            },
+            "descricao": "$this->mTrace (classes/CustomErrorHandler.php:110) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "set-up-database.php",
+            "linha": 1327,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Senha gravada no código: literal atribuído à variável $lPasswordFilePath, cujo nome indica uma senha.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "set-up-database.php",
+            "linha": 1433,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "classes/CustomErrorHandler.php",
+                "linha": 110
+            },
+            "descricao": "$this->mTrace (classes/CustomErrorHandler.php:110) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "set-up-database.php",
+            "linha": 1445,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "classes/CustomErrorHandler.php",
+                "linha": 110
+            },
+            "descricao": "$this->mTrace (classes/CustomErrorHandler.php:110) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "source-viewer.php",
+            "linha": 81,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "source-viewer.php",
+                "linha": 81
+            },
+            "descricao": "$_REQUEST['page'] (source-viewer.php:81) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "styling-frame.php",
+            "linha": 56,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "styling-frame.php",
+                "linha": 31
+            },
+            "descricao": "$_REQUEST['page-to-frame'] (styling-frame.php:31) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "styling.php",
+            "linha": 69,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "styling.php",
+                "linha": 51
+            },
+            "descricao": "$_REQUEST['page-title'] (styling.php:51) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "styling.php",
+            "linha": 74,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "styling.php",
+                "linha": 51
+            },
+            "descricao": "$_REQUEST['page-title'] (styling.php:51) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "styling.php",
+            "linha": 83,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "styling.php",
+                "linha": 83
+            },
+            "descricao": "$_SERVER['PHP_SELF'] (styling.php:83) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "test-connectivity.php",
+            "linha": 95,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "test-connectivity.php",
+                "linha": 92
+            },
+            "descricao": "$_SERVER['HTTP_HOST'] (test-connectivity.php:92) chega a shell_exec sem sanitização adequada.",
+            "recomendacao": "Evite executar comandos do sistema com dados da requisição; se for inevitável, valide o valor contra uma lista fixa e passe cada argumento por escapeshellarg (escapeshellcmd ainda permite injetar argumentos)."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "text-file-viewer.php",
+            "linha": 219,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "text-file-viewer.php",
+                "linha": 118
+            },
+            "descricao": "$_REQUEST['textfile'] (text-file-viewer.php:118) chega a fopen sem sanitização adequada.",
+            "recomendacao": "Não use dados da requisição direto no caminho do arquivo: aplique basename ao nome ou resolva o caminho com realpath e confira com str_starts_with se ele está dentro do diretório permitido."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "text-file-viewer.php",
+            "linha": 220,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "text-file-viewer.php",
+                "linha": 118
+            },
+            "descricao": "$_REQUEST['textfile'] (text-file-viewer.php:118) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "upload-file.php",
+            "linha": 106,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "upload-file.php",
+                "linha": 51
+            },
+            "descricao": "$_FILES[\"filename\"][\"name\"] (upload-file.php:51) chega a move_uploaded_file sem sanitização adequada.",
+            "recomendacao": "Não use dados da requisição direto no caminho do arquivo: aplique basename ao nome ou resolva o caminho com realpath e confira com str_starts_with se ele está dentro do diretório permitido."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "user-poll.php",
+            "linha": 187,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "user-poll.php",
+                "linha": 108
+            },
+            "descricao": "$_GET['initials'] (user-poll.php:108) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "user-poll.php",
+            "linha": 200,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "user-poll.php",
+                "linha": 107
+            },
+            "descricao": "$_GET['choice'] (user-poll.php:107) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "user-poll.php",
+            "linha": 271,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "user-poll.php",
+                "linha": 109
+            },
+            "descricao": "$_GET['csrf-token'] (user-poll.php:109) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "view-user-privilege-level.php",
+            "linha": 150,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "view-user-privilege-level.php",
+                "linha": 150
+            },
+            "descricao": "$_REQUEST (view-user-privilege-level.php:150) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 798,
+            "owasp": "A07",
+            "arquivo": "webservices/includes/ws-constants.php",
+            "linha": 85,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Segredo gravado no código: literal atribuído à constante JWT_SECRET_KEY (define), cujo nome indica um segredo.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "webservices/rest/ws-cors-echo.php",
+            "linha": 100,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "webservices/rest/ws-cors-echo.php",
+                "linha": 106
+            },
+            "descricao": "$_POST (webservices/rest/ws-cors-echo.php:106) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "webservices/rest/ws-cors-echo.php",
+            "linha": 115,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "webservices/rest/ws-cors-echo.php",
+                "linha": 121
+            },
+            "descricao": "$_POST (webservices/rest/ws-cors-echo.php:121) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "webservices/rest/ws-login.php",
+            "linha": 114,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "webservices/includes/ws-constants.php",
+                "linha": 90
+            },
+            "descricao": "$_SERVER['HTTP_HOST'] (webservices/includes/ws-constants.php:90) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 798,
+            "owasp": "A07",
+            "arquivo": "webservices/rest/ws-login.php",
+            "linha": 116,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Segredo gravado no código: literal atribuído à chave de array 'token_type', cujo nome indica um segredo.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "webservices/rest/ws-user-account.php",
+            "linha": 124,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "webservices/rest/ws-user-account.php",
+                "linha": 101
+            },
+            "descricao": "$_GET['username'] (webservices/rest/ws-user-account.php:101) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "webservices/rest/ws-user-account.php",
+            "linha": 167,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "webservices/rest/ws-user-account.php",
+                "linha": 28
+            },
+            "descricao": "$_POST[$pParameter] (webservices/rest/ws-user-account.php:28) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "webservices/rest/ws-user-account.php",
+            "linha": 235,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "webservices/rest/ws-user-account.php",
+                "linha": 28
+            },
+            "descricao": "$_POST[$pParameter] (webservices/rest/ws-user-account.php:28) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "webservices/rest/ws-user-account.php",
+            "linha": 274,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "webservices/rest/ws-user-account.php",
+                "linha": 28
+            },
+            "descricao": "$_POST[$pParameter] (webservices/rest/ws-user-account.php:28) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "webservices/rest/ws-user-account.php",
+            "linha": 287,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "classes/CustomErrorHandler.php",
+                "linha": 110
+            },
+            "descricao": "$this->mTrace (classes/CustomErrorHandler.php:110) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 798,
+            "owasp": "A07",
+            "arquivo": "webservices/soap/lib/nusoap.php",
+            "linha": 195,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Segredo gravado no código: literal atribuído à chave de array 'token', cujo nome indica um segredo.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "webservices/soap/lib/nusoap.php",
+            "linha": 910,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "webservices/soap/lib/nusoap.php",
+                "linha": 4653
+            },
+            "descricao": "$_SERVER['PHP_SELF'] (webservices/soap/lib/nusoap.php:4653) chega a var_dump sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "webservices/soap/lib/nusoap.php",
+            "linha": 3850,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "webservices/soap/lib/nusoap.php",
+                "linha": 3813
+            },
+            "descricao": "$_SERVER['QUERY_STRING'] (webservices/soap/lib/nusoap.php:3813) chega a print sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "webservices/soap/lib/nusoap.php",
+            "linha": 4393,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "webservices/soap/lib/nusoap.php",
+                "linha": 3813
+            },
+            "descricao": "$_SERVER['QUERY_STRING'] (webservices/soap/lib/nusoap.php:3813) chega a print sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "CODE_INJECTION",
+            "cwe": 95,
+            "owasp": "A05",
+            "arquivo": "webservices/soap/lib/nusoap.php",
+            "linha": 8186,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "webservices/soap/lib/nusoap.php",
+                "linha": 4653
+            },
+            "descricao": "$_SERVER['PHP_SELF'] (webservices/soap/lib/nusoap.php:4653) chega a eval sem sanitização adequada.",
+            "recomendacao": "Não passe dados da requisição para eval, assert, create_function nem para chamadas dinâmicas (call_user_func, $funcao(), callbacks); escolha a função a partir de uma lista fixa (in_array estrito, match ou switch)."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 798,
+            "owasp": "A07",
+            "arquivo": "webservices/soap/ws-login.php",
+            "linha": 24,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Segredo gravado no código: literal atribuído à chave de array 'client_secret', cujo nome indica um segredo.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "webservices/soap/ws-user-account.php",
+            "linha": 57,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Senha gravada no código: literal atribuído à chave de array 'password', cujo nome indica uma senha.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "webservices/soap/ws-user-account.php",
+            "linha": 67,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Senha gravada no código: literal atribuído à chave de array 'password', cujo nome indica uma senha.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "webservices/soap/ws-user-account.php",
+            "linha": 77,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Senha gravada no código: literal atribuído à chave de array 'password', cujo nome indica uma senha.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        }
+    ]
+}

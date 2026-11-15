@@ -1,0 +1,56 @@
+{
+    "projeto": "mutillidae",
+    "execucao": 1,
+    "acesso": "Claude Code (agente, somente leitura: Read, Grep, Glob)",
+    "modelo": "claude-opus-5-5",
+    "pasta_modelo": "claude-opus-5-5",
+    "raciocinio_estendido": "sim",
+    "data_consulta": "2026-11-15",
+    "data_consulta_informada": false,
+    "data_import": "2026-11-15T04:24:13+00:00",
+    "prompt": {
+        "versao": "v2",
+        "sha256": "c3889d0058038175360f3cf638dcc0a9bbd9abd6a4007ee22f26d094eac9b06b",
+        "arquivos": {
+            "prompt.md": "c3889d0058038175360f3cf638dcc0a9bbd9abd6a4007ee22f26d094eac9b06b"
+        }
+    },
+    "configuracao": {
+        "protocolo": "ia-agente-v2",
+        "sha256": "215617121d7d4b66901fdb516778e56ff066dcab3877209d286486c3ba30d6e9"
+    },
+    "exportacao": {
+        "sha256": "efb1a5febe2df0ea43f783b455b00ee6c3e764599650f274a7e976e3ea43bcd5",
+        "arquivo": "mutillidae.md",
+        "conferida_com_arquivo": true,
+        "caracteres": 21582,
+        "arquivos": 92,
+        "linhas": 24330,
+        "entrada_sha256": "d1b7ad07a0d80fdf6ea3b1fc4c58d43ed45e362dbaf1f774374c41b72c03abb3",
+        "avisos": []
+    },
+    "tentativas": 1,
+    "status_formato": "VALIDO",
+    "erro": null,
+    "achados": 73,
+    "achados_fora_escopo": 0,
+    "categorias_fora_escopo": [],
+    "avisos_validacao": [],
+    "avisos_importador": [],
+    "detalhe_tentativas": [
+        {
+            "tentativa": 1,
+            "resultado": "VALIDO",
+            "modelo": "claude-opus-5-5",
+            "raciocinio_estendido": "sim",
+            "data_consulta": "2026-11-15",
+            "data_consulta_informada": false,
+            "data_import": "2026-11-15T04:24:13+00:00",
+            "arquivo_resposta": "mutillidae.tentativa-1.txt",
+            "caracteres": 24561,
+            "sha256_resposta": "309439c368b995578dc716bceeadcb2807e7c2fa5783b30e64f805f6905193ea",
+            "bloco_markdown": false,
+            "erros": []
+        }
+    ]
+}

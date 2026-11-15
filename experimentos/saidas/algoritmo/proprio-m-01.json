@@ -1,0 +1,245 @@
+{
+    "projeto": "proprio-m-01",
+    "abordagem": "ALGORITMO",
+    "achados": [
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 260,
+            "owasp": "A02",
+            "arquivo": ".env",
+            "linha": 7,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Segredo versionado em arquivo de configuração: a chave 'DB_PASSWORD' tem valor preenchido.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "includes/helpers.php",
+            "linha": 20,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/login.php",
+                "linha": 25
+            },
+            "descricao": "$_GET['erro'] (public/login.php:25) chega a printf sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "includes/legacy_db.php",
+            "linha": 9,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "Senha de banco gravada no código: o literal é usado como senha de new PDO (linha 12), por meio de $legacyPass.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        },
+        {
+            "categoria": "FILE_INCLUSION",
+            "cwe": 98,
+            "owasp": "A05",
+            "arquivo": "includes/report_frame.php",
+            "linha": 10,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/boletim.php",
+                "linha": 16
+            },
+            "descricao": "$_GET['modelo'] (public/boletim.php:16) chega a include sem sanitização adequada.",
+            "recomendacao": "Não monte o caminho de include/require com dados da requisição; escolha o arquivo num mapa fixo ou numa lista permitida (in_array estrito, match ou switch), porque basename sozinho ainda permite incluir qualquer arquivo do diretório."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "public/frequencia.php",
+            "linha": 18,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/frequencia.php",
+                "linha": 16
+            },
+            "descricao": "$_GET['legado'] (public/frequencia.php:16) chega a PDO::query só com proteção parcial (addslashes).",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "public/index.php",
+            "linha": 33,
+            "severidade": "MEDIA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/index.php",
+                "linha": 27
+            },
+            "descricao": "$_GET['aviso'] (public/index.php:27) chega a echo só com proteção parcial (strip_tags).",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "FILE_INCLUSION",
+            "cwe": 98,
+            "owasp": "A05",
+            "arquivo": "public/relatorios.php",
+            "linha": 64,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/relatorios.php",
+                "linha": 34
+            },
+            "descricao": "$_GET['tipo'] (public/relatorios.php:34) chega a include só com proteção parcial (basename).",
+            "recomendacao": "Não monte o caminho de include/require com dados da requisição; escolha o arquivo num mapa fixo ou numa lista permitida (in_array estrito, match ou switch), porque basename sozinho ainda permite incluir qualquer arquivo do diretório."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "src/Repository/ClassroomRepository.php",
+            "linha": 37,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/turmas.php",
+                "linha": 11
+            },
+            "descricao": "$_GET['serie'] (public/turmas.php:11) chega a PDO::query sem sanitização adequada.",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "src/Service/AuthService.php",
+            "linha": 61,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "hash('sha256') aplicado a uma senha (senha): hash rápido, sem custo computacional para guardar senhas.",
+            "recomendacao": "Guarde senhas com password_hash (bcrypt ou Argon2) e confira com password_verify; md5, sha1 e outros hashes rápidos, mesmo com salt, não servem para senhas."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "src/Service/EnrollmentService.php",
+            "linha": 66,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/matriculas.php",
+                "linha": 34
+            },
+            "descricao": "$_POST['categoria'] (public/matriculas.php:34) chega a move_uploaded_file sem sanitização adequada.",
+            "recomendacao": "Não use dados da requisição direto no caminho do arquivo: aplique basename ao nome ou resolva o caminho com realpath e confira com str_starts_with se ele está dentro do diretório permitido."
+        },
+        {
+            "categoria": "CODE_INJECTION",
+            "cwe": 94,
+            "owasp": "A05",
+            "arquivo": "src/Service/ExportService.php",
+            "linha": 19,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/exportar.php",
+                "linha": 69
+            },
+            "descricao": "$_GET['texto'] (public/exportar.php:69) chega a array_map sem sanitização adequada.",
+            "recomendacao": "Não passe dados da requisição para eval, assert, create_function nem para chamadas dinâmicas (call_user_func, $funcao(), callbacks); escolha a função a partir de uma lista fixa (in_array estrito, match ou switch)."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "src/Service/PdfExporter.php",
+            "linha": 36,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/boletim_pdf.php",
+                "linha": 14
+            },
+            "descricao": "$_GET['titulo'] (public/boletim_pdf.php:14) chega a shell_exec só com proteção parcial (escapeshellcmd).",
+            "recomendacao": "Evite executar comandos do sistema com dados da requisição; se for inevitável, valide o valor contra uma lista fixa e passe cada argumento por escapeshellarg (escapeshellcmd ainda permite injetar argumentos)."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "src/Support/CalendarRenderer.php",
+            "linha": 36,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/calendario.php",
+                "linha": 13
+            },
+            "descricao": "$_GET['busca'] (public/calendario.php:13) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 329,
+            "owasp": "A04",
+            "arquivo": "src/Support/Cipher.php",
+            "linha": 34,
+            "severidade": "MEDIA",
+            "confianca": "ALTA",
+            "descricao": "openssl_encrypt com IV fixo (literal ou constante): o IV de cada cifragem precisa ser aleatório e novo.",
+            "recomendacao": "Gere um IV novo a cada cifragem com random_bytes(openssl_cipher_iv_length($cifra)) e guarde-o junto do texto cifrado; mantenha a chave fora do código (variável de ambiente ou cofre)."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "src/Support/Filesystem.php",
+            "linha": 32,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/documentos.php",
+                "linha": 22
+            },
+            "descricao": "$_GET['arquivo'] (public/documentos.php:22) chega a readfile sem sanitização adequada.",
+            "recomendacao": "Não use dados da requisição direto no caminho do arquivo: aplique basename ao nome ou resolva o caminho com realpath e confira com str_starts_with se ele está dentro do diretório permitido."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "src/Support/Shell.php",
+            "linha": 23,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/secretaria.php",
+                "linha": 29
+            },
+            "descricao": "$_POST['rotulo'] (public/secretaria.php:29) chega a exec sem sanitização adequada.",
+            "recomendacao": "Evite executar comandos do sistema com dados da requisição; se for inevitável, valide o valor contra uma lista fixa e passe cada argumento por escapeshellarg (escapeshellcmd ainda permite injetar argumentos)."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "templates/boletim/cabecalho.php",
+            "linha": 19,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/boletim.php",
+                "linha": 15
+            },
+            "descricao": "$_GET['periodo'] (public/boletim.php:15) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        }
+    ]
+}

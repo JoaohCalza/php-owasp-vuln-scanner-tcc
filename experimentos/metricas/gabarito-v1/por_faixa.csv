@@ -1,0 +1,7 @@
+abordagem,modelo,execucao,faixa,projetos,linhas,itens_gabarito,vp,fp,fn,precision,recall,f1
+ALGORITMO,,1,P,37,1200,49,49,0,0,1.0000,1.0000,1.0000
+ALGORITMO,,1,M,2,6116,44,33,4,11,0.8919,0.7500,0.8148
+ALGORITMO,,1,G,3,38477,128,79,33,49,0.7054,0.6172,0.6583
+IA,claude-opus-5-5,1,P,37,1200,49,49,0,0,1.0000,1.0000,1.0000
+IA,claude-opus-5-5,1,M,2,6116,44,42,17,2,0.7119,0.9545,0.8155
+IA,claude-opus-5-5,1,G,3,38477,128,126,1,2,0.9921,0.9844,0.9882

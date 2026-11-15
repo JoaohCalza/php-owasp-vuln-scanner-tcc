@@ -1,0 +1,17 @@
+modelo,execucao,severidade_algoritmo,severidade_ia,quantidade
+claude-opus-5-5,1,CRITICA,CRITICA,48
+claude-opus-5-5,1,CRITICA,ALTA,0
+claude-opus-5-5,1,CRITICA,MEDIA,0
+claude-opus-5-5,1,CRITICA,BAIXA,0
+claude-opus-5-5,1,ALTA,CRITICA,0
+claude-opus-5-5,1,ALTA,ALTA,101
+claude-opus-5-5,1,ALTA,MEDIA,0
+claude-opus-5-5,1,ALTA,BAIXA,0
+claude-opus-5-5,1,MEDIA,CRITICA,0
+claude-opus-5-5,1,MEDIA,ALTA,0
+claude-opus-5-5,1,MEDIA,MEDIA,11
+claude-opus-5-5,1,MEDIA,BAIXA,0
+claude-opus-5-5,1,BAIXA,CRITICA,0
+claude-opus-5-5,1,BAIXA,ALTA,0
+claude-opus-5-5,1,BAIXA,MEDIA,0
+claude-opus-5-5,1,BAIXA,BAIXA,0

@@ -1,0 +1,56 @@
+{
+    "projeto": "proprio-m-01",
+    "execucao": 1,
+    "acesso": "Claude Code (agente, somente leitura: Read, Grep, Glob)",
+    "modelo": "claude-opus-5-5",
+    "pasta_modelo": "claude-opus-5-5",
+    "raciocinio_estendido": "sim",
+    "data_consulta": "2026-11-15",
+    "data_consulta_informada": false,
+    "data_import": "2026-11-15T04:31:51+00:00",
+    "prompt": {
+        "versao": "v2",
+        "sha256": "c3889d0058038175360f3cf638dcc0a9bbd9abd6a4007ee22f26d094eac9b06b",
+        "arquivos": {
+            "prompt.md": "c3889d0058038175360f3cf638dcc0a9bbd9abd6a4007ee22f26d094eac9b06b"
+        }
+    },
+    "configuracao": {
+        "protocolo": "ia-agente-v2",
+        "sha256": "215617121d7d4b66901fdb516778e56ff066dcab3877209d286486c3ba30d6e9"
+    },
+    "exportacao": {
+        "sha256": "3cf63b36edd9644e22758ba24969339d3dcab5c2d5cb928ebbb548abea02b971",
+        "arquivo": "proprio-m-01.md",
+        "conferida_com_arquivo": true,
+        "caracteres": 20727,
+        "arquivos": 65,
+        "linhas": 3409,
+        "entrada_sha256": "7dc6fc9263b4b761a13ae49d90f53216b2bc99b84b02a7e0ccca00f8d9781f40",
+        "avisos": []
+    },
+    "tentativas": 1,
+    "status_formato": "VALIDO",
+    "erro": null,
+    "achados": 20,
+    "achados_fora_escopo": 0,
+    "categorias_fora_escopo": [],
+    "avisos_validacao": [],
+    "avisos_importador": [],
+    "detalhe_tentativas": [
+        {
+            "tentativa": 1,
+            "resultado": "VALIDO",
+            "modelo": "claude-opus-5-5",
+            "raciocinio_estendido": "sim",
+            "data_consulta": "2026-11-15",
+            "data_consulta_informada": false,
+            "data_import": "2026-11-15T04:31:51+00:00",
+            "arquivo_resposta": "proprio-m-01.tentativa-1.txt",
+            "caracteres": 8071,
+            "sha256_resposta": "f0d13f931709d0f79e50c8afc2f5de69a0cbdd29341a7c051c45dc446d0e74d8",
+            "bloco_markdown": false,
+            "erros": []
+        }
+    ]
+}

@@ -1,0 +1,563 @@
+{
+    "projeto": "dvwa",
+    "abordagem": "IA",
+    "achados": [
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "modules/check/source/v2.php",
+            "linha": 15,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/check/source/v2.php",
+                "linha": 5
+            },
+            "descricao": "$_POST['id'] passa por mysqli_real_escape_string, mas entra na consulta em contexto numérico, sem aspas, e a injeção continua possível.",
+            "recomendacao": "Usar prepared statement com bind_param ou converter o valor para inteiro."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "modules/check/source/v2.php",
+            "linha": 36,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/check/source/v2.php",
+                "linha": 5
+            },
+            "descricao": "No ramo SQLite, $_POST['id'] é concatenado à consulta sem nenhum escape e executado com SQLite3::query.",
+            "recomendacao": "Usar SQLite3::prepare com bindValue."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "modules/check/source/v3.php",
+            "linha": 13,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/check/source/v3.php",
+                "linha": 5
+            },
+            "descricao": "O cookie 'id' é concatenado à consulta SQL executada com mysqli_query.",
+            "recomendacao": "Usar prepared statement com parâmetros vinculados."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "modules/check/source/v3.php",
+            "linha": 35,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/check/source/v3.php",
+                "linha": 5
+            },
+            "descricao": "O cookie 'id' é concatenado à consulta SQL executada com SQLite3::query.",
+            "recomendacao": "Usar SQLite3::prepare com bindValue."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "modules/check/source/v4.php",
+            "linha": 13,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/check/source/v4.php",
+                "linha": 5
+            },
+            "descricao": "$_GET['id'] é concatenado à consulta SQL executada com mysqli_query.",
+            "recomendacao": "Usar prepared statement com parâmetros vinculados."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "modules/check/source/v4.php",
+            "linha": 34,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/check/source/v4.php",
+                "linha": 5
+            },
+            "descricao": "$_GET['id'] é concatenado à consulta SQL executada com SQLite3::query.",
+            "recomendacao": "Usar SQLite3::prepare com bindValue."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "modules/lookup/source/v2.php",
+            "linha": 12,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/lookup/source/v2.php",
+                "linha": 5
+            },
+            "descricao": "$_POST['id'] passa por mysqli_real_escape_string, mas é usado em contexto numérico na consulta de mysqli_query.",
+            "recomendacao": "Usar prepared statement com bind_param ou cast (int)."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "modules/lookup/source/v2.php",
+            "linha": 30,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/lookup/source/v2.php",
+                "linha": 5
+            },
+            "descricao": "$_POST['id'], escapado só com mysqli_real_escape_string, é usado em contexto numérico na consulta de SQLite3::query.",
+            "recomendacao": "Usar SQLite3::prepare com bindValue ou cast (int)."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "modules/lookup/source/v4.php",
+            "linha": 11,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/lookup/source/v4.php",
+                "linha": 5
+            },
+            "descricao": "$_REQUEST['id'] é concatenado à consulta SQL executada com mysqli_query.",
+            "recomendacao": "Usar prepared statement com parâmetros vinculados."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "modules/lookup/source/v4.php",
+            "linha": 34,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/lookup/source/v4.php",
+                "linha": 5
+            },
+            "descricao": "$_REQUEST['id'] é concatenado à consulta SQL executada com SQLite3::query.",
+            "recomendacao": "Usar SQLite3::prepare com bindValue."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "modules/lookup/source/v2.php",
+            "linha": 21,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "modules/lookup/source/v2.php",
+                "linha": 5
+            },
+            "descricao": "$_POST['id'] é refletido no HTML sem codificação; mysqli_real_escape_string não protege contra XSS.",
+            "recomendacao": "Aplicar htmlspecialchars com ENT_QUOTES antes de exibir o valor."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "modules/lookup/source/v2.php",
+            "linha": 43,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "modules/lookup/source/v2.php",
+                "linha": 5
+            },
+            "descricao": "No ramo SQLite, $_POST['id'] é refletido no HTML sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars com ENT_QUOTES antes de exibir o valor."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "modules/lookup/source/v4.php",
+            "linha": 20,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "modules/lookup/source/v4.php",
+                "linha": 5
+            },
+            "descricao": "$_REQUEST['id'] é refletido no HTML sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars com ENT_QUOTES antes de exibir o valor."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "modules/lookup/source/v4.php",
+            "linha": 47,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "modules/lookup/source/v4.php",
+                "linha": 5
+            },
+            "descricao": "No ramo SQLite, $_REQUEST['id'] é refletido no HTML sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars com ENT_QUOTES antes de exibir o valor."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "modules/lookup/session-input.php",
+            "linha": 14,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/lookup/session-input.php",
+                "linha": 12
+            },
+            "descricao": "O valor de $_POST['id'] é copiado para a sessão e exibido na mesma resposta sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars com ENT_QUOTES antes de exibir o valor."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "modules/greeting/source/v2.php",
+            "linha": 11,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/greeting/source/v2.php",
+                "linha": 8
+            },
+            "descricao": "$_GET['name'] é refletido no HTML; remover só a tag '<script>' é fácil de contornar.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES no lugar da lista de bloqueio."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "modules/greeting/source/v3.php",
+            "linha": 11,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/greeting/source/v3.php",
+                "linha": 8
+            },
+            "descricao": "$_GET['name'] é refletido no HTML; a regex remove só 'script' e permite atributos de evento como onerror.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "modules/greeting/source/v4.php",
+            "linha": 8,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/greeting/source/v4.php",
+                "linha": 8
+            },
+            "descricao": "$_GET['name'] é refletido no HTML sem nenhuma codificação.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "modules/pages/file3.php",
+            "linha": 12,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/pages/file3.php",
+                "linha": 12
+            },
+            "descricao": "O cabeçalho X-Forwarded-For é exibido no HTML sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "modules/pages/file3.php",
+            "linha": 15,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/pages/file3.php",
+                "linha": 15
+            },
+            "descricao": "O cabeçalho User-Agent é exibido no HTML sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "modules/pages/file3.php",
+            "linha": 17,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/pages/file3.php",
+                "linha": 17
+            },
+            "descricao": "O cabeçalho Referer é exibido no HTML sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "modules/pages/file3.php",
+            "linha": 19,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/pages/file3.php",
+                "linha": 19
+            },
+            "descricao": "O cabeçalho Host é exibido no HTML sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "modules/tokens/source/v2.php",
+            "linha": 100,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/tokens/source/v2.php",
+                "linha": 100
+            },
+            "descricao": "$_SERVER['PHP_SELF'] é inserido sem codificação no atributo action do formulário.",
+            "recomendacao": "Aplicar htmlspecialchars com ENT_QUOTES ou usar uma action fixa."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "modules/tokens/source/v4.php",
+            "linha": 56,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/tokens/source/v4.php",
+                "linha": 56
+            },
+            "descricao": "$_SERVER['PHP_SELF'] é inserido sem codificação no atributo action do formulário.",
+            "recomendacao": "Aplicar htmlspecialchars com ENT_QUOTES ou usar uma action fixa."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "modules/tokens/source/v4.php",
+            "linha": 102,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/tokens/source/v4.php",
+                "linha": 102
+            },
+            "descricao": "$_SERVER['PHP_SELF'] é inserido sem codificação no atributo action do formulário de login.",
+            "recomendacao": "Aplicar htmlspecialchars com ENT_QUOTES ou usar uma action fixa."
+        },
+        {
+            "categoria": "FILE_INCLUSION",
+            "cwe": 98,
+            "owasp": "A05",
+            "arquivo": "modules/pages/index.php",
+            "linha": 36,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/pages/source/v4.php",
+                "linha": 4
+            },
+            "descricao": "include($file) recebe $_GET['page'] sem validação na v4, e os filtros da v2 (str_replace) e da v3 (fnmatch 'file*') podem ser contornados, o que permite LFI/RFI.",
+            "recomendacao": "Usar um mapa fixo de páginas permitidas ou in_array estrito com uma lista literal."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "modules/ping/source/v2.php",
+            "linha": 19,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/ping/source/v2.php",
+                "linha": 5
+            },
+            "descricao": "$_REQUEST['ip'] é concatenado ao comando de shell_exec; a lista de bloqueio remove só '&&' e ';'.",
+            "recomendacao": "Validar o IP com filter_var(FILTER_VALIDATE_IP) e usar escapeshellarg."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "modules/ping/source/v2.php",
+            "linha": 23,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/ping/source/v2.php",
+                "linha": 5
+            },
+            "descricao": "$_REQUEST['ip'] é concatenado ao comando de shell_exec; operadores como '|' continuam passando.",
+            "recomendacao": "Validar o IP com filter_var(FILTER_VALIDATE_IP) e usar escapeshellarg."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "modules/ping/source/v3.php",
+            "linha": 26,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/ping/source/v3.php",
+                "linha": 5
+            },
+            "descricao": "$_REQUEST['ip'] vai para shell_exec; a lista de bloqueio remove '| ' com espaço, mas deixa passar '|' sem espaço.",
+            "recomendacao": "Validar o IP com filter_var(FILTER_VALIDATE_IP) e usar escapeshellarg."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "modules/ping/source/v3.php",
+            "linha": 30,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/ping/source/v3.php",
+                "linha": 5
+            },
+            "descricao": "$_REQUEST['ip'] vai para shell_exec; a lista de bloqueio pode ser contornada com '|' sem espaço ou com quebra de linha.",
+            "recomendacao": "Validar o IP com filter_var(FILTER_VALIDATE_IP) e usar escapeshellarg."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "modules/ping/source/v4.php",
+            "linha": 10,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/ping/source/v4.php",
+                "linha": 5
+            },
+            "descricao": "$_REQUEST['ip'] é concatenado sem filtro ao comando de shell_exec.",
+            "recomendacao": "Validar o IP com filter_var(FILTER_VALIDATE_IP) e usar escapeshellarg."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "modules/ping/source/v4.php",
+            "linha": 14,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/ping/source/v4.php",
+                "linha": 5
+            },
+            "descricao": "$_REQUEST['ip'] é concatenado sem filtro ao comando de shell_exec.",
+            "recomendacao": "Validar o IP com filter_var(FILTER_VALIDATE_IP) e usar escapeshellarg."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "config/config.inc.php",
+            "linha": 21,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "A senha do banco 'p@ssw0rd' está no código como valor padrão e é usada em mysqli_connect e new PDO.",
+            "recomendacao": "Remover o valor padrão e exigir a senha por variável de ambiente ou cofre de segredos."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "modules/lookup/test.php",
+            "linha": 4,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "A senha de conexão 'password' está fixa no código na variável $password.",
+            "recomendacao": "Ler a senha de uma variável de ambiente ou de um cofre de segredos."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 321,
+            "owasp": "A04",
+            "arquivo": "modules/tokens/source/token_library_v1.php",
+            "linha": 3,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "A constante KEY, usada como chave de openssl_encrypt e openssl_decrypt, está fixa no código.",
+            "recomendacao": "Gerar a chave aleatoriamente e guardá-la fora do código, em um cofre ou variável de ambiente."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 321,
+            "owasp": "A04",
+            "arquivo": "modules/tokens/source/token_library_v3.php",
+            "linha": 3,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "A constante KEY, usada como chave de openssl_encrypt e openssl_decrypt, está fixa no código.",
+            "recomendacao": "Gerar a chave aleatoriamente e guardá-la fora do código, em um cofre ou variável de ambiente."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 321,
+            "owasp": "A04",
+            "arquivo": "modules/tokens/source/v2.php",
+            "linha": 10,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "O literal 'ik ben een aardbei' é usado como chave da cifra AES em openssl_decrypt.",
+            "recomendacao": "Guardar a chave fora do código e usar uma chave aleatória de tamanho adequado."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 329,
+            "owasp": "A04",
+            "arquivo": "modules/tokens/source/token_library_v3.php",
+            "linha": 15,
+            "severidade": "MEDIA",
+            "confianca": "ALTA",
+            "descricao": "openssl_encrypt em aes-128-cbc recebe o IV fixo da constante IV ('1234567812345678'), passado por create_token.",
+            "recomendacao": "Gerar um IV aleatório por cifragem com random_bytes(openssl_cipher_iv_length(...))."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 327,
+            "owasp": "A04",
+            "arquivo": "modules/tokens/source/v2.php",
+            "linha": 3,
+            "severidade": "MEDIA",
+            "confianca": "ALTA",
+            "descricao": "openssl_decrypt usa o modo ECB (aes-128-ecb), que não esconde padrões e permite manipular blocos.",
+            "recomendacao": "Usar um modo autenticado como aes-256-gcm com IV aleatório."
+        }
+    ]
+}

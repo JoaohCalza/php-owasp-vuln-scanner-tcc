@@ -1,0 +1,21 @@
+{
+    "projeto": "sard-25",
+    "abordagem": "IA",
+    "achados": [
+        {
+            "categoria": "FILE_INCLUSION",
+            "cwe": 98,
+            "owasp": "A05",
+            "arquivo": "index.php",
+            "linha": 24,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "index.php",
+                "linha": 10
+            },
+            "descricao": "O parâmetro $_GET['UserData'] é guardado na classe Input e chega ao include na linha 24. A regex /^.*$/ aceita praticamente qualquer valor e não impede a inclusão de arquivos arbitrários.",
+            "recomendacao": "Escolha o arquivo a incluir por whitelist (switch, match ou mapa fixo de literais) e nunca monte o caminho do include com dados do usuário."
+        }
+    ]
+}

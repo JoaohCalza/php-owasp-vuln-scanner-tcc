@@ -1,0 +1,21 @@
+{
+    "projeto": "sard-01",
+    "abordagem": "IA",
+    "achados": [
+        {
+            "categoria": "CODE_INJECTION",
+            "cwe": 95,
+            "owasp": "A05",
+            "arquivo": "index.php",
+            "linha": 13,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "index.php",
+                "linha": 4
+            },
+            "descricao": "O valor de $_GET['UserData'] sai de Input::getInput() e é concatenado sem proteção na string passada a eval(); com uma aspa simples, o atacante sai do literal e executa código PHP arbitrário.",
+            "recomendacao": "Remova o eval(). Se o valor precisar escolher algo, compare-o com uma whitelist fixa (in_array estrito ou match) e use o valor como dado, nunca como código."
+        }
+    ]
+}

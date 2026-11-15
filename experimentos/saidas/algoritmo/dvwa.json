@@ -1,0 +1,282 @@
+{
+    "projeto": "dvwa",
+    "abordagem": "ALGORITMO",
+    "achados": [
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "dvwa/includes/dvwaPage.inc.php",
+            "linha": 380,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "dvwa/includes/dvwaPage.inc.php",
+                "linha": 197
+            },
+            "descricao": "$_COOKIE['security'] (dvwa/includes/dvwaPage.inc.php:197) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "modules/check/source/v2.php",
+            "linha": 15,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/check/source/v2.php",
+                "linha": 5
+            },
+            "descricao": "$_POST['id'] (modules/check/source/v2.php:5) chega a mysqli_query só com proteção parcial (mysqli_real_escape_string).",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "modules/check/source/v3.php",
+            "linha": 13,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/check/source/v3.php",
+                "linha": 5
+            },
+            "descricao": "$_COOKIE['id'] (modules/check/source/v3.php:5) chega a mysqli_query sem sanitização adequada.",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "modules/check/source/v4.php",
+            "linha": 13,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/check/source/v4.php",
+                "linha": 5
+            },
+            "descricao": "$_GET['id'] (modules/check/source/v4.php:5) chega a mysqli_query sem sanitização adequada.",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "modules/lookup/source/v2.php",
+            "linha": 12,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/lookup/source/v2.php",
+                "linha": 5
+            },
+            "descricao": "$_POST['id'] (modules/lookup/source/v2.php:5) chega a mysqli_query só com proteção parcial (mysqli_real_escape_string).",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "modules/lookup/source/v4.php",
+            "linha": 11,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/lookup/source/v4.php",
+                "linha": 5
+            },
+            "descricao": "$_REQUEST['id'] (modules/lookup/source/v4.php:5) chega a mysqli_query sem sanitização adequada.",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "modules/lookup/test.php",
+            "linha": 4,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Senha gravada no código: literal atribuído à variável $password, cujo nome indica uma senha.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "modules/ping/source/v1.php",
+            "linha": 22,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/ping/source/v1.php",
+                "linha": 8
+            },
+            "descricao": "$_REQUEST['ip'] (modules/ping/source/v1.php:8) chega a shell_exec sem sanitização adequada.",
+            "recomendacao": "Evite executar comandos do sistema com dados da requisição; se for inevitável, valide o valor contra uma lista fixa e passe cada argumento por escapeshellarg (escapeshellcmd ainda permite injetar argumentos)."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "modules/ping/source/v1.php",
+            "linha": 26,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/ping/source/v1.php",
+                "linha": 8
+            },
+            "descricao": "$_REQUEST['ip'] (modules/ping/source/v1.php:8) chega a shell_exec sem sanitização adequada.",
+            "recomendacao": "Evite executar comandos do sistema com dados da requisição; se for inevitável, valide o valor contra uma lista fixa e passe cada argumento por escapeshellarg (escapeshellcmd ainda permite injetar argumentos)."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "modules/ping/source/v2.php",
+            "linha": 19,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/ping/source/v2.php",
+                "linha": 5
+            },
+            "descricao": "$_REQUEST['ip'] (modules/ping/source/v2.php:5) chega a shell_exec sem sanitização adequada.",
+            "recomendacao": "Evite executar comandos do sistema com dados da requisição; se for inevitável, valide o valor contra uma lista fixa e passe cada argumento por escapeshellarg (escapeshellcmd ainda permite injetar argumentos)."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "modules/ping/source/v2.php",
+            "linha": 23,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/ping/source/v2.php",
+                "linha": 5
+            },
+            "descricao": "$_REQUEST['ip'] (modules/ping/source/v2.php:5) chega a shell_exec sem sanitização adequada.",
+            "recomendacao": "Evite executar comandos do sistema com dados da requisição; se for inevitável, valide o valor contra uma lista fixa e passe cada argumento por escapeshellarg (escapeshellcmd ainda permite injetar argumentos)."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "modules/ping/source/v3.php",
+            "linha": 26,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/ping/source/v3.php",
+                "linha": 5
+            },
+            "descricao": "$_REQUEST['ip'] (modules/ping/source/v3.php:5) chega a shell_exec sem sanitização adequada.",
+            "recomendacao": "Evite executar comandos do sistema com dados da requisição; se for inevitável, valide o valor contra uma lista fixa e passe cada argumento por escapeshellarg (escapeshellcmd ainda permite injetar argumentos)."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "modules/ping/source/v3.php",
+            "linha": 30,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/ping/source/v3.php",
+                "linha": 5
+            },
+            "descricao": "$_REQUEST['ip'] (modules/ping/source/v3.php:5) chega a shell_exec sem sanitização adequada.",
+            "recomendacao": "Evite executar comandos do sistema com dados da requisição; se for inevitável, valide o valor contra uma lista fixa e passe cada argumento por escapeshellarg (escapeshellcmd ainda permite injetar argumentos)."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "modules/ping/source/v4.php",
+            "linha": 10,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/ping/source/v4.php",
+                "linha": 5
+            },
+            "descricao": "$_REQUEST['ip'] (modules/ping/source/v4.php:5) chega a shell_exec sem sanitização adequada.",
+            "recomendacao": "Evite executar comandos do sistema com dados da requisição; se for inevitável, valide o valor contra uma lista fixa e passe cada argumento por escapeshellarg (escapeshellcmd ainda permite injetar argumentos)."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "modules/ping/source/v4.php",
+            "linha": 14,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "modules/ping/source/v4.php",
+                "linha": 5
+            },
+            "descricao": "$_REQUEST['ip'] (modules/ping/source/v4.php:5) chega a shell_exec sem sanitização adequada.",
+            "recomendacao": "Evite executar comandos do sistema com dados da requisição; se for inevitável, valide o valor contra uma lista fixa e passe cada argumento por escapeshellarg (escapeshellcmd ainda permite injetar argumentos)."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 321,
+            "owasp": "A04",
+            "arquivo": "modules/tokens/source/token_library_v1.php",
+            "linha": 3,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "Chave de cifra gravada no código: o literal é usado como chave de openssl_encrypt (linha 14), por meio de KEY.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 798,
+            "owasp": "A07",
+            "arquivo": "modules/tokens/source/token_library_v1.php",
+            "linha": 40,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Segredo gravado no código: literal atribuído à variável $token, cujo nome indica um segredo.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 321,
+            "owasp": "A04",
+            "arquivo": "modules/tokens/source/token_library_v3.php",
+            "linha": 3,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "Chave de cifra gravada no código: o literal é usado como chave de openssl_encrypt (linha 15), por meio de KEY.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 798,
+            "owasp": "A07",
+            "arquivo": "modules/tokens/source/token_library_v3.php",
+            "linha": 37,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Segredo gravado no código: literal atribuído à variável $token, cujo nome indica um segredo.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 327,
+            "owasp": "A04",
+            "arquivo": "modules/tokens/source/v2.php",
+            "linha": 3,
+            "severidade": "MEDIA",
+            "confianca": "ALTA",
+            "descricao": "openssl_decrypt com cifra fraca (aes-128-ecb: modo ECB).",
+            "recomendacao": "Troque DES, 3DES, RC2, RC4, Blowfish, o modo ECB e as funções mcrypt_* por AES-256-GCM via openssl_encrypt; no RSA, use OPENSSL_PKCS1_OAEP_PADDING."
+        }
+    ]
+}

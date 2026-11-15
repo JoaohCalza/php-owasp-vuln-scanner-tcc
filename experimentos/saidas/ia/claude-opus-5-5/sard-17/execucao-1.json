@@ -1,0 +1,21 @@
+{
+    "projeto": "sard-17",
+    "abordagem": "IA",
+    "achados": [
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "index.php",
+            "linha": 6,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "index.php",
+                "linha": 2
+            },
+            "descricao": "O valor de $_GET['UserData'] é posto entre aspas simples por sprintf e passado a system() sem escape. Basta uma aspa simples no valor para fechar a string e injetar comandos no shell.",
+            "recomendacao": "Use escapeshellarg($value) no lugar das aspas manuais ou valide o valor com uma whitelist. Se só for preciso listar um diretório, use scandir() junto com basename() ou realpath()."
+        }
+    ]
+}

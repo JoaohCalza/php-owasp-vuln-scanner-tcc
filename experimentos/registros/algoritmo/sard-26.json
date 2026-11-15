@@ -1,0 +1,20 @@
+{
+    "projeto": "sard-26",
+    "data": "2026-11-15T04:09:17+00:00",
+    "commit": "bc2b8f9c9393ef52b8a05566dc1d6f19cceb47a0",
+    "alteracoes_nao_commitadas": false,
+    "php": "8.3.36",
+    "versoes_ferramentas": {
+        "psalm": "Psalm 6.20.1@376425b8e67b79773add388e16b4f6be5693dc87",
+        "phpstan": "PHPStan - PHP Static Analysis Tool 2.3.2"
+    },
+    "comando": "php bin/analyze projetos/sard-26 sard-26",
+    "duracao_ms": 2651,
+    "codigo_saida": 0,
+    "stderr": "",
+    "status": "SUCESSO",
+    "erro": null,
+    "saida": "saidas/algoritmo/sard-26.json",
+    "sha256_saida": "7bd180cd8eed9be77b4dee71e6ab97bf3d2cd9771e1ac0cf55531a8b3b0f504a",
+    "achados": 1
+}

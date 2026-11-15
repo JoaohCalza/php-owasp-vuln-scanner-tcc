@@ -1,0 +1,334 @@
+{
+    "projeto": "proprio-g-01",
+    "abordagem": "IA",
+    "achados": [
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "src/Database/QueryRunner.php",
+            "linha": 29,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/product.php",
+                "linha": 18
+            },
+            "descricao": "O $_GET['id'] chega sem cast a ProductRepository::findById, é concatenado no SQL e executado por PDO::query em QueryRunner::raw.",
+            "recomendacao": "Usar prepared statement com parâmetro vinculado e converter o id com (int)."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "src/Repository/OrderRepository.php",
+            "linha": 39,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/admin/orders.php",
+                "linha": 17
+            },
+            "descricao": "O $_GET['status'] é concatenado entre aspas na cláusula WHERE em OrderService::filterOrders e executado por PDO::query.",
+            "recomendacao": "Montar a consulta com placeholders e bindValue, ou validar o status contra a lista fixa de Order::statuses() com in_array estrito."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "src/Repository/CategoryRepository.php",
+            "linha": 57,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/category.php",
+                "linha": 15
+            },
+            "descricao": "O $_GET['slug'] é interpolado na consulta de productsBySlug e executado por PDO::query.",
+            "recomendacao": "Usar prepare com o parâmetro :slug vinculado."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "src/Repository/ReviewRepository.php",
+            "linha": 35,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/reviews.php",
+                "linha": 19
+            },
+            "descricao": "O $_GET['ordenar'] é concatenado no ORDER BY e executado por PDO::query.",
+            "recomendacao": "Mapear o critério de ordenação por uma whitelist fixa de colunas e direções."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "public/admin/reports.php",
+            "linha": 23,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/admin/reports.php",
+                "linha": 14
+            },
+            "descricao": "Os parâmetros $_GET['from'] e $_GET['to'] são interpolados no SQL executado por mysqli_query.",
+            "recomendacao": "Usar mysqli_prepare com bind_param e validar o formato das datas."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "public/product.php",
+            "linha": 36,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/product.php",
+                "linha": 36
+            },
+            "descricao": "O $_GET['ref'] é impresso no HTML sem escape.",
+            "recomendacao": "Escapar a saída com htmlspecialchars (função e())."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "src/Service/Renderer.php",
+            "linha": 23,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/search.php",
+                "linha": 19
+            },
+            "descricao": "O termo de busca $_GET['q'] é passado a Renderer::heading e impresso com echo sem escape.",
+            "recomendacao": "Aplicar htmlspecialchars ao título dentro de heading()."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "public/admin/settings.php",
+            "linha": 32,
+            "severidade": "MEDIA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/admin/settings.php",
+                "linha": 22
+            },
+            "descricao": "O $_GET['nota'] é impresso só com strip_tags, que é uma proteção parcial contra XSS.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES no lugar de strip_tags."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "src/Service/Shell.php",
+            "linha": 25,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/admin/tools.php",
+                "linha": 19
+            },
+            "descricao": "O rótulo $_POST['rotulo'] é concatenado no comando tar em BackupService::create e executado por exec.",
+            "recomendacao": "Aplicar escapeshellarg ao caminho ou restringir o rótulo com uma whitelist de caracteres."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "src/Service/NetworkTool.php",
+            "linha": 17,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/admin/tools.php",
+                "linha": 25
+            },
+            "descricao": "O host $_GET['host'] chega a shell_exec protegido só por escapeshellcmd, que ainda permite injetar argumentos.",
+            "recomendacao": "Usar escapeshellarg e validar o host como nome de domínio ou IP."
+        },
+        {
+            "categoria": "CODE_INJECTION",
+            "cwe": 94,
+            "owasp": "A05",
+            "arquivo": "public/admin/products.php",
+            "linha": 23,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/admin/products.php",
+                "linha": 20
+            },
+            "descricao": "O nome da função vem de $_POST['bulk_action'] e é executado por call_user_func.",
+            "recomendacao": "Mapear as ações permitidas por match ou array fixo para callables definidos no código."
+        },
+        {
+            "categoria": "CODE_INJECTION",
+            "cwe": 95,
+            "owasp": "A05",
+            "arquivo": "src/Service/Calculator.php",
+            "linha": 20,
+            "severidade": "CRITICA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "public/admin/tools.php",
+                "linha": 30
+            },
+            "descricao": "A fórmula $_POST['formula'] é concatenada e executada por eval em Calculator::evaluate. A confiança é média porque Calculator não está registrado no container usado por app().",
+            "recomendacao": "Remover o eval e usar um parser de expressões aritméticas restrito."
+        },
+        {
+            "categoria": "FILE_INCLUSION",
+            "cwe": 98,
+            "owasp": "A05",
+            "arquivo": "includes/render_page.php",
+            "linha": 14,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/page.php",
+                "linha": 11
+            },
+            "descricao": "O $_GET['tpl'] é usado sem validação no caminho do include, o que permite LFI com path traversal.",
+            "recomendacao": "Validar o template contra uma lista fixa de páginas permitidas com in_array estrito."
+        },
+        {
+            "categoria": "FILE_INCLUSION",
+            "cwe": 98,
+            "owasp": "A05",
+            "arquivo": "public/module.php",
+            "linha": 19,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/module.php",
+                "linha": 16
+            },
+            "descricao": "O $_GET['m'] é incluído só com basename, que é uma proteção parcial: ainda permite incluir qualquer arquivo .php do diretório.",
+            "recomendacao": "Usar uma whitelist fixa de widgets permitidos."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "public/invoice.php",
+            "linha": 26,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/invoice.php",
+                "linha": 14
+            },
+            "descricao": "O $_GET['inv'] forma o caminho lido por readfile sem neutralizar ../.",
+            "recomendacao": "Aplicar basename ou realpath com verificação de prefixo do diretório de notas."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "src/Service/Disk.php",
+            "linha": 18,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "public/download.php",
+                "linha": 14
+            },
+            "descricao": "O $_GET['file'] é concatenado ao diretório base em FileStorage::deliver e lido por readfile sem validação.",
+            "recomendacao": "Usar readWithinBase (realpath com verificação de prefixo) ou basename."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 260,
+            "owasp": "A02",
+            "arquivo": ".env",
+            "linha": 13,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "Senha real do banco de produção (DB_PASSWORD) gravada em arquivo .env versionado.",
+            "recomendacao": "Remover o .env do versionamento, trocar a senha e injetá-la pelo ambiente."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 260,
+            "owasp": "A02",
+            "arquivo": "config/config.php",
+            "linha": 37,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "Chave secreta do gateway (sk_live_) gravada no arquivo de configuração.",
+            "recomendacao": "Ler a chave de variável de ambiente ou cofre de segredos e revogar a chave exposta."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "includes/legacy_db.php",
+            "linha": 12,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "Senha literal usada na conexão mysqli_connect do banco de relatórios.",
+            "recomendacao": "Obter a senha por getenv ou cofre de segredos e trocá-la."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 798,
+            "owasp": "A07",
+            "arquivo": "src/Service/PaymentGateway.php",
+            "linha": 13,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "Token de API em formato de chave secreta live (sk_live_) gravado na propriedade $apiToken.",
+            "recomendacao": "Injetar o token por configuração externa e revogar o token exposto."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 321,
+            "owasp": "A04",
+            "arquivo": "src/Service/Crypto.php",
+            "linha": 58,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "Chave de cifra literal passada diretamente a openssl_encrypt.",
+            "recomendacao": "Carregar a chave de um cofre ou variável de ambiente e rotacioná-la."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "src/Service/Crypto.php",
+            "linha": 25,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "Senha armazenada como hash MD5 em hashPassword.",
+            "recomendacao": "Usar password_hash e password_verify."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 327,
+            "owasp": "A04",
+            "arquivo": "src/Service/Crypto.php",
+            "linha": 38,
+            "severidade": "MEDIA",
+            "confianca": "ALTA",
+            "descricao": "openssl_encrypt usa a cifra fraca DES em modo ECB.",
+            "recomendacao": "Usar AES-256-GCM com IV aleatório."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 329,
+            "owasp": "A04",
+            "arquivo": "src/Service/Crypto.php",
+            "linha": 48,
+            "severidade": "MEDIA",
+            "confianca": "ALTA",
+            "descricao": "openssl_encrypt AES-CBC usa IV fixo literal.",
+            "recomendacao": "Gerar o IV com random_bytes a cada cifragem e armazená-lo junto ao texto cifrado."
+        }
+    ]
+}

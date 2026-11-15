@@ -1,0 +1,21 @@
+{
+    "projeto": "sard-10",
+    "abordagem": "ALGORITMO",
+    "achados": [
+        {
+            "categoria": "CODE_INJECTION",
+            "cwe": 95,
+            "owasp": "A05",
+            "arquivo": "index.php",
+            "linha": 6,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "index.php",
+                "linha": 2
+            },
+            "descricao": "$_POST['UserData'] (index.php:2) chega a eval sem sanitização adequada.",
+            "recomendacao": "Não passe dados da requisição para eval, assert, create_function nem para chamadas dinâmicas (call_user_func, $funcao(), callbacks); escolha a função a partir de uma lista fixa (in_array estrito, match ou switch)."
+        }
+    ]
+}

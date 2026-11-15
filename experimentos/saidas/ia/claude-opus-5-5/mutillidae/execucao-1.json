@@ -1,0 +1,1077 @@
+{
+    "projeto": "mutillidae",
+    "abordagem": "IA",
+    "achados": [
+        {
+            "categoria": "FILE_INCLUSION",
+            "cwe": 98,
+            "owasp": "A05",
+            "arquivo": "index.php",
+            "linha": 544,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "index.php",
+                "linha": 376
+            },
+            "descricao": "O parâmetro page de $_REQUEST chega sem validação ao require_once, o que permite LFI e RFI.",
+            "recomendacao": "Aceitar apenas páginas de um mapa fixo de valores permitidos antes de incluir o arquivo."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "index.php",
+            "linha": 543,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "index.php",
+                "linha": 376
+            },
+            "descricao": "O parâmetro page, controlado pelo usuário, é usado como caminho em file_exists.",
+            "recomendacao": "Validar contra uma whitelist ou usar basename/realpath com checagem de prefixo do diretório."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "source-viewer.php",
+            "linha": 219,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "source-viewer.php",
+                "linha": 162
+            },
+            "descricao": "O parâmetro phpfile de $_REQUEST é passado direto para highlight_file, o que permite ler qualquer arquivo.",
+            "recomendacao": "Usar sempre a lista indexada de arquivos permitidos, ou basename com realpath e checagem de prefixo."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "text-file-viewer.php",
+            "linha": 219,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "text-file-viewer.php",
+                "linha": 118
+            },
+            "descricao": "O parâmetro textfile de $_REQUEST é aberto com fopen sem validação.",
+            "recomendacao": "Mapear identificadores numéricos para caminhos ou URLs fixos (whitelist)."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "upload-file.php",
+            "linha": 106,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "upload-file.php",
+                "linha": 45
+            },
+            "descricao": "O destino de move_uploaded_file é montado com UPLOAD_DIRECTORY de $_REQUEST e o nome do arquivo de $_FILES.",
+            "recomendacao": "Usar um diretório fixo no servidor e basename() ou um nome gerado no servidor para o arquivo."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "content-security-policy.php",
+            "linha": 119,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "content-security-policy.php",
+                "linha": 45
+            },
+            "descricao": "O parâmetro message é concatenado no comando executado por shell_exec.",
+            "recomendacao": "Não chamar o shell para ecoar texto; se for inevitável, usar escapeshellarg."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "dns-lookup.php",
+            "linha": 165,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "dns-lookup.php",
+                "linha": 45
+            },
+            "descricao": "O parâmetro target_host é concatenado no comando nslookup executado por shell_exec.",
+            "recomendacao": "Validar o host e usar escapeshellarg, ou usar dns_get_record."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "echo.php",
+            "linha": 148,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "echo.php",
+                "linha": 45
+            },
+            "descricao": "O parâmetro message é concatenado em 'echo' executado por shell_exec.",
+            "recomendacao": "Imprimir o texto em PHP sem chamar o shell, ou usar escapeshellarg."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "test-connectivity.php",
+            "linha": 95,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "test-connectivity.php",
+                "linha": 43
+            },
+            "descricao": "O parâmetro ServerURL e o cabeçalho Host são concatenados no comando curl executado por shell_exec.",
+            "recomendacao": "Usar a extensão cURL do PHP ou escapeshellarg com uma URL validada contra whitelist."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "webservices/rest/ws-echo.php",
+            "linha": 95,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "webservices/rest/ws-echo.php",
+                "linha": 78
+            },
+            "descricao": "O parâmetro message de $_POST é concatenado no comando executado por shell_exec.",
+            "recomendacao": "Usar escapeshellarg sempre, ou não chamar o shell."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "webservices/rest/ws-dns-lookup.php",
+            "linha": 100,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "webservices/rest/ws-dns-lookup.php",
+                "linha": 71
+            },
+            "descricao": "O hostname vindo do corpo JSON é concatenado no comando nslookup executado por shell_exec.",
+            "recomendacao": "Validar o host e usar escapeshellarg em todos os níveis."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "webservices/soap/ws-echo.php",
+            "linha": 131,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "webservices/soap/ws-echo.php",
+                "linha": 161
+            },
+            "descricao": "O parâmetro SOAP message (de php://input) é concatenado no comando executado por shell_exec.",
+            "recomendacao": "Usar escapeshellarg sempre, ou não chamar o shell."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "webservices/soap/ws-dns-lookup.php",
+            "linha": 147,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "webservices/soap/ws-dns-lookup.php",
+                "linha": 175
+            },
+            "descricao": "O parâmetro SOAP targetHost é concatenado no comando nslookup executado por shell_exec.",
+            "recomendacao": "Validar o host e usar escapeshellarg sempre."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "classes/MySQLHandler.php",
+            "linha": 229,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "includes/process-login-attempt.php",
+                "linha": 18
+            },
+            "descricao": "Dados do usuário (username, password, uid, ToolID, author etc.) são concatenados nas consultas de SQLQueryHandler e LogHandler e executados por mysqli::query sem escape no nível 0.",
+            "recomendacao": "Usar prepared statements com bind_param em todas as consultas."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "browser-info.php",
+            "linha": 79,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "classes/ClientInformationHandler.php",
+                "linha": 55
+            },
+            "descricao": "O User-Agent é impresso sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "browser-info.php",
+            "linha": 80,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "classes/ClientInformationHandler.php",
+                "linha": 61
+            },
+            "descricao": "O Referer é impresso sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "browser-info.php",
+            "linha": 90,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "browser-info.php",
+                "linha": 89
+            },
+            "descricao": "Nomes e valores de cookies são impressos sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars na chave e no valor."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "capture-data.php",
+            "linha": 34,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "includes/capture-data.php",
+                "linha": 76
+            },
+            "descricao": "Parâmetros GET, POST e de cookie capturados são impressos sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars em $lCapturedData antes de imprimir."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "conference-room-lookup.php",
+            "linha": 170,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "conference-room-lookup.php",
+                "linha": 55
+            },
+            "descricao": "A entrada do usuário é refletida sem codificação na mensagem de erro de FormatError.",
+            "recomendacao": "Codificar a informação de diagnóstico com htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "content-security-policy.php",
+            "linha": 113,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "content-security-policy.php",
+                "linha": 45
+            },
+            "descricao": "O parâmetro message é refletido sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "content-security-policy.php",
+            "linha": 124,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "content-security-policy.php",
+                "linha": 45
+            },
+            "descricao": "O parâmetro message é refletido na mensagem de erro sem codificação.",
+            "recomendacao": "Codificar a informação de diagnóstico com htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "dns-lookup.php",
+            "linha": 151,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "dns-lookup.php",
+                "linha": 45
+            },
+            "descricao": "O parâmetro target_host é refletido sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "dns-lookup.php",
+            "linha": 173,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "dns-lookup.php",
+                "linha": 45
+            },
+            "descricao": "O parâmetro target_host é refletido na mensagem de erro sem codificação.",
+            "recomendacao": "Codificar a informação de diagnóstico com htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "document-viewer.php",
+            "linha": 148,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "document-viewer.php",
+                "linha": 77
+            },
+            "descricao": "O parâmetro PathToDocument é refletido na mensagem sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "document-viewer.php",
+            "linha": 156,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "document-viewer.php",
+                "linha": 77
+            },
+            "descricao": "O parâmetro PathToDocument é refletido no atributo src do iframe sem codificação.",
+            "recomendacao": "Validar contra uma whitelist e usar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "echo.php",
+            "linha": 142,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "echo.php",
+                "linha": 45
+            },
+            "descricao": "O parâmetro message é refletido sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "echo.php",
+            "linha": 153,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "echo.php",
+                "linha": 45
+            },
+            "descricao": "O parâmetro message é refletido na mensagem de erro sem codificação.",
+            "recomendacao": "Codificar a informação de diagnóstico com htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "edit-account-profile.php",
+            "linha": 119,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "edit-account-profile.php",
+                "linha": 67
+            },
+            "descricao": "O parâmetro username é refletido na mensagem de sucesso sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "edit-account-profile.php",
+            "linha": 360,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "edit-account-profile.php",
+                "linha": 73
+            },
+            "descricao": "O csrf-token enviado é refletido sem codificação no relatório de CSRF.",
+            "recomendacao": "Codificar os valores do relatório com htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "add-to-your-blog.php",
+            "linha": 330,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "add-to-your-blog.php",
+                "linha": 111
+            },
+            "descricao": "O csrf-token enviado é refletido sem codificação no relatório de CSRF.",
+            "recomendacao": "Codificar os valores do relatório com htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "register.php",
+            "linha": 119,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "register.php",
+                "linha": 69
+            },
+            "descricao": "O parâmetro username é refletido sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "register.php",
+            "linha": 242,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "register.php",
+                "linha": 75
+            },
+            "descricao": "O csrf-token enviado é refletido sem codificação no relatório de CSRF.",
+            "recomendacao": "Codificar os valores do relatório com htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "user-poll.php",
+            "linha": 187,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "user-poll.php",
+                "linha": 104
+            },
+            "descricao": "O parâmetro initials é refletido no atributo value sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "user-poll.php",
+            "linha": 200,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "user-poll.php",
+                "linha": 103
+            },
+            "descricao": "O parâmetro choice é refletido sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "user-poll.php",
+            "linha": 271,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "user-poll.php",
+                "linha": 105
+            },
+            "descricao": "O csrf-token enviado é refletido sem codificação no relatório de CSRF.",
+            "recomendacao": "Codificar os valores do relatório com htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "form-controls.php",
+            "linha": 511,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "form-controls.php",
+                "linha": 169
+            },
+            "descricao": "Os campos do formulário enviados são impressos por prettyPrintFields sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars nos nomes e valores."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "includes/help-button.inc",
+            "linha": 3,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "index.php",
+                "linha": 376
+            },
+            "descricao": "O parâmetro page é refletido no atributo href sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars com ENT_QUOTES e urlencode."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "includes/help-button.inc",
+            "linha": 5,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "index.php",
+                "linha": 376
+            },
+            "descricao": "O parâmetro page é refletido no atributo title sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "includes/back-button.inc",
+            "linha": 67,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "includes/back-button.inc",
+                "linha": 39
+            },
+            "descricao": "O Referer é inserido dentro de uma string JavaScript sem codificação.",
+            "recomendacao": "Usar json_encode/codificação JavaScript e validar a URL."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "includes/header.php",
+            "linha": 128,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "index.php",
+                "linha": 376
+            },
+            "descricao": "O parâmetro page é refletido no link Toggle Hints sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars com ENT_QUOTES e urlencode."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "includes/header.php",
+            "linha": 131,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "index.php",
+                "linha": 376
+            },
+            "descricao": "O parâmetro page é refletido no link Toggle Mode sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars com ENT_QUOTES e urlencode."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "includes/header.php",
+            "linha": 133,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "index.php",
+                "linha": 376
+            },
+            "descricao": "O parâmetro page é refletido no link Enforce TLS sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars com ENT_QUOTES e urlencode."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "includes/footer.php",
+            "linha": 32,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "includes/footer.php",
+                "linha": 5
+            },
+            "descricao": "O User-Agent é impresso no rodapé sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "login.php",
+            "linha": 92,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "login.php",
+                "linha": 24
+            },
+            "descricao": "O parâmetro redirectPage é refletido no atributo value sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "password-generator.php",
+            "linha": 105,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "password-generator.php",
+                "linha": 19
+            },
+            "descricao": "O parâmetro username é inserido em string JavaScript e innerHTML sem codificação.",
+            "recomendacao": "Codificar para JavaScript (json_encode) e HTML."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "pen-test-tool-lookup.php",
+            "linha": 151,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "pen-test-tool-lookup.php",
+                "linha": 89
+            },
+            "descricao": "ToolID é inserido em string JavaScript com escape apenas da aspa simples.",
+            "recomendacao": "Usar json_encode com JSON_HEX_TAG e validar ToolID como inteiro."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "redirectandlog.php",
+            "linha": 32,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "redirectandlog.php",
+                "linha": 30
+            },
+            "descricao": "O parâmetro forwardurl é refletido na tag meta refresh sem codificação.",
+            "recomendacao": "Usar um mapa fixo de URLs e htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "repeater.php",
+            "linha": 148,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "repeater.php",
+                "linha": 148
+            },
+            "descricao": "var_dump($_REQUEST) imprime os parâmetros sem codificação (dá para escapar do comentário HTML).",
+            "recomendacao": "Remover o dump de diagnóstico ou codificar a saída."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "repeater.php",
+            "linha": 203,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "repeater.php",
+                "linha": 44
+            },
+            "descricao": "A string repetida, vinda do usuário, é impressa sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "view-user-privilege-level.php",
+            "linha": 150,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "view-user-privilege-level.php",
+                "linha": 150
+            },
+            "descricao": "var_dump($_REQUEST) imprime os parâmetros sem codificação.",
+            "recomendacao": "Remover o dump de diagnóstico ou codificar a saída."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "set-background-color.php",
+            "linha": 91,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "set-background-color.php",
+                "linha": 42
+            },
+            "descricao": "O parâmetro background_color é inserido no atributo style sem codificação.",
+            "recomendacao": "Validar com regex de 6 dígitos hexadecimais e codificar a saída."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "set-background-color.php",
+            "linha": 125,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "set-background-color.php",
+                "linha": 42
+            },
+            "descricao": "O parâmetro background_color é refletido sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "source-viewer.php",
+            "linha": 81,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "source-viewer.php",
+                "linha": 81
+            },
+            "descricao": "O parâmetro page de $_REQUEST é refletido no atributo value sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "source-viewer.php",
+            "linha": 217,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "source-viewer.php",
+                "linha": 162
+            },
+            "descricao": "O parâmetro phpfile é refletido sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "styling-frame.php",
+            "linha": 56,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "styling-frame.php",
+                "linha": 31
+            },
+            "descricao": "O parâmetro page-to-frame é refletido no src do iframe sem codificação.",
+            "recomendacao": "Usar whitelist e htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "styling.php",
+            "linha": 69,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "styling.php",
+                "linha": 51
+            },
+            "descricao": "O parâmetro page-title é refletido na tag title sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "styling.php",
+            "linha": 74,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "styling.php",
+                "linha": 51
+            },
+            "descricao": "O parâmetro page-title é refletido no corpo da página sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "styling.php",
+            "linha": 83,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "styling.php",
+                "linha": 83
+            },
+            "descricao": "PHP_SELF, controlável via PATH_INFO, é impresso sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars ou usar SCRIPT_NAME."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "test-connectivity.php",
+            "linha": 93,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "test-connectivity.php",
+                "linha": 43
+            },
+            "descricao": "O parâmetro ServerURL é refletido sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "test-connectivity.php",
+            "linha": 99,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "test-connectivity.php",
+                "linha": 43
+            },
+            "descricao": "O parâmetro ServerURL é refletido na mensagem de erro sem codificação.",
+            "recomendacao": "Codificar a informação de diagnóstico com htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "text-file-viewer.php",
+            "linha": 220,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "text-file-viewer.php",
+                "linha": 118
+            },
+            "descricao": "O parâmetro textfile é refletido sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "upload-file.php",
+            "linha": 157,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "upload-file.php",
+                "linha": 51
+            },
+            "descricao": "Nome e tipo do arquivo enviados pelo cliente ($_FILES) são impressos sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars nos valores de $_FILES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "user-info.php",
+            "linha": 183,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "user-info.php",
+                "linha": 50
+            },
+            "descricao": "O parâmetro username é refletido sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "user-info-xpath.php",
+            "linha": 202,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "user-info-xpath.php",
+                "linha": 53
+            },
+            "descricao": "O parâmetro username é refletido sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "user-info-xpath.php",
+            "linha": 208,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "user-info-xpath.php",
+                "linha": 53
+            },
+            "descricao": "A consulta XPath montada com username e password é impressa sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "xml-validator.php",
+            "linha": 194,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "xml-validator.php",
+                "linha": 76
+            },
+            "descricao": "O textContent do XML enviado (com entidades decodificadas) é impresso sem codificação.",
+            "recomendacao": "Aplicar htmlspecialchars em textContent."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "webservices/soap/lib/nusoap.php",
+            "linha": 3859,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "webservices/soap/lib/nusoap.php",
+                "linha": 5513
+            },
+            "descricao": "A página de descrição do serviço inclui PHP_SELF sem codificação no href.",
+            "recomendacao": "Aplicar htmlspecialchars em PHP_SELF ou usar SCRIPT_NAME."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "includes/database-config.inc",
+            "linha": 4,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "A senha do MySQL ('mutillidae') está gravada no código e é usada em new mysqli.",
+            "recomendacao": "Ler a senha de variável de ambiente ou de um cofre de segredos."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "classes/MySQLHandler.php",
+            "linha": 55,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "A senha alternativa do banco ('mutillidae') está gravada no código e é usada em new mysqli.",
+            "recomendacao": "Remover as senhas alternativas e ler a credencial do ambiente."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "classes/MySQLHandler.php",
+            "linha": 56,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "A senha alternativa do banco ('samurai') está gravada no código e é usada em new mysqli.",
+            "recomendacao": "Remover as senhas alternativas e ler a credencial do ambiente."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "includes/ldap-config.inc",
+            "linha": 6,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "A senha de bind do LDAP está gravada na constante LDAP_BIND_PASSWORD.",
+            "recomendacao": "Ler a senha de variável de ambiente ou de um cofre de segredos."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 798,
+            "owasp": "A07",
+            "arquivo": "webservices/includes/ws-constants.php",
+            "linha": 85,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "O segredo de assinatura JWT ('snowman') está gravado na constante JWT_SECRET_KEY.",
+            "recomendacao": "Gerar um segredo forte e carregá-lo do ambiente."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 798,
+            "owasp": "A07",
+            "arquivo": "webservices/includes/ws-authenticate-jwt-token.php",
+            "linha": 17,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "O segredo JWT tem valor padrão fixo ('snowman') quando a variável de ambiente está ausente.",
+            "recomendacao": "Remover o fallback literal e falhar quando o segredo não estiver configurado."
+        }
+    ]
+}
