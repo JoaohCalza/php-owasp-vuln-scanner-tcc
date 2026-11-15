@@ -457,8 +457,17 @@ determinística: as mesmas entradas geram arquivos idênticos (sem data/hora nem
 
 ### 7.10 Análise de sensibilidade: localização tolerante (`bin/sensitivity`, 15/11/2026)
 
-> **Definida depois dos resultados estritos** do `gabarito-v1`, e declarada assim no artigo. O resultado **oficial**
-> continua sendo o da regra estrita (seções 1 a 3); esta análise só mostra quanto dele depende da convenção de localização.
+> **Decisão do usuário (15/11/2026): o resultado final fixo do artigo é o da regra estrita** (`metricas/gabarito-v1/`):
+> algoritmo F1 0,768 e IA F1 0,952. O artigo **cita os dois** resultados, o estrito como principal e o tolerante desta
+> seção ao lado, como análise de sensibilidade, mas conclusões e números finais usam o estrito. Motivos: (i) a regra
+> estrita foi definida antes do experimento (seção 1, gabarito congelado, prompt v2); (ii) as duas abordagens foram
+> projetadas para apontar o **sink**, o ponto onde o dado é usado: o algoritmo (taint do Psalm) reporta no sink por
+> construção, e o prompt v2 define o sink como "o ponto onde o dado perigoso é usado: a chamada da função, o `echo`, o
+> `include`" e pede "a linha do **sink**" (L28, L40, L134); (iii) a regra estrita não depende de mapeamento manual;
+> (iv) a conclusão é a mesma nas duas regras.
+>
+> **Definida depois dos resultados estritos** do `gabarito-v1`, e declarada assim no artigo. Esta análise só mostra
+> quanto do resultado depende da convenção de localização.
 
 **Motivo.** Na validação manual dos erros (15/11/2026), os 15 FP de XSS da IA no DVWA eram XSS reais e no escopo,
 apontados na linha em que o dado do usuário é colado no HTML (`$html .= "...{$name}..."`) e não no `echo` central
@@ -494,6 +503,27 @@ Nenhum FP do algoritmo é meio ou fim de um item: são sinks de outras cadeias (
 erro do SGBD, respostas JSON, o comentário de depuração do NuSOAP em `text/xml`) ou casos seguros. A regra estrita também
 tem uma distorção a favor do algoritmo, que esta análise **não** corrige: no V18 do DVWA o algoritmo casou o sink certo
 com a origem errada (`$_COOKIE['security']`, validado por lista fixa, caso seguro); a regra estrita não olha a origem.
+
+**Erros da IA por tipo** (conferidos no código em 15/11/2026):
+
+| Tipo | Estrita | Tolerante |
+|---|---|---|
+| Localização: XSS real apontada onde o dado é colado no HTML, não no `echo` central (DVWA, V18 e V19) | 15 FP + 2 FN | 0 |
+| Escopo: segredo real excluído pelas regras (`getenv(...) ?: '...'` no DVWA e no Mutillidae; chave só em `openssl_decrypt` no DVWA) | 3 FP | 3 FP |
+| Falha real de detecção (Mutillidae V72 e V74, XSS pelo caminho de exceção, limítrofes; o algoritmo também não achou) | 2 FN | 2 FN |
+| **Total** | **22** | **5** |
+
+Os 97 erros do algoritmo (37 FP e 60 FN) são os mesmos nas duas regras.
+
+**Limitações do prompt v2 a declarar no artigo** (ele não é alterado: já foi usado nas 42 execuções):
+
+- **Sink com saída centralizada:** o prompt define o sink e a linha do sink, mas não traz exemplo do caso em que o HTML é
+  montado numa variável (`$html .= ...`) e impresso depois, em outro arquivo, por um `echo` central. Os 17 erros de
+  localização vêm desse caso.
+- **Valor padrão do `getenv`:** o "Descarte" da seção 5.1 do prompt diz "leitura por `getenv()` ou `$_ENV`", mas não diz
+  explicitamente que o literal usado como valor padrão (`getenv('X') ?: 'literal'`) também é descartado (interpretação 8
+  do escopo). Dois dos 3 erros de escopo vêm desse caso. O terceiro (chave só em `openssl_decrypt`) contraria uma regra
+  explícita do prompt (só `openssl_encrypt`).
 
 ## 8. Pendências
 
