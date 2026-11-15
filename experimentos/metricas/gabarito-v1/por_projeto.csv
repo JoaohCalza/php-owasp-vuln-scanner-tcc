@@ -1,5 +1,5 @@
 abordagem,modelo,execucao,projeto,fonte,faixa,linhas,arquivos,itens_gabarito,achados_validos,vp,fp,fn,precision,recall,f1,duplicatas,erros_classificacao,fora_escopo,fp_casos_seguros,quase_acertos,status_formato,tentativas
-ALGORITMO,,1,dvwa,DVWA,M,2719,43,24,20,16,4,8,0.8000,0.6667,0.7273,0,0,0,2,12,,
+ALGORITMO,,1,dvwa,DVWA,M,2719,43,24,20,16,4,8,0.8000,0.6667,0.7273,0,0,0,2,0,,
 ALGORITMO,,1,mutillidae,Mutillidae,G,24330,92,74,67,39,28,35,0.5821,0.5270,0.5532,0,0,0,7,0,,
 ALGORITMO,,1,proprio-g-01,"Projeto próprio",G,6264,111,24,16,15,1,9,0.9375,0.6250,0.7500,0,0,0,0,0,,
 ALGORITMO,,1,proprio-g-02,"Projeto próprio",G,7883,143,30,29,25,4,5,0.8621,0.8333,0.8475,0,0,0,1,0,,
@@ -41,7 +41,7 @@ ALGORITMO,,1,sard-33,"NIST SARD",P,28,1,0,0,0,0,0,,,,0,0,0,0,0,,
 ALGORITMO,,1,sard-34,"NIST SARD",P,16,1,1,1,1,0,0,1.0000,1.0000,1.0000,0,0,0,0,0,,
 ALGORITMO,,1,sard-35,"NIST SARD",P,21,1,0,0,0,0,0,,,,0,0,0,0,0,,
 ALGORITMO,,1,sard-36,"NIST SARD",P,15,1,1,1,1,0,0,1.0000,1.0000,1.0000,0,0,0,0,0,,
-IA,claude-opus-5-5,1,dvwa,DVWA,M,2719,43,24,39,22,17,2,0.5641,0.9167,0.6984,0,0,0,3,21,VALIDO,1
+IA,claude-opus-5-5,1,dvwa,DVWA,M,2719,43,24,39,22,17,2,0.5641,0.9167,0.6984,0,0,0,3,0,VALIDO,1
 IA,claude-opus-5-5,1,mutillidae,Mutillidae,G,24330,92,74,73,72,1,2,0.9863,0.9730,0.9796,0,0,0,0,0,VALIDO,1
 IA,claude-opus-5-5,1,proprio-g-01,"Projeto próprio",G,6264,111,24,24,24,0,0,1.0000,1.0000,1.0000,0,0,0,0,0,VALIDO,1
 IA,claude-opus-5-5,1,proprio-g-02,"Projeto próprio",G,7883,143,30,30,30,0,0,1.0000,1.0000,1.0000,0,0,0,0,0,VALIDO,1

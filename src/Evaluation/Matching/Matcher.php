@@ -190,7 +190,9 @@ final class Matcher
     }
 
     /**
-     * Mesmo nome de arquivo e linha a ±3, mas caminho diferente (só diagnóstico).
+     * Linha a ±3 e caminho diferente em que um é sufixo do outro numa fronteira de pasta (ex.: "portal/lib/a.php" e
+     * "lib/a.php"): o achado parece apontar o arquivo do item com outro prefixo (só diagnóstico). Arquivos de mesmo
+     * nome em pastas diferentes ("lookup/source/v2.php" e "ping/source/v2.php") não são quase acertos.
      *
      * @param list<GroundTruthItem> $items
      * @param list<ReportedFinding> $findings
@@ -205,8 +207,10 @@ final class Matcher
             foreach ($items as $item) {
                 $itemFile = PathNormalizer::normalize($item->file);
 
-                if ($itemFile !== $finding->normalizedFile
-                    && PathNormalizer::fileName($itemFile) === PathNormalizer::fileName($finding->normalizedFile)
+                $findingFile = $finding->normalizedFile;
+
+                if ($itemFile !== $findingFile
+                    && (str_ends_with($findingFile, '/' . $itemFile) || str_ends_with($itemFile, '/' . $findingFile))
                     && abs($finding->line - $item->line) <= self::LINE_TOLERANCE) {
                     $nearMisses[] = new NearMiss($finding, $item, $outcomes[$f]);
                 }

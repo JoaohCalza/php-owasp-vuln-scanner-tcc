@@ -196,6 +196,17 @@ final class MatcherTest extends TestCase
         self::assertSame(Outcome::FALSE_POSITIVE, $result->nearMisses[0]->findingOutcome);
     }
 
+    public function testSameFileNameInAnotherFolderIsNotANearMiss(): void
+    {
+        // Caso real do DVWA: modules/lookup/source/v2.php não é o v2.php do módulo ping.
+        $result = self::match(
+            [self::item('V13', Category::COMMAND_INJECTION, 'modules/ping/source/v2.php', 19)],
+            [self::finding(1, Category::XSS, 'modules/lookup/source/v2.php', 21)],
+        );
+
+        self::assertSame([], $result->nearMisses);
+    }
+
     public function testEmptyCases(): void
     {
         self::assertEquals(new Counts(0, 0, 2), self::match([

@@ -28,12 +28,4 @@ final class PathNormalizer
 
         return $path;
     }
-
-    /** Último segmento de um caminho já normalizado (usado só na tabela diagnóstica de quase acertos). */
-    public static function fileName(string $normalizedPath): string
-    {
-        $position = strrpos($normalizedPath, '/');
-
-        return $position === false ? $normalizedPath : substr($normalizedPath, $position + 1);
-    }
 }

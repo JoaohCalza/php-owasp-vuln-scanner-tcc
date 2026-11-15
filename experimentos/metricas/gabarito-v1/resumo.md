@@ -138,8 +138,8 @@ Taxa de concordância (diagonal / total): execução 1: 1,000.
 
 | Abordagem | Achados válidos | Duplicatas | Erros de classificação | Fora do escopo | FP em casos seguros | Quase acertos |
 |---|---|---|---|---|---|---|
-| Algoritmo | 198 | 0 | 0 | 0 | 10 | 12 |
-| IA (claude-opus-5-5) | 235 | 0 | 0 | 0 | 3 | 21 |
+| Algoritmo | 198 | 0 | 0 | 0 | 10 | 0 |
+| IA (claude-opus-5-5) | 235 | 0 | 0 | 0 | 3 | 0 |
 
 ### Formato das respostas da IA (registros da tarefa 05)
 

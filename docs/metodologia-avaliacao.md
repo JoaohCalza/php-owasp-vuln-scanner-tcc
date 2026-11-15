@@ -353,8 +353,11 @@ antes ou depois do bloco deixa a resposta fora do formato. Os arquivos gravados 
 ### 7.3 Matching (seções 2 e 3), passo a passo
 
 1. **Caminhos:** `\` → `/`, barras repetidas colapsadas, `./` e `/` iniciais removidos. Nada mais (`./` ou `..` no meio
-   não são resolvidos). Comparação sensível a maiúsculas. Os casos de mesmo nome de arquivo, linha a ±3 e caminho
-   diferente vão para `quase_acertos.csv`, só para auditoria: **não** mudam a contagem.
+   não são resolvidos). Comparação sensível a maiúsculas. Os casos de linha a ±3 e caminho diferente em que um caminho
+   é sufixo do outro numa fronteira de pasta (ex.: `portal/lib/a.php` e `lib/a.php`) vão para `quase_acertos.csv`, só
+   para auditoria: **não** mudam a contagem. *Correção de 15/11/2026: antes bastava o mesmo nome de arquivo, o que
+   casava pastas diferentes (`modules/lookup/source/v2.php` com `modules/ping/source/v2.php`) e gerou 33 quase acertos
+   falsos no DVWA; VP, FP e FN não mudaram.*
 2. **Candidatos:** pares (item g, achado f) com o mesmo arquivo, a mesma categoria e |linha_f − linha_g| ≤ 3.
 3. **Atribuição um-para-um gulosa:** pares ordenados por (distância, ordem de g no gabarito, ordem de f na saída); o par
    vira VP quando g e f ainda estão livres. É a regra especificada; em configurações raras (dois itens da mesma
@@ -451,6 +454,46 @@ seção 7.1).
 
 CSV: RFC 4180, vírgula, UTF-8 sem BOM, ponto decimal com 4 casas, célula vazia = `null`, booleanos 1/0. A saída é
 determinística: as mesmas entradas geram arquivos idênticos (sem data/hora nem caminhos absolutos).
+
+### 7.10 Análise de sensibilidade: localização tolerante (`bin/sensitivity`, 15/11/2026)
+
+> **Definida depois dos resultados estritos** do `gabarito-v1`, e declarada assim no artigo. O resultado **oficial**
+> continua sendo o da regra estrita (seções 1 a 3); esta análise só mostra quanto dele depende da convenção de localização.
+
+**Motivo.** Na validação manual dos erros (15/11/2026), os 15 FP de XSS da IA no DVWA eram XSS reais e no escopo,
+apontados na linha em que o dado do usuário é colado no HTML (`$html .= "...{$name}..."`) e não no `echo` central
+(`dvwa/includes/dvwaPage.inc.php` L380 e L486, itens V18 e V19), que é o sink pela seção 1 e pelo prompt da IA. A regra
+estrita os conta como 15 FP e 2 FN, embora a IA tenha achado as falhas.
+
+**Regra.** Nas categorias de fluxo (1 a 6), um achado conta para o item do gabarito se apontar:
+
+- o **fim**: o sink do item (como na regra estrita); ou
+- o **meio**: a linha em que o dado não confiável é inserido, sem a proteção necessária, na string ou estrutura que chega
+  ao sink do item (o HTML, a consulta SQL, o comando, o caminho);
+
+desde que o caminho até o sink do item esteja **comprovado no código**. **Não contam:** a leitura da fonte (início; ela
+já é avaliada pelo campo `origem`), cópias e repasses da variável e a linha de um filtro. O primeiro achado reclassificado
+de um item que era FN vira VP; os demais, e os de um item que já era VP, são duplicatas (nem VP nem FP, seção 3). As
+categorias 7 e 8, as regras de escopo e o gabarito **não mudam**. A regra vale para as duas abordagens e os 42 projetos.
+
+**Aplicação.** Todo FP de categoria de fluxo do `decisoes.csv` do `gabarito-v1`, das duas abordagens, foi conferido no
+código contra os itens do mesmo projeto e categoria. O mapeamento revisado à mão, com a cadeia comprovada de cada achado
+reclassificado e o motivo de cada candidato rejeitado, está em `experimentos/sensibilidade/localizacao-tolerante.json`.
+O `bin/sensitivity` confere cada entrada contra as decisões, recalcula a regra estrita e a compara com o `metricas.json`
+do rótulo base antes de aplicar o mapeamento, e grava `experimentos/metricas/gabarito-v1-sensibilidade/`.
+
+**Resultado (15 achados reclassificados, todos da IA no DVWA; nenhum do algoritmo):**
+
+| Abordagem | Estrita: VP / FP / FN / F1 | Tolerante: VP / FP / FN / F1 |
+|---|---|---|
+| Algoritmo | 161 / 37 / 60 / 0,768 | 161 / 37 / 60 / 0,768 |
+| IA (claude-opus-5-5) | 217 / 18 / 4 / 0,952 | 219 / 3 / 2 / 0,989 |
+| IA no DVWA | 22 / 17 / 2 / 0,698 | 24 / 2 / 0 / 0,960 |
+
+Nenhum FP do algoritmo é meio ou fim de um item: são sinks de outras cadeias (o `echo` do `FormatError` com a mensagem de
+erro do SGBD, respostas JSON, o comentário de depuração do NuSOAP em `text/xml`) ou casos seguros. A regra estrita também
+tem uma distorção a favor do algoritmo, que esta análise **não** corrige: no V18 do DVWA o algoritmo casou o sink certo
+com a origem errada (`$_COOKIE['security']`, validado por lista fixa, caso seguro); a regra estrita não olha a origem.
 
 ## 8. Pendências
 

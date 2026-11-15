@@ -1,3 +1,3 @@
 abordagem,modelo,execucao,achados_validos,duplicatas,erros_classificacao,fora_escopo,fp_casos_seguros,quase_acertos
-ALGORITMO,,1,198,0,0,0,10,12
-IA,claude-opus-5-5,1,235,0,0,0,3,21
+ALGORITMO,,1,198,0,0,0,10,0
+IA,claude-opus-5-5,1,235,0,0,0,3,0

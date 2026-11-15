@@ -1,0 +1,277 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/*
+ * Experimentos: análise de sensibilidade "localização tolerante" (docs/metodologia-avaliacao.md, seção 7.10).
+ * AVALIAÇÃO EXPERIMENTAL (não faz parte do algoritmo de detecção).
+ *
+ * Não refaz o matching: parte do decisoes.csv de um rótulo já calculado pelo bin/evaluate e aplica um mapeamento
+ * revisado à mão (experimentos/sensibilidade/<analise>.json), em que cada achado FP de categoria de fluxo que aponta o
+ * meio ou o fim comprovado da cadeia de um item é reclassificado para esse item. O primeiro achado de um item que era
+ * FN vira VP; os demais, e os de um item já VP, viram duplicata (nem VP nem FP). O gabarito e o rótulo base não mudam.
+ *
+ * Antes de aplicar o mapeamento, recalcula as contagens estritas e confere com o metricas.json do rótulo base.
+ *
+ * Uso: php bin/sensitivity [--base <pasta>] [--rotulo-base gabarito-v1] [--mapa <arquivo>] [--rotulo <nome>]
+ * Código de saída: 0 com sucesso; 1 se o mapeamento não confere com as decisões ou a recontagem diverge.
+ */
+
+require __DIR__ . '/../vendor/autoload.php';
+
+use Tcc\Evaluation\CommandLine;
+use Tcc\Evaluation\Metrics\Counts;
+
+const FLOW_CATEGORIES = ['SQL_INJECTION', 'XSS', 'COMMAND_INJECTION', 'CODE_INJECTION', 'FILE_INCLUSION', 'PATH_TRAVERSAL'];
+const CATEGORY_ORDER = [...FLOW_CATEGORIES, 'CREDENCIAL_HARDCODED', 'CRIPTO_INSEGURA'];
+
+function fail(string $message): never
+{
+    fwrite(STDERR, "ERRO: $message\n");
+    exit(1);
+}
+
+/** @return list<array<string, string>> */
+function readCsv(string $path): array
+{
+    $handle = fopen($path, 'r') ?: fail("não consegui abrir $path");
+    $header = fgetcsv($handle, escape: '');
+    $rows = [];
+    while (($line = fgetcsv($handle, escape: '')) !== false) {
+        $rows[] = array_combine($header, $line);
+    }
+    fclose($handle);
+
+    return $rows;
+}
+
+function approachKey(array $row): string
+{
+    return $row['abordagem'] === 'IA' ? 'IA (' . $row['modelo'] . ')' : 'Algoritmo';
+}
+
+function fmt(?float $value): string
+{
+    return $value === null ? '—' : number_format($value, 3, ',', '');
+}
+
+/** @param array<string, Counts>|null $groups */
+function addTo(?array &$groups, string $key, string $result): void
+{
+    $groups ??= [];
+    $counts = $groups[$key] ?? new Counts();
+    $groups[$key] = $counts->plus(new Counts(
+        $result === 'VP' ? 1 : 0,
+        $result === 'FP' ? 1 : 0,
+        $result === 'FN' ? 1 : 0,
+    ));
+}
+
+/**
+ * @param list<array<string, string>> $decisions
+ * @param array<string, array{fonte: string, faixa: string}> $projects
+ * @param array<string, bool> $crossFile chave "projeto|id"
+ * @return array<string, array<string, array<string, Counts>>> recorte → abordagem → grupo → contagens
+ */
+function aggregate(array $decisions, array $projects, array $crossFile): array
+{
+    $out = [];
+    foreach ($decisions as $row) {
+        $result = $row['resultado'];
+        if (!in_array($result, ['VP', 'FP', 'FN'], true)) {
+            continue;
+        }
+        $approach = approachKey($row);
+        $category = $row['categoria_gabarito'] !== '' ? $row['categoria_gabarito'] : $row['categoria'];
+        addTo($out['total'][$approach], 'TOTAL', $result);
+        addTo($out['categoria'][$approach], $category, $result);
+        addTo($out['fonte'][$approach], $projects[$row['projeto']]['fonte'], $result);
+        addTo($out['faixa'][$approach], $projects[$row['projeto']]['faixa'], $result);
+        addTo($out['projeto'][$approach], $row['projeto'], $result);
+        if ($row['id_gabarito'] !== '' && $result !== 'FP') {
+            $flow = ($crossFile[$row['projeto'] . '|' . $row['id_gabarito']] ?? false) ? 'entre_arquivos' : 'mesmo_arquivo';
+            addTo($out['fluxo'][$approach], $flow, $result);
+        }
+    }
+
+    return $out;
+}
+
+[$options] = CommandLine::parse(array_slice($argv, 1), ['base', 'rotulo-base', 'mapa', 'rotulo']);
+$base = rtrim($options['base'] ?? __DIR__ . '/../experimentos', '/');
+$baseLabel = $options['rotulo-base'] ?? 'gabarito-v1';
+$mapPath = $options['mapa'] ?? "$base/sensibilidade/localizacao-tolerante.json";
+$label = $options['rotulo'] ?? "$baseLabel-sensibilidade";
+$baseDir = "$base/metricas/$baseLabel";
+$outDir = "$base/metricas/$label";
+
+$decisions = readCsv("$baseDir/decisoes.csv");
+$projects = [];
+foreach (readCsv("$baseDir/por_projeto.csv") as $row) {
+    $projects[$row['projeto']] = ['fonte' => $row['fonte'], 'faixa' => $row['faixa']];
+}
+$crossFile = [];
+foreach (glob("$base/gabaritos/*.json") as $file) {
+    $truth = json_decode((string) file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
+    foreach ($truth['vulnerabilidades'] as $item) {
+        $crossFile[$truth['projeto'] . '|' . $item['id']] = (bool) $item['entre_arquivos'];
+    }
+}
+
+// 1. A recontagem estrita precisa bater com o metricas.json do rótulo base (garante que lemos as decisões certas).
+$strict = aggregate($decisions, $projects, $crossFile);
+$official = json_decode((string) file_get_contents("$baseDir/metricas.json"), true, flags: JSON_THROW_ON_ERROR);
+$officialJson = json_encode($official);
+foreach ($strict['total'] as $approach => $groups) {
+    $c = $groups['TOTAL'];
+    $needle = sprintf('"vp":%d,"fp":%d,"fn":%d', $c->truePositives, $c->falsePositives, $c->falseNegatives);
+    if (!str_contains($officialJson, $needle)) {
+        fail("a recontagem estrita de $approach ($needle) não aparece em $baseDir/metricas.json");
+    }
+}
+
+// 2. Aplica o mapeamento, conferindo cada entrada contra as decisões.
+$map = json_decode((string) file_get_contents($mapPath), true, flags: JSON_THROW_ON_ERROR);
+$applied = [];
+foreach ($map['reclassificados'] as $n => $entry) {
+    $where = "reclassificados[$n] ({$entry['projeto']} {$entry['arquivo']}:{$entry['linha']})";
+    $fpIndex = null;
+    $targetIndex = null;
+    foreach ($decisions as $i => $row) {
+        $sameApproach = $row['projeto'] === $entry['projeto'] && $row['abordagem'] === $entry['abordagem']
+            && ($entry['abordagem'] !== 'IA' || $row['modelo'] === $entry['modelo']);
+        if (!$sameApproach) {
+            continue;
+        }
+        if ($row['resultado'] === 'FP' && $row['indice_achado'] === (string) $entry['indice_achado']) {
+            if ($row['arquivo'] !== $entry['arquivo'] || $row['linha_achado'] !== (string) $entry['linha']) {
+                fail("$where: o achado {$entry['indice_achado']} nas decisões é {$row['arquivo']}:{$row['linha_achado']}");
+            }
+            $fpIndex = $i;
+        }
+        if ($row['id_gabarito'] === $entry['id_gabarito'] && in_array($row['resultado'], ['VP', 'FN'], true)) {
+            $targetIndex = $i;
+        }
+    }
+    if ($fpIndex === null) {
+        fail("$where: não há FP com esse índice de achado");
+    }
+    if ($targetIndex === null) {
+        fail("$where: o item {$entry['id_gabarito']} não tem decisão VP/FN nessa abordagem");
+    }
+    $fp = $decisions[$fpIndex];
+    $target = $decisions[$targetIndex];
+    if (!in_array($fp['categoria'], FLOW_CATEGORIES, true) || $fp['categoria'] !== $target['categoria']) {
+        fail("$where: a regra só vale para o mesmo item de categoria de fluxo");
+    }
+    if (!in_array($entry['ponto'], ['meio', 'fim'], true)) {
+        fail("$where: 'ponto' deve ser meio ou fim");
+    }
+
+    $decisions[$fpIndex]['resultado'] = 'DUPLICATA';
+    $decisions[$fpIndex]['observacao'] = "sensibilidade: {$entry['ponto']} da cadeia de {$entry['id_gabarito']}";
+    if ($target['resultado'] === 'FN') {
+        $decisions[$targetIndex]['resultado'] = 'VP';
+        $decisions[$targetIndex]['linha_achado'] = (string) $entry['linha'];
+        $decisions[$targetIndex]['indice_achado'] = (string) $entry['indice_achado'];
+        $decisions[$targetIndex]['arquivo_informado'] = $entry['arquivo'];
+        $decisions[$targetIndex]['observacao'] = "sensibilidade: casado pelo {$entry['ponto']} da cadeia ({$entry['arquivo']}:{$entry['linha']})";
+        $decisions[$fpIndex]['resultado'] = 'VP_SENSIBILIDADE';
+    }
+    $applied[] = $entry + ['efeito' => $target['resultado'] === 'FN' ? 'FN → VP' : 'FP → duplicata'];
+}
+foreach ($decisions as &$row) {
+    if ($row['resultado'] === 'VP_SENSIBILIDADE') {
+        $row['resultado'] = 'REPRESENTADO';  // o VP foi contado na linha do item; esta linha só documenta o achado
+    }
+}
+unset($row);
+
+$tolerant = aggregate($decisions, $projects, $crossFile);
+
+// 3. Saídas.
+if (!is_dir($outDir) && !mkdir($outDir, 0775, true)) {
+    fail("não consegui criar $outDir");
+}
+$csv = fopen("$outDir/decisoes.csv", 'w');
+fputcsv($csv, array_keys($decisions[0]), escape: '');
+foreach ($decisions as $row) {
+    fputcsv($csv, $row, escape: '');
+}
+fclose($csv);
+
+$json = [];
+foreach (['estrita' => $strict, 'tolerante' => $tolerant] as $rule => $cuts) {
+    foreach ($cuts as $cut => $approaches) {
+        foreach ($approaches as $approach => $groups) {
+            foreach ($groups as $group => $c) {
+                $json[$rule][$cut][$approach][$group] = [
+                    'vp' => $c->truePositives, 'fp' => $c->falsePositives, 'fn' => $c->falseNegatives,
+                    'precision' => $c->precision(), 'recall' => $c->recall(), 'f1' => $c->f1(),
+                ];
+            }
+        }
+    }
+}
+$json['mapa'] = ['arquivo' => 'sensibilidade/' . basename($mapPath),'sha256' => hash_file('sha256', $mapPath), 'aplicados' => count($applied)];
+$json['base'] = ['rotulo' => $baseLabel, 'decisoes_sha256' => hash_file('sha256', "$baseDir/decisoes.csv")];
+file_put_contents("$outDir/metricas.json", json_encode($json, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n");
+
+$md = "# Análise de sensibilidade: localização tolerante (`$label`)\n\n";
+$md .= "> Gerado por `bin/sensitivity` a partir de `metricas/$baseLabel/decisoes.csv` e do mapeamento revisado à mão "
+    . "`sensibilidade/" . basename($mapPath) . "`. Regra na seção 7.10 da metodologia, definida em {$map['definida_em']}, "
+    . "**depois** dos resultados estritos. O resultado oficial continua sendo o de `$baseLabel` (regra estrita).\n\n";
+$md .= "**Regra:** {$map['regra']}\n\n";
+
+$table = function (string $cut, array $order) use ($strict, $tolerant): string {
+    $recallOnly = $cut === 'fluxo';
+    $text = $recallOnly
+        ? "| Abordagem | Recorte | Regra | VP | FN | Recall |\n|---|---|---|---|---|---|\n"
+        : "| Abordagem | Recorte | Regra | VP | FP | FN | Precision | Recall | F1 |\n|---|---|---|---|---|---|---|---|---|\n";
+    foreach ($strict[$cut] as $approach => $groups) {
+        $keys = $order ?: array_keys($groups);
+        foreach ($keys as $group) {
+            if (!isset($groups[$group])) {
+                continue;
+            }
+            foreach (['estrita' => $strict, 'tolerante' => $tolerant] as $rule => $cuts) {
+                $c = $cuts[$cut][$approach][$group];
+                $changed = $rule === 'tolerante' && $c != $strict[$cut][$approach][$group] ? ' **(mudou)**' : '';
+                if ($recallOnly) {
+                    $text .= sprintf("| %s | %s | %s%s | %d | %d | %s |\n", $approach, $group, $rule, $changed,
+                        $c->truePositives, $c->falseNegatives, fmt($c->recall()));
+                    continue;
+                }
+                $text .= sprintf("| %s | %s | %s%s | %d | %d | %d | %s | %s | %s |\n", $approach, $group, $rule, $changed,
+                    $c->truePositives, $c->falsePositives, $c->falseNegatives, fmt($c->precision()), fmt($c->recall()), fmt($c->f1()));
+            }
+        }
+    }
+
+    return $text;
+};
+$md .= "## 1. Resultado geral\n\n" . $table('total', ['TOTAL']);
+$md .= "\n## 2. Por fonte\n\n" . $table('fonte', ['DVWA', 'Mutillidae', 'NIST SARD', 'Projeto próprio']);
+$md .= "\n## 3. Por faixa\n\n" . $table('faixa', ['P', 'M', 'G']);
+$md .= "\n## 4. Por categoria\n\n" . $table('categoria', [...CATEGORY_ORDER]);
+$md .= "\n## 5. Por tipo de fluxo (só recall é definido; FP não têm item)\n\n" . $table('fluxo', ['mesmo_arquivo', 'entre_arquivos']);
+$md .= "\n## 6. Achados reclassificados (" . count($applied) . ")\n\n| Abordagem | Projeto | Achado | Item | Ponto | Efeito | Cadeia comprovada |\n|---|---|---|---|---|---|---|\n";
+foreach ($applied as $a) {
+    $md .= "| {$a['abordagem']} | {$a['projeto']} | `{$a['arquivo']}:{$a['linha']}` | {$a['id_gabarito']} | {$a['ponto']} | {$a['efeito']} | {$a['cadeia']} |\n";
+}
+$md .= "\n## 7. Candidatos examinados sem mudança\n\n| Abordagem | Projeto | Achados | Motivo |\n|---|---|---|---|\n";
+foreach ($map['examinados_sem_mudanca'] as $e) {
+    $md .= "| {$e['abordagem']} | {$e['projeto']} | {$e['achados']} | {$e['motivo']} |\n";
+}
+file_put_contents("$outDir/resumo.md", $md);
+
+echo "Recontagem estrita confere com $baseDir/metricas.json.\n";
+echo count($applied) . " achado(s) reclassificado(s). Gravados em $outDir: resumo.md, decisoes.csv, metricas.json\n";
+foreach ($tolerant['total'] as $approach => $groups) {
+    $s = $strict['total'][$approach]['TOTAL'];
+    $t = $groups['TOTAL'];
+    printf("%-26s estrita F1 %s (VP %d FP %d FN %d) | tolerante F1 %s (VP %d FP %d FN %d)\n", $approach,
+        fmt($s->f1()), $s->truePositives, $s->falsePositives, $s->falseNegatives,
+        fmt($t->f1()), $t->truePositives, $t->falsePositives, $t->falseNegatives);
+}

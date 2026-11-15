@@ -1209,7 +1209,7 @@
                 "erros_classificacao": 0,
                 "fora_escopo": 0,
                 "fp_casos_seguros": 2,
-                "quase_acertos": 12,
+                "quase_acertos": 0,
                 "status_formato": null,
                 "tentativas": null
             },
@@ -2259,7 +2259,7 @@
                 "erros_classificacao": 0,
                 "fora_escopo": 0,
                 "fp_casos_seguros": 3,
-                "quase_acertos": 21,
+                "quase_acertos": 0,
                 "status_formato": "VALIDO",
                 "tentativas": 1
             },
@@ -7254,7 +7254,7 @@
                 "erros_classificacao": 0,
                 "fora_escopo": 0,
                 "fp_casos_seguros": 10,
-                "quase_acertos": 12
+                "quase_acertos": 0
             },
             {
                 "abordagem": "IA",
@@ -7265,7 +7265,7 @@
                 "erros_classificacao": 0,
                 "fora_escopo": 0,
                 "fp_casos_seguros": 3,
-                "quase_acertos": 21
+                "quase_acertos": 0
             }
         ],
         "formato_ia": [
