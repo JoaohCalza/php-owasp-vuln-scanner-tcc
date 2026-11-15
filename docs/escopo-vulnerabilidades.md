@@ -64,7 +64,7 @@ para aquele CWE são verificados, **a partir das sources definidas** (supergloba
 | 5 | File Inclusion | 🟢 Completa | `include` / `require` (e `_once`) com dado do usuário (LFI e RFI) | — |
 | 6 | Path Traversal | 🟡 Parcial | Funções nativas de arquivo, caminhos relativos (CWE-23) e absolutos (CWE-36) | Links simbólicos (CWE-59/61), Zip Slip (`ZipArchive::extractTo`), streams wrappers exóticos |
 | 7 | Credenciais hardcoded | 🟡 Parcial | Literais com nome de segredo, formatos conhecidos de chave, senha literal em conexão de banco, `.env` / config versionados | Segredo com nome genérico (`$x = 'abc'`), segredos ofuscados ou em base64, histórico do git |
-| 8 | Criptografia insegura | 🟡 Parcial | Hash fraco para senha, algoritmo/modo fraco, IV/chave fixos | Aleatoriedade insegura (CWE-338), validação de certificado TLS (`CURLOPT_SSL_VERIFYPEER => false`, CWE-295), gestão e rotação de chaves |
+| 8 | Criptografia insegura | 🟡 Parcial | Hash fraco para senha, algoritmo/modo fraco, IV fixo (a chave literal é achado da categoria 7, CWE-321) | Aleatoriedade insegura (CWE-338), validação de certificado TLS (`CURLOPT_SSL_VERIFYPEER => false`, CWE-295), gestão e rotação de chaves |
 
 **Resumo:** 3 vulnerabilidades com cobertura completa (3, 4, 5) e 5 com cobertura parcial (1, 2, 6, 7, 8).
 Os itens "fora" entram no artigo como **limitações declaradas**. Nos experimentos, o ground truth deve conter **só**

@@ -15,7 +15,7 @@
 | Ambiente | **Docker** (`docker-compose`: serviço `app` PHP 8.3 + serviço `db` PostgreSQL) |
 | Ferramentas de apoio | **Psalm** (`--taint-analysis`) e **PHPStan**, instalados via Composer e executados como processo, com saída JSON |
 | Parser para regras próprias | **nikic/php-parser** (AST) |
-| Consulta à IA (só nos experimentos) | **Manual, pelo chat do claude.ai** (Claude Opus 5.5), uma execução por projeto. O `bin/run-ai` exporta o texto para colar no chat e importa a resposta; não há cliente de API, SDK nem chave. Não faz parte do algoritmo nem da web. Decidido em 27/10/2026 (metodologia, seção 5.3) |
+| Consulta à IA (só nos experimentos) | **Agente Claude Code** (Claude Opus 5.5, esforço `high`, só `Read`/`Grep`/`Glob`) numa cópia isolada do projeto, pelo plano do claude.ai, uma execução por projeto (`bin/run-ai-agente`, protocolo `ia-agente-v2`, revisão de 14/11/2026). Não há cliente de API, SDK nem chave. Não faz parte do algoritmo nem da web. Antes: consulta manual pelo chat (27/10/2026), não usada (metodologia, seção 5.3) |
 
 ## Princípio central: núcleo separado da interface
 

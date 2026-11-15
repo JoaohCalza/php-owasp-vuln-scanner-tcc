@@ -22,8 +22,9 @@ encontradas no código, com foco nas categorias do **OWASP** que podem ser detec
 - **PHPStan** (apoio): análise estrutural para as vulnerabilidades 7 e 8 (credenciais e criptografia).
 - **Desafio central:** análise de projetos com **múltiplos arquivos**, rastreando o fluxo de dados entre
   arquivos (includes, classes, funções) e detectando vulnerabilidades que dependem dessa interação.
-- **Score de segurança** por projeto, considerando a quantidade de vulnerabilidades, a severidade e outros
-  critérios definidos durante o desenvolvimento.
+- **Score de segurança** por projeto (0 a 100), pela quantidade de achados, severidade e confiança:
+  `score = round(100 × e^(−P/25))` (fórmula e pesos em [docs/escopo-vulnerabilidades.md](docs/escopo-vulnerabilidades.md),
+  "Score de segurança").
 
 ### Escopo fechado (OWASP Top 10:2025, mapeamento oficial por CWE)
 
@@ -39,7 +40,7 @@ Detalhes completos (sinks, sanitizers, padrões, pendências) em
 | 5 | File Inclusion (LFI/RFI) | 98 | A05 | Psalm `include` | Crítica |
 | 6 | Path Traversal | 22 | **A01** | Psalm `file` | Alta |
 | 7 | Credenciais hardcoded (.php + configs) | 798/259 (config: 260; chave: 321) | **A07** (260 → A02; 321 → A04) | PHPStan + regra própria | Alta |
-| 8 | Criptografia insegura (hash fraco de senha, algoritmo/modo fraco, IV/chave fixos) | 327/326/916/759/329 | A04 | PHPStan + regra própria | Média–Alta |
+| 8 | Criptografia insegura (hash fraco de senha, algoritmo/modo fraco, IV fixo; a chave literal é da categoria 7, CWE-321) | 327/326/916/759/329 | A04 | PHPStan + regra própria | Média–Alta |
 
 - Sources: somente superglobais HTTP (sem second-order, sem argv/env).
 - Alvo: PHP puro (procedural e OO), versões 7.4+ e 8.x, sem suporte específico a frameworks.
@@ -55,7 +56,8 @@ Detalhes completos (sinks, sanitizers, padrões, pendências) em
 
 ## Mudanças em relação à proposta
 
-- **Sem Laravel.** Backend e frontend ainda **não definidos**. React/MUI e PostgreSQL da proposta não estão confirmados.
+- **Sem Laravel e sem React/MUI.** A stack definida está em "Decisões de arquitetura" abaixo (PHP 8.3 sem framework,
+  templates PHP + Bootstrap, PostgreSQL).
 - **Sem módulo de IA dentro da ferramenta.** A IA não filtra falsos positivos, não classifica severidade e não gera
   sugestões. Tudo isso é feito pelo algoritmo, e as recomendações são pré-definidas por categoria.
 - **O foco do trabalho é ALGORITMO x IA**, sem abordagem híbrida. A pergunta é **aberta**: estudar a
@@ -71,13 +73,19 @@ Detalhes completos (sinks, sanitizers, padrões, pendências) em
 
 1. Usar projetos/códigos com **vulnerabilidades previamente conhecidas** (ground truth).
 2. Registrar **VP, FP e FN** do algoritmo.
-3. Submeter os **mesmos** projetos a uma **IA usada de forma independente**, que recebe o código diretamente,
-   **sem** nenhum resultado do algoritmo estático.
+3. Submeter os **mesmos** projetos a uma **IA usada de forma independente**, que lê o código diretamente,
+   **sem** nenhum resultado do algoritmo estático. Protocolo usado (`ia-agente-v2`): agente Claude Code (Claude Opus 5.5,
+   esforço `high`) só com `Read`/`Grep`/`Glob` numa cópia isolada de cada projeto (metodologia, seção 5.3).
 4. Registrar VP, FP e FN da IA.
 5. Comparar por **precision, recall, F1-Score**, número de FP e FN e número de acertos.
 6. Avaliar o comportamento das duas abordagens conforme **tamanho e complexidade** crescem, principalmente
    com **fluxo de dados entre múltiplos arquivos**.
 7. Discutir vantagens e limitações de cada abordagem.
+
+**Escrita do artigo:** antes de ajudar com qualquer parte do artigo, leia
+[docs/artigo/pontos-para-o-artigo.md](docs/artigo/pontos-para-o-artigo.md). Ele tem o contexto completo (solução,
+metodologia, protocolo da IA, resultados, discussão, ameaças) e as regras do texto decididas pelo usuário (resultado
+final = regra estrita; sensibilidade ao lado).
 
 Regras de contagem (unidade = sink, arquivo + ±3 linhas + categoria, duplicatas, erro de categoria) em
 [docs/metodologia-avaliacao.md](docs/metodologia-avaliacao.md).
@@ -98,6 +106,16 @@ e use as mesmas categorias de vulnerabilidade nas duas.
 - **Novembro/2026, 1ª quinzena:** experimentos (algoritmo e IA), métricas, comparação, primeira versão
   completa do artigo enviada ao professor até meados de novembro.
 - **Novembro/2026, 2ª quinzena:** correções do artigo, ajustes finais na aplicação, slides e apresentação.
+
+### Estado em 15/11/2026
+
+- Aplicação, algoritmo (8 categorias) e avaliação prontos; 640 testes passando no container.
+- Dataset de 42 projetos e 221 itens, **gabarito congelado** pela tag `gabarito-v1` (commit `bc2b8f9`).
+- **Experimento executado:** algoritmo e IA nos 42 projetos; métricas em `experimentos/metricas/gabarito-v1/`
+  (resultado final: algoritmo F1 0,768 × IA F1 0,952) e análise de sensibilidade em `gabarito-v1-sensibilidade/`.
+  Saídas, métricas e sensibilidade conferidas como reprodutíveis (idênticas ao serem recalculadas).
+- **Próximo passo:** escrever o artigo (atrasado em relação ao cronograma), a partir de
+  [docs/artigo/pontos-para-o-artigo.md](docs/artigo/pontos-para-o-artigo.md).
 
 ## Diretrizes ao trabalhar neste projeto
 
