@@ -515,6 +515,27 @@ com a origem errada (`$_COOKIE['security']`, validado por lista fixa, caso segur
 
 Os 97 erros do algoritmo (37 FP e 60 FN) são os mesmos nas duas regras.
 
+**Exemplo do erro de localização** (DVWA, módulo `greeting`, variante v3). A IA apontou a linha em que o dado é
+**montado na variável**, e não a linha em que ele é **usado de fato** (impresso), que é o sink pela regra:
+
+```
+modules/greeting/source/v3.php
+  L8   $name = preg_replace('/<(.*)s(.*)c(.*)r(.*)i(.*)p(.*)t/i', '', $_GET['name']);   fonte + filtro contornável
+  L11  $html .= "<pre>Hello {$name}</pre>";            ← a IA apontou aqui (montagem na variável)
+modules/greeting/index.php
+  L51  $page['body'] .= "... {$html} ...";
+  L64  dvwaHtmlEcho($page);
+dvwa/includes/dvwaPage.inc.php
+  L380 echo "<!DOCTYPE html> ... {$pPage['body']} ...";   ← sink do gabarito (V18): onde o dado é usado
+```
+
+Resposta da IA: `"arquivo": "modules/greeting/source/v3.php", "linha": 11, "origem": {"linha": 8}`, com a descrição
+"$_GET['name'] é refletido no HTML; a regex remove só 'script' e permite atributos de evento como onerror" e a
+recomendação "Usar htmlspecialchars com ENT_QUOTES". O diagnóstico (fonte, filtro fraco, categoria e correção) está
+certo; só o ponto apontado é a montagem, não o uso. Os outros 14 achados seguem o mesmo padrão (`$html .= ...`,
+`$page['body'] .= ...`), e todos chegam ao `echo` da L380 (V18) ou da L486 (V19). O algoritmo, por rastrear o dado
+até o sink, aponta o `echo`.
+
 **Limitações do prompt v2 a declarar no artigo** (ele não é alterado: já foi usado nas 42 execuções):
 
 - **Sink com saída centralizada:** o prompt define o sink e a linha do sink, mas não traz exemplo do caso em que o HTML é
