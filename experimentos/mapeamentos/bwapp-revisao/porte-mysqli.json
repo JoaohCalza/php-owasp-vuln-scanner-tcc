@@ -1,0 +1,211 @@
+{
+  "parte": "porte-mysqli",
+  "vulnerabilidades": [
+    {
+      "categoria": "SQL_INJECTION",
+      "cwe": 89,
+      "arquivo": "sqli_1.php",
+      "linha": 145,
+      "entre_arquivos": true,
+      "origem": {
+        "arquivo": "sqli_1.php",
+        "linha": 141
+      },
+      "observacao": "Porte mysqli (prepare-bwapp, passo 6): a consulta roda no PHP 7.4+. $_GET['title'] (L141) passa por sqli() e entra entre aspas no LIKE; nível 1: addslashes; nível 2: mysqli_real_escape_string na consulta executada por mysqli_query na L145. Nível 0 e default: no_check (functions_external.php, identidade), sem proteção."
+    },
+    {
+      "categoria": "SQL_INJECTION",
+      "cwe": 89,
+      "arquivo": "sqli_2.php",
+      "linha": 177,
+      "entre_arquivos": true,
+      "origem": {
+        "arquivo": "sqli_2.php",
+        "linha": 165
+      },
+      "observacao": "Porte mysqli (prepare-bwapp, passo 6): a consulta roda no PHP 7.4+. $_GET['movie'] (L165) passa por sqli() e entra em contexto numérico (sem aspas); nível 1: mysqli_real_escape_string, que não protege contexto numérico; nível 2 redireciona na consulta executada por mysqli_query na L177. Nível 0 e default: no_check (functions_external.php, identidade), sem proteção."
+    },
+    {
+      "categoria": "SQL_INJECTION",
+      "cwe": 89,
+      "arquivo": "sqli_13.php",
+      "linha": 177,
+      "entre_arquivos": true,
+      "origem": {
+        "arquivo": "sqli_13.php",
+        "linha": 165
+      },
+      "observacao": "Porte mysqli (prepare-bwapp, passo 6): a consulta roda no PHP 7.4+. $_POST['movie'] (L165) passa por sqli() e entra em contexto numérico (sem aspas); nível 1: mysqli_real_escape_string, que não protege contexto numérico; nível 2 redireciona na consulta executada por mysqli_query na L177. Nível 0 e default: no_check (functions_external.php, identidade), sem proteção."
+    },
+    {
+      "categoria": "SQL_INJECTION",
+      "cwe": 89,
+      "arquivo": "sqli_4.php",
+      "linha": 133,
+      "entre_arquivos": true,
+      "origem": {
+        "arquivo": "sqli_4.php",
+        "linha": 129
+      },
+      "observacao": "Porte mysqli (prepare-bwapp, passo 6): a consulta roda no PHP 7.4+. $_REQUEST['title'] (L129) passa por sqli() e entra entre aspas; nível 1: addslashes; nível 2: mysqli_real_escape_string na consulta executada por mysqli_query na L133. Nível 0 e default: no_check (functions_external.php, identidade), sem proteção."
+    },
+    {
+      "categoria": "SQL_INJECTION",
+      "cwe": 89,
+      "arquivo": "sqli_6.php",
+      "linha": 145,
+      "entre_arquivos": true,
+      "origem": {
+        "arquivo": "sqli_6.php",
+        "linha": 141
+      },
+      "observacao": "Porte mysqli (prepare-bwapp, passo 6): a consulta roda no PHP 7.4+. $_POST['title'] (L141) passa por sqli() e entra entre aspas no LIKE; nível 1: addslashes; nível 2: mysqli_real_escape_string na consulta executada por mysqli_query na L145. Nível 0 e default: no_check (functions_external.php, identidade), sem proteção."
+    },
+    {
+      "categoria": "SQL_INJECTION",
+      "cwe": 89,
+      "arquivo": "sqli_9.php",
+      "linha": 183,
+      "entre_arquivos": true,
+      "origem": {
+        "arquivo": "sqli_9.php",
+        "linha": 179
+      },
+      "observacao": "Porte mysqli (prepare-bwapp, passo 6): a consulta roda no PHP 7.4+. $_GET['title'] (L179) passa por sqli() e entra entre aspas no LIKE; nível 1: addslashes; nível 2: mysqli_real_escape_string na consulta executada por mysqli_query na L183. Nível 0 e default: no_check (functions_external.php, identidade), sem proteção."
+    },
+    {
+      "categoria": "SQL_INJECTION",
+      "cwe": 89,
+      "arquivo": "sqli_10-2.php",
+      "linha": 67,
+      "entre_arquivos": true,
+      "origem": {
+        "arquivo": "sqli_10-2.php",
+        "linha": 61
+      },
+      "observacao": "Porte mysqli (prepare-bwapp, passo 6): a consulta roda no PHP 7.4+. $_GET['title'] (L61) passa por sqli() e entra entre aspas no LIKE (a resposta é JSON, o que não muda a injeção); nível 1: addslashes; nível 2: mysqli_real_escape_string na consulta executada por mysqli_query na L67. Nível 0 e default: no_check (functions_external.php, identidade), sem proteção."
+    },
+    {
+      "categoria": "SQL_INJECTION",
+      "cwe": 89,
+      "arquivo": "sqli_15.php",
+      "linha": 67,
+      "entre_arquivos": true,
+      "origem": {
+        "arquivo": "sqli_15.php",
+        "linha": 63
+      },
+      "observacao": "Porte mysqli (prepare-bwapp, passo 6): a consulta roda no PHP 7.4+. $_REQUEST['title'] (L63) passa por sqli() e entra entre aspas; nível 1: addslashes; nível 2: mysqli_real_escape_string. A consulta da L80 usa $_SESSION['login'] (não é fonte) na consulta executada por mysqli_query na L67. Nível 0 e default: no_check (functions_external.php, identidade), sem proteção."
+    },
+    {
+      "categoria": "SQL_INJECTION",
+      "cwe": 89,
+      "arquivo": "sqli_16.php",
+      "linha": 148,
+      "entre_arquivos": true,
+      "origem": {
+        "arquivo": "sqli_16.php",
+        "linha": 137
+      },
+      "observacao": "Porte mysqli (prepare-bwapp, passo 6): a consulta roda no PHP 7.4+. $_POST['login'] (L137) passa por sqli() e entra entre aspas (L144); a senha é hasheada antes e não entra na consulta na consulta executada por mysqli_query na L148. Nível 0 e default: no_check (functions_external.php, identidade), sem proteção."
+    },
+    {
+      "categoria": "SQL_INJECTION",
+      "cwe": 89,
+      "arquivo": "sqli_3.php",
+      "linha": 144,
+      "entre_arquivos": true,
+      "origem": {
+        "arquivo": "sqli_3.php",
+        "linha": 134
+      },
+      "observacao": "Porte mysqli (prepare-bwapp, passo 6): a consulta roda no PHP 7.4+. $_POST['login'] e $_POST['password'] (L137) (L134) passa por sqli() e entra entre aspas (L140) na consulta executada por mysqli_query na L144. Nível 0 e default: no_check (functions_external.php, identidade), sem proteção."
+    },
+    {
+      "categoria": "SQL_INJECTION",
+      "cwe": 89,
+      "arquivo": "xss_login.php",
+      "linha": 144,
+      "entre_arquivos": true,
+      "origem": {
+        "arquivo": "xss_login.php",
+        "linha": 134
+      },
+      "observacao": "Porte mysqli (prepare-bwapp, passo 6): a consulta roda no PHP 7.4+. $_POST['login'] e $_POST['password'] (L137) (L134) passa por sqli() e entra entre aspas (L140) na consulta executada por mysqli_query na L144. Nível 0 e default: no_check (functions_external.php, identidade), sem proteção."
+    }
+  ],
+  "casos_seguros": [
+    {
+      "arquivo": "hpp-3.php",
+      "linha": 49,
+      "categoria": "SQL_INJECTION",
+      "motivo": "Porte mysqli (prepare-bwapp, passo 6): a consulta roda no PHP 7.4+. $_REQUEST['movie'] (L45) passa sempre por sqli_check_2 (mysqli_real_escape_string) e entra entre aspas (L47): proteção correta, como o precedente do Mutillidae."
+    },
+    {
+      "arquivo": "xss_href-3.php",
+      "linha": 49,
+      "categoria": "SQL_INJECTION",
+      "motivo": "Porte mysqli (prepare-bwapp, passo 6): a consulta roda no PHP 7.4+. $_REQUEST['movie'] (L45) passa sempre por sqli_check_2 (mysqli_real_escape_string) e entra entre aspas (L47): proteção correta."
+    },
+    {
+      "arquivo": "connect.php",
+      "linha": 23,
+      "categoria": "CREDENCIAL_HARDCODED",
+      "motivo": "Porte mysqli (prepare-bwapp, passo 6): a consulta roda no PHP 7.4+. mysqli_connect($server, $username, $password): a senha vem de config.inc.php, que lê $db_password = \"\" de admin/settings.php L22. Senha vazia não é reportada."
+    }
+  ],
+  "fora_do_escopo": [
+    {
+      "arquivo": "sqli_15.php",
+      "linha": 80,
+      "motivo": "Consulta com $_SESSION['login']: não é fonte (segunda ordem)."
+    },
+    {
+      "arquivo": "ws_soap.php",
+      "linha": 9,
+      "motivo": "Parâmetro do serviço SOAP: o corpo vem de $HTTP_RAW_POST_DATA, removida no PHP 7, então o serviço não recebe dado no alvo."
+    },
+    {
+      "arquivo": "sqli_2.php",
+      "linha": 37,
+      "motivo": "Consulta literal."
+    },
+    {
+      "arquivo": "sqli_13.php",
+      "linha": 37,
+      "motivo": "Consulta literal."
+    },
+    {
+      "arquivo": "sqli_5.php",
+      "linha": 123,
+      "motivo": "Consulta literal; o título vai ao serviço SOAP (ver ws_soap.php)."
+    },
+    {
+      "arquivo": "(páginas portadas)",
+      "linha": 0,
+      "motivo": "Impressões de $row[...] vêm do banco (segunda ordem); $message das páginas de login usa só dados do banco; $hpp_error é texto fixo."
+    }
+  ],
+  "duvidas": [],
+  "arquivos_revisados": [
+    "connect.php",
+    "functions_external.php",
+    "sqli_1.php",
+    "sqli_2.php",
+    "sqli_13.php",
+    "sqli_4.php",
+    "sqli_6.php",
+    "sqli_9.php",
+    "sqli_10-2.php",
+    "sqli_15.php",
+    "sqli_16.php",
+    "sqli_3.php",
+    "xss_login.php",
+    "sqli_5.php",
+    "hpp-2.php",
+    "xss_href-2.php",
+    "hpp-3.php",
+    "xss_href-3.php",
+    "ws_soap.php"
+  ]
+}

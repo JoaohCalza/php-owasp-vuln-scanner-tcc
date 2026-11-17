@@ -2,7 +2,6 @@ import json, re, glob, os, sys
 
 REPO = "/home/joaoh/php-owasp-vuln-scanner-tcc"
 REV = f"{REPO}/experimentos/mapeamentos/bwapp-revisao"
-ORIG = sys.argv[1] if len(sys.argv) > 1 else "/tmp/bWAPP/app"  # app/ ORIGINAL (clone do commit 53bcfdd...)
 mapping = json.load(open(f"{REPO}/experimentos/mapeamentos/bwapp.json"))
 pages = mapping["paginas_renomeadas"]
 funcs = mapping["funcoes_renomeadas"]
@@ -26,8 +25,6 @@ TO_SAFE = {
 }
 TO_OUT = {
     key("soap/class.soap_server.php", 300): "Cópia avulsa da classe que nenhum arquivo carrega: código nunca executado.",
-    key("hpp-2.php", 189): "Sink dentro de laço com mysql_fetch_array: no PHP 7.4+ a página dá erro fatal antes.",
-    key("xss_href-2.php", 189): "Sink dentro de laço com mysql_fetch_array: no PHP 7.4+ a página dá erro fatal antes.",
 }
 
 items, safe, out, doubts, seen = [], [], [], [], {}
@@ -54,20 +51,22 @@ for name, p in parts.items():
     for d in p.get("duvidas", []):
         doubts.append((name, d))
 
-# Checagem do mysql_*: item cujo arquivo chama mysql_* antes da linha do sink.
-print("--- itens em arquivo com mysql_* antes do sink (conferir à mão):")
+# A API mysql_* foi portada para mysqli_* na mesma linha pelo prepare-bwapp (passo 6, como no SARD): as páginas que a
+# usavam rodam no alvo 7.4+ e foram revisadas de novo em porte-mysqli.json. As observações dos revisores que citam a
+# API removida são trocadas abaixo.
+OBS_OVERRIDE = {
+    key("hpp-2.php", 189): "$_GET['name'] (L30) passa por hpp() (L46), que no nível 0 (e default) chama no_check (functions_external.php L19, identidade) e é impresso no href sem aspas do link Vote (laço sobre os resultados de mysqli_fetch_array); nos níveis 1 e 2 urlencode (protege).",
+    key("xss_href-2.php", 189): "$_GET['name'] (L30) passado por hpp() (L46: nível 0 no_check de functions_external.php; níveis 1 e 2 urlencode) e impresso sem aspas no href do link Vote (laço sobre mysqli_fetch_array). Nível 0 vulnerável (ex.: name=x><script>...).",
+}
 for v in items:
-    path = f"{ORIG}/{v['arquivo']}"
-    lines = open(path, encoding="latin-1").read().split("\n")
-    hits = [i + 1 for i, l in enumerate(lines[: int(v["linha"])]) if re.search(r"\bmysql_[a-z_]+\s*\(", l)]
-    if hits:
-        print(f"  {v['arquivo']}:{v['linha']} {v['categoria']} -> mysql_* nas linhas {hits[:6]}")
+    if key(v["arquivo"], v["linha"]) in OBS_OVERRIDE:
+        v["observacao"] = OBS_OVERRIDE[key(v["arquivo"], v["linha"])]
 
 # Conversão dos nomes originais para os neutralizados (caminhos e textos).
 def conv_path(a): return pages.get(a, a)
 names = sorted(list(pages) + list(funcs) + list(varsmap), key=len, reverse=True)
 allmap = {**pages, **funcs, **varsmap}
-pat = re.compile("(" + "|".join(re.escape(n) for n in names) + r")(?![A-Za-z0-9_\-])")
+pat = re.compile(r"(?<![A-Za-z0-9_])(" + "|".join(re.escape(n) for n in names) + r")(?![A-Za-z0-9_\-])")
 def conv_text(t): return pat.sub(lambda m: allmap[m.group(1)], t or "")
 
 order = {"SQL_INJECTION": 1, "XSS": 2, "COMMAND_INJECTION": 3, "CODE_INJECTION": 4, "FILE_INCLUSION": 5,
@@ -94,7 +93,7 @@ for c in sorted(safe, key=lambda c: (c["arquivo"], c["linha"], c["categoria"])):
 obs = [
     "Fonte: bWAPP 2.2 (MME BVBA, CC BY-NC-ND 4.0) via github.com/raesene/bWAPP, commit 53bcfdd59c02dcfdbf79e218f0a99c54ff42d799, pasta app/, projeto inteiro (199 arquivos). Cópia neutralizada gerada por php bin/prepare-bwapp (não versionada por causa da licença); mapeamento em experimentos/mapeamentos/bwapp.json.",
     "Revisão do gabarito em seis partes por categoria (experimentos/mapeamentos/bwapp-revisao/, caminhos originais), consolidada com as decisões registradas no CLAUDE.md.",
-    "Sinks com a API mysql_* (removida no PHP 7) ficam fora do escopo (alvo PHP 7.4+): 15 páginas de SQL Injection com mysql_query e os sinks só alcançáveis depois de chamadas mysql_*.",
+    "A API mysql_* (removida no PHP 7.0, fora do alvo 7.4+) foi portada para mysqli_* na mesma linha (prepare-bwapp, passo 6; porte_mysqli no mapeamento), a mesma adaptação feita nos casos do SARD. As consultas e sanitizações não mudaram.",
     "Cópias avulsas soap/class.*.php não são carregadas por nenhum arquivo (código nunca executado). Respostas XML/JSON não contam como XSS (regra do Mutillidae). Cabeçalho Host (HTTP_HOST) é fonte, como no escopo.",
 ] + [f"Fora do escopo: {conv_path(a)}:{l}: {conv_text(m)}" for a, l, m in out]
 

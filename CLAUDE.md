@@ -150,8 +150,7 @@ corte do modelo, gabarito incompleto), osCommerce 2.3.4 (gabarito incompleto) e 
 
 | Situação | Decisão |
 |---|---|
-| Sinks com `mysql_query`/`mysql_*` (API removida no PHP 7) | Fora do escopo (15 páginas de SQLi do bWAPP) |
-| Sink só alcançável depois de chamada `mysql_*` (erro fatal no PHP 7+), ex.: `xss_href-2.php:189` | Fora. **Conferir em todos os itens** |
+| API `mysql_*` (removida no PHP 7) | **Revisado em 16/11/2026 pelo usuário:** portada para `mysqli_*` na mesma linha, como no SARD (`prepare-bwapp` passo 6, `porte_mysqli` no mapeamento). As páginas voltam a rodar no alvo; revisão em `bwapp-revisao/porte-mysqli.json`: +11 SQLi, +2 XSS (`hpp-2`/`xss_href-2` L189), 3 casos seguros |
 | Path Traversal por `$_FILES['name']` (6 itens: `unrestricted_file_upload.php` 34/45/58/66, `functions_external.php` 304/382) | Caso seguro: o PHP já aplica basename ao `name` |
 | `realpath` + contenção com `strpos(...) === false` (`restrict_folder_access.php`) | Caso seguro (limitação conhecida do algoritmo se ele acusar) |
 | `in_array` sem `true` com strings não numéricas (`rlfi.php:167`) | Caso seguro (critério do DVWA) |
@@ -161,14 +160,14 @@ corte do modelo, gabarito incompleto), osCommerce 2.3.4 (gabarito incompleto) e 
 | Dado passando por `no_check()`/`xss_check_*` de `functions_external.php` | `entre_arquivos: true` |
 | Credencial só em comparação; `$secret` que é mensagem (`top_security.php:24`) | Fora / caso seguro |
 | `hash()`/sha com salt aplicado a senha (`insecure_crypt_storage_2.php:67`) | Item (o escopo conta `hash()` em senha) |
-| `hpp-2.php:189` (sink dentro de laço `mysql_fetch_array`) | Fora (mesma regra do `mysql_*`) |
 | Cabeçalho Host em `aim.php`, `hostheader_1.php`, `insuff_transp_layer_protect_1.php`, `htmli_current_url.php` | Item (o escopo lista `HTTP_*`; mesmo precedente do Mutillidae) |
 | `directory_traversal_1.php:144` e `directory_traversal_2.php:151` (XSS só alcançado se `is_file`/`file_exists` der verdadeiro com o caminho do usuário) | **Pendente.** Recomendação: caso seguro, porque um caminho com marcação HTML não existe no disco e o sink não é alcançável com payload |
 
 **Gabarito consolidado (16/11/2026):** `experimentos/gabaritos/bwapp.json`, gerado por
 `experimentos/mapeamentos/bwapp-revisao/consolidar.py` com as decisões acima (a pendência dos dois XSS de travessia foi
-resolvida pela recomendação: casos seguros). **80 itens**: SQL 7, XSS 41, comando 4, código 2, inclusão 1, caminho 5,
-credencial 6, cripto 14; 22 com fluxo entre arquivos; 92 casos seguros. Métricas gravadas pelo `bin/project-stats`:
+resolvida pela recomendação: casos seguros). Depois do porte `mysqli`: **93 itens**: SQL 18, XSS 43, comando 4, código 2,
+inclusão 1, caminho 5, credencial 6, cripto 14; 35 com fluxo entre arquivos; 95 casos seguros. Dataset: 43 projetos,
+314 itens, 110 entre arquivos, 200 casos seguros, 103.228 linhas. Métricas gravadas pelo `bin/project-stats`:
 199 arquivos, 57.435 linhas, faixa G. `php bin/validate-ground-truth`: 43 gabaritos, 0 erros (avisos de
 `entre_arquivos` com origem no mesmo arquivo: fluxo por `functions_external.php`, como no Mutillidae). Amostra
 conferida no código (um item de cada categoria e três de XSS). **Passos 1 e 2 abaixo: feitos.**
@@ -181,7 +180,7 @@ conferida no código (um item de cada categoria e três de XSS). **Passos 1 e 2 
 2. ~~(feito)~~ `php bin/prepare-bwapp --forcar` (se a pasta não existir), depois, no container:
    `php bin/project-stats experimentos/projetos/bwapp --gabarito experimentos/gabaritos/bwapp.json --gravar` e
    `php bin/validate-ground-truth`.
-3. Documentar: seção "bWAPP" em `experimentos/projetos/FONTES.md` (origem, commit, hash, licença, neutralização) e a
+3. ~~(feito em 16/11/2026: FONTES.md seção 4; metodologia 5.2 com 43 projetos e os totais acima)~~ Documentar: seção "bWAPP" em `experimentos/projetos/FONTES.md` (origem, commit, hash, licença, neutralização) e a
    composição nova do dataset em `docs/metodologia-avaliacao.md` 5.2 (43 projetos).
 4. Usuário revisa e aprova o gabarito; criar a tag `gabarito-v2` só com a autorização dele.
 5. Rodar: `php bin/run-algorithm --projetos bwapp` (container) e, no host, com ambiente limpo,

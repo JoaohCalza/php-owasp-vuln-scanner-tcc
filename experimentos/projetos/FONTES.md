@@ -97,3 +97,45 @@ Recorte e neutralização (lista completa, arquivo por arquivo e linha por linha
    linha. Fins de linha CRLF convertidos para LF.
 4. **Numeração preservada.** Nenhuma alteração muda o número de linhas: a linha N de cada arquivo neutralizado
    corresponde à linha N do original. Nenhuma alteração mexe em sources, sinks, sanitizações ou literais secretos.
+
+## 4. bWAPP
+
+| Campo | Valor |
+|---|---|
+| Projeto original | bWAPP (*buggy web application*) 2.2, de Malik Mesellem (MME BVBA), aplicação vulnerável de propósito com lista oficial de falhas por página |
+| Repositório | https://github.com/raesene/bWAPP (cópia pública do bWAPP 2.2 no GitHub), pasta `app/` |
+| Versão | Commit `53bcfdd59c02dcfdbf79e218f0a99c54ff42d799` |
+| Download | https://codeload.github.com/raesene/bWAPP/zip/53bcfdd59c02dcfdbf79e218f0a99c54ff42d799, feito pelo `bin/prepare-bwapp` |
+| SHA-256 do conteúdo | `486f0eef8a593c789e953008389a3c67ad13dfa6efc82392ab7d177148fbb076`: SHA-256 da lista `<sha256 do arquivo>  <caminho>` (uma linha por arquivo, ordenada por caminho, com `\n` final) dos arquivos de `app/` que passam pelo filtro de extração, **antes** da neutralização. O script recusa um download com outro valor |
+| Licença | CC BY-NC-ND 4.0. **Redistribuição da versão modificada não permitida**: a cópia neutralizada `bwapp/` está no `.gitignore` e nunca é versionada. O repositório guarda só o script que a gera (`bin/prepare-bwapp`), o mapeamento de cada mudança e o gabarito. Uso acadêmico, sem fim comercial |
+| Projeto | `bwapp/`: 199 arquivos PHP, 57.435 linhas, faixa G, pelo `bin/project-stats` (inclui cerca de 17 mil linhas da biblioteca NuSOAP que o projeto traz) |
+
+Neutralização (sem recorte; lista completa, arquivo por arquivo e linha por linha, em `experimentos/mapeamentos/bwapp.json`,
+com o SHA-256 de cada arquivo gerado em `saida_sha256`):
+
+1. **Sem recorte.** Entra todo o código de `app/` que passa pelo filtro de extração (o mesmo conjunto que o algoritmo e a
+   IA recebem). Nenhum arquivo foi retirado; o que entregava a falha
+   foi neutralizado nos itens abaixo.
+2. **Nomes.** As páginas cujo nome identifica a falha (149) foram renomeadas para `page_NNN.php`, numa permutação
+   sorteada com semente fixa (2026), e as 64 referências a elas foram atualizadas na mesma linha. Ficaram com o nome
+   original só os 34 arquivos da raiz de infraestrutura, cujo nome não identifica falha (`index.php`, `login.php`,
+   `functions_external.php` etc.). As funções do projeto que nomeavam a falha (29, ex.: `sqli_check_1`) e duas
+   variáveis foram renomeadas para nomes neutros, com todas as chamadas e usos.
+3. **Textos.** O `<h1>` e o `<title>` de 135 páginas, que nomeavam a falha, e 44 palavras em textos exibidos e literais
+   de mensagem (*SQL injection*, *XSS*, *traversal*, *vulnerable* etc.) foram trocados por textos neutros na mesma linha.
+4. **Comentários.** Comentários PHP (tokenizer do PHP) e HTML removidos em 195 arquivos, trocados pelo mesmo número de
+   quebras de linha. Fins de linha CRLF convertidos para LF.
+5. **API `mysql_*`.** A API `mysql_*` (removida no PHP 7.0, fora do alvo 7.4+/8.x) foi portada para `mysqli_*` na
+   mesma linha, a mesma adaptação feita nos casos do SARD (adaptação 4 da seção 1): 84 chamadas em 19 arquivos, entre
+   elas `mysql_query($sql, $link)` → `mysqli_query($link, $sql)`, `mysql_select_db($database, $link)` →
+   `mysqli_select_db($link, $database)`, `mysql_connect` → `mysqli_connect`, `mysql_fetch_array`/`mysql_num_rows`/
+   `mysql_close` → equivalentes `mysqli_*`, `mysql_error()` → `mysqli_error($link)` (`mysqli_connect_error()` na falha
+   de conexão) e `mysql_real_escape_string($data)` → `mysqli_real_escape_string($GLOBALS["link"], $data)`. Sem mudar a
+   montagem das consultas nem a sanitização. Cada troca, linha a linha, em `porte_mysqli` do mapeamento.
+6. **Numeração preservada.** Nenhuma alteração muda o número de linhas: a linha N de cada arquivo neutralizado
+   corresponde à linha N do original (conferido pelo script). Nenhuma alteração mexe em sources, sinks, sanitizações ou
+   literais secretos.
+
+Para reproduzir: `php bin/prepare-bwapp --forcar` (baixa o zip do commit, confere o SHA-256 do conteúdo, extrai com
+proteção contra Zip Slip e aplica a neutralização e o porte). O resultado deve ter os SHA-256 de `saida_sha256` no mapeamento.
+Nenhum código baixado foi executado.

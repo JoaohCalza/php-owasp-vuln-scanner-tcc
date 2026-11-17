@@ -933,11 +933,304 @@
         "xxe-1.php": 8,
         "xxe-2.php": 15
     },
+    "porte_mysqli": {
+        "connect.php": {
+            "23": [
+                "mysql_connect($server, $username, $password) -> mysqli_connect($server, $username, $password)"
+            ],
+            "31": [
+                "mysql_error() -> mysqli_connect_error()"
+            ],
+            "36": [
+                "mysql_select_db($database, $link) -> mysqli_select_db($link, $database)"
+            ],
+            "44": [
+                "mysql_error() -> mysqli_error($link)"
+            ]
+        },
+        "functions_external.php": {
+            "214": [
+                "mysql_real_escape_string($data) -> mysqli_real_escape_string($GLOBALS[\"link\"], $data)"
+            ]
+        },
+        "page_004.php": {
+            "67": [
+                "mysql_query($sql, $link) -> mysqli_query($link, $sql)"
+            ],
+            "69": [
+                "mysql_num_rows( -> mysqli_num_rows("
+            ],
+            "72": [
+                "mysql_fetch_array( -> mysqli_fetch_array("
+            ],
+            "80": [
+                "mysql_query($sql, $link) -> mysqli_query($link, $sql)"
+            ],
+            "82": [
+                "mysql_fetch_array( -> mysqli_fetch_array("
+            ],
+            "105": [
+                "mysql_close($link) -> mysqli_close($link)"
+            ]
+        },
+        "page_009.php": {
+            "144": [
+                "mysql_query($sql, $link) -> mysqli_query($link, $sql)"
+            ],
+            "149": [
+                "mysql_error() -> mysqli_error($link)"
+            ],
+            "156": [
+                "mysql_fetch_array( -> mysqli_fetch_array("
+            ],
+            "176": [
+                "mysql_close($link) -> mysqli_close($link)"
+            ]
+        },
+        "page_016.php": {
+            "67": [
+                "mysql_query($sql, $link) -> mysqli_query($link, $sql)"
+            ],
+            "70": [
+                "mysql_num_rows( -> mysqli_num_rows("
+            ],
+            "73": [
+                "mysql_fetch_array( -> mysqli_fetch_array("
+            ]
+        },
+        "page_048.php": {
+            "149": [
+                "mysql_query($sql, $link) -> mysqli_query($link, $sql)"
+            ],
+            "160": [
+                "mysql_error() -> mysqli_error($link)"
+            ],
+            "173": [
+                "mysql_num_rows( -> mysqli_num_rows("
+            ],
+            "176": [
+                "mysql_fetch_array( -> mysqli_fetch_array("
+            ],
+            "198": [
+                "mysql_close($link) -> mysqli_close($link)"
+            ]
+        },
+        "page_056.php": {
+            "123": [
+                "mysql_query($sql, $link) -> mysqli_query($link, $sql)"
+            ],
+            "126": [
+                "mysql_fetch_array( -> mysqli_fetch_array("
+            ],
+            "135": [
+                "mysql_close($link) -> mysqli_close($link)"
+            ]
+        },
+        "page_069.php": {
+            "145": [
+                "mysql_query($sql, $link) -> mysqli_query($link, $sql)"
+            ],
+            "156": [
+                "mysql_error() -> mysqli_error($link)"
+            ],
+            "169": [
+                "mysql_num_rows( -> mysqli_num_rows("
+            ],
+            "172": [
+                "mysql_fetch_array( -> mysqli_fetch_array("
+            ],
+            "214": [
+                "mysql_close($link) -> mysqli_close($link)"
+            ]
+        },
+        "page_082.php": {
+            "49": [
+                "mysql_query($sql, $link) -> mysqli_query($link, $sql)"
+            ],
+            "54": [
+                "mysql_error() -> mysqli_error($link)"
+            ],
+            "58": [
+                "mysql_num_rows( -> mysqli_num_rows("
+            ],
+            "61": [
+                "mysql_fetch_array( -> mysqli_fetch_array("
+            ],
+            "80": [
+                "mysql_close($link) -> mysqli_close($link)"
+            ]
+        },
+        "page_086.php": {
+            "149": [
+                "mysql_query($sql, $link) -> mysqli_query($link, $sql)"
+            ],
+            "160": [
+                "mysql_error() -> mysqli_error($link)"
+            ],
+            "173": [
+                "mysql_num_rows( -> mysqli_num_rows("
+            ],
+            "176": [
+                "mysql_fetch_array( -> mysqli_fetch_array("
+            ],
+            "198": [
+                "mysql_close($link) -> mysqli_close($link)"
+            ]
+        },
+        "page_097.php": {
+            "148": [
+                "mysql_query($sql, $link) -> mysqli_query($link, $sql)"
+            ],
+            "153": [
+                "mysql_error() -> mysqli_error($link)"
+            ],
+            "160": [
+                "mysql_fetch_array( -> mysqli_fetch_array("
+            ],
+            "180": [
+                "mysql_close($link) -> mysqli_close($link)"
+            ]
+        },
+        "page_103.php": {
+            "37": [
+                "mysql_query($sql, $link) -> mysqli_query($link, $sql)"
+            ],
+            "130": [
+                "mysql_fetch_array( -> mysqli_fetch_array("
+            ],
+            "177": [
+                "mysql_query($sql, $link) -> mysqli_query($link, $sql)"
+            ],
+            "188": [
+                "mysql_error() -> mysqli_error($link)"
+            ],
+            "202": [
+                "mysql_num_rows( -> mysqli_num_rows("
+            ],
+            "205": [
+                "mysql_fetch_array( -> mysqli_fetch_array("
+            ],
+            "266": [
+                "mysql_close($link) -> mysqli_close($link)"
+            ]
+        },
+        "page_112.php": {
+            "144": [
+                "mysql_query($sql, $link) -> mysqli_query($link, $sql)"
+            ],
+            "149": [
+                "mysql_error() -> mysqli_error($link)"
+            ],
+            "156": [
+                "mysql_fetch_array( -> mysqli_fetch_array("
+            ],
+            "176": [
+                "mysql_close($link) -> mysqli_close($link)"
+            ]
+        },
+        "page_117.php": {
+            "133": [
+                "mysql_query($sql, $link) -> mysqli_query($link, $sql)"
+            ],
+            "143": [
+                "mysql_num_rows( -> mysqli_num_rows("
+            ],
+            "157": [
+                "mysql_close($link) -> mysqli_close($link)"
+            ]
+        },
+        "page_130.php": {
+            "9": [
+                "mysql_query($sql, $link) -> mysqli_query($link, $sql)"
+            ],
+            "10": [
+                "mysql_fetch_array( -> mysqli_fetch_array("
+            ],
+            "11": [
+                "mysql_close($link) -> mysqli_close($link)"
+            ]
+        },
+        "page_131.php": {
+            "37": [
+                "mysql_query($sql, $link) -> mysqli_query($link, $sql)"
+            ],
+            "130": [
+                "mysql_fetch_array( -> mysqli_fetch_array("
+            ],
+            "177": [
+                "mysql_query($sql, $link) -> mysqli_query($link, $sql)"
+            ],
+            "188": [
+                "mysql_error() -> mysqli_error($link)"
+            ],
+            "202": [
+                "mysql_num_rows( -> mysqli_num_rows("
+            ],
+            "205": [
+                "mysql_fetch_array( -> mysqli_fetch_array("
+            ],
+            "266": [
+                "mysql_close($link) -> mysqli_close($link)"
+            ]
+        },
+        "page_137.php": {
+            "145": [
+                "mysql_query($sql, $link) -> mysqli_query($link, $sql)"
+            ],
+            "156": [
+                "mysql_error() -> mysqli_error($link)"
+            ],
+            "169": [
+                "mysql_num_rows( -> mysqli_num_rows("
+            ],
+            "172": [
+                "mysql_fetch_array( -> mysqli_fetch_array("
+            ],
+            "214": [
+                "mysql_close($link) -> mysqli_close($link)"
+            ]
+        },
+        "page_142.php": {
+            "49": [
+                "mysql_query($sql, $link) -> mysqli_query($link, $sql)"
+            ],
+            "54": [
+                "mysql_error() -> mysqli_error($link)"
+            ],
+            "58": [
+                "mysql_num_rows( -> mysqli_num_rows("
+            ],
+            "61": [
+                "mysql_fetch_array( -> mysqli_fetch_array("
+            ],
+            "80": [
+                "mysql_close($link) -> mysqli_close($link)"
+            ]
+        },
+        "page_149.php": {
+            "183": [
+                "mysql_query($sql, $link) -> mysqli_query($link, $sql)"
+            ],
+            "194": [
+                "mysql_error() -> mysqli_error($link)"
+            ],
+            "207": [
+                "mysql_num_rows( -> mysqli_num_rows("
+            ],
+            "210": [
+                "mysql_fetch_array( -> mysqli_fetch_array("
+            ],
+            "252": [
+                "mysql_close($link) -> mysqli_close($link)"
+            ]
+        }
+    },
     "contagens": {
         "referencias_atualizadas": 64,
         "chamadas_de_funcao_renomeadas": 240,
         "usos_de_variavel_renomeados": 31,
-        "palavras_neutralizadas": 44
+        "palavras_neutralizadas": 44,
+        "chamadas_mysql_portadas": 84
     },
     "saida_sha256": {
         "admin/index.php": "b8fe167f87895534ba1ba31cb1d832afdfa9572d6ccdd4c1551ba418c6ef9ae3",
@@ -947,10 +1240,10 @@
         "captcha_box.php": "b2b5f594751a1e107d9001db018ee7a1529717de5b3c6acd3e7001143dc46249",
         "config.inc": "65d8efa4656b24313f2853ba9b4812f53de1db5cec9ec1c6579a5b95949a06f8",
         "config.inc.php": "65b15281588382bcab3ae7d61ee0d3ea0901d181c25ec07f5ee8e66861126528",
-        "connect.php": "91baa3b14bb384e38f2909f86761255f9679b097ba52e2248c8f63465aa35c4a",
+        "connect.php": "df490b9ac4f3336359ee6f703de37f81aeded0c099387e119c936e0c3cdcd7b2",
         "connect_i.php": "ee7df8799df58aeece3da4e1a21d30c15e3ef3f448c9724fd4426fabef33e308",
         "credits.php": "12ec4a4c6e91ce8beb4227a10679133c81cfd6f47357a713d5d5ab678874eadd",
-        "functions_external.php": "dbc0f535e52f76166b1abd214d08eefaafe870f5cf37fdcbec3e3fdf1b587afe",
+        "functions_external.php": "6e950d67d06ea50d30511e061a2ca38df58fd16a0b865bb1e2861910f97229a9",
         "index.php": "b83142e0bc68045e676174daa54c42b5a27eb2428f8d6dc9fca8813cc122ecd2",
         "info.php": "77153630d4f1f2035167e2db73ea3c872ef537733f224641d795ef27923a817a",
         "info_install.php": "cb3c9c078d04ff78ce2cd73b357738d8759bb8b5ac497a6c6ffec80d70b716d1",
@@ -964,19 +1257,19 @@
         "page_001.php": "13aae6d6f4b6ebad1eb0042f25cca4d13adfad9ef63c0ddb2804cea2baafc7f6",
         "page_002.php": "50e6b4009c48cfe62b42f1fdf759d8d159d2a4c0f8b9901fbab664f1c74d08d5",
         "page_003.php": "722865b0eaad68a08efff7b161d5b7e422046cfd940cdf703c90b6d08b7f9aa0",
-        "page_004.php": "10d60259449bddb441e3286c7ca9b9df6c3e5a848a018ed55e7c5485d167eb61",
+        "page_004.php": "7da4388dfd274a553b48f4887e676a19be125972f62550969b4f6a84dbe57db2",
         "page_005.php": "aa158a612e4d3e7ca9220a43aa7e8e7200bd34d67a97a9fe5a7d2258214beb1b",
         "page_006.php": "be6ba86037ccf163c4506db1faa8c94b4e211c31e5619ee16fcbd8fd48cca9be",
         "page_007.php": "a785ee74b924a7ee932db91b4caa0ef45f0c54f006bfbdf1afd20c07943272d5",
         "page_008.php": "27116962a17753563cf9207b19c8b4275cf28e00ce63bce7505b70948b219a15",
-        "page_009.php": "1fc8082faa8c0aed5168008bdbb94121e4c3644ef829291b4a9630dba4e69f05",
+        "page_009.php": "d6889d54b943a28c07fdc6f5644263c7398a25d2dbb997b4deb25b9690d8cce5",
         "page_010.php": "fd68de48b0077e3be648a19377b3ac4be132cd2a38b1d6ac905927c88afbe0c3",
         "page_011.php": "9fcc4541766b35005ed9625c82c937beba229713bf1e70e8f870ad1004be162c",
         "page_012.php": "72674b7c8e8969ff4154eb0d10a44da3cf6aef32dd7e49fb0fbac8ffd563f31c",
         "page_013.php": "7f20de40507c5716da059752dc68c6147e1f9a251342f59790ca8217eb7019a7",
         "page_014.php": "69df1b86fe63f8f7472fa5d1d9beee72364575b717b2654aa29fbcd3cb8bef2c",
         "page_015.php": "5b554661317964648f6dae321d57001ebfc8440617efafc5f8f898a195a103e3",
-        "page_016.php": "9fc642547739a78de6dfe2dea5126cfb6f5ed46d8079804bef7e5c331dc68dac",
+        "page_016.php": "a38d9c910f72a829ea72b401694f2384955f4e7f6c2c90a3069bf2240a54c98a",
         "page_017.php": "93c568422839c6a47eefd0146511e2453c95a73a1f1a8cbeaeb7b520f0c02e88",
         "page_018.php": "9d2ecb65c35b58b41dc117550f5997f5c96ec57f523fb154bd527386504f459b",
         "page_019.php": "9dfd65ea08a212198f2d78fc4242be46be46a4bdc57a07bd4fe012ee8d1942cd",
@@ -1008,7 +1301,7 @@
         "page_045.php": "3720b2dd4830a0f6e84cac09e310bce2a10d3c461885117e57375b603263707a",
         "page_046.php": "ead9b86c1623f1be9f81fe30a63c316419340fc5eb4b6a45940b61fcd72b2613",
         "page_047.php": "ff173bca9398a08e09432b8d95e3b358fb4660acde4ad63d1eb6395d78c8b4fe",
-        "page_048.php": "7aeb013d1c019234e15c1ff71b0199bcb9f25e1fe10c68900dfe82e06d164e96",
+        "page_048.php": "4735ca7010242e5b6b0d8319fb60233ffd1b06af8aa89a02748a116de2950338",
         "page_049.php": "05909ff0dfc03a150439818f89ab0b61a18d2d1a900e169c68ff1316318e192b",
         "page_050.php": "90c16ec172191ab6e375668f1dfd4a860ecfad99ac06299b424a1b80ea2f9a0e",
         "page_051.php": "969582fab31e045e0e038f395704a9ab6987b2b7f20378058a215730b706854f",
@@ -1016,7 +1309,7 @@
         "page_053.php": "33c52db7752ece8dd5cc3b45ae15eb65f9875830ace9e652f6b0be633207665d",
         "page_054.php": "c85cdd68e6335b68f233b66ba7b96df31e38f8dcf9716481edae770ea0d7024e",
         "page_055.php": "6cc01291977beb85abb43919d653eeee3265232b62b825ceb6cf2d9cb1b0bf8b",
-        "page_056.php": "5cbf6e44156dea0f0d44c090e585daaaec842ba4365029ad6afe21c8941c4bbb",
+        "page_056.php": "fa1133cc5a67b97669c555b71cd075cd9c5fa3d59b899faa6fd872fcfa06b20b",
         "page_057.php": "587ffd2a6168efb44270c123842d49a32c84c7ce5210d46bb0b4c9bf28da4d76",
         "page_058.php": "9efdd7b6e6bee8d9341af826371272e6371f5e34893b6f413a564885b63c5fbe",
         "page_059.php": "58ffaa693264e88a1c682f72bfcc3c9a53f12be0aef58bc6f74d41a26e6304b3",
@@ -1029,7 +1322,7 @@
         "page_066.php": "da0463b12f9b9b8ba1c4cdbdd98248df7e162e2f76746904d9b0929f1455ebe1",
         "page_067.php": "3d793945aff7d59c0a677034864c7107ef9b7e3a353cf44e19c6fabbac31cc15",
         "page_068.php": "dd935106eb54c9b85d3bda5d30abbca9153bf988214e5f8e23cce5ab3911029e",
-        "page_069.php": "833c66d78a2e0c4d21e5c0f0b9b8c65c1b3c2e23e4fae62dc9fbc45ec9b63380",
+        "page_069.php": "860c80261bad58100f75c482bf4328f3f47a8a8b94df9383ed389b661843bf74",
         "page_070.php": "5d469f8a5b507a3e40a6af88610a0577bfa2fca2ff3248a7e8121bbf22aa9858",
         "page_071.php": "d3ec496234f87fdb511ff9064f8c7e252c7c1100f394c3442e42f9e406797d0a",
         "page_072.php": "b4fa321fb71b9d5493348a86d886b58e4cfd515429be458ec4c6dad8506da3d7",
@@ -1042,11 +1335,11 @@
         "page_079.php": "f61c9a00fb2ac371e17080dec259f67ee98cfc2b67c60dd6fa6b9ad2da3032a8",
         "page_080.php": "1fd3e22df68cba8abb453bc597734bcbd6b795c7458c71203809e4653061b3f6",
         "page_081.php": "6ed26c6ef8c96fa9f293d2178c7625cbb47728858b83dc90cf73a64635bf456d",
-        "page_082.php": "4857a5671b40576a5ac9f30cd50f07edc05deed42a3f94a09d0078ece1d1453e",
+        "page_082.php": "85255cfc02b36059ba2dce1aa2fc66cb7b6ecd5f2d08fbee1fcfacff8412cf96",
         "page_083.php": "1f9013d61d0de7452fcf82af41258d13e173c5031392dc61a92ceac23ab5aa9c",
         "page_084.php": "217aae6c5dae2958a7a359116421baabf515d3c782aa3dfd622f909417ce912d",
         "page_085.php": "68547d9a318232779c6740d427dbb2d599ac1fd6f319677128947e06c5c2c981",
-        "page_086.php": "c3b6355914fca74cab48bba8128961b96435d4fb669eb8a99970e4366c7592c8",
+        "page_086.php": "97362c73340f03ee7e9bf2f1d2b2a3830ff11607e0d338159c70f76956ada977",
         "page_087.php": "7cda6fdd2decf9194892f69eb1a12e09fb6f1800149434bb92ff6b58c51bb214",
         "page_088.php": "c291857d7fc59a6999c2dc1da995462b9c1bd78b6ecfa97249c81c7213389467",
         "page_089.php": "2c835d2a927b97e036d78b8a56be72b042facd30287a847806231fdc1c14394e",
@@ -1057,13 +1350,13 @@
         "page_094.php": "6a1bf2d750a4c6d9e0f692cbb5ffe86840d94417d7a0cc01221776be70092af0",
         "page_095.php": "44cce2a2cd5bea1ac220487cfc76eabe5ed07b05a1ff8031d3bc251379c0782c",
         "page_096.php": "02c84d139b0c877deb277cd256a0d7401b943b551981a38c7177d8a4a90f9c1e",
-        "page_097.php": "8672c9d86f224f6e10ee1710b20a30b25fd97015761e6e02728d7bac13aca60b",
+        "page_097.php": "c951b39b3936d690b95f235bd3940dface58295ef6c42a56a5a6fa717d70ec61",
         "page_098.php": "6f7411b5fac505b5be2d44011e7db36b141c1d263dfa9a2a862869feb9c72387",
         "page_099.php": "2ab9dcb94165217a2f16622f26ac34161da4d64c2dbf34cfd9f59ceb1acf1f92",
         "page_100.php": "24654a24e19612030b96487a7c62e0e9cc556a58f1e3152348444f73e61b6708",
         "page_101.php": "ade3865b7ad62c916d7c11a28c68b0b0a603e22af97f7791463eab570f7fbea2",
         "page_102.php": "173f98e82388aa17bed0b3b1fa47f35941fabbd7bd6c626401199a50a34e0f03",
-        "page_103.php": "754be270779467a54ce8f6bd886ab723e5122d5d15dc91b9a31837121d7f8d41",
+        "page_103.php": "aef194e392c4372d6d56c7c103eac49de830c527791296bd726f00c13022666d",
         "page_104.php": "239129529faf2d0d8aa0d28d3e39b95e786ac6be565b122594747b18c8f198de",
         "page_105.php": "e08cc0ce6d32803f15670f9cb4fb931326561d4f62dc77767d88a3fca0876ad2",
         "page_106.php": "1b68f0fa309791e4da52a8a0e618ba177f57590e9b390ff7ac58907622804447",
@@ -1072,12 +1365,12 @@
         "page_109.php": "164d4297605a30b7a4d596c67fa28d1c9b60e99e6c6f680d15f8d67be89d6717",
         "page_110.php": "1a78bd2fcc556e96ed1b4414e6856db3c78b89280299a5663b88ae22688c6f3c",
         "page_111.php": "b17b626aa7ad6a3dada09b9e0027cde15f89132080999f73c0fccb365ea9c995",
-        "page_112.php": "1dce52f807e7f5b1dbe3f80b23cebf157d3bf1ee010464a8e09fcb46b29bb799",
+        "page_112.php": "0d9a9f6a0e88a35b318fb747b0fa08435b82a3b64cb2f7dde1a7e223ad74d999",
         "page_113.php": "a46a37b9533bab7062546607d13eefb391ffd8edf3a6293ee3e0ec9baef4a74a",
         "page_114.php": "4b53e66ff0f7d34787ebaef78fc7239c88fcce293d7b9d20eb14474af7eb5031",
         "page_115.php": "df0a977aab3423b1e3250ff127f4c0c98daf12e14f482db3779f872cc7f8b40a",
         "page_116.php": "632d3b20d8b4fc2b40212eb9800ed33606d505a43d9c30a937ce6224d4b322d4",
-        "page_117.php": "cfe6fa6fdc3e3852170d3122ab77df903c4a34bd642f3262d06a738a3fc22607",
+        "page_117.php": "c6ca3eb6024628fb19c512746de5892f5fa89866900eec64e09a2f6657f9f08d",
         "page_118.php": "c306545492c9d004cad6af4f61aff5f32f8c49173253a42d5cacb7682012ccd3",
         "page_119.php": "2632e9ce7a0b8f77bb36ed0e4ff99538d72d56cc86d6119cd41ef9bae4baca5e",
         "page_120.php": "2ba7abe2f17cc071a2b2bbd38961c8f9162cb2b47d1773b1eff4a63041fd2ab5",
@@ -1090,26 +1383,26 @@
         "page_127.php": "aa3f394ff41f6620f43606a71dc11e103dc981c496e3db058bb43b1a302acd3b",
         "page_128.php": "1d5c08d121c0bada09f8620bb6932a2bde7890809bc65a198dad647c06754a1f",
         "page_129.php": "d08dd5f97fa873629822e0535b95a2570b27080ffb92e7aa0d8a3cc41475e09b",
-        "page_130.php": "281bb22715120aa3fe060a197221f482f9858d863e869805b931df831d1a65ec",
-        "page_131.php": "3c01b984346d56e8bcf08df92b2acd25906c56386b8259ab0bf77ec7850260df",
+        "page_130.php": "889e0ff9f15efb063e2b1247501f311ce34fd251db6fc58e1eaf6a19101da74b",
+        "page_131.php": "f9f892574dcd54f029126bf327007f77a66de42fe0e460f9b080f022fcb003f8",
         "page_132.php": "955d65bfdc199ac994173baea87a4428f609b1bead45894a118b17166b9aa8a4",
         "page_133.php": "d939f9a15286b72fe44d88fa81245833a96ce08f6bbbaf81ece3c2a2655d674d",
         "page_134.php": "4c0c5be9722ee6832234dbe319dbb5e282668e75ff495dbc60a27b643c528592",
         "page_135.php": "789edb20c6a33c014fcaed189921ecd22535c4b46e74da2d26cc647ebc4d46d3",
         "page_136.php": "307c256695972df8bff6d2066694e5e9f47cb630959c82e43f70bc5f45fabae6",
-        "page_137.php": "3f0af0b1d80a3eb5d5724c6e4fde88362e620627a9f07b3c1f704c0c65f9a91e",
+        "page_137.php": "a3fa870ab51d1d36f2c2a8316f521591c0fb0ae3b70b7df407b9dcadb8c0ff08",
         "page_138.php": "27d2f441f458ccd8bf0b98ff6ec3014201fcd1c9d9a435ef991fc51be28c67bf",
         "page_139.php": "da9ae9af3dbafc479950e4cb41a711110d4a1b0e459b571f2f1d1d0e4314c674",
         "page_140.php": "84944fa9bca1007e121944e1ae2347f2789aa3ddc2748f726b682521a7cf9a65",
         "page_141.php": "1c5d25fddb5062002f78d8cc17a5ceb208c0b63ef3e51318a7fe460270fb3820",
-        "page_142.php": "e816fac67537b1953f7f890f3b48f86dd0251b69e2e6024a2ceeefab88e7d9b0",
+        "page_142.php": "0b0615466fb84e4ad237d98663ee68bde31143aaef55c4cc6bb20b583781f594",
         "page_143.php": "604e60d2c94985282b1929506bd76d26dfbba9d18748465d71522fc10aa68e46",
         "page_144.php": "ac01c659797862c13740e286a04676a7457877158e4266785ece3463967f4718",
         "page_145.php": "15772b38604060627f431343970ccd5bf9b12f9a7375f537dff0f2e59ae0a028",
         "page_146.php": "bca29943ab5f00721136ab870fa513ca6486a8cd11fdbcd564a505541f966d94",
         "page_147.php": "846846ad5bb9eade3779cfa70b1c64a5d9ca2aa285513ec5510b0fd7f2be63b5",
         "page_148.php": "de4206880131d017a19f34f5f572381d78049d6c37f025110d16f9e85ce0829b",
-        "page_149.php": "1930eecede8ee042d745237c8b7a5008c30a16546602393dc404261dbb50268e",
+        "page_149.php": "54804ab268967d3a149a294942c19e5c9114ba5604b324c604a0280b25518821",
         "password_change.php": "eacb562045535c8e2d2eb84ee70e59955abed5b64b1dece009cae38849b09cfc",
         "phpinfo.php": "fb7ef4173aebcff4193fbd1ba9a864914fcb7f5caabc2eaf472d564fe8ca4cbb",
         "portal.php": "6dbc5d17cd911b9347f3650c8f3ece9058b796f3d17f351a0eb8a1969ac87db2",

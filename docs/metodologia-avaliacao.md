@@ -82,12 +82,13 @@ Contadas em linhas dos arquivos PHP analisados (o mesmo conjunto de arquivos que
 | M | 500 a 5.000 |
 | G | > 5.000 |
 
-### 5.2 Composição do dataset (~43 projetos)
+### 5.2 Composição do dataset (43 projetos)
 
 | Fonte | Quantidade | Faixa | Gabarito |
 |---|---|---|---|
 | NIST SARD, *PHP Vulnerability Test Suite* | ~36 casos de arquivo único, cada caso é um projeto. Amostra estratificada pelas CWEs do escopo disponíveis no SARD (89, 79, 78, 94/95, 98, 22): 4 vulneráveis + 2 seguros por CWE, só casos cuja source é superglobal HTTP | P | Publicado pelo SARD e conferido contra o escopo |
 | DVWA, com commit fixado | 1 projeto; gabarito só nos módulos e níveis do escopo | Medida pelo `bin/project-stats` | Anotado manualmente |
+| bWAPP 2.2, com commit fixado | 1 projeto inteiro, sem recorte (199 arquivos, 57.435 linhas) | G | Anotado manualmente a partir da lista oficial de falhas do projeto, conferida no código |
 | Projetos próprios | 6, sendo 2 por faixa (~400, ~3.000 e ~6.000–9.000 linhas), com fluxos entre arquivos de 1, 2 e 3+ saltos e iscas (sanitizer correto, prepared statement, whitelist, `md5` fora de contexto de senha) e casos de proteção parcial | P, M e G | Anotado na criação |
 
 - **Revisão de 14/11/2026 (prazo):** os projetos próprios caem de 6 para **4**, com 1 P, 1 M e 2 G
@@ -95,9 +96,23 @@ Contadas em linhas dos arquivos PHP analisados (o mesmo conjunto de arquivos que
   menos 2 projetos de vários arquivos, o mínimo para a análise de degradação. No mesmo dia o usuário pediu um
   projeto maior. A geração de um terceiro projeto G próprio (`proprio-g-03`, cerca de 10.000 linhas) foi interrompida
   e descartada. Em seu lugar entrou o **OWASP Mutillidae II** (commit fixado, GPL-3.0), recortado em cerca de 8.000 a
-  10.500 linhas para caber no chat da IA e neutralizado como o DVWA, com o rótulo de fonte `Mutillidae`. Ele é o maior
-  projeto do dataset e o único da faixa G que não foi gerado por IA, o que também reduz o viés de familiaridade. Total:
-  4 projetos próprios e 42 projetos no dataset.
+  10.500 linhas para caber no chat da IA e neutralizado como o DVWA, com o rótulo de fonte `Mutillidae`. Ele e o bWAPP são
+  os projetos da faixa G que não foram gerados por IA, o que também reduz o viés de familiaridade.
+- **bWAPP 2.2** (commit `53bcfdd5` de github.com/raesene/bWAPP, CC BY-NC-ND 4.0), com o rótulo de fonte `bWAPP`: o maior
+  projeto do dataset (199 arquivos, 57.435 linhas, faixa G), analisado **inteiro**, sem recorte, inclusive a biblioteca
+  NuSOAP que ele traz. Neutralizado com as mesmas regras do DVWA e do Mutillidae (páginas renomeadas para `page_NNN.php`,
+  funções, títulos e textos que nomeiam a falha trocados, comentários removidos, numeração de linhas preservada) e com
+  a API `mysql_*` (removida no PHP 7.0) portada para `mysqli_*` na mesma linha, como nos casos do SARD. Como a
+  licença não permite distribuir versão modificada, a cópia neutralizada não é versionada e é gerada por
+  `php bin/prepare-bwapp` (detalhes em [FONTES.md](../experimentos/projetos/FONTES.md), seção 4). Gabarito anotado a
+  partir da lista oficial de falhas, por categoria, e conferido no código, com as mesmas regras de escopo: `$_FILES[...]['name']`
+  em caminho de arquivo é caso seguro (o PHP já aplica `basename`); respostas XML/JSON não contam como XSS; o cabeçalho
+  `Host` é fonte (`HTTP_*`); arquivos que nenhum outro carrega ficam fora (código nunca executado). Resultado: 93 itens
+  (SQL 18, XSS 43, comando 4, código 2, inclusão 1, caminho 5, credencial 6, criptografia 14), 35 com fluxo entre
+  arquivos, e 95 casos seguros. Decisões registradas em `experimentos/gabaritos/bwapp.json` (observações) e
+  `experimentos/mapeamentos/bwapp-revisao/`.
+- **Total:** 43 projetos (36 SARD, DVWA, Mutillidae, bWAPP e 4 próprios), 103.228 linhas, 314 itens (110 com fluxo
+  entre arquivos) e 200 casos seguros. Resumo por projeto em [experimentos/README.md](../experimentos/README.md).
 - **Revisão do gabarito:** o agente propõe; o usuário revisa e aprova **projeto por projeto** e cria a tag
   `gabarito-v1` antes de qualquer execução do algoritmo ou da IA.
 - **Revisão de 14/11/2026 (antes do congelamento):** três revisores independentes (agentes Claude Opus 5.5, sem rodar o
@@ -557,8 +572,8 @@ até o sink, aponta o `echo`.
   registrar, por projeto, o modelo, a data e se o raciocínio estendido estava ligado
 - [x] Como enviar projetos que excedem o que o chat aceita → projeto inteiro numa mensagem só; se não couber, é
   excluído e reportado (seções 5.3 e 5.4)
-- [x] Datasets com ground truth e faixas de tamanho e complexidade → 42 projetos (36 SARD, DVWA, Mutillidae e 4 próprios),
-  221 itens (revisados em 14/11/2026), resumo em [experimentos/README.md](../experimentos/README.md). Falta a revisão do usuário e a tag `gabarito-v1`
+- [x] Datasets com ground truth e faixas de tamanho e complexidade → 43 projetos (36 SARD, DVWA, Mutillidae, bWAPP e 4 próprios),
+  314 itens, resumo em [experimentos/README.md](../experimentos/README.md). Falta a aprovação do usuário e a tag `gabarito-v2`
 - [x] Formato do arquivo de ground truth → JSON por projeto, seção 6 (validador: `bin/validate-ground-truth`; métricas:
   `bin/project-stats`)
 - [x] Script de cálculo automático das métricas → `bin/evaluate`, convenções na seção 7 (execução em lote do
