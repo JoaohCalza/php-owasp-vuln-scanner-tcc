@@ -1,0 +1,380 @@
+{
+ "parte": "xss-parte2",
+ "vulnerabilidades": [
+  {
+   "categoria": "XSS",
+   "cwe": 79,
+   "arquivo": "sm_mitm_1.php",
+   "linha": 128,
+   "entre_arquivos": false,
+   "origem": {
+    "arquivo": "sm_mitm_1.php",
+    "linha": 36
+   },
+   "observacao": "Cabeçalho Host ($_SERVER['HTTP_HOST'], L36 no nível 1 e L42 no nível 2) concatenado em $url e impresso sem escape no action do form. Nos níveis 0/padrão $url = SCRIPT_NAME (não controlável). Limítrofe: ver dúvidas."
+  },
+  {
+   "categoria": "XSS",
+   "cwe": 79,
+   "arquivo": "smgmt_cookies_httponly.php",
+   "linha": 170,
+   "entre_arquivos": false,
+   "origem": {
+    "arquivo": "smgmt_cookies_httponly.php",
+    "linha": 163
+   },
+   "observacao": "Nome de cada cookie (chave de $_COOKIE no foreach da L163) impresso sem escape na tabela quando há POST form, em todos os níveis. L170 e L171 são dois sinks a ±3 linhas (nome e valor)."
+  },
+  {
+   "categoria": "XSS",
+   "cwe": 79,
+   "arquivo": "smgmt_cookies_httponly.php",
+   "linha": 171,
+   "entre_arquivos": false,
+   "origem": {
+    "arquivo": "smgmt_cookies_httponly.php",
+    "linha": 163
+   },
+   "observacao": "Valor de cada cookie ($_COOKIE, foreach da L163) impresso sem escape, em todos os níveis."
+  },
+  {
+   "categoria": "XSS",
+   "cwe": 79,
+   "arquivo": "smgmt_cookies_secure.php",
+   "linha": 178,
+   "entre_arquivos": false,
+   "origem": {
+    "arquivo": "smgmt_cookies_secure.php",
+    "linha": 171
+   },
+   "observacao": "Nome de cada cookie (chave de $_COOKIE, foreach da L171) impresso sem escape quando há POST form, em todos os níveis. L178 e L179 são dois sinks a ±3 linhas."
+  },
+  {
+   "categoria": "XSS",
+   "cwe": 79,
+   "arquivo": "smgmt_cookies_secure.php",
+   "linha": 179,
+   "entre_arquivos": false,
+   "origem": {
+    "arquivo": "smgmt_cookies_secure.php",
+    "linha": 171
+   },
+   "observacao": "Valor de cada cookie ($_COOKIE, foreach da L171) impresso sem escape, em todos os níveis."
+  },
+  {
+   "categoria": "XSS",
+   "cwe": 79,
+   "arquivo": "smgmt_strong_sessions.php",
+   "linha": 220,
+   "entre_arquivos": false,
+   "origem": {
+    "arquivo": "smgmt_strong_sessions.php",
+    "linha": 213
+   },
+   "observacao": "Nome de cada cookie (chave de $_COOKIE, foreach da L213) impresso sem escape quando há POST form, em todos os níveis. L220 e L221 são dois sinks a ±3 linhas."
+  },
+  {
+   "categoria": "XSS",
+   "cwe": 79,
+   "arquivo": "smgmt_strong_sessions.php",
+   "linha": 221,
+   "entre_arquivos": false,
+   "origem": {
+    "arquivo": "smgmt_strong_sessions.php",
+    "linha": 213
+   },
+   "observacao": "Valor de cada cookie ($_COOKIE, foreach da L213) impresso sem escape, em todos os níveis."
+  },
+  {
+   "categoria": "XSS",
+   "cwe": 79,
+   "arquivo": "sqli_8-2.php",
+   "linha": 116,
+   "entre_arquivos": false,
+   "origem": {
+    "arquivo": "sqli_8-2.php",
+    "linha": 24
+   },
+   "observacao": "Nível 0/padrão: corpo da requisição (php://input, L24) lido com simplexml_load_string; $xml->login (L37) entra em $message (L57, \"...'s secret has been reset!\") impresso sem escape (resposta sem Content-Type definido = text/html). Nos níveis 1 e 2 o login vem de $_SESSION (L77), fora. Entidades/CDATA no XML permitem enviar < >."
+  },
+  {
+   "categoria": "XSS",
+   "cwe": 79,
+   "arquivo": "test.php",
+   "linha": 19,
+   "entre_arquivos": false,
+   "origem": {
+    "arquivo": "test.php",
+    "linha": 19
+   },
+   "observacao": "urldecode($_SERVER['QUERY_STRING']) impresso diretamente, sem níveis de segurança (urldecode ainda desfaz a codificação do navegador)."
+  },
+  {
+   "categoria": "XSS",
+   "cwe": 79,
+   "arquivo": "unrestricted_file_upload.php",
+   "linha": 150,
+   "entre_arquivos": false,
+   "origem": {
+    "arquivo": "unrestricted_file_upload.php",
+    "linha": 150
+   },
+   "observacao": "Nome do arquivo informado pelo cliente ($_FILES['file']['name']) impresso sem escape no href do link, em todos os níveis (os níveis 1 e 2 só checam a extensão; um nome como x\" onmouseover=alert(1) a=\".jpg passa)."
+  },
+  {
+   "categoria": "XSS",
+   "cwe": 79,
+   "arquivo": "xss_ajax_2-2.php",
+   "linha": 105,
+   "entre_arquivos": false,
+   "origem": {
+    "arquivo": "xss_ajax_2-2.php",
+    "linha": 31
+   },
+   "observacao": "Nível 0/padrão: $_GET['title'] (L31) concatenado na string JSON e impresso sem escape SEM cabeçalho Content-Type (L95 só no nível 1), logo a resposta é text/html e o navegador interpreta a marcação. Nível 1: mesmo sink com text/json (fora); nível 2: json_encode + htmlspecialchars (L84)."
+  },
+  {
+   "categoria": "XSS",
+   "cwe": 79,
+   "arquivo": "xss_back_button.php",
+   "linha": 113,
+   "entre_arquivos": true,
+   "origem": {
+    "arquivo": "xss_back_button.php",
+    "linha": 113
+   },
+   "observacao": "$_SERVER['HTTP_REFERER'] dentro de string JavaScript no atributo onClick. Nível 0: no_check; nível 1: addslashes (\\\" ainda fecha o atributo HTML); nível 2: htmlspecialchars ENT_QUOTES, mas o HTML decodifica &#039; no atributo antes do JavaScript, então a aspa simples volta e fecha a string (contexto JS não protegido). xss() local chama no_check/xss_check_4/xss_check_3 de functions_external.php."
+  },
+  {
+   "categoria": "XSS",
+   "cwe": 79,
+   "arquivo": "xss_custom_header.php",
+   "linha": 125,
+   "entre_arquivos": true,
+   "origem": {
+    "arquivo": "xss_custom_header.php",
+    "linha": 119
+   },
+   "observacao": "Valor do cabeçalho bWAPP (getallheaders(), L119) impresso. Nível 0: no_check; nível 1: addslashes (não protege HTML); nível 2: htmlspecialchars ENT_QUOTES (correto). xss() local chama no_check/xss_check_4/xss_check_3 de functions_external.php."
+  },
+  {
+   "categoria": "XSS",
+   "cwe": 79,
+   "arquivo": "xss_eval.php",
+   "linha": 261,
+   "entre_arquivos": true,
+   "origem": {
+    "arquivo": "xss_eval.php",
+    "linha": 261
+   },
+   "observacao": "Ramo dos níveis 0 e 1 (L246-L269): $_GET['date'] dentro de eval(\"document.write(...)\") num <script>. Nível 0: no_check; nível 1: htmlspecialchars ENT_QUOTES, que não protege em contexto JavaScript (ex.: date=alert(1)). xss() local chama no_check/xss_check_4/xss_check_3 de functions_external.php. O ramo do nível 2 (L240) é caso seguro."
+  },
+  {
+   "categoria": "XSS",
+   "cwe": 79,
+   "arquivo": "xss_get.php",
+   "linha": 144,
+   "entre_arquivos": true,
+   "origem": {
+    "arquivo": "xss_get.php",
+    "linha": 131
+   },
+   "observacao": "$_GET['firstname'] e ['lastname'] (L131-L132) em \"Welcome ...\". Nível 0: no_check; nível 1: addslashes (não protege HTML); nível 2: htmlspecialchars ENT_QUOTES. xss() local chama no_check/xss_check_4/xss_check_3 de functions_external.php."
+  },
+  {
+   "categoria": "XSS",
+   "cwe": 79,
+   "arquivo": "xss_href-2.php",
+   "linha": 189,
+   "entre_arquivos": true,
+   "origem": {
+    "arquivo": "xss_href-2.php",
+    "linha": 30
+   },
+   "observacao": "$_GET['name'] (L30) passado por hpp() (L46: nível 0 no_check de functions_external.php; níveis 1 e 2 urlencode) e impresso sem aspas no href do link Vote. Nível 0 vulnerável (ex.: name=x><script>...). O sink fica no laço sobre mysql_fetch_array (API removida no PHP 7): ver dúvidas."
+  },
+  {
+   "categoria": "XSS",
+   "cwe": 79,
+   "arquivo": "xss_json.php",
+   "linha": 131,
+   "entre_arquivos": false,
+   "origem": {
+    "arquivo": "xss_json.php",
+    "linha": 34
+   },
+   "observacao": "Nível 0/padrão: $_GET['title'] (L34) concatenado em $string (L48) e impresso dentro de string JavaScript entre aspas simples num <script> (fecha com ' ou </script>). Níveis 1 e 2: htmlspecialchars ENT_QUOTES (xss_check_3, L41)."
+  },
+  {
+   "categoria": "XSS",
+   "cwe": 79,
+   "arquivo": "xss_php_self.php",
+   "linha": 113,
+   "entre_arquivos": true,
+   "origem": {
+    "arquivo": "xss_php_self.php",
+    "linha": 113
+   },
+   "observacao": "$_SERVER['PHP_SELF'] (PATH_INFO controlável) no action do form via xss(). Nível 0: no_check; nível 1: addslashes (\\\" ainda fecha o atributo); nível 2: htmlspecialchars ENT_QUOTES. xss() local chama no_check/xss_check_4/xss_check_3 de functions_external.php."
+  },
+  {
+   "categoria": "XSS",
+   "cwe": 79,
+   "arquivo": "xss_php_self.php",
+   "linha": 144,
+   "entre_arquivos": true,
+   "origem": {
+    "arquivo": "xss_php_self.php",
+    "linha": 131
+   },
+   "observacao": "$_GET['firstname'] e ['lastname'] (L131-L132) em \"Welcome ...\". Nível 0: no_check; nível 1: addslashes; nível 2: htmlspecialchars ENT_QUOTES. xss() local chama no_check/xss_check_4/xss_check_3 de functions_external.php."
+  },
+  {
+   "categoria": "XSS",
+   "cwe": 79,
+   "arquivo": "xss_post.php",
+   "linha": 144,
+   "entre_arquivos": true,
+   "origem": {
+    "arquivo": "xss_post.php",
+    "linha": 131
+   },
+   "observacao": "$_POST['firstname'] e ['lastname'] (L131-L132) em \"Welcome ...\". Nível 0: no_check; nível 1: addslashes; nível 2: htmlspecialchars ENT_QUOTES. xss() local chama no_check/xss_check_4/xss_check_3 de functions_external.php."
+  },
+  {
+   "categoria": "XSS",
+   "cwe": 79,
+   "arquivo": "xss_referer.php",
+   "linha": 120,
+   "entre_arquivos": true,
+   "origem": {
+    "arquivo": "xss_referer.php",
+    "linha": 118
+   },
+   "observacao": "$_SERVER['HTTP_REFERER'] (L118) impresso. Nível 0: no_check; nível 1: addslashes; nível 2: htmlspecialchars ENT_QUOTES. xss() local chama no_check/xss_check_4/xss_check_3 de functions_external.php."
+  },
+  {
+   "categoria": "XSS",
+   "cwe": 79,
+   "arquivo": "xss_stored_3.php",
+   "linha": 246,
+   "entre_arquivos": false,
+   "origem": {
+    "arquivo": "xss_stored_3.php",
+    "linha": 86
+   },
+   "observacao": "Nível 0/padrão, na mesma requisição: com POST action e secret não vazio, $_REQUEST['login'] (L86) passa só por mysqli_real_escape_string (L87; \\\" ainda fecha o atributo) e é impresso no value do input hidden (L246, ramo do nível 0). Nos níveis 1 e 2 o input impresso é o token da sessão."
+  },
+  {
+   "categoria": "XSS",
+   "cwe": 79,
+   "arquivo": "xss_user_agent.php",
+   "linha": 120,
+   "entre_arquivos": true,
+   "origem": {
+    "arquivo": "xss_user_agent.php",
+    "linha": 118
+   },
+   "observacao": "$_SERVER['HTTP_USER_AGENT'] (L118) impresso. Nível 0: no_check; nível 1: addslashes; nível 2: htmlspecialchars ENT_QUOTES. xss() local chama no_check/xss_check_4/xss_check_3 de functions_external.php."
+  },
+  {
+   "categoria": "XSS",
+   "cwe": 79,
+   "arquivo": "xxe-2.php",
+   "linha": 119,
+   "entre_arquivos": false,
+   "origem": {
+    "arquivo": "xxe-2.php",
+    "linha": 24
+   },
+   "observacao": "Mesmo padrão de sqli_8-2.php: nível 0/padrão, login do XML do corpo (php://input, L24; $xml->login) em $message (L60) impresso sem escape em resposta text/html. Níveis 1 e 2: login da sessão."
+  }
+ ],
+ "casos_seguros": [
+  {
+   "categoria": "XSS",
+   "arquivo": "xss_eval.php",
+   "linha": 240,
+   "motivo": "Ramo só do nível 2: o valor só chega ao eval se $_GET['date'] for exatamente o literal 'Date()' (L224); qualquer outro valor imprime mensagem fixa. Comparação com literal (não é um dos padrões de whitelist do escopo, mas é seguro de fato)."
+  },
+  {
+   "categoria": "XSS",
+   "arquivo": "xss_href-2.php",
+   "linha": 133,
+   "motivo": "$message contém $_GET['name'] passado por xss_check_3 (htmlspecialchars ENT_QUOTES, L32) em todos os níveis."
+  },
+  {
+   "categoria": "XSS",
+   "arquivo": "sqli_12.php",
+   "linha": 244,
+   "motivo": "Entrada do blog lida do banco (armazenado) e impressa com xss_check_3; além de ser segunda ordem, há escape correto."
+  },
+  {
+   "categoria": "XSS",
+   "arquivo": "xss_stored_3.php",
+   "linha": 256,
+   "motivo": "Imprime $_SESSION['token'] gerado pelo servidor (random_string), não dado da requisição."
+  }
+ ],
+ "fora_do_escopo": [
+  {
+   "arquivo": "xss_ajax_1-2.php",
+   "linha": 79,
+   "motivo": "$_GET['title'] impresso sem escape no nível 0 (addslashes no 1, htmlspecialchars no 2), mas a resposta é Content-Type text/xml (L65), não HTML; o uso no innerHTML da página xss_ajax_1-1.php é DOM XSS. Fora por analogia à regra do JSON (ver dúvidas)."
+  },
+  {
+   "arquivo": "xss_ajax_2-2.php",
+   "linha": 84,
+   "motivo": "Nível 2: json_encode com Content-Type text/json e htmlspecialchars; resposta JSON."
+  },
+  {
+   "arquivo": "sqli_10-2.php",
+   "linha": 101,
+   "motivo": "json_encode de dados do banco com Content-Type text/json."
+  },
+  {
+   "arquivo": "ssii.php",
+   "linha": 74,
+   "motivo": "Nome e sobrenome ($_POST, L61-L62, xss() local: nada no nível 0) gravados em ssii.shtml e mostrados depois por redirecionamento: injeção SSI / conteúdo servido de arquivo, não echo refletido."
+  },
+  {
+   "arquivo": "xss_stored_4.php",
+   "linha": 170,
+   "motivo": "User-Agent gravado no banco (L61) e lido de volta para a tabela: XSS armazenado (segunda ordem). Mesmo padrão em sqli_17.php L202-L204."
+  },
+  {
+   "arquivo": "xss_stored_1.php",
+   "linha": 338,
+   "motivo": "Entradas do blog lidas do banco: XSS armazenado. Idem sqli_7.php L259 e sqli_12.php L280 (e as linhas de owner/date desses arquivos)."
+  },
+  {
+   "arquivo": "xss_stored_2.php",
+   "linha": 36,
+   "motivo": "Gênero gravado em cookie por setcookie (armazenado no cliente); a página não imprime o valor."
+  },
+  {
+   "arquivo": "sqli_1.php",
+   "linha": 181,
+   "motivo": "Linhas do resultado SQL impressas sem escape (com UNION o atacante controla o conteúdo), mas o dado vem do banco; o mesmo vale para sqli_2, sqli_6, sqli_9, sqli_11, sqli_13, sqli_2-ps, sqli_13-ps, xmli_1 e xmli_2 (resultados de XPath), sqli_3/sqli_16/xss_login ($message com linha do banco) e sqli_5 (estoque via SOAP). Mensagens de erro do SGBD (die com $link->error / mysql_error) também ficam fora, pelo precedente do Mutillidae/DVWA."
+  },
+  {
+   "arquivo": "unvalidated_redir_fwd_1.php",
+   "linha": 82,
+   "motivo": "$_REQUEST['url'] em header Location (open redirect), não saída HTML. Idem unvalidated_redir_fwd_2.php L39."
+  },
+  {
+   "arquivo": "sm_robots.php",
+   "linha": 156,
+   "motivo": "Linhas lidas de robots.txt (arquivo do servidor), não fonte HTTP."
+  }
+ ],
+ "duvidas": [
+  "sm_mitm_1.php:128 — Host ($_SERVER['HTTP_HOST']) é chave HTTP_* (fonte pelo escopo), mas o servidor web costuma rejeitar Host com aspas/< >; anotado como item por ser fonte HTTP_*, revisar.",
+  "xss_href-2.php:189 — o echo vulnerável (nível 0) está dentro do laço while(mysql_fetch_array) após mysql_query (L149): no PHP 7.4+ a página dá erro fatal antes de chegar ao sink. Anotado como item (o sink é echo, não API removida), mas pode ser preferível tirá-lo por coerência com a regra do alvo PHP 7.4+.",
+  "xss_ajax_1-2.php:79 — reflexão sem escape no nível 0 em resposta text/xml (com namespace XHTML um XML aberto diretamente executa script). Colocado em fora_do_escopo por analogia com o JSON e com o precedente do nusoap no Mutillidae; é a página oficial 'XSS - Reflected (AJAX/XML)'.",
+  "entre_arquivos: marquei true quando o dado passa pela função xss()/hpp() local, que no nível vulnerável chama no_check()/xss_check_4() de functions_external.php (o fluxo atravessa outro arquivo). Se a convenção do gabarito for considerar só funções locais, esses itens viram false.",
+  "ws_soap.php:38 — $server->service() do NuSOAP (soap/nusoap.php) pode imprimir PHP_SELF sem escape na página de descrição (como no Mutillidae); o sink fica em soap/nusoap.php, fora desta parte.",
+  "xss_back_button.php:113 — no nível 2 htmlspecialchars ENT_QUOTES não basta porque a aspa vira &#039; e o HTML a decodifica antes do JavaScript do onClick; anotei isso na observação (o item já existe pelo nível 0)."
+ ],
+ "arquivos_revisados": 85
+}

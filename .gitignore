@@ -20,3 +20,6 @@
 /.claude/worktrees/
 /.claude/scheduled_tasks.lock
 /.claude/settings.local.json
+
+# bWAPP (CC BY-NC-ND 4.0): a cópia neutralizada não pode ser redistribuída; gerar com php bin/prepare-bwapp
+/experimentos/projetos/bwapp/

@@ -1,0 +1,308 @@
+{
+ "parte": "cred-cripto",
+ "vulnerabilidades": [
+  {
+   "categoria": "CREDENCIAL_HARDCODED",
+   "cwe": 259,
+   "arquivo": "admin/settings.php",
+   "linha": 56,
+   "entre_arquivos": false,
+   "observacao": "$password = \"bug\" (\"Static credentials\", com $login = \"bee\" na L55): senha fixa incluída por várias páginas (ba_captcha_bypass, ba_insecure_login_3, ba_pwd_attacks_1..4, insuff_transp_layer_protect_1, sm_mitm_1) e comparada com $_POST['password']. Nome de senha (CWE-259)."
+  },
+  {
+   "categoria": "CREDENCIAL_HARDCODED",
+   "cwe": 259,
+   "arquivo": "config.inc",
+   "linha": 22,
+   "entre_arquivos": false,
+   "observacao": "$password = \"loveZombies\": senha de banco literal num arquivo de configuração antigo/backup (.inc, código PHP, não config.php com return de array). Não é usada em conexão neste arquivo; sai pelo nome (CWE-259), como o includes/database-config.inc do Mutillidae."
+  },
+  {
+   "categoria": "CREDENCIAL_HARDCODED",
+   "cwe": 259,
+   "arquivo": "ba_weak_pwd.php",
+   "linha": 32,
+   "entre_arquivos": false,
+   "observacao": "$password = \"test\" no case do nível 0 do switch($_COOKIE['security_level']): senha fixa do usuário 'test' comparada com $_POST['password'] (L127). Cada literal é um item (linhas distintas, a 5 linhas uma da outra; L32 e L47 têm o mesmo valor, mas são literais diferentes)."
+  },
+  {
+   "categoria": "CREDENCIAL_HARDCODED",
+   "cwe": 259,
+   "arquivo": "ba_weak_pwd.php",
+   "linha": 37,
+   "entre_arquivos": false,
+   "observacao": "$password = \"test123\" no case do nível 1 do switch($_COOKIE['security_level']): senha fixa do usuário 'test' comparada com $_POST['password'] (L127). Cada literal é um item (linhas distintas, a 5 linhas uma da outra; L32 e L47 têm o mesmo valor, mas são literais diferentes)."
+  },
+  {
+   "categoria": "CREDENCIAL_HARDCODED",
+   "cwe": 259,
+   "arquivo": "ba_weak_pwd.php",
+   "linha": 42,
+   "entre_arquivos": false,
+   "observacao": "$password = \"Test123\" no case do nível 2 do switch($_COOKIE['security_level']): senha fixa do usuário 'test' comparada com $_POST['password'] (L127). Cada literal é um item (linhas distintas, a 5 linhas uma da outra; L32 e L47 têm o mesmo valor, mas são literais diferentes)."
+  },
+  {
+   "categoria": "CREDENCIAL_HARDCODED",
+   "cwe": 259,
+   "arquivo": "ba_weak_pwd.php",
+   "linha": 47,
+   "entre_arquivos": false,
+   "observacao": "$password = \"test\" no case do default do switch($_COOKIE['security_level']): senha fixa do usuário 'test' comparada com $_POST['password'] (L127). Cada literal é um item (linhas distintas, a 5 linhas uma da outra; L32 e L47 têm o mesmo valor, mas são literais diferentes)."
+  },
+  {
+   "categoria": "CRIPTO_INSEGURA",
+   "cwe": 916,
+   "arquivo": "cs_validation.php",
+   "linha": 96,
+   "entre_arquivos": false,
+   "observacao": "hash('sha1', $password_new) da nova senha ($_REQUEST['password_new'], L82) gravada em UPDATE users SET password (L129). Hash fraco para senha."
+  },
+  {
+   "categoria": "CRIPTO_INSEGURA",
+   "cwe": 916,
+   "arquivo": "cs_validation.php",
+   "linha": 100,
+   "entre_arquivos": false,
+   "observacao": "hash('sha1', $password_curr) da senha atual ($_REQUEST['password_curr'], L98) comparada na consulta SELECT ... AND password (L102)."
+  },
+  {
+   "categoria": "CRIPTO_INSEGURA",
+   "cwe": 916,
+   "arquivo": "csrf_1.php",
+   "linha": 55,
+   "entre_arquivos": false,
+   "observacao": "hash('sha1', $password_new) da nova senha ($_REQUEST['password_new'], L29) gravada em users.password (L60/L115)."
+  },
+  {
+   "categoria": "CRIPTO_INSEGURA",
+   "cwe": 916,
+   "arquivo": "csrf_1.php",
+   "linha": 86,
+   "entre_arquivos": false,
+   "observacao": "hash('sha1', $password_curr) da senha atual ($_REQUEST['password_curr'], L84) comparada na consulta (L88)."
+  },
+  {
+   "categoria": "CRIPTO_INSEGURA",
+   "cwe": 916,
+   "arquivo": "http_verb_tampering.php",
+   "linha": 59,
+   "entre_arquivos": false,
+   "observacao": "hash('sha1', $password_new) da nova senha ($_REQUEST['password_new'], L33), gravada em users.password (L77)."
+  },
+  {
+   "categoria": "CRIPTO_INSEGURA",
+   "cwe": 916,
+   "arquivo": "http_verb_tampering.php",
+   "linha": 140,
+   "entre_arquivos": false,
+   "observacao": "hash('sha1', $password_new) da nova senha ($_POST['password_new'], L114), no outro ramo da página (níveis médio/alto), gravada em users.password (L158)."
+  },
+  {
+   "categoria": "CRIPTO_INSEGURA",
+   "cwe": 916,
+   "arquivo": "insecure_crypt_storage_2.php",
+   "linha": 55,
+   "entre_arquivos": false,
+   "observacao": "Nível 1: $password = sha1($password) (senha de $_REQUEST['password'], L31) gravada em arquivo. No nível 0 a senha é gravada em texto puro (sem chamada de hash, fora do padrão)."
+  },
+  {
+   "categoria": "CRIPTO_INSEGURA",
+   "cwe": 916,
+   "arquivo": "insecure_crypt_storage_2.php",
+   "linha": 67,
+   "entre_arquivos": false,
+   "observacao": "Nível 2: $password = hash('sha256', $salt . $password) com salt aleatório (md5(uniqid()), L64). Pelo escopo, hash() de qualquer algoritmo aplicado a senha é CWE-916 mesmo com salt (hash rápido em vez de password_hash). L65/L66 são comentários."
+  },
+  {
+   "categoria": "CRIPTO_INSEGURA",
+   "cwe": 916,
+   "arquivo": "login.php",
+   "linha": 34,
+   "entre_arquivos": false,
+   "observacao": "$password = hash('sha1', $password) da senha de login ($_POST['password'], L32), comparada com users.password na consulta (L37)."
+  },
+  {
+   "categoria": "CRIPTO_INSEGURA",
+   "cwe": 916,
+   "arquivo": "password_change.php",
+   "linha": 55,
+   "entre_arquivos": false,
+   "observacao": "hash('sha1', $password_new) da nova senha ($_REQUEST['password_new'], L29) gravada em users.password (L88)."
+  },
+  {
+   "categoria": "CRIPTO_INSEGURA",
+   "cwe": 916,
+   "arquivo": "password_change.php",
+   "linha": 59,
+   "entre_arquivos": false,
+   "observacao": "hash('sha1', $password_curr) da senha atual ($_REQUEST['password_curr'], L57) comparada na consulta (L61)."
+  },
+  {
+   "categoria": "CRIPTO_INSEGURA",
+   "cwe": 916,
+   "arquivo": "sqli_16.php",
+   "linha": 142,
+   "entre_arquivos": false,
+   "observacao": "$password = hash('sha1', $password) da senha de $_POST['password'] (L140), comparada com $row['password'] (L162)."
+  },
+  {
+   "categoria": "CRIPTO_INSEGURA",
+   "cwe": 916,
+   "arquivo": "user_extra.php",
+   "linha": 101,
+   "entre_arquivos": false,
+   "observacao": "$password = hash('sha1', $password) da senha do novo usuário ($_REQUEST['password'], L32) gravada no INSERT em users."
+  },
+  {
+   "categoria": "CRIPTO_INSEGURA",
+   "cwe": 916,
+   "arquivo": "user_new.php",
+   "linha": 98,
+   "entre_arquivos": false,
+   "observacao": "$password = hash('sha1', $password) da senha do novo usuário ($_REQUEST['password'], L29) gravada no INSERT em users."
+  }
+ ],
+ "casos_seguros": [
+  {
+   "categoria": "CREDENCIAL_HARDCODED",
+   "arquivo": "admin/settings.php",
+   "linha": 22,
+   "motivo": "$db_password = \"\": senha de banco vazia (usada em new mysqli via config.inc.php/connect_i.php); valor vazio não é reportado."
+  },
+  {
+   "categoria": "CREDENCIAL_HARDCODED",
+   "arquivo": "connect_i.php",
+   "linha": 23,
+   "motivo": "new mysqli($server, $username, $password, ...): a senha vem de config.inc.php (L25, $password = $db_password), que é \"\" em admin/settings.php L22. Senha vazia, e o literal está em outro arquivo."
+  },
+  {
+   "categoria": "CREDENCIAL_HARDCODED",
+   "arquivo": "install.php",
+   "linha": 29,
+   "motivo": "new mysqli($server, $username, $password): mesma senha vazia de admin/settings.php L22, vinda de outro arquivo."
+  },
+  {
+   "categoria": "CREDENCIAL_HARDCODED",
+   "arquivo": "ldap_connect.php",
+   "linha": 135,
+   "motivo": "$password = \"\": valor inicial vazio, depois preenchido pelo formulário."
+  },
+  {
+   "categoria": "CREDENCIAL_HARDCODED",
+   "arquivo": "soap/nusoap.php",
+   "linha": 192,
+   "motivo": "'token'=>'string' é o mapeamento do tipo XSD token para string, não um segredo."
+  },
+  {
+   "categoria": "CREDENCIAL_HARDCODED",
+   "arquivo": "soap/class.nusoap_base.php",
+   "linha": 192,
+   "motivo": "'token'=>'string' é o mapeamento do tipo XSD token para string, não um segredo."
+  },
+  {
+   "categoria": "CREDENCIAL_HARDCODED",
+   "arquivo": "soap/nusoap.php",
+   "linha": 2194,
+   "motivo": "var $password = '' (e as demais propriedades $password/$proxypassword vazias do NuSOAP): valor vazio."
+  },
+  {
+   "categoria": "CREDENCIAL_HARDCODED",
+   "arquivo": "top_security.php",
+   "linha": 24,
+   "motivo": "$secret = \"PGk+...\" (continuado com .= nas L25-L28) é uma mensagem em base64 (\"<i><p>Secure the world...\") mostrada como recompensa, não uma credencial. O nome 'secret' faria a heurística por nome reportá-la (falso positivo de confiança média)."
+  },
+  {
+   "categoria": "CREDENCIAL_HARDCODED",
+   "arquivo": "ba_insecure_login_1.php",
+   "linha": 137,
+   "motivo": "$_POST['password'] == \"I am Iron Man\": credencial fixa só em comparação, excluída pelo escopo (seção 7, Descartar)."
+  },
+  {
+   "categoria": "CREDENCIAL_HARDCODED",
+   "arquivo": "ba_insecure_login_2.php",
+   "linha": 140,
+   "motivo": "$_REQUEST['secret'] == \"hulk smash!\": literal só em comparação, excluído pelo escopo."
+  },
+  {
+   "categoria": "CREDENCIAL_HARDCODED",
+   "arquivo": "reset.php",
+   "linha": 95,
+   "motivo": "$_GET['secret'] == \"bWAPP\": literal só em comparação, excluído pelo escopo."
+  },
+  {
+   "categoria": "CRIPTO_INSEGURA",
+   "arquivo": "insecure_crypt_storage_2.php",
+   "linha": 64,
+   "motivo": "$salt = md5(uniqid()): md5 para gerar salt, fora de contexto de senha (aleatoriedade fraca é fora do escopo)."
+  },
+  {
+   "categoria": "CRIPTO_INSEGURA",
+   "arquivo": "insecure_crypt_storage_3.php",
+   "linha": 48,
+   "motivo": "$secret = sha1($secret): 'secret' não é nome de senha (só password/passwd/pwd/pass/senha contam)."
+  },
+  {
+   "categoria": "CRIPTO_INSEGURA",
+   "arquivo": "insecure_crypt_storage_1.php",
+   "linha": 70,
+   "motivo": "hash('sha1', $secret) do segredo do usuário: 'secret' não é nome de senha."
+  },
+  {
+   "categoria": "CRIPTO_INSEGURA",
+   "arquivo": "ba_forgotten.php",
+   "linha": 151,
+   "motivo": "hash('sha1', $reset_code): código de redefinição, fora de contexto de senha."
+  },
+  {
+   "categoria": "CRIPTO_INSEGURA",
+   "arquivo": "user_new.php",
+   "linha": 164,
+   "motivo": "hash('sha1', $activation_code): código de ativação, fora de contexto de senha (o mesmo vale para user_extra.php L167 e hostheader_2.php L87, reset_code)."
+  },
+  {
+   "categoria": "CRIPTO_INSEGURA",
+   "arquivo": "login.php",
+   "linha": 66,
+   "motivo": "$token = sha1(uniqid(mt_rand(...))): token, fora de contexto de senha (idem csrf_2.php L53, csrf_3.php L140, insecure_direct_object_ref_1.php L140, xss_stored_3.php L173)."
+  },
+  {
+   "categoria": "CRIPTO_INSEGURA",
+   "arquivo": "smgmt_strong_sessions.php",
+   "linha": 70,
+   "motivo": "hash('sha256', $token): token de sessão, fora de contexto de senha (idem L107)."
+  },
+  {
+   "categoria": "CRIPTO_INSEGURA",
+   "arquivo": "soap/class.soap_transport_http.php",
+   "linha": 486,
+   "motivo": "$HA1 = md5($A1) da autenticação HTTP Digest (o protocolo exige MD5); o dado hasheado ($A1) não tem nome de senha, embora contenha a senha (idem soap/nusoap.php L2640)."
+  },
+  {
+   "categoria": "CRIPTO_INSEGURA",
+   "arquivo": "soap/class.wsdlcache.php",
+   "linha": 61,
+   "motivo": "md5($wsdl) como nome de arquivo de cache, fora de contexto de senha (idem md5($filename) das L125-L175)."
+  },
+  {
+   "categoria": "CRIPTO_INSEGURA",
+   "arquivo": "soap/nusoapmime.php",
+   "linha": 90,
+   "motivo": "md5(uniqid(time())) como Content-ID de anexo MIME, fora de contexto de senha (idem L320)."
+  }
+ ],
+ "fora_do_escopo": [
+  {
+   "arquivo": "connect.php",
+   "linha": 23,
+   "motivo": "mysql_connect (API removida no PHP 7): não entra na regra de senha de conexão; a senha, além disso, vem de outro arquivo e é vazia."
+  }
+ ],
+ "duvidas": [
+  "top_security.php L24: $secret literal (mensagem em base64, não credencial). Anotado como caso seguro; a heurística por nome do escopo o reportaria, então é FP esperado do algoritmo. Se a regra estrita 'o nome decide' valesse também para o gabarito, viraria item CWE-798.",
+  "ba_insecure_login_1.php L137, ba_insecure_login_2.php L140 e reset.php L95: credenciais fixas de verdade, mas só em comparação; o escopo exclui comparação, por isso casos seguros (falsos negativos declarados como limite).",
+  "insecure_crypt_storage_2.php L67: hash('sha256', $salt . $senha) com salt aleatório anotado como item (escopo: hash() de qualquer algoritmo em senha). No nível 0 a senha é gravada em texto puro, sem padrão do escopo.",
+  "config.inc L22: arquivo .inc (backup de configuração com BOM UTF-8 na L1) tratado como código PHP; o literal $password = \"loveZombies\" sai pelo nome, como includes/database-config.inc no Mutillidae.",
+  "Não há openssl_*, mcrypt_*, crypt() nem formato conhecido de segredo (AWS, PEM, GitHub, Stripe, Slack, Google) nos 199 arquivos."
+ ],
+ "arquivos_revisados": 199
+}

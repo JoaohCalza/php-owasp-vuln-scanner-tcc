@@ -1,0 +1,372 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/*
+ * Experimentos: gera a cópia NEUTRALIZADA do bWAPP 2.2 (projeto inteiro) em experimentos/projetos/bwapp/.
+ * AVALIAÇÃO EXPERIMENTAL (não faz parte do algoritmo de detecção).
+ *
+ * O bWAPP é licenciado sob CC BY-NC-ND 4.0, que não permite distribuir versão modificada. Por isso a cópia neutralizada
+ * NÃO é versionada (está no .gitignore): o repositório guarda este script, o mapeamento de cada mudança
+ * (experimentos/mapeamentos/bwapp.json) e o gabarito. Rodar o script reproduz exatamente a mesma cópia.
+ *
+ * Passos (as mesmas regras de neutralização do DVWA e do Mutillidae, experimentos/projetos/FONTES.md), sem recorte:
+ *   1. baixa o zip do commit fixado e o extrai com App\ZipExtractor (proteção contra Zip Slip; só entram os arquivos do
+ *      filtro Tcc\ProjectFiles, os mesmos que o algoritmo e a IA recebem) e confere o SHA-256 do conteúdo;
+ *   2. fins de linha CRLF viram LF;
+ *   3. remove os comentários PHP (tokenizer) e os comentários HTML, trocados pelo mesmo número de quebras de linha;
+ *   4. renomeia as funções do projeto cujo nome identifica a falha (sqli_check_1, xss_check_3...) para nomes neutros;
+ *   5. renomeia as páginas cujo nome identifica a falha para page_NNN.php (permutação sorteada por semente fixa) e
+ *      atualiza todas as referências a elas; troca o <h1> e o <title> que nomeiam a falha por textos neutros.
+ * Nenhuma mudança altera o número de linhas: a linha N de cada arquivo corresponde à linha N do original (conferido).
+ *
+ * Uso: php bin/prepare-bwapp [--zip <zip já baixado>] [--saida <pasta>] [--forcar]
+ */
+
+require __DIR__ . '/../vendor/autoload.php';
+
+use App\ZipExtractor;
+use Tcc\Evaluation\CommandLine;
+use Tcc\ProjectFiles;
+
+const COMMIT = '53bcfdd59c02dcfdbf79e218f0a99c54ff42d799';
+const ZIP_URL = 'https://codeload.github.com/raesene/bWAPP/zip/' . COMMIT;
+// SHA-256 da lista "<sha256 do arquivo>  <caminho>\n" (ordenada) dos arquivos de app/ que passam pelo filtro, ANTES da
+// neutralização. null = ainda não fixado (o script mostra o valor calculado).
+const CONTENT_SHA256 = '486f0eef8a593c789e953008389a3c67ad13dfa6efc82392ab7d177148fbb076';
+const SEED = 2026;
+
+// Arquivos da raiz que NÃO são renomeados: infraestrutura, cujo nome não identifica falha. Todo o resto da raiz
+// (as 125 páginas da lista oficial de bugs e as páginas auxiliares delas) é renomeado.
+const KEEP = [
+    'captcha.php', 'captcha_box.php', 'config.inc.php', 'connect.php', 'connect_i.php', 'credits.php',
+    'functions_external.php', 'index.php', 'info.php', 'info_install.php', 'install.php', 'lang_en.php', 'lang_fr.php',
+    'lang_nl.php', 'ldap_connect.php', 'login.php', 'logout.php', 'password_change.php', 'phpinfo.php', 'portal.php',
+    'reset.php', 'secret_change.php', 'security.php', 'security_level_check.php', 'security_level_set.php',
+    'selections.php', 'test.php', 'top_security.php', 'training.php', 'training_install.php', 'update.php',
+    'user_activation.php', 'user_extra.php', 'user_new.php',
+];
+
+// Funções declaradas no projeto cujo nome identifica a falha.
+const FUNCTION_PATTERN = '/sqli|xss|htmli|commandi|xmli|hpp|rlfi|maili|ldapi|directory_traversal|file_upload|dosme/i';
+// Variáveis cujo nome identifica a falha.
+const VARIABLE_PATTERN = '/sqli|xss|htmli|commandi|xmli|rlfi|phpi|maili|ldapi|traversal|injection/i';
+// Palavras que nomeiam a falha em textos (HTML e literais de string): trocadas por palavras neutras. Não alteram
+// sources, sinks nem a lógica (só textos exibidos, mensagens e o nome de um .js fora do conjunto analisado).
+const PHRASE_PATTERN = '/(?<![A-Za-z])(sql[ -]?injection|cross[ -]site[ -]scripting|xss|os[ -]command[ -]injection|'
+    . 'directory[ -]traversal|path[ -]traversal|traversal|file[ -]inclusion|code[ -]injection|command[ -]injection|'
+    . 'html[ -]injection|injection|shellshock|heartbleed|buffer[ -]overflow|backdoor|exploit[a-z]*|vulnerab[a-z]*)'
+    . '(?![A-Za-z])/i';
+
+function fail(string $message): never
+{
+    fwrite(STDERR, "ERRO: $message\n");
+    exit(1);
+}
+
+function newlines(string $text): string
+{
+    return str_repeat("\n", substr_count($text, "\n"));
+}
+
+/** Remove comentários PHP (tokenizer) e comentários HTML do HTML inline, mantendo as quebras de linha. */
+function stripComments(string $code, int &$removed): string
+{
+    $out = '';
+    foreach (PhpToken::tokenize($code) as $token) {
+        if ($token->is([T_COMMENT, T_DOC_COMMENT])) {
+            // "// ..." termina antes da quebra de linha, que o PHP 8 deixa como token separado: só conta as internas
+            $out .= newlines($token->text);
+            $removed++;
+        } elseif ($token->is(T_INLINE_HTML)) {
+            $out .= preg_replace_callback('/<!--.*?-->/s', function (array $m) use (&$removed): string {
+                $removed++;
+
+                return newlines($m[0]);
+            }, $token->text);
+        } else {
+            $out .= $token->text;
+        }
+    }
+
+    return $out;
+}
+
+/** @return list<string> funções declaradas no código (nome logo depois de "function") */
+function declaredFunctions(string $code): array
+{
+    $names = [];
+    $tokens = PhpToken::tokenize($code);
+    foreach ($tokens as $i => $token) {
+        if ($token->is(T_FUNCTION)) {
+            for ($j = $i + 1; isset($tokens[$j]); $j++) {
+                if ($tokens[$j]->is(T_STRING)) {
+                    $names[] = $tokens[$j]->text;
+                    break;
+                }
+                if (!$tokens[$j]->isIgnorable() && $tokens[$j]->text !== '&') {
+                    break;
+                }
+            }
+        }
+    }
+
+    return $names;
+}
+
+/** @param array<string, string> $map nome antigo => novo (comparação exata do token, sem diferenciar maiúsculas) */
+function renameIdentifiers(string $code, array $map, int &$count): string
+{
+    $lower = array_change_key_case($map, CASE_LOWER);
+    $out = '';
+    foreach (PhpToken::tokenize($code) as $token) {
+        if ($token->is(T_STRING) && isset($lower[strtolower($token->text)])) {
+            $out .= $lower[strtolower($token->text)];
+            $count++;
+        } else {
+            $out .= $token->text;
+        }
+    }
+
+    return $out;
+}
+
+/** @param array<string, string> $map variável antiga (com $) => nova */
+function renameVariables(string $code, array $map, int &$count): string
+{
+    $out = '';
+    foreach (PhpToken::tokenize($code) as $token) {
+        if ($token->is(T_VARIABLE) && isset($map[$token->text])) {
+            $out .= $map[$token->text];
+            $count++;
+        } else {
+            $out .= $token->text;
+        }
+    }
+
+    return $out;
+}
+
+/** Troca as palavras que nomeiam a falha nos textos (HTML inline e literais de string). */
+function neutralizePhrases(string $code, int &$count): string
+{
+    $replace = function (string $text) use (&$count): string {
+        return preg_replace_callback(PHRASE_PATTERN, function (array $m) use (&$count): string {
+            $count++;
+
+            return stripos($m[1], 'vulnerab') === 0 ? 'affected' : 'issue';
+        }, $text);
+    };
+    $out = '';
+    foreach (PhpToken::tokenize($code) as $token) {
+        $out .= $token->is([T_INLINE_HTML, T_CONSTANT_ENCAPSED_STRING, T_ENCAPSED_AND_WHITESPACE])
+            ? $replace($token->text)
+            : $token->text;
+    }
+
+    return $out;
+}
+
+/** @param list<string> $items */
+function seededShuffle(array $items, int $seed): array
+{
+    mt_srand($seed, MT_RAND_MT19937);
+    for ($i = count($items) - 1; $i > 0; $i--) {
+        $j = mt_rand(0, $i);
+        [$items[$i], $items[$j]] = [$items[$j], $items[$i]];
+    }
+
+    return $items;
+}
+
+function removeTree(string $dir): void
+{
+    if (!is_dir($dir)) {
+        return;
+    }
+    $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS),
+        RecursiveIteratorIterator::CHILD_FIRST);
+    foreach ($it as $f) {
+        $f->isDir() && !$f->isLink() ? rmdir($f->getPathname()) : unlink($f->getPathname());
+    }
+    rmdir($dir);
+}
+
+[$options] = CommandLine::parse(array_slice($argv, 1), ['zip', 'saida'], ['forcar']);
+$repo = dirname(__DIR__);
+$outDir = $options['saida'] ?? "$repo/experimentos/projetos/bwapp";
+$mapPath = "$repo/experimentos/mapeamentos/bwapp.json";
+
+if (is_dir($outDir) && !isset($options['forcar'])) {
+    fail("$outDir já existe (use --forcar para recriar)");
+}
+
+// 1. Download e extração segura.
+$tmp = sys_get_temp_dir() . '/tcc-bwapp-' . bin2hex(random_bytes(4));
+mkdir($tmp, 0700, true);
+$zipPath = $options['zip'] ?? "$tmp/bwapp.zip";
+if (!isset($options['zip'])) {
+    $data = @file_get_contents(ZIP_URL, false, stream_context_create(['http' => ['timeout' => 120,
+        'header' => "User-Agent: tcc-experimentos\r\n"]]));
+    if ($data === false) {
+        fail('não consegui baixar ' . ZIP_URL . ' (baixe à mão e use --zip)');
+    }
+    file_put_contents($zipPath, $data);
+}
+$root = (new ZipExtractor())->extract($zipPath, "$tmp/extraido");
+// O ZipExtractor desce pelas pastas únicas do topo: a raiz devolvida já pode ser a própria app/.
+$app = basename($root) === 'app' ? $root : "$root/app";
+if (!is_dir($app)) {
+    fail("o zip não tem a pasta app/ esperada ($root)");
+}
+
+$files = ProjectFiles::list($app);
+sort($files, SORT_STRING);
+$manifest = '';
+foreach ($files as $rel) {
+    $manifest .= hash_file('sha256', "$app/$rel") . "  $rel\n";
+}
+$contentSha = hash('sha256', $manifest);
+if (CONTENT_SHA256 !== null && CONTENT_SHA256 !== $contentSha) {
+    fail("o conteúdo baixado não confere (esperado " . CONTENT_SHA256 . ", obtido $contentSha)");
+}
+
+// 2 e 3. Fins de linha e comentários; levantamento das funções a renomear.
+$code = [];
+$originalLines = [];
+$commentsRemoved = [];
+$declared = [];
+foreach ($files as $rel) {
+    $text = str_replace("\r\n", "\n", (string) file_get_contents("$app/$rel"));
+    $originalLines[$rel] = ProjectFiles::countLines($text);
+    if (ProjectFiles::isPhp($rel)) {
+        $n = 0;
+        $text = stripComments($text, $n);
+        $commentsRemoved[$rel] = $n;
+        array_push($declared, ...declaredFunctions($text));
+    }
+    $code[$rel] = $text;
+}
+
+// 4. Funções.
+$toRename = array_values(array_unique(array_filter($declared, fn (string $f): bool =>
+    (bool) preg_match(FUNCTION_PATTERN, $f))));
+sort($toRename, SORT_STRING);
+$functionMap = [];
+foreach (seededShuffle($toRename, SEED) as $i => $name) {
+    $functionMap[$name] = sprintf('check_%02d', $i + 1);
+}
+$functionRenames = 0;
+foreach ($code as $rel => $text) {
+    if (ProjectFiles::isPhp($rel)) {
+        $code[$rel] = renameIdentifiers($text, $functionMap, $functionRenames);
+    }
+}
+
+// 5. Páginas.
+$pages = array_values(array_filter($files, fn (string $f): bool =>
+    !str_contains($f, '/') && str_ends_with($f, '.php') && !in_array($f, KEEP, true)));
+sort($pages, SORT_STRING);
+$pageMap = [];
+foreach (seededShuffle($pages, SEED + 1) as $i => $name) {
+    $pageMap[$name] = sprintf('page_%03d.php', $i + 1);
+}
+$byLength = array_keys($pageMap);
+usort($byLength, fn (string $a, string $b): int => strlen($b) <=> strlen($a));
+$pattern = '/(?<![A-Za-z0-9_.\-])(' . implode('|', array_map(fn ($p) => preg_quote($p, '/'), $byLength)) . ')(?![A-Za-z0-9_\-])/';
+$referenceCount = 0;
+$titles = [];
+foreach ($code as $rel => $text) {
+    $text = preg_replace_callback($pattern, function (array $m) use ($pageMap, &$referenceCount): string {
+        $referenceCount++;
+
+        return $pageMap[$m[1]];
+    }, $text);
+    if (isset($pageMap[$rel])) {
+        $label = 'Page ' . substr($pageMap[$rel], 5, 3);
+        $lines = explode("\n", $text);
+        foreach ($lines as $n => $line) {
+            if (preg_match('#^(\s*)<h1>([^<$"\']+)</h1>(\s*)$#', $line, $m) && $m[2] !== 'bWAPP') {
+                $titles[$rel][$n + 1] = $m[2];
+                $lines[$n] = "{$m[1]}<h1>$label</h1>{$m[3]}";
+            } elseif (preg_match('#<title>bWAPP - [^<]*</title>#', $line)) {
+                $titles[$rel][$n + 1] = 'title';
+                $lines[$n] = preg_replace('#<title>bWAPP - [^<]*</title>#', '<title>bWAPP</title>', $line);
+            }
+        }
+        $text = implode("\n", $lines);
+    }
+    $code[$rel] = $text;
+}
+
+// 6. Variáveis e textos que nomeiam a falha (depois das páginas, para não alterar os nomes de arquivo antigos antes
+// de eles serem trocados por page_NNN.php).
+$variables = [];
+foreach ($code as $rel => $text) {
+    if (ProjectFiles::isPhp($rel)) {
+        foreach (PhpToken::tokenize($text) as $token) {
+            if ($token->is(T_VARIABLE) && preg_match(VARIABLE_PATTERN, $token->text)) {
+                $variables[$token->text] = true;
+            }
+        }
+    }
+}
+$variables = array_keys($variables);
+sort($variables, SORT_STRING);
+$variableMap = [];
+foreach (seededShuffle($variables, SEED + 2) as $i => $name) {
+    $variableMap[$name] = sprintf('$value_%02d', $i + 1);
+}
+$variableRenames = 0;
+$phraseCount = 0;
+foreach ($code as $rel => $text) {
+    if (ProjectFiles::isPhp($rel)) {
+        $code[$rel] = neutralizePhrases(renameVariables($text, $variableMap, $variableRenames), $phraseCount);
+    }
+}
+
+// Numeração preservada.
+foreach ($code as $rel => $text) {
+    if (ProjectFiles::countLines($text) !== $originalLines[$rel]) {
+        fail("a neutralização mudou o número de linhas de $rel");
+    }
+}
+
+// Gravação.
+removeTree($outDir);
+$outputSha = [];
+foreach ($code as $rel => $text) {
+    $target = $outDir . '/' . ($pageMap[$rel] ?? $rel);
+    is_dir(dirname($target)) || mkdir(dirname($target), 0775, true);
+    file_put_contents($target, $text);
+    $outputSha[$pageMap[$rel] ?? $rel] = hash('sha256', $text);
+}
+ksort($outputSha, SORT_STRING);
+removeTree($tmp);
+
+$mapping = [
+    'projeto' => 'bwapp',
+    'fonte' => 'bWAPP 2.2 (MME BVBA), via github.com/raesene/bWAPP, pasta app/',
+    'commit' => COMMIT,
+    'zip' => ZIP_URL,
+    'licenca' => 'CC BY-NC-ND 4.0: a cópia neutralizada não é versionada; gerar com php bin/prepare-bwapp',
+    'conteudo_sha256' => $contentSha,
+    'semente' => SEED,
+    'arquivos' => count($files),
+    'linhas_php' => array_sum(array_map(fn ($r) => ProjectFiles::isPhp($r) ? $originalLines[$r] : 0, $files)),
+    'paginas_renomeadas' => $pageMap,
+    'funcoes_renomeadas' => $functionMap,
+    'variaveis_renomeadas' => $variableMap,
+    'titulos_trocados' => $titles,
+    'comentarios_removidos' => array_filter($commentsRemoved),
+    'contagens' => ['referencias_atualizadas' => $referenceCount, 'chamadas_de_funcao_renomeadas' => $functionRenames,
+        'usos_de_variavel_renomeados' => $variableRenames, 'palavras_neutralizadas' => $phraseCount],
+    'saida_sha256' => $outputSha,
+];
+file_put_contents($mapPath, json_encode($mapping, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n");
+
+printf("bWAPP neutralizado em %s: %d arquivos, %d páginas renomeadas, %d funções renomeadas, %d referências atualizadas.\n",
+    $outDir, count($files), count($pageMap), count($functionMap), $referenceCount);
+printf("SHA-256 do conteúdo original: %s%s\n", $contentSha, CONTENT_SHA256 === null ? ' (fixe em CONTENT_SHA256)' : ' (confere)');
+printf("Mapeamento: %s\n", $mapPath);

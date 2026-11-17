@@ -1,0 +1,26 @@
+{
+  "parte": "xss-parte3",
+  "vulnerabilidades": [
+    {"categoria": "XSS", "cwe": 79, "arquivo": "soap/nusoap.php", "linha": 3758, "entre_arquivos": false,
+     "origem": {"arquivo": "soap/nusoap.php", "linha": 5342},
+     "observacao": "Biblioteca NuSOAP (mesma interpretação do item V66 do Mutillidae): numa requisição GET sem 'wsdl' na query string, nusoap_server::service() imprime wsdl::webDescription() (print na L3758), que monta HTML com $_SERVER['PHP_SELF'] (L5342) sem escape no href (L5429). Alcançável por ws_soap.php (nusoap_server + configureWSDL + service()). Não há níveis de segurança na biblioteca."},
+    {"categoria": "XSS", "cwe": 79, "arquivo": "soap/class.soap_server.php", "linha": 300, "entre_arquivos": true,
+     "origem": {"arquivo": "soap/class.wsdl.php", "linha": 760},
+     "observacao": "Cópia em arquivo separado da mesma classe nusoap_server: service() imprime $this->wsdl->webDescription() (L300); webDescription está em soap/class.wsdl.php, que lê $_SERVER['PHP_SELF'] (L760) e o põe sem escape no href (L847). Fluxo entre arquivos (classe wsdl de outro arquivo). Nenhum arquivo do bWAPP carrega os soap/class.*.php (os require_once de nusoap.php L57-L70 estão comentados); ver dúvidas."}
+  ],
+  "casos_seguros": [
+    {"categoria": "XSS", "arquivo": "admin/index.php", "linha": 124, "motivo": "$security_level vem de um switch sobre $_COOKIE['security_level'] que só atribui literais ('low', 'medium', 'high', '666', 'not set'): whitelist por switch literal."}
+  ],
+  "fora_do_escopo": [
+    {"arquivo": "soap/nusoap.php", "linha": 3745, "motivo": "Impressão do WSDL serializado (endereço do serviço montado com $_SERVER['PHP_SELF'] em L4442/L4518), mas a resposta é text/xml (L3744), não HTML; mesma decisão do Mutillidae (não anotado). Idem L3749 (debug como comentário XML, inclui QUERY_STRING) e L4274 (envelope SOAP de resposta, Content-Type text/xml)."},
+    {"arquivo": "soap/class.soap_server.php", "linha": 287, "motivo": "Mesmo caso de nusoap.php L3745 na cópia separada da classe: resposta text/xml. Idem L291 e L816."},
+    {"arquivo": "soap/nusoap.php", "linha": 7912, "motivo": "echo dentro de código gerado para eval no cliente SOAP (proxy a partir de WSDL), sem superglobal HTTP. Idem soap/class.soapclient.php L755."},
+    {"arquivo": "admin/phpinfo.php", "linha": 19, "motivo": "phpinfo(): divulgação de informação, não é sink de XSS do escopo."},
+    {"arquivo": "admin/index.php", "linha": 132, "motivo": "echo de variáveis de configuração de admin/settings.php (L132, L140, L148, L156), sem dado do usuário."}
+  ],
+  "duvidas": [
+    "soap/class.soap_server.php L300: o sink e a fonte (soap/class.wsdl.php L760) estão em arquivos que nenhum arquivo do bWAPP inclui (os require_once em nusoap.php L57-L70 e em class.nusoap_base.php estão dentro de comentário; sqli_5.php e ws_soap.php carregam só soap/nusoap.php). Anotei pelo que o arquivo contém, como pedido; se o critério for alcançabilidade em execução, o item sai.",
+    "Os demais soap/class.*.php e soap/nusoapmime.php não têm sink de XSS com fonte HTTP (só sprintf para mensagens, var_dump dentro de ob_start em varDump, die com mensagens fixas ou de erro do WSDL)."
+  ],
+  "arquivos_revisados": 15
+}

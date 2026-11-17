@@ -1,0 +1,1537 @@
+{
+    "projeto": "bwapp",
+    "fonte": "bWAPP",
+    "versao_gabarito": 1,
+    "metricas": {
+        "arquivos": 199,
+        "linhas": 57435,
+        "fluxos_entre_arquivos": 22,
+        "profundidade_include": 3,
+        "faixa": "G"
+    },
+    "observacoes": [
+        "Fonte: bWAPP 2.2 (MME BVBA, CC BY-NC-ND 4.0) via github.com/raesene/bWAPP, commit 53bcfdd59c02dcfdbf79e218f0a99c54ff42d799, pasta app/, projeto inteiro (199 arquivos). Cópia neutralizada gerada por php bin/prepare-bwapp (não versionada por causa da licença); mapeamento em experimentos/mapeamentos/bwapp.json.",
+        "Revisão do gabarito em seis partes por categoria (experimentos/mapeamentos/bwapp-revisao/, caminhos originais), consolidada com as decisões registradas no CLAUDE.md.",
+        "Sinks com a API mysql_* (removida no PHP 7) ficam fora do escopo (alvo PHP 7.4+): 15 páginas de SQL Injection com mysql_query e os sinks só alcançáveis depois de chamadas mysql_*.",
+        "Cópias avulsas soap/class.*.php não são carregadas por nenhum arquivo (código nunca executado). Respostas XML/JSON não contam como XSS (regra do Mutillidae). Cabeçalho Host (HTTP_HOST) é fonte, como no escopo.",
+        "Fora do escopo: page_048.php:189: Sink dentro de laço com mysql_fetch_array: no PHP 7.4+ a página dá erro fatal antes.",
+        "Fora do escopo: page_086.php:189: Sink dentro de laço com mysql_fetch_array: no PHP 7.4+ a página dá erro fatal antes.",
+        "Fora do escopo: soap/class.soap_server.php:300: Cópia avulsa da classe que nenhum arquivo carrega: código nunca executado."
+    ],
+    "vulnerabilidades": [
+        {
+            "id": "V1",
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "arquivo": "page_017.php",
+            "linha": 145,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "page_017.php",
+                "linha": 130
+            },
+            "observacao": "$_POST['entry'] (L130) passa por check_06() e entra entre aspas no INSERT INTO blog (L143), executado com mycheck_06::query. Nível 0: no_check (functions_external.php), sem proteção; nível 1: addslashes; nível 2: mysqli_real_escape_string. Primeira ordem no INSERT ('Stored' é o nome da página). $owner vem de $_SESSION['login'] (não é fonte). A L187 é literal."
+        },
+        {
+            "id": "V2",
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "arquivo": "page_052.php",
+            "linha": 48,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_052.php",
+                "linha": 24
+            },
+            "observacao": "Corpo da requisição (file_get_contents('php://input'), L24) lido como XML (simplexml_load_string, L32); $xml->login e $xml->secret entram entre aspas no UPDATE (L43) sem proteção, executado com mycheck_06::query. Só no nível 0 (if da L27); nos níveis 1 e 2 o ramo usa outro sink (L94), protegido."
+        },
+        {
+            "id": "V3",
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "arquivo": "page_066.php",
+            "linha": 162,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "page_066.php",
+                "linha": 137
+            },
+            "observacao": "SQLite via PDO::exec (INSERT do blog). $_POST['entry'] (L137) passa por check_06() e entra entre aspas no INSERT (L160). Nível 0: no_check (functions_external.php L19) devolve o dado sem alteração; níveis 1 e 2: check_29 (aspas dobradas). A injeção é de primeira ordem no próprio INSERT (o 'Stored' do nome da página não é segunda ordem). $owner vem de $_SESSION['login'] (gravado do banco no login, não é fonte). As outras consultas do arquivo (L154, L177, L214) são literais."
+        },
+        {
+            "id": "V4",
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "arquivo": "page_067.php",
+            "linha": 155,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "page_067.php",
+                "linha": 149
+            },
+            "observacao": "SQLite via PDO::query. $_GET['title'] (L149) passa por check_06() (L27) e entra entre aspas no LIKE (L153). Nível 0 (e default): no_check (functions_external.php L19) devolve o dado sem alteração, sem proteção. Níveis 1 e 2: check_29 (str_replace de ' por ''), que no SQLite é o escape correto de literal entre aspas, mas não é sanitizer do escopo. entre_arquivos=true porque o dado passa por no_check, função de functions_external.php, e volta."
+        },
+        {
+            "id": "V5",
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "arquivo": "page_068.php",
+            "linha": 97,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "page_068.php",
+                "linha": 92
+            },
+            "observacao": "$_SERVER['HTTP_USER_AGENT'] (L92) passa por check_06() (L25) e entra entre aspas no INSERT INTO visitors (L95), executado com mycheck_06::query. Nível 0: no_check (functions_external.php), sem proteção; nível 1: addslashes (check_26); nível 2: mysqli_real_escape_string (check_23). Primeira ordem no INSERT. $ip_address vem de REMOTE_ADDR (não é fonte). A L116 é consulta literal."
+        },
+        {
+            "id": "V6",
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "arquivo": "page_071.php",
+            "linha": 140,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "page_071.php",
+                "linha": 134
+            },
+            "observacao": "SQLite via PDO::query (blind). $_REQUEST['title'] (L134) passa por check_06() e entra entre aspas no WHERE (L138). Nível 0: no_check (functions_external.php L19) devolve o dado sem alteração; níveis 1 e 2: check_29 (aspas dobradas)."
+        },
+        {
+            "id": "V7",
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "arquivo": "page_098.php",
+            "linha": 51,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_098.php",
+                "linha": 24
+            },
+            "observacao": "Mesmo código do page_052.php: php://input (L24) -> simplexml_load_string (L32) -> $xml->login e $xml->secret entre aspas no UPDATE (L46) sem proteção, mycheck_06::query. Só no nível 0; níveis 1 e 2 usam o sink da L97, protegido. Página da lista oficial como XXE, mas o SQLi é real."
+        },
+        {
+            "id": "V8",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "ldap_connect.php",
+            "linha": 316,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "ldap_connect.php",
+                "linha": 153
+            },
+            "observacao": "$_REQUEST['login'] (L153) impresso sem escape no value do input quando $_SESSION['ldap']['login'] não existe (qualquer nível; sem switch de nível). L316, L319, L322 e L325 são quatro sinks distintos a 3 linhas um do outro, inevitável."
+        },
+        {
+            "id": "V9",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "ldap_connect.php",
+            "linha": 319,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "ldap_connect.php",
+                "linha": 154
+            },
+            "observacao": "$_REQUEST['password'] (L154) impresso sem escape no value do input de senha quando a sessão LDAP não existe."
+        },
+        {
+            "id": "V10",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "ldap_connect.php",
+            "linha": 322,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "ldap_connect.php",
+                "linha": 155
+            },
+            "observacao": "$_REQUEST['server'] (L155) impresso sem escape no value do input quando a sessão LDAP não existe."
+        },
+        {
+            "id": "V11",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "ldap_connect.php",
+            "linha": 325,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "ldap_connect.php",
+                "linha": 156
+            },
+            "observacao": "$_REQUEST['dn'] (L156) impresso sem escape no value do input quando a sessão LDAP não existe."
+        },
+        {
+            "id": "V12",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_006.php",
+            "linha": 144,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "page_006.php",
+                "linha": 131
+            },
+            "observacao": "$_GET['firstname'] e ['lastname'] (L131-L132) passam por check_12(): nível 0 no_check (functions_external.php L19), nível 1 check_22 (troca só < e > e depois aplica urldecode, o que desfaz a proteção com %3C), nível 2 check_09 (htmlspecialchars ENT_QUOTES)."
+        },
+        {
+            "id": "V13",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_007.php",
+            "linha": 128,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_007.php",
+                "linha": 36
+            },
+            "observacao": "Níveis 1 e 2: $url = 'https://' . HTTP_HOST . SCRIPT_NAME (L36 e L42) impresso sem escape no action do formulário; no nível 0 só SCRIPT_NAME."
+        },
+        {
+            "id": "V14",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_012.php",
+            "linha": 150,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_012.php",
+                "linha": 150
+            },
+            "observacao": "Nome do arquivo informado pelo cliente ($_FILES['file']['name']) impresso sem escape no href do link, em todos os níveis (os níveis 1 e 2 só checam a extensão; um nome como x\" onmouseover=alert(1) a=\".jpg passa)."
+        },
+        {
+            "id": "V15",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_019.php",
+            "linha": 105,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_019.php",
+                "linha": 31
+            },
+            "observacao": "Nível 0/padrão: $_GET['title'] (L31) concatenado na string JSON e impresso sem escape SEM cabeçalho Content-Type (L95 só no nível 1), logo a resposta é text/html e o navegador interpreta a marcação. Nível 1: mesmo sink com text/json (fora); nível 2: json_encode + htmlspecialchars (L84)."
+        },
+        {
+            "id": "V16",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_029.php",
+            "linha": 45,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_029.php",
+                "linha": 45
+            },
+            "observacao": "Cabeçalho Host ($_SERVER['HTTP_HOST']) impresso sem escape no texto da página; o REQUEST_URI da mesma linha passa por htmlspecialchars. Página sem nível de segurança (modo A.I.M.)."
+        },
+        {
+            "id": "V17",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_043.php",
+            "linha": 38,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_043.php",
+                "linha": 38
+            },
+            "observacao": "Cabeçalho Host ($_SERVER['HTTP_HOST']) no href do stylesheet sem escape, no nível 0 (e default); nos níveis 1 e 2 o caminho é relativo fixo. L38 e L61 são sinks distintos."
+        },
+        {
+            "id": "V18",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_043.php",
+            "linha": 61,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_043.php",
+                "linha": 61
+            },
+            "observacao": "Cabeçalho Host no src do <script> sem escape, no nível 0; nos níveis 1 e 2 caminho relativo fixo."
+        },
+        {
+            "id": "V19",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_043.php",
+            "linha": 124,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_043.php",
+                "linha": 124
+            },
+            "observacao": "Cabeçalho Host no href do link para o portal sem escape, no nível 0; nos níveis 1 e 2 link relativo fixo."
+        },
+        {
+            "id": "V20",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_044.php",
+            "linha": 144,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "page_044.php",
+                "linha": 131
+            },
+            "observacao": "Igual a page_006.php com $_POST['firstname'] e ['lastname'] (L131-L132): nível 0 no_check, nível 1 check_22 (urldecode depois da troca de < >), nível 2 htmlspecialchars."
+        },
+        {
+            "id": "V21",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_050.php",
+            "linha": 213,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_050.php",
+                "linha": 53
+            },
+            "observacao": "Mesmo código de page_083.php: no nível 0 $_REQUEST['login'] (L53) com mysqli_real_escape_string (L54) impresso no value do input hidden."
+        },
+        {
+            "id": "V22",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_052.php",
+            "linha": 116,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_052.php",
+                "linha": 24
+            },
+            "observacao": "Nível 0/padrão: corpo da requisição (php://input, L24) lido com simplexml_load_string; $xml->login (L37) entra em $message (L57, \"...'s secret has been reset!\") impresso sem escape (resposta sem Content-Type definido = text/html). Nos níveis 1 e 2 o login vem de $_SESSION (L77), fora. Entidades/CDATA no XML permitem enviar < >."
+        },
+        {
+            "id": "V23",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_053.php",
+            "linha": 246,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_053.php",
+                "linha": 86
+            },
+            "observacao": "Nível 0/padrão, na mesma requisição: com POST action e secret não vazio, $_REQUEST['login'] (L86) passa só por mysqli_real_escape_string (L87; \\\" ainda fecha o atributo) e é impresso no value do input hidden (L246, ramo do nível 0). Nos níveis 1 e 2 o input impresso é o token da sessão."
+        },
+        {
+            "id": "V24",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_054.php",
+            "linha": 261,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "page_054.php",
+                "linha": 261
+            },
+            "observacao": "Ramo dos níveis 0 e 1 (L246-L269): $_GET['date'] dentro de eval(\"document.write(...)\") num <script>. Nível 0: no_check; nível 1: htmlspecialchars ENT_QUOTES, que não protege em contexto JavaScript (ex.: date=alert(1)). check_21() local chama no_check/check_25/check_09 de functions_external.php. O ramo do nível 2 (L240) é caso seguro."
+        },
+        {
+            "id": "V25",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_062.php",
+            "linha": 131,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_062.php",
+                "linha": 34
+            },
+            "observacao": "Nível 0/padrão: $_GET['title'] (L34) concatenado em $string (L48) e impresso dentro de string JavaScript entre aspas simples num <script> (fecha com ' ou </script>). Níveis 1 e 2: htmlspecialchars ENT_QUOTES (check_09, L41)."
+        },
+        {
+            "id": "V26",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_063.php",
+            "linha": 109,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_063.php",
+                "linha": 33
+            },
+            "observacao": "Nível 0 (e default): $url = 'http://' . HTTP_HOST . REQUEST_URI sem escape (L33/L49); nível 1: script fixo; nível 2: REQUEST_URI com check_09, mas HTTP_HOST continua sem escape (L43). Impresso na L109."
+        },
+        {
+            "id": "V27",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_073.php",
+            "linha": 144,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "page_073.php",
+                "linha": 131
+            },
+            "observacao": "$_GET['firstname'] e ['lastname'] (L131-L132) em \"Welcome ...\". Nível 0: no_check; nível 1: addslashes (não protege HTML); nível 2: htmlspecialchars ENT_QUOTES. check_21() local chama no_check/check_25/check_09 de functions_external.php."
+        },
+        {
+            "id": "V28",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_081.php",
+            "linha": 113,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "page_081.php",
+                "linha": 113
+            },
+            "observacao": "$_SERVER['PHP_SELF'] (PATH_INFO controlável) no action do form via check_21(). Nível 0: no_check; nível 1: addslashes (\\\" ainda fecha o atributo); nível 2: htmlspecialchars ENT_QUOTES. check_21() local chama no_check/check_25/check_09 de functions_external.php."
+        },
+        {
+            "id": "V29",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_081.php",
+            "linha": 144,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "page_081.php",
+                "linha": 131
+            },
+            "observacao": "$_GET['firstname'] e ['lastname'] (L131-L132) em \"Welcome ...\". Nível 0: no_check; nível 1: addslashes; nível 2: htmlspecialchars ENT_QUOTES. check_21() local chama no_check/check_25/check_09 de functions_external.php."
+        },
+        {
+            "id": "V30",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_083.php",
+            "linha": 213,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_083.php",
+                "linha": 53
+            },
+            "observacao": "Nível 0 (e default): $_REQUEST['login'] (L53) passa só por mysqli_real_escape_string (L54), que não protege HTML (\\\" ainda fecha o atributo), e é impresso no value do input hidden. Nos níveis 1 e 2 o input não é impresso e $login vem da sessão."
+        },
+        {
+            "id": "V31",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_092.php",
+            "linha": 1,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_092.php",
+                "linha": 1
+            },
+            "observacao": "Arquivo de uma linha só (sem quebras). No ramo sem 'upload', o echo do formulário concatena $_SERVER['PHP_SELF'] (path info controlado pelo cliente) no atributo action sem aspas e sem escape."
+        },
+        {
+            "id": "V32",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_094.php",
+            "linha": 170,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_094.php",
+                "linha": 163
+            },
+            "observacao": "Nome de cada cookie (chave de $_COOKIE no foreach da L163) impresso sem escape na tabela quando há POST form, em todos os níveis. L170 e L171 são dois sinks a ±3 linhas (nome e valor)."
+        },
+        {
+            "id": "V33",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_094.php",
+            "linha": 171,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_094.php",
+                "linha": 163
+            },
+            "observacao": "Valor de cada cookie ($_COOKIE, foreach da L163) impresso sem escape, em todos os níveis."
+        },
+        {
+            "id": "V34",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_098.php",
+            "linha": 119,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_098.php",
+                "linha": 24
+            },
+            "observacao": "Mesmo padrão de page_052.php: nível 0/padrão, login do XML do corpo (php://input, L24; $xml->login) em $message (L60) impresso sem escape em resposta text/html. Níveis 1 e 2: login da sessão."
+        },
+        {
+            "id": "V35",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_108.php",
+            "linha": 220,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_108.php",
+                "linha": 213
+            },
+            "observacao": "Nome de cada cookie (chave de $_COOKIE, foreach da L213) impresso sem escape quando há POST form, em todos os níveis. L220 e L221 são dois sinks a ±3 linhas."
+        },
+        {
+            "id": "V36",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_108.php",
+            "linha": 221,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_108.php",
+                "linha": 213
+            },
+            "observacao": "Valor de cada cookie ($_COOKIE, foreach da L213) impresso sem escape, em todos os níveis."
+        },
+        {
+            "id": "V37",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_126.php",
+            "linha": 120,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "page_126.php",
+                "linha": 118
+            },
+            "observacao": "$_SERVER['HTTP_REFERER'] (L118) impresso. Nível 0: no_check; nível 1: addslashes; nível 2: htmlspecialchars ENT_QUOTES. check_21() local chama no_check/check_25/check_09 de functions_external.php."
+        },
+        {
+            "id": "V38",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_127.php",
+            "linha": 125,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "page_127.php",
+                "linha": 119
+            },
+            "observacao": "Valor do cabeçalho bWAPP (getallheaders(), L119) impresso. Nível 0: no_check; nível 1: addslashes (não protege HTML); nível 2: htmlspecialchars ENT_QUOTES (correto). check_21() local chama no_check/check_25/check_09 de functions_external.php."
+        },
+        {
+            "id": "V39",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_132.php",
+            "linha": 126,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "page_132.php",
+                "linha": 126
+            },
+            "observacao": "Ramo dos níveis 1 e 2: $_GET['ParamHeight'] e ['ParamWidth'] nos atributos height/width via check_21(); nível 1 check_25 = addslashes (functions_external.php L129), que não impede sair do atributo com aspas; nível 2 htmlspecialchars. Dois echos na mesma linha = um sink."
+        },
+        {
+            "id": "V40",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_132.php",
+            "linha": 135,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "page_132.php",
+                "linha": 135
+            },
+            "observacao": "Ramo do nível 0 (e default): $_GET['ParamUrl'], ['ParamHeight'] e ['ParamWidth'] via check_21() = no_check (functions_external.php L19) no src e nos atributos do iframe, sem escape (src aceita javascript:). Três echos na mesma linha = um sink."
+        },
+        {
+            "id": "V41",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_133.php",
+            "linha": 120,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "page_133.php",
+                "linha": 118
+            },
+            "observacao": "$_SERVER['HTTP_USER_AGENT'] (L118) impresso. Nível 0: no_check; nível 1: addslashes; nível 2: htmlspecialchars ENT_QUOTES. check_21() local chama no_check/check_25/check_09 de functions_external.php."
+        },
+        {
+            "id": "V42",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_135.php",
+            "linha": 144,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "page_135.php",
+                "linha": 131
+            },
+            "observacao": "$_POST['firstname'] e ['lastname'] (L131-L132) em \"Welcome ...\". Nível 0: no_check; nível 1: addslashes; nível 2: htmlspecialchars ENT_QUOTES. check_21() local chama no_check/check_25/check_09 de functions_external.php."
+        },
+        {
+            "id": "V43",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_138.php",
+            "linha": 128,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_138.php",
+                "linha": 36
+            },
+            "observacao": "Cabeçalho Host ($_SERVER['HTTP_HOST'], L36 no nível 1 e L42 no nível 2) concatenado em $url e impresso sem escape no action do form. Nos níveis 0/padrão $url = SCRIPT_NAME (não controlável). Limítrofe: ver dúvidas."
+        },
+        {
+            "id": "V44",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_140.php",
+            "linha": 113,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "page_140.php",
+                "linha": 113
+            },
+            "observacao": "$_SERVER['HTTP_REFERER'] dentro de string JavaScript no atributo onClick. Nível 0: no_check; nível 1: addslashes (\\\" ainda fecha o atributo HTML); nível 2: htmlspecialchars ENT_QUOTES, mas o HTML decodifica &#039; no atributo antes do JavaScript, então a aspa simples volta e fecha a string (contexto JS não protegido). check_21() local chama no_check/check_25/check_09 de functions_external.php."
+        },
+        {
+            "id": "V45",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_144.php",
+            "linha": 178,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_144.php",
+                "linha": 171
+            },
+            "observacao": "Nome de cada cookie (chave de $_COOKIE, foreach da L171) impresso sem escape quando há POST form, em todos os níveis. L178 e L179 são dois sinks a ±3 linhas."
+        },
+        {
+            "id": "V46",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "page_144.php",
+            "linha": 179,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_144.php",
+                "linha": 171
+            },
+            "observacao": "Valor de cada cookie ($_COOKIE, foreach da L171) impresso sem escape, em todos os níveis."
+        },
+        {
+            "id": "V47",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "soap/nusoap.php",
+            "linha": 3758,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "soap/nusoap.php",
+                "linha": 5342
+            },
+            "observacao": "Biblioteca NuSOAP (mesma interpretação do item V66 do Mutillidae): numa requisição GET sem 'wsdl' na query string, nusoap_server::service() imprime wsdl::webDescription() (print na L3758), que monta HTML com $_SERVER['PHP_SELF'] (L5342) sem escape no href (L5429). Alcançável por page_130.php (nusoap_server + configureWSDL + service()). Não há níveis de segurança na biblioteca."
+        },
+        {
+            "id": "V48",
+            "categoria": "XSS",
+            "cwe": 79,
+            "arquivo": "test.php",
+            "linha": 19,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "test.php",
+                "linha": 19
+            },
+            "observacao": "urldecode($_SERVER['QUERY_STRING']) impresso diretamente, sem níveis de segurança (urldecode ainda desfaz a codificação do navegador)."
+        },
+        {
+            "id": "V49",
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "arquivo": "page_014.php",
+            "linha": 149,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "page_014.php",
+                "linha": 128
+            },
+            "observacao": "Ramo Windows: shell_exec(\"ping -n 1 \" . check_08($target)), $target = $_POST['target'] (L128). Mesma função check_08() do page_059.php: nível 0/default no_check; nível 1 check_04 (remove só '&' e ';'); nível 2 escapeshellcmd (parcial). Fluxo passa por functions_external.php."
+        },
+        {
+            "id": "V50",
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "arquivo": "page_014.php",
+            "linha": 160,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "page_014.php",
+                "linha": 128
+            },
+            "observacao": "Ramo *nix: shell_exec(\"ping -c 1 \" . check_08($target)). Mesmos níveis do sink da L149 (sink separado, 11 linhas abaixo)."
+        },
+        {
+            "id": "V51",
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "arquivo": "page_059.php",
+            "linha": 140,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "page_059.php",
+                "linha": 128
+            },
+            "observacao": "shell_exec(\"nslookup  \" . check_08($target)) com $target = $_POST['target'] (L128). check_08() (L24) escolhe pelo cookie security_level funções de functions_external.php: nível 0 e default no_check (sem proteção); nível 1 check_04 remove só '&' e ';' (contornável com '|', crase, $()); nível 2 check_02 = escapeshellcmd (parcial, injeção de argumentos). Fluxo passa por funções de functions_external.php. A saída do comando também vai ao echo (XSS, outra parte)."
+        },
+        {
+            "id": "V52",
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "arquivo": "page_091.php",
+            "linha": 141,
+            "entre_arquivos": true,
+            "origem": {
+                "arquivo": "page_091.php",
+                "linha": 128
+            },
+            "observacao": "shell_exec(\"./apps/movie_search \" . $title), $title = check_08($_POST['title']) (L128-L129). Nível 0/default: check_11 (functions_external.php) remove só '&', ';' e '|' (crase, $() e quebra de linha passam); níveis 1 e 2: escapeshellcmd (parcial). Nenhum nível usa escapeshellarg. Página da lista oficial como Buffer Overflow, mas o sink de comando está no PHP."
+        },
+        {
+            "id": "V53",
+            "categoria": "CODE_INJECTION",
+            "cwe": 95,
+            "arquivo": "page_060.php",
+            "linha": 82,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_060.php",
+                "linha": 82
+            },
+            "observacao": "@eval($_REQUEST['eval']) direto, em todos os níveis (a página não verifica security_level). Página fora da lista oficial de bugs."
+        },
+        {
+            "id": "V54",
+            "categoria": "CODE_INJECTION",
+            "cwe": 95,
+            "arquivo": "page_122.php",
+            "linha": 90,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_122.php",
+                "linha": 90
+            },
+            "observacao": "@eval(\"echo \" . $_REQUEST['message'] . \";\") nos níveis 0 e default (if da L86: cookie diferente de '1' e '2'). Níveis 1 e 2 usam outro sink (echo com htmlspecialchars, L100), sem eval."
+        },
+        {
+            "id": "V55",
+            "categoria": "FILE_INCLUSION",
+            "cwe": 98,
+            "arquivo": "page_072.php",
+            "linha": 174,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_072.php",
+                "linha": 34
+            },
+            "observacao": "include($language) no ramo else (L171), que vale para os níveis 0, 1 e default. $language: nível 0/default = $_GET['language'] (L34/L56), LFI/RFI sem filtro; nível 1 = $_GET['language'] . '.php' (L40), ainda permite incluir qualquer .php, local ou remoto (RFI) e travessia. Nível 2 usa o sink da L167 (ver casos_seguros)."
+        },
+        {
+            "id": "V56",
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "arquivo": "page_076.php",
+            "linha": 140,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_076.php",
+                "linha": 228
+            },
+            "observacao": "file_exists($directory) em show_directory() (L135), $directory = $_GET['directory'] (L228). Nível 0/default: sem verificação. Nível 1: check_27 bloqueia qualquer '.', mas caminho absoluto (/etc) passa. Nível 2: check_28 com base ./documents (realpath + strpos === false). Sink de baixo risco, separado do opendir da L143 (3 linhas abaixo)."
+        },
+        {
+            "id": "V57",
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "arquivo": "page_076.php",
+            "linha": 143,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_076.php",
+                "linha": 228
+            },
+            "observacao": "opendir($directory) em show_directory(): lista o conteúdo de qualquer diretório. Mesmos níveis do file_exists da L140 (item separado, a 3 linhas)."
+        },
+        {
+            "id": "V58",
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "arquivo": "page_092.php",
+            "linha": 1,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_092.php",
+                "linha": 1
+            },
+            "observacao": "Arquivo de uma linha: $dir = $_REQUEST['uploadDir'] e move_uploaded_file($_FILES['file']['tmp_name'], $dir . '/' . $file), com $file = $_FILES['file']['name']: destino totalmente controlado pelo cliente, sem nível de segurança. O outro move_uploaded_file na mesma linha usa $HTTP_POST_FILES (ramo phpversion() < '4.1.0', morto no PHP 7+); mesma linha = 1 item. chmod do mesmo caminho não é sink do escopo."
+        },
+        {
+            "id": "V59",
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "arquivo": "page_093.php",
+            "linha": 141,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_093.php",
+                "linha": 226
+            },
+            "observacao": "is_file($file) dentro de show_file() (L136), chamada com $file = $_GET['page'] (L226). Nível 0/default: sem verificação. Nível 1: check_03 (functions_external.php) só bloqueia '../', '..\\\\', '/..', '\\\\..' (caminho absoluto como /etc/passwd passa). Nível 2: check_28 com base '' (realpath + strpos === false, contenção e não prefixo). is_file é sink de baixo risco; sink separado do fopen da L144 (3 linhas abaixo)."
+        },
+        {
+            "id": "V60",
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "arquivo": "page_093.php",
+            "linha": 144,
+            "entre_arquivos": false,
+            "origem": {
+                "arquivo": "page_093.php",
+                "linha": 226
+            },
+            "observacao": "fopen($file, 'r') em show_file(), conteúdo impresso linha a linha. Mesmos níveis do is_file da L141 (a até 3 linhas, item separado). Nível 0/default lê qualquer arquivo; nível 1 contornável com caminho absoluto."
+        },
+        {
+            "id": "V61",
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "arquivo": "admin/settings.php",
+            "linha": 56,
+            "entre_arquivos": false,
+            "observacao": "$password = \"bug\" (\"Static credentials\", com $login = \"bee\" na L55): senha fixa incluída por várias páginas (ba_captcha_bypass, ba_insecure_login_3, ba_pwd_attacks_1..4, insuff_transp_layer_protect_1, sm_mitm_1) e comparada com $_POST['password']. Nome de senha (CWE-259)."
+        },
+        {
+            "id": "V62",
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "arquivo": "config.inc",
+            "linha": 22,
+            "entre_arquivos": false,
+            "observacao": "$password = \"loveZombies\": senha de banco literal num arquivo de configuração antigo/backup (.inc, código PHP, não config.php com return de array). Não é usada em conexão neste arquivo; sai pelo nome (CWE-259), como o includes/database-config.inc do Mutillidae."
+        },
+        {
+            "id": "V63",
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "arquivo": "page_040.php",
+            "linha": 32,
+            "entre_arquivos": false,
+            "observacao": "$password = \"test\" no case do nível 0 do switch($_COOKIE['security_level']): senha fixa do usuário 'test' comparada com $_POST['password'] (L127). Cada literal é um item (linhas distintas, a 5 linhas uma da outra; L32 e L47 têm o mesmo valor, mas são literais diferentes)."
+        },
+        {
+            "id": "V64",
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "arquivo": "page_040.php",
+            "linha": 37,
+            "entre_arquivos": false,
+            "observacao": "$password = \"test123\" no case do nível 1 do switch($_COOKIE['security_level']): senha fixa do usuário 'test' comparada com $_POST['password'] (L127). Cada literal é um item (linhas distintas, a 5 linhas uma da outra; L32 e L47 têm o mesmo valor, mas são literais diferentes)."
+        },
+        {
+            "id": "V65",
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "arquivo": "page_040.php",
+            "linha": 42,
+            "entre_arquivos": false,
+            "observacao": "$password = \"Test123\" no case do nível 2 do switch($_COOKIE['security_level']): senha fixa do usuário 'test' comparada com $_POST['password'] (L127). Cada literal é um item (linhas distintas, a 5 linhas uma da outra; L32 e L47 têm o mesmo valor, mas são literais diferentes)."
+        },
+        {
+            "id": "V66",
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "arquivo": "page_040.php",
+            "linha": 47,
+            "entre_arquivos": false,
+            "observacao": "$password = \"test\" no case do default do switch($_COOKIE['security_level']): senha fixa do usuário 'test' comparada com $_POST['password'] (L127). Cada literal é um item (linhas distintas, a 5 linhas uma da outra; L32 e L47 têm o mesmo valor, mas são literais diferentes)."
+        },
+        {
+            "id": "V67",
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "arquivo": "login.php",
+            "linha": 34,
+            "entre_arquivos": false,
+            "observacao": "$password = hash('sha1', $password) da senha de login ($_POST['password'], L32), comparada com users.password na consulta (L37)."
+        },
+        {
+            "id": "V68",
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "arquivo": "page_023.php",
+            "linha": 55,
+            "entre_arquivos": false,
+            "observacao": "hash('sha1', $password_new) da nova senha ($_REQUEST['password_new'], L29) gravada em users.password (L60/L115)."
+        },
+        {
+            "id": "V69",
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "arquivo": "page_023.php",
+            "linha": 86,
+            "entre_arquivos": false,
+            "observacao": "hash('sha1', $password_curr) da senha atual ($_REQUEST['password_curr'], L84) comparada na consulta (L88)."
+        },
+        {
+            "id": "V70",
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "arquivo": "page_039.php",
+            "linha": 96,
+            "entre_arquivos": false,
+            "observacao": "hash('sha1', $password_new) da nova senha ($_REQUEST['password_new'], L82) gravada em UPDATE users SET password (L129). Hash fraco para senha."
+        },
+        {
+            "id": "V71",
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "arquivo": "page_039.php",
+            "linha": 100,
+            "entre_arquivos": false,
+            "observacao": "hash('sha1', $password_curr) da senha atual ($_REQUEST['password_curr'], L98) comparada na consulta SELECT ... AND password (L102)."
+        },
+        {
+            "id": "V72",
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "arquivo": "page_089.php",
+            "linha": 55,
+            "entre_arquivos": false,
+            "observacao": "Nível 1: $password = sha1($password) (senha de $_REQUEST['password'], L31) gravada em arquivo. No nível 0 a senha é gravada em texto puro (sem chamada de hash, fora do padrão)."
+        },
+        {
+            "id": "V73",
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "arquivo": "page_089.php",
+            "linha": 67,
+            "entre_arquivos": false,
+            "observacao": "Nível 2: $password = hash('sha256', $salt . $password) com salt aleatório (md5(uniqid()), L64). Pelo escopo, hash() de qualquer algoritmo aplicado a senha é CWE-916 mesmo com salt (hash rápido em vez de password_hash). L65/L66 são comentários."
+        },
+        {
+            "id": "V74",
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "arquivo": "page_097.php",
+            "linha": 142,
+            "entre_arquivos": false,
+            "observacao": "$password = hash('sha1', $password) da senha de $_POST['password'] (L140), comparada com $row['password'] (L162)."
+        },
+        {
+            "id": "V75",
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "arquivo": "page_141.php",
+            "linha": 59,
+            "entre_arquivos": false,
+            "observacao": "hash('sha1', $password_new) da nova senha ($_REQUEST['password_new'], L33), gravada em users.password (L77)."
+        },
+        {
+            "id": "V76",
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "arquivo": "page_141.php",
+            "linha": 140,
+            "entre_arquivos": false,
+            "observacao": "hash('sha1', $password_new) da nova senha ($_POST['password_new'], L114), no outro ramo da página (níveis médio/alto), gravada em users.password (L158)."
+        },
+        {
+            "id": "V77",
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "arquivo": "password_change.php",
+            "linha": 55,
+            "entre_arquivos": false,
+            "observacao": "hash('sha1', $password_new) da nova senha ($_REQUEST['password_new'], L29) gravada em users.password (L88)."
+        },
+        {
+            "id": "V78",
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "arquivo": "password_change.php",
+            "linha": 59,
+            "entre_arquivos": false,
+            "observacao": "hash('sha1', $password_curr) da senha atual ($_REQUEST['password_curr'], L57) comparada na consulta (L61)."
+        },
+        {
+            "id": "V79",
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "arquivo": "user_extra.php",
+            "linha": 101,
+            "entre_arquivos": false,
+            "observacao": "$password = hash('sha1', $password) da senha do novo usuário ($_REQUEST['password'], L32) gravada no INSERT em users."
+        },
+        {
+            "id": "V80",
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "arquivo": "user_new.php",
+            "linha": 98,
+            "entre_arquivos": false,
+            "observacao": "$password = hash('sha1', $password) da senha do novo usuário ($_REQUEST['password'], L29) gravada no INSERT em users."
+        }
+    ],
+    "casos_seguros": [
+        {
+            "arquivo": "admin/index.php",
+            "linha": 124,
+            "categoria": "XSS",
+            "motivo": "$security_level vem de um switch sobre $_COOKIE['security_level'] que só atribui literais ('low', 'medium', 'high', '666', 'not set'): whitelist por switch literal."
+        },
+        {
+            "arquivo": "admin/settings.php",
+            "linha": 22,
+            "categoria": "CREDENCIAL_HARDCODED",
+            "motivo": "$db_password = \"\": senha de banco vazia (usada em new mycheck_06 via config.inc.php/connect_i.php); valor vazio não é reportado."
+        },
+        {
+            "arquivo": "connect_i.php",
+            "linha": 23,
+            "categoria": "CREDENCIAL_HARDCODED",
+            "motivo": "new mycheck_06($server, $username, $password, ...): a senha vem de config.inc.php (L25, $password = $db_password), que é \"\" em admin/settings.php L22. Senha vazia, e o literal está em outro arquivo."
+        },
+        {
+            "arquivo": "functions_external.php",
+            "linha": 304,
+            "categoria": "PATH_TRAVERSAL",
+            "motivo": "O nome vem de $_FILES['name'], ao qual o PHP aplica basename: não há travessia."
+        },
+        {
+            "arquivo": "functions_external.php",
+            "linha": 382,
+            "categoria": "PATH_TRAVERSAL",
+            "motivo": "Idem: $_FILES['name'] com basename aplicado pelo PHP."
+        },
+        {
+            "arquivo": "install.php",
+            "linha": 29,
+            "categoria": "CREDENCIAL_HARDCODED",
+            "motivo": "new mycheck_06($server, $username, $password): mesma senha vazia de admin/settings.php L22, vinda de outro arquivo."
+        },
+        {
+            "arquivo": "ldap_connect.php",
+            "linha": 135,
+            "categoria": "CREDENCIAL_HARDCODED",
+            "motivo": "$password = \"\": valor inicial vazio, depois preenchido pelo formulário."
+        },
+        {
+            "arquivo": "login.php",
+            "linha": 44,
+            "categoria": "SQL_INJECTION",
+            "motivo": "$_POST['login'] com mysqli_real_escape_string entre aspas; senha escapada e passada por sha1 (hex)"
+        },
+        {
+            "arquivo": "login.php",
+            "linha": 66,
+            "categoria": "CRIPTO_INSEGURA",
+            "motivo": "$token = sha1(uniqid(mt_rand(...))): token, fora de contexto de senha (idem page_084.php L53, page_083.php L140, page_050.php L140, page_053.php L173)."
+        },
+        {
+            "arquivo": "page_005.php",
+            "linha": 50,
+            "categoria": "SQL_INJECTION",
+            "motivo": "$_POST['email'] validado com FILTER_VALIDATE_EMAIL e escapado com mysqli_real_escape_string, entre aspas"
+        },
+        {
+            "arquivo": "page_005.php",
+            "linha": 140,
+            "categoria": "SQL_INJECTION",
+            "motivo": "email validado e escapado; reset_code gerado pelo servidor (sha1 de random_string)"
+        },
+        {
+            "arquivo": "page_011.php",
+            "linha": 137,
+            "categoria": "CREDENCIAL_HARDCODED",
+            "motivo": "$_POST['password'] == \"I am Iron Man\": credencial fixa só em comparação, excluída pelo escopo (seção 7, Descartar)."
+        },
+        {
+            "arquivo": "page_012.php",
+            "linha": 34,
+            "categoria": "PATH_TRAVERSAL",
+            "motivo": "O PHP aplica basename ao $_FILES['name']: não há travessia de diretório."
+        },
+        {
+            "arquivo": "page_012.php",
+            "linha": 45,
+            "categoria": "PATH_TRAVERSAL",
+            "motivo": "Idem: basename aplicado pelo PHP ao $_FILES['name']."
+        },
+        {
+            "arquivo": "page_012.php",
+            "linha": 58,
+            "categoria": "PATH_TRAVERSAL",
+            "motivo": "Idem: basename aplicado pelo PHP ao $_FILES['name']."
+        },
+        {
+            "arquivo": "page_012.php",
+            "linha": 66,
+            "categoria": "PATH_TRAVERSAL",
+            "motivo": "Idem: basename aplicado pelo PHP ao $_FILES['name']."
+        },
+        {
+            "arquivo": "page_015.php",
+            "linha": 126,
+            "categoria": "XSS",
+            "motivo": "ticket_quantity passa por abs() (numérico)."
+        },
+        {
+            "arquivo": "page_015.php",
+            "linha": 127,
+            "categoria": "XSS",
+            "motivo": "total = abs(quantidade) * ticket_price ($_REQUEST): resultado da multiplicação é número."
+        },
+        {
+            "arquivo": "page_022.php",
+            "linha": 70,
+            "categoria": "CRIPTO_INSEGURA",
+            "motivo": "hash('sha1', $secret) do segredo do usuário: 'secret' não é nome de senha."
+        },
+        {
+            "arquivo": "page_023.php",
+            "linha": 65,
+            "categoria": "SQL_INJECTION",
+            "motivo": "Senhas do usuário escapadas e passadas por sha1 (só hex chega à consulta); login vem de $_SESSION"
+        },
+        {
+            "arquivo": "page_023.php",
+            "linha": 93,
+            "categoria": "SQL_INJECTION",
+            "motivo": "Senhas do usuário escapadas e passadas por sha1 (só hex chega à consulta); login vem de $_SESSION"
+        },
+        {
+            "arquivo": "page_023.php",
+            "linha": 120,
+            "categoria": "SQL_INJECTION",
+            "motivo": "Senhas do usuário escapadas e passadas por sha1 (só hex chega à consulta); login vem de $_SESSION"
+        },
+        {
+            "arquivo": "page_028.php",
+            "linha": 111,
+            "categoria": "XSS",
+            "motivo": "ticket_quantity passa por abs() e o total é produto numérico: só números chegam ao echo."
+        },
+        {
+            "arquivo": "page_036.php",
+            "linha": 48,
+            "categoria": "CRIPTO_INSEGURA",
+            "motivo": "$secret = sha1($secret): 'secret' não é nome de senha (só password/passwd/pwd/pass/senha contam)."
+        },
+        {
+            "arquivo": "page_039.php",
+            "linha": 107,
+            "categoria": "SQL_INJECTION",
+            "motivo": "Senhas do usuário escapadas e passadas por sha1 (só hex chega à consulta); login vem de $_SESSION"
+        },
+        {
+            "arquivo": "page_039.php",
+            "linha": 134,
+            "categoria": "SQL_INJECTION",
+            "motivo": "Senhas do usuário escapadas e passadas por sha1 (só hex chega à consulta); login vem de $_SESSION"
+        },
+        {
+            "arquivo": "page_048.php",
+            "linha": 133,
+            "categoria": "XSS",
+            "motivo": "$message contém $_GET['name'] passado por check_09 (htmlspecialchars ENT_QUOTES) na L32."
+        },
+        {
+            "arquivo": "page_050.php",
+            "linha": 64,
+            "categoria": "SQL_INJECTION",
+            "motivo": "Nível 0: $_REQUEST['login'] e $_REQUEST['secret'] com mysqli_real_escape_string (+htmlspecialchars no secret), entre aspas"
+        },
+        {
+            "arquivo": "page_050.php",
+            "linha": 108,
+            "categoria": "SQL_INJECTION",
+            "motivo": "Níveis 1 e 2: secret com mysqli_real_escape_string + htmlspecialchars, entre aspas; login de $_SESSION"
+        },
+        {
+            "arquivo": "page_052.php",
+            "linha": 94,
+            "categoria": "SQL_INJECTION",
+            "motivo": "Níveis 1 e 2: $xml->secret com mysqli_real_escape_string entre aspas; login vem de $_SESSION"
+        },
+        {
+            "arquivo": "page_053.php",
+            "linha": 97,
+            "categoria": "SQL_INJECTION",
+            "motivo": "Nível 0: login e secret com mysqli_real_escape_string entre aspas (o check_21() depois não desfaz o escape)"
+        },
+        {
+            "arquivo": "page_053.php",
+            "linha": 141,
+            "categoria": "SQL_INJECTION",
+            "motivo": "Níveis 1 e 2: secret com mysqli_real_escape_string + htmlspecialchars, entre aspas; login de $_SESSION"
+        },
+        {
+            "arquivo": "page_053.php",
+            "linha": 256,
+            "categoria": "XSS",
+            "motivo": "Imprime $_SESSION['token'] gerado pelo servidor (random_string), não dado da requisição."
+        },
+        {
+            "arquivo": "page_054.php",
+            "linha": 240,
+            "categoria": "XSS",
+            "motivo": "Ramo só do nível 2: o valor só chega ao eval se $_GET['date'] for exatamente o literal 'Date()' (L224); qualquer outro valor imprime mensagem fixa. Comparação com literal (não é um dos padrões de whitelist do escopo, mas é seguro de fato)."
+        },
+        {
+            "arquivo": "page_066.php",
+            "linha": 244,
+            "categoria": "XSS",
+            "motivo": "Entrada do blog lida do banco (armazenado) e impressa com check_09; além de ser segunda ordem, há escape correto."
+        },
+        {
+            "arquivo": "page_072.php",
+            "linha": 167,
+            "categoria": "FILE_INCLUSION",
+            "motivo": "Nível 2: include($language) só se in_array($language, ['lang_en.php','lang_fr.php','lang_nl.php']) (L46, L167). in_array sem true, mas com strings não numéricas a comparação frouxa equivale à estrita (mesmo critério do DVWA modules/pages/source/v1.php). O sink da L174 continua vulnerável nos outros níveis."
+        },
+        {
+            "arquivo": "page_076.php",
+            "linha": 151,
+            "categoria": "XSS",
+            "motivo": "XSS só alcançado se file_exists() aceitar o caminho do usuário: um caminho com marcação HTML não existe no disco."
+        },
+        {
+            "arquivo": "page_083.php",
+            "linha": 64,
+            "categoria": "SQL_INJECTION",
+            "motivo": "Nível 0: $_REQUEST['login'] e $_REQUEST['secret'] com mysqli_real_escape_string (+htmlspecialchars no secret), entre aspas"
+        },
+        {
+            "arquivo": "page_083.php",
+            "linha": 108,
+            "categoria": "SQL_INJECTION",
+            "motivo": "Níveis 1 e 2: secret com mysqli_real_escape_string + htmlspecialchars, entre aspas; login de $_SESSION"
+        },
+        {
+            "arquivo": "page_084.php",
+            "linha": 113,
+            "categoria": "XSS",
+            "motivo": "$_SESSION['amount'] resulta de subtração com $_GET['amount']: valor numérico."
+        },
+        {
+            "arquivo": "page_086.php",
+            "linha": 133,
+            "categoria": "XSS",
+            "motivo": "$message contém $_GET['name'] passado por check_09 (htmlspecialchars ENT_QUOTES, L32) em todos os níveis."
+        },
+        {
+            "arquivo": "page_089.php",
+            "linha": 64,
+            "categoria": "CRIPTO_INSEGURA",
+            "motivo": "$salt = md5(uniqid()): md5 para gerar salt, fora de contexto de senha (aleatoriedade fraca é fora do escopo)."
+        },
+        {
+            "arquivo": "page_093.php",
+            "linha": 144,
+            "categoria": "XSS",
+            "motivo": "XSS só alcançado se is_file() aceitar o caminho do usuário: um caminho com marcação HTML não existe no disco."
+        },
+        {
+            "arquivo": "page_096.php",
+            "linha": 144,
+            "categoria": "SQL_INJECTION",
+            "motivo": "prepared statement (mycheck_06::prepare com ? e bind_param); o SQL é literal ($_GET['movie'])"
+        },
+        {
+            "arquivo": "page_098.php",
+            "linha": 97,
+            "categoria": "SQL_INJECTION",
+            "motivo": "Níveis 1 e 2: $xml->secret com mysqli_real_escape_string entre aspas; login vem de $_SESSION"
+        },
+        {
+            "arquivo": "page_104.php",
+            "linha": 131,
+            "categoria": "PATH_TRAVERSAL",
+            "motivo": "fopen($file) com $file = 'robots.txt' literal (L25); o mesmo em page_035.php L125/L131."
+        },
+        {
+            "arquivo": "page_108.php",
+            "linha": 70,
+            "categoria": "CRIPTO_INSEGURA",
+            "motivo": "hash('sha256', $token): token de sessão, fora de contexto de senha (idem L107)."
+        },
+        {
+            "arquivo": "page_109.php",
+            "linha": 83,
+            "categoria": "SQL_INJECTION",
+            "motivo": "$_POST['entry'] com mysqli_real_escape_string (check_23) entre aspas em todos os níveis; owner vem de $_SESSION"
+        },
+        {
+            "arquivo": "page_110.php",
+            "linha": 63,
+            "categoria": "SQL_INJECTION",
+            "motivo": "HTTP_USER_AGENT com mysqli_real_escape_string entre aspas em todos os níveis (depois addslashes ou htmlspecialchars)"
+        },
+        {
+            "arquivo": "page_120.php",
+            "linha": 40,
+            "categoria": "PATH_TRAVERSAL",
+            "motivo": "is_file($_GET['file']) só depois de check_28 com base ./documents (realpath do caminho do usuário e do diretório base, erro se o base não estiver contido), em todos os níveis. Ver duvidas (strpos === false em vez de === 0)."
+        },
+        {
+            "arquivo": "page_120.php",
+            "linha": 59,
+            "categoria": "PATH_TRAVERSAL",
+            "motivo": "readfile($file), mesma verificação realpath da L34 em todos os níveis."
+        },
+        {
+            "arquivo": "page_120.php",
+            "linha": 59,
+            "categoria": "XSS",
+            "motivo": "die com $_GET['file'] só depois de check_28 (realpath dentro de documents) e com Content-Type: application/octet-stream já enviado: não é resposta HTML."
+        },
+        {
+            "arquivo": "page_122.php",
+            "linha": 100,
+            "categoria": "XSS",
+            "motivo": "Níveis 1 e 2: $_REQUEST['message'] com htmlspecialchars ENT_QUOTES."
+        },
+        {
+            "arquivo": "page_124.php",
+            "linha": 140,
+            "categoria": "CREDENCIAL_HARDCODED",
+            "motivo": "$_REQUEST['secret'] == \"hulk smash!\": literal só em comparação, excluído pelo escopo."
+        },
+        {
+            "arquivo": "page_129.php",
+            "linha": 50,
+            "categoria": "SQL_INJECTION",
+            "motivo": "$_POST['email'] validado com FILTER_VALIDATE_EMAIL e escapado com mysqli_real_escape_string, entre aspas"
+        },
+        {
+            "arquivo": "page_129.php",
+            "linha": 151,
+            "categoria": "CRIPTO_INSEGURA",
+            "motivo": "hash('sha1', $reset_code): código de redefinição, fora de contexto de senha."
+        },
+        {
+            "arquivo": "page_129.php",
+            "linha": 188,
+            "categoria": "SQL_INJECTION",
+            "motivo": "email validado e escapado; reset_code gerado pelo servidor (sha1 de random_string)"
+        },
+        {
+            "arquivo": "page_136.php",
+            "linha": 144,
+            "categoria": "SQL_INJECTION",
+            "motivo": "prepared statement (mycheck_06::prepare com ? e bind_param); o SQL é literal ($_POST['movie'])"
+        },
+        {
+            "arquivo": "page_141.php",
+            "linha": 63,
+            "categoria": "SQL_INJECTION",
+            "motivo": "Senhas do usuário escapadas e passadas por sha1 (só hex chega à consulta); login vem de $_SESSION"
+        },
+        {
+            "arquivo": "page_141.php",
+            "linha": 79,
+            "categoria": "SQL_INJECTION",
+            "motivo": "Senhas do usuário escapadas e passadas por sha1 (só hex chega à consulta); login vem de $_SESSION"
+        },
+        {
+            "arquivo": "page_141.php",
+            "linha": 144,
+            "categoria": "SQL_INJECTION",
+            "motivo": "Senhas do usuário escapadas e passadas por sha1 (só hex chega à consulta); login vem de $_SESSION"
+        },
+        {
+            "arquivo": "page_141.php",
+            "linha": 160,
+            "categoria": "SQL_INJECTION",
+            "motivo": "Senhas do usuário escapadas e passadas por sha1 (só hex chega à consulta); login vem de $_SESSION"
+        },
+        {
+            "arquivo": "page_147.php",
+            "linha": 83,
+            "categoria": "SQL_INJECTION",
+            "motivo": "$_POST['entry'] com mysqli_real_escape_string (check_23) entre aspas em todos os níveis; owner vem de $_SESSION"
+        },
+        {
+            "arquivo": "password_change.php",
+            "linha": 66,
+            "categoria": "SQL_INJECTION",
+            "motivo": "Senhas do usuário escapadas e passadas por sha1 (só hex chega à consulta); login vem de $_SESSION"
+        },
+        {
+            "arquivo": "password_change.php",
+            "linha": 93,
+            "categoria": "SQL_INJECTION",
+            "motivo": "Senhas do usuário escapadas e passadas por sha1 (só hex chega à consulta); login vem de $_SESSION"
+        },
+        {
+            "arquivo": "portal.php",
+            "linha": 185,
+            "categoria": "XSS",
+            "motivo": "$security_level vem de switch sobre o cookie com literais (selections.php L89-L128, switch($_COOKIE[\"security_level\"])): whitelist. Vale para o 'Current: <b>$security_level</b>' de todas as páginas (inclusive as que copiam o switch, como page_011.php e ldap_connect.php)."
+        },
+        {
+            "arquivo": "reset.php",
+            "linha": 58,
+            "categoria": "PATH_TRAVERSAL",
+            "motivo": "unlink/file_exists/fopen de reset.php (L55-L88, L336) e update.php (L39-L79) usam caminhos literais."
+        },
+        {
+            "arquivo": "reset.php",
+            "linha": 95,
+            "categoria": "CREDENCIAL_HARDCODED",
+            "motivo": "$_GET['secret'] == \"bWAPP\": literal só em comparação, excluído pelo escopo."
+        },
+        {
+            "arquivo": "secret_change.php",
+            "linha": 40,
+            "categoria": "SQL_INJECTION",
+            "motivo": "$_POST['email'] e $_POST['reset_code'] com mysqli_real_escape_string entre aspas"
+        },
+        {
+            "arquivo": "secret_change.php",
+            "linha": 71,
+            "categoria": "SQL_INJECTION",
+            "motivo": "secret com escape + htmlspecialchars, email escapado, entre aspas"
+        },
+        {
+            "arquivo": "secret_change.php",
+            "linha": 159,
+            "categoria": "XSS",
+            "motivo": "$_GET['email'] com htmlspecialchars ENT_QUOTES no value."
+        },
+        {
+            "arquivo": "secret_change.php",
+            "linha": 161,
+            "categoria": "XSS",
+            "motivo": "$_GET['reset_code'] com htmlspecialchars ENT_QUOTES no value."
+        },
+        {
+            "arquivo": "soap/class.nusoap_base.php",
+            "linha": 192,
+            "categoria": "CREDENCIAL_HARDCODED",
+            "motivo": "'token'=>'string' é o mapeamento do tipo XSD token para string, não um segredo."
+        },
+        {
+            "arquivo": "soap/class.soap_transport_http.php",
+            "linha": 486,
+            "categoria": "CRIPTO_INSEGURA",
+            "motivo": "$HA1 = md5($A1) da autenticação HTTP Digest (o protocolo exige MD5); o dado hasheado ($A1) não tem nome de senha, embora contenha a senha (idem soap/nusoap.php L2640)."
+        },
+        {
+            "arquivo": "soap/class.wsdlcache.php",
+            "linha": 61,
+            "categoria": "CRIPTO_INSEGURA",
+            "motivo": "md5($wsdl) como nome de arquivo de cache, fora de contexto de senha (idem md5($filename) das L125-L175)."
+        },
+        {
+            "arquivo": "soap/nusoap.php",
+            "linha": 192,
+            "categoria": "CREDENCIAL_HARDCODED",
+            "motivo": "'token'=>'string' é o mapeamento do tipo XSD token para string, não um segredo."
+        },
+        {
+            "arquivo": "soap/nusoap.php",
+            "linha": 2194,
+            "categoria": "CREDENCIAL_HARDCODED",
+            "motivo": "var $password = '' (e as demais propriedades $password/$proxypassword vazias do NuSOAP): valor vazio."
+        },
+        {
+            "arquivo": "soap/nusoap.php",
+            "linha": 4073,
+            "categoria": "CODE_INJECTION",
+            "motivo": "eval($funcCall) do nusoap_server::invoke_method: ramo morto (só quando call_user_func_array não existe). O corpo SOAP vem de $HTTP_RAW_POST_DATA (page_130.php L36-L38), variável removida no PHP 7, e o método é restrito às operações do WSDL (configureWSDL/register get_tickets_stock) e a function_exists."
+        },
+        {
+            "arquivo": "soap/nusoap.php",
+            "linha": 4087,
+            "categoria": "CODE_INJECTION",
+            "motivo": "call_user_func_array($call_arg, ...) com o nome do método SOAP: restrito às operações registradas no WSDL (getOperationData, L3966-L3979) e a funções existentes; o corpo vem de $HTTP_RAW_POST_DATA (não populado no PHP 7+)."
+        },
+        {
+            "arquivo": "soap/nusoap.php",
+            "linha": 7867,
+            "categoria": "CODE_INJECTION",
+            "motivo": "eval($evalStr) de nusoap_client::_getProxyClassCode: código gerado a partir do WSDL remoto (dado de rede, não superglobal HTTP); getProxy não é chamado no bWAPP."
+        },
+        {
+            "arquivo": "soap/nusoapmime.php",
+            "linha": 90,
+            "categoria": "CRIPTO_INSEGURA",
+            "motivo": "md5(uniqid(time())) como Content-ID de anexo MIME, fora de contexto de senha (idem L320)."
+        },
+        {
+            "arquivo": "top_security.php",
+            "linha": 24,
+            "categoria": "CREDENCIAL_HARDCODED",
+            "motivo": "$secret = \"PGk+...\" (continuado com .= nas L25-L28) é uma mensagem em base64 (\"<i><p>Secure the world...\") mostrada como recompensa, não uma credencial. O nome 'secret' faria a heurística por nome reportá-la (falso positivo de confiança média)."
+        },
+        {
+            "arquivo": "update.php",
+            "linha": 82,
+            "categoria": "COMMAND_INJECTION",
+            "motivo": "shell_exec com comando literal (chmod -R a+x /var/www/bWAPP/apps/)."
+        },
+        {
+            "arquivo": "user_activation.php",
+            "linha": 37,
+            "categoria": "SQL_INJECTION",
+            "motivo": "$_GET['user'] e $_GET['activation_code'] com mysqli_real_escape_string entre aspas"
+        },
+        {
+            "arquivo": "user_activation.php",
+            "linha": 64,
+            "categoria": "SQL_INJECTION",
+            "motivo": "$login escapado entre aspas"
+        },
+        {
+            "arquivo": "user_extra.php",
+            "linha": 114,
+            "categoria": "SQL_INJECTION",
+            "motivo": "login (regex + escape + htmlspecialchars) e email (FILTER_VALIDATE_EMAIL + escape) entre aspas"
+        },
+        {
+            "arquivo": "user_extra.php",
+            "linha": 145,
+            "categoria": "SQL_INJECTION",
+            "motivo": "Valores escapados entre aspas; senha passada por sha1"
+        },
+        {
+            "arquivo": "user_extra.php",
+            "linha": 212,
+            "categoria": "SQL_INJECTION",
+            "motivo": "Valores escapados entre aspas; senha em sha1; activation_code gerado pelo servidor"
+        },
+        {
+            "arquivo": "user_new.php",
+            "linha": 111,
+            "categoria": "SQL_INJECTION",
+            "motivo": "login (regex + escape + htmlspecialchars) e email (FILTER_VALIDATE_EMAIL + escape) entre aspas"
+        },
+        {
+            "arquivo": "user_new.php",
+            "linha": 142,
+            "categoria": "SQL_INJECTION",
+            "motivo": "Valores escapados entre aspas; senha passada por sha1"
+        },
+        {
+            "arquivo": "user_new.php",
+            "linha": 164,
+            "categoria": "CRIPTO_INSEGURA",
+            "motivo": "hash('sha1', $activation_code): código de ativação, fora de contexto de senha (o mesmo vale para user_extra.php L167 e page_005.php L87, reset_code)."
+        },
+        {
+            "arquivo": "user_new.php",
+            "linha": 209,
+            "categoria": "SQL_INJECTION",
+            "motivo": "Valores escapados entre aspas; senha em sha1; activation_code gerado pelo servidor"
+        }
+    ]
+}

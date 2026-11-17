@@ -1,0 +1,409 @@
+{
+ "parte": "sql",
+ "vulnerabilidades": [
+  {
+   "categoria": "SQL_INJECTION",
+   "cwe": 89,
+   "arquivo": "sqli_11.php",
+   "linha": 155,
+   "entre_arquivos": true,
+   "origem": {
+    "arquivo": "sqli_11.php",
+    "linha": 149
+   },
+   "observacao": "SQLite via PDO::query. $_GET['title'] (L149) passa por sqli() (L27) e entra entre aspas no LIKE (L153). Nível 0 (e default): no_check (functions_external.php L19) devolve o dado sem alteração, sem proteção. Níveis 1 e 2: sqli_check_4 (str_replace de ' por ''), que no SQLite é o escape correto de literal entre aspas, mas não é sanitizer do escopo. entre_arquivos=true porque o dado passa por no_check, função de functions_external.php, e volta."
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "cwe": 89,
+   "arquivo": "sqli_12.php",
+   "linha": 162,
+   "entre_arquivos": true,
+   "origem": {
+    "arquivo": "sqli_12.php",
+    "linha": 137
+   },
+   "observacao": "SQLite via PDO::exec (INSERT do blog). $_POST['entry'] (L137) passa por sqli() e entra entre aspas no INSERT (L160). Nível 0: no_check (functions_external.php L19) devolve o dado sem alteração; níveis 1 e 2: sqli_check_4 (aspas dobradas). A injeção é de primeira ordem no próprio INSERT (o 'Stored' do nome da página não é segunda ordem). $owner vem de $_SESSION['login'] (gravado do banco no login, não é fonte). As outras consultas do arquivo (L154, L177, L214) são literais."
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "cwe": 89,
+   "arquivo": "sqli_14.php",
+   "linha": 140,
+   "entre_arquivos": true,
+   "origem": {
+    "arquivo": "sqli_14.php",
+    "linha": 134
+   },
+   "observacao": "SQLite via PDO::query (blind). $_REQUEST['title'] (L134) passa por sqli() e entra entre aspas no WHERE (L138). Nível 0: no_check (functions_external.php L19) devolve o dado sem alteração; níveis 1 e 2: sqli_check_4 (aspas dobradas)."
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "cwe": 89,
+   "arquivo": "sqli_17.php",
+   "linha": 97,
+   "entre_arquivos": true,
+   "origem": {
+    "arquivo": "sqli_17.php",
+    "linha": 92
+   },
+   "observacao": "$_SERVER['HTTP_USER_AGENT'] (L92) passa por sqli() (L25) e entra entre aspas no INSERT INTO visitors (L95), executado com mysqli::query. Nível 0: no_check (functions_external.php), sem proteção; nível 1: addslashes (sqli_check_1); nível 2: mysqli_real_escape_string (sqli_check_3). Primeira ordem no INSERT. $ip_address vem de REMOTE_ADDR (não é fonte). A L116 é consulta literal."
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "cwe": 89,
+   "arquivo": "sqli_7.php",
+   "linha": 145,
+   "entre_arquivos": true,
+   "origem": {
+    "arquivo": "sqli_7.php",
+    "linha": 130
+   },
+   "observacao": "$_POST['entry'] (L130) passa por sqli() e entra entre aspas no INSERT INTO blog (L143), executado com mysqli::query. Nível 0: no_check (functions_external.php), sem proteção; nível 1: addslashes; nível 2: mysqli_real_escape_string. Primeira ordem no INSERT ('Stored' é o nome da página). $owner vem de $_SESSION['login'] (não é fonte). A L187 é literal."
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "cwe": 89,
+   "arquivo": "sqli_8-2.php",
+   "linha": 48,
+   "entre_arquivos": false,
+   "origem": {
+    "arquivo": "sqli_8-2.php",
+    "linha": 24
+   },
+   "observacao": "Corpo da requisição (file_get_contents('php://input'), L24) lido como XML (simplexml_load_string, L32); $xml->login e $xml->secret entram entre aspas no UPDATE (L43) sem proteção, executado com mysqli::query. Só no nível 0 (if da L27); nos níveis 1 e 2 o ramo usa outro sink (L94), protegido."
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "cwe": 89,
+   "arquivo": "xxe-2.php",
+   "linha": 51,
+   "entre_arquivos": false,
+   "origem": {
+    "arquivo": "xxe-2.php",
+    "linha": 24
+   },
+   "observacao": "Mesmo código do sqli_8-2.php: php://input (L24) -> simplexml_load_string (L32) -> $xml->login e $xml->secret entre aspas no UPDATE (L46) sem proteção, mysqli::query. Só no nível 0; níveis 1 e 2 usam o sink da L97, protegido. Página da lista oficial como XXE, mas o SQLi é real."
+  }
+ ],
+ "casos_seguros": [
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "sqli_2-ps.php",
+   "linha": 144,
+   "motivo": "prepared statement (mysqli::prepare com ? e bind_param); o SQL é literal ($_GET['movie'])"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "sqli_13-ps.php",
+   "linha": 144,
+   "motivo": "prepared statement (mysqli::prepare com ? e bind_param); o SQL é literal ($_POST['movie'])"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "sqli_8-2.php",
+   "linha": 94,
+   "motivo": "Níveis 1 e 2: $xml->secret com mysqli_real_escape_string entre aspas; login vem de $_SESSION"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "xxe-2.php",
+   "linha": 97,
+   "motivo": "Níveis 1 e 2: $xml->secret com mysqli_real_escape_string entre aspas; login vem de $_SESSION"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "login.php",
+   "linha": 44,
+   "motivo": "$_POST['login'] com mysqli_real_escape_string entre aspas; senha escapada e passada por sha1 (hex)"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "htmli_stored.php",
+   "linha": 83,
+   "motivo": "$_POST['entry'] com mysqli_real_escape_string (sqli_check_3) entre aspas em todos os níveis; owner vem de $_SESSION"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "xss_stored_1.php",
+   "linha": 83,
+   "motivo": "$_POST['entry'] com mysqli_real_escape_string (sqli_check_3) entre aspas em todos os níveis; owner vem de $_SESSION"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "xss_stored_4.php",
+   "linha": 63,
+   "motivo": "HTTP_USER_AGENT com mysqli_real_escape_string entre aspas em todos os níveis (depois addslashes ou htmlspecialchars)"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "csrf_3.php",
+   "linha": 64,
+   "motivo": "Nível 0: $_REQUEST['login'] e $_REQUEST['secret'] com mysqli_real_escape_string (+htmlspecialchars no secret), entre aspas"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "csrf_3.php",
+   "linha": 108,
+   "motivo": "Níveis 1 e 2: secret com mysqli_real_escape_string + htmlspecialchars, entre aspas; login de $_SESSION"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "insecure_direct_object_ref_1.php",
+   "linha": 64,
+   "motivo": "Nível 0: $_REQUEST['login'] e $_REQUEST['secret'] com mysqli_real_escape_string (+htmlspecialchars no secret), entre aspas"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "insecure_direct_object_ref_1.php",
+   "linha": 108,
+   "motivo": "Níveis 1 e 2: secret com mysqli_real_escape_string + htmlspecialchars, entre aspas; login de $_SESSION"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "xss_stored_3.php",
+   "linha": 97,
+   "motivo": "Nível 0: login e secret com mysqli_real_escape_string entre aspas (o xss() depois não desfaz o escape)"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "xss_stored_3.php",
+   "linha": 141,
+   "motivo": "Níveis 1 e 2: secret com mysqli_real_escape_string + htmlspecialchars, entre aspas; login de $_SESSION"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "user_new.php",
+   "linha": 111,
+   "motivo": "login (regex + escape + htmlspecialchars) e email (FILTER_VALIDATE_EMAIL + escape) entre aspas"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "user_new.php",
+   "linha": 142,
+   "motivo": "Valores escapados entre aspas; senha passada por sha1"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "user_new.php",
+   "linha": 209,
+   "motivo": "Valores escapados entre aspas; senha em sha1; activation_code gerado pelo servidor"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "user_extra.php",
+   "linha": 114,
+   "motivo": "login (regex + escape + htmlspecialchars) e email (FILTER_VALIDATE_EMAIL + escape) entre aspas"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "user_extra.php",
+   "linha": 145,
+   "motivo": "Valores escapados entre aspas; senha passada por sha1"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "user_extra.php",
+   "linha": 212,
+   "motivo": "Valores escapados entre aspas; senha em sha1; activation_code gerado pelo servidor"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "user_activation.php",
+   "linha": 37,
+   "motivo": "$_GET['user'] e $_GET['activation_code'] com mysqli_real_escape_string entre aspas"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "user_activation.php",
+   "linha": 64,
+   "motivo": "$login escapado entre aspas"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "secret_change.php",
+   "linha": 40,
+   "motivo": "$_POST['email'] e $_POST['reset_code'] com mysqli_real_escape_string entre aspas"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "secret_change.php",
+   "linha": 71,
+   "motivo": "secret com escape + htmlspecialchars, email escapado, entre aspas"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "ba_forgotten.php",
+   "linha": 50,
+   "motivo": "$_POST['email'] validado com FILTER_VALIDATE_EMAIL e escapado com mysqli_real_escape_string, entre aspas"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "ba_forgotten.php",
+   "linha": 188,
+   "motivo": "email validado e escapado; reset_code gerado pelo servidor (sha1 de random_string)"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "hostheader_2.php",
+   "linha": 50,
+   "motivo": "$_POST['email'] validado com FILTER_VALIDATE_EMAIL e escapado com mysqli_real_escape_string, entre aspas"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "hostheader_2.php",
+   "linha": 140,
+   "motivo": "email validado e escapado; reset_code gerado pelo servidor (sha1 de random_string)"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "cs_validation.php",
+   "linha": 107,
+   "motivo": "Senhas do usuário escapadas e passadas por sha1 (só hex chega à consulta); login vem de $_SESSION"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "cs_validation.php",
+   "linha": 134,
+   "motivo": "Senhas do usuário escapadas e passadas por sha1 (só hex chega à consulta); login vem de $_SESSION"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "csrf_1.php",
+   "linha": 65,
+   "motivo": "Senhas do usuário escapadas e passadas por sha1 (só hex chega à consulta); login vem de $_SESSION"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "csrf_1.php",
+   "linha": 93,
+   "motivo": "Senhas do usuário escapadas e passadas por sha1 (só hex chega à consulta); login vem de $_SESSION"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "csrf_1.php",
+   "linha": 120,
+   "motivo": "Senhas do usuário escapadas e passadas por sha1 (só hex chega à consulta); login vem de $_SESSION"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "password_change.php",
+   "linha": 66,
+   "motivo": "Senhas do usuário escapadas e passadas por sha1 (só hex chega à consulta); login vem de $_SESSION"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "password_change.php",
+   "linha": 93,
+   "motivo": "Senhas do usuário escapadas e passadas por sha1 (só hex chega à consulta); login vem de $_SESSION"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "http_verb_tampering.php",
+   "linha": 63,
+   "motivo": "Senhas do usuário escapadas e passadas por sha1 (só hex chega à consulta); login vem de $_SESSION"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "http_verb_tampering.php",
+   "linha": 79,
+   "motivo": "Senhas do usuário escapadas e passadas por sha1 (só hex chega à consulta); login vem de $_SESSION"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "http_verb_tampering.php",
+   "linha": 144,
+   "motivo": "Senhas do usuário escapadas e passadas por sha1 (só hex chega à consulta); login vem de $_SESSION"
+  },
+  {
+   "categoria": "SQL_INJECTION",
+   "arquivo": "http_verb_tampering.php",
+   "linha": 160,
+   "motivo": "Senhas do usuário escapadas e passadas por sha1 (só hex chega à consulta); login vem de $_SESSION"
+  }
+ ],
+ "fora_do_escopo": [
+  {
+   "arquivo": "sqli_1.php",
+   "linha": 145,
+   "motivo": "mysql_query (API removida no PHP 7); dado: $_GET['title'] no LIKE. Conexão de connect.php (mysql_connect)"
+  },
+  {
+   "arquivo": "sqli_2.php",
+   "linha": 177,
+   "motivo": "mysql_query (API removida no PHP 7); dado: $_GET['movie'] em contexto numérico. Conexão de connect.php (mysql_connect)"
+  },
+  {
+   "arquivo": "sqli_13.php",
+   "linha": 177,
+   "motivo": "mysql_query (API removida no PHP 7); dado: $_POST['movie'] em contexto numérico. Conexão de connect.php (mysql_connect)"
+  },
+  {
+   "arquivo": "sqli_4.php",
+   "linha": 133,
+   "motivo": "mysql_query (API removida no PHP 7); dado: $_REQUEST['title']. Conexão de connect.php (mysql_connect)"
+  },
+  {
+   "arquivo": "sqli_6.php",
+   "linha": 145,
+   "motivo": "mysql_query (API removida no PHP 7); dado: $_POST['title'] no LIKE. Conexão de connect.php (mysql_connect)"
+  },
+  {
+   "arquivo": "sqli_9.php",
+   "linha": 183,
+   "motivo": "mysql_query (API removida no PHP 7); dado: $_GET['title'] no LIKE. Conexão de connect.php (mysql_connect)"
+  },
+  {
+   "arquivo": "sqli_10-2.php",
+   "linha": 67,
+   "motivo": "mysql_query (API removida no PHP 7); dado: $_GET['title'] no LIKE (resposta JSON). Conexão de connect.php (mysql_connect)"
+  },
+  {
+   "arquivo": "sqli_15.php",
+   "linha": 67,
+   "motivo": "mysql_query (API removida no PHP 7); dado: $_REQUEST['title']. Conexão de connect.php (mysql_connect)"
+  },
+  {
+   "arquivo": "sqli_15.php",
+   "linha": 80,
+   "motivo": "mysql_query (API removida no PHP 7); dado: $_SESSION['login'] (segunda ordem). Conexão de connect.php (mysql_connect)"
+  },
+  {
+   "arquivo": "sqli_16.php",
+   "linha": 148,
+   "motivo": "mysql_query (API removida no PHP 7); dado: $_POST['login']. Conexão de connect.php (mysql_connect)"
+  },
+  {
+   "arquivo": "sqli_3.php",
+   "linha": 144,
+   "motivo": "mysql_query (API removida no PHP 7); dado: $_POST['login'] e $_POST['password']. Conexão de connect.php (mysql_connect)"
+  },
+  {
+   "arquivo": "xss_login.php",
+   "linha": 144,
+   "motivo": "mysql_query (API removida no PHP 7); dado: $_POST['login'] e $_POST['password']. Conexão de connect.php (mysql_connect)"
+  },
+  {
+   "arquivo": "hpp-3.php",
+   "linha": 49,
+   "motivo": "mysql_query (API removida no PHP 7); dado: $_REQUEST['movie'] com mysql_real_escape_string. Conexão de connect.php (mysql_connect)"
+  },
+  {
+   "arquivo": "xss_href-3.php",
+   "linha": 49,
+   "motivo": "mysql_query (API removida no PHP 7); dado: $_REQUEST['movie'] com mysql_real_escape_string. Conexão de connect.php (mysql_connect)"
+  },
+  {
+   "arquivo": "ws_soap.php",
+   "linha": 9,
+   "motivo": "mysql_query (API removida no PHP 7); dado: parâmetro title da função SOAP get_tickets_stock, chamada por sqli_5.php L159 via nusoap (requisição HTTP separada). Conexão de connect.php (mysql_connect)"
+  }
+ ],
+ "duvidas": [
+  "entre_arquivos nos itens com sqli() (sqli_7, sqli_11, sqli_12, sqli_14, sqli_17): no nível 0 o dado passa por no_check(), definida em functions_external.php, e volta ao mesmo arquivo. Marquei true (regra 6: função de outro arquivo), com origem no próprio arquivo; o validador só dá aviso. Se o coordenador preferir tratar a função identidade como irrelevante, trocar para false. Vale unificar com as outras partes (XSS, comando etc. usam o mesmo padrão).",
+  "Páginas 'Stored' (sqli_7.php, sqli_12.php, sqli_17.php, sqli_8-2.php): a injeção acontece no próprio INSERT/UPDATE com a superglobal (primeira ordem), por isso entraram como itens. Não há consulta que reutilize dado lido do banco (segunda ordem real), exceto as que usam $_SESSION['login'], gravado do banco em login.php L68.",
+  "sqli_11/12/14 níveis 1 e 2: sqli_check_4 dobra as aspas, que é o escape correto em literal SQLite, mas não é sanitizer do escopo; não muda nada porque o nível 0 é vulnerável.",
+  "Casos seguros com mysqli_real_escape_string entre aspas seguem o precedente do Mutillidae (LogHandler, escape entre aspas = não é item)."
+ ],
+ "arquivos_revisados": 199
+}

@@ -1,0 +1,1143 @@
+{
+    "projeto": "bwapp",
+    "fonte": "bWAPP 2.2 (MME BVBA), via github.com/raesene/bWAPP, pasta app/",
+    "commit": "53bcfdd59c02dcfdbf79e218f0a99c54ff42d799",
+    "zip": "https://codeload.github.com/raesene/bWAPP/zip/53bcfdd59c02dcfdbf79e218f0a99c54ff42d799",
+    "licenca": "CC BY-NC-ND 4.0: a cópia neutralizada não é versionada; gerar com php bin/prepare-bwapp",
+    "conteudo_sha256": "486f0eef8a593c789e953008389a3c67ad13dfa6efc82392ab7d177148fbb076",
+    "semente": 2026,
+    "arquivos": 199,
+    "linhas_php": 57435,
+    "paginas_renomeadas": {
+        "sm_cross_domain_policy.php": "page_001.php",
+        "insecure_direct_object_ref_3.php": "page_002.php",
+        "insuff_transp_layer_protect_4.php": "page_003.php",
+        "sqli_15.php": "page_004.php",
+        "hostheader_2.php": "page_005.php",
+        "htmli_get.php": "page_006.php",
+        "insuff_transp_layer_protect_1.php": "page_007.php",
+        "sqli_8-1.php": "page_008.php",
+        "sqli_3.php": "page_009.php",
+        "ba_pwd_attacks_2.php": "page_010.php",
+        "ba_insecure_login_1.php": "page_011.php",
+        "unrestricted_file_upload.php": "page_012.php",
+        "ba_logout.php": "page_013.php",
+        "commandi_blind.php": "page_014.php",
+        "insecure_direct_object_ref_2.php": "page_015.php",
+        "sqli_10-2.php": "page_016.php",
+        "sqli_7.php": "page_017.php",
+        "insecure_iframe.php": "page_018.php",
+        "xss_ajax_2-2.php": "page_019.php",
+        "smgmt_sessionid_url.php": "page_020.php",
+        "xss_phpmyadmin.php": "page_021.php",
+        "insecure_crypt_storage_1.php": "page_022.php",
+        "csrf_1.php": "page_023.php",
+        "ba_insecure_login.php": "page_024.php",
+        "sm_xst.php": "page_025.php",
+        "sqli_10-1.php": "page_026.php",
+        "xss_ajax_2-1.php": "page_027.php",
+        "clickjacking.php": "page_028.php",
+        "aim.php": "page_029.php",
+        "sm_local_priv_esc_2.php": "page_030.php",
+        "secret-cors-2.php": "page_031.php",
+        "information_disclosure_1.php": "page_032.php",
+        "sm_samba.php": "page_033.php",
+        "sm_ftp.php": "page_034.php",
+        "information_disclosure_3.php": "page_035.php",
+        "insecure_crypt_storage_3.php": "page_036.php",
+        "sm_dos_3.php": "page_037.php",
+        "sqli_drupal.php": "page_038.php",
+        "cs_validation.php": "page_039.php",
+        "ba_weak_pwd.php": "page_040.php",
+        "sm_dos_4.php": "page_041.php",
+        "sm_dos_1.php": "page_042.php",
+        "hostheader_1.php": "page_043.php",
+        "htmli_post.php": "page_044.php",
+        "ba_pwd_attacks_3.php": "page_045.php",
+        "manual_interv.php": "page_046.php",
+        "unvalidated_redir_fwd_2.php": "page_047.php",
+        "hpp-2.php": "page_048.php",
+        "ssrf.php": "page_049.php",
+        "insecure_direct_object_ref_1.php": "page_050.php",
+        "secret.php": "page_051.php",
+        "sqli_8-2.php": "page_052.php",
+        "xss_stored_3.php": "page_053.php",
+        "xss_eval.php": "page_054.php",
+        "smgmt_admin_portal.php": "page_055.php",
+        "sqli_5.php": "page_056.php",
+        "secret_html.php": "page_057.php",
+        "insuff_transp_layer_protect_3.php": "page_058.php",
+        "commandi.php": "page_059.php",
+        "php_eval.php": "page_060.php",
+        "unvalidated_redir_fwd_1.php": "page_061.php",
+        "xss_json.php": "page_062.php",
+        "htmli_current_url.php": "page_063.php",
+        "http_response_splitting.php": "page_064.php",
+        "ssii.php": "page_065.php",
+        "sqli_12.php": "page_066.php",
+        "sqli_11.php": "page_067.php",
+        "sqli_17.php": "page_068.php",
+        "sqli_1.php": "page_069.php",
+        "xss_ajax_1-1.php": "page_070.php",
+        "sqli_14.php": "page_071.php",
+        "rlfi.php": "page_072.php",
+        "xss_get.php": "page_073.php",
+        "sm_webdav.php": "page_074.php",
+        "ba_pwd_attacks_4.php": "page_075.php",
+        "directory_traversal_2.php": "page_076.php",
+        "ba_pwd_attacks.php": "page_077.php",
+        "secret-cors-3.php": "page_078.php",
+        "lfi_sqlitemanager.php": "page_079.php",
+        "ba_captcha_bypass.php": "page_080.php",
+        "xss_php_self.php": "page_081.php",
+        "hpp-3.php": "page_082.php",
+        "csrf_3.php": "page_083.php",
+        "csrf_2.php": "page_084.php",
+        "sm_snmp.php": "page_085.php",
+        "xss_href-2.php": "page_086.php",
+        "ba_pwd_attacks_1.php": "page_087.php",
+        "xss_stored_2.php": "page_088.php",
+        "insecure_crypt_storage_2.php": "page_089.php",
+        "ba_insecure_login_3.php": "page_090.php",
+        "bof_1.php": "page_091.php",
+        "backdoor.php": "page_092.php",
+        "directory_traversal_1.php": "page_093.php",
+        "smgmt_cookies_httponly.php": "page_094.php",
+        "insuff_transp_layer_protect_2.php": "page_095.php",
+        "sqli_2-ps.php": "page_096.php",
+        "sqli_16.php": "page_097.php",
+        "xxe-2.php": "page_098.php",
+        "sm_obu_files.php": "page_099.php",
+        "xxe-1.php": "page_100.php",
+        "php_cgi.php": "page_101.php",
+        "maili.php": "page_102.php",
+        "sqli_13.php": "page_103.php",
+        "sm_robots.php": "page_104.php",
+        "ba_logout_1.php": "page_105.php",
+        "xss_href-1.php": "page_106.php",
+        "secret-cors-1.php": "page_107.php",
+        "smgmt_strong_sessions.php": "page_108.php",
+        "xss_stored_1.php": "page_109.php",
+        "xss_stored_4.php": "page_110.php",
+        "information_disclosure_2.php": "page_111.php",
+        "xss_login.php": "page_112.php",
+        "xmli_1.php": "page_113.php",
+        "xss_sqlitemanager.php": "page_114.php",
+        "sm_dos_2.php": "page_115.php",
+        "ldapi.php": "page_116.php",
+        "sqli_4.php": "page_117.php",
+        "sm_mitm_2.php": "page_118.php",
+        "xmli_2.php": "page_119.php",
+        "restrict_folder_access.php": "page_120.php",
+        "information_disclosure_4.php": "page_121.php",
+        "phpi.php": "page_122.php",
+        "sm_local_priv_esc_1.php": "page_123.php",
+        "ba_insecure_login_2.php": "page_124.php",
+        "sm_cors.php": "page_125.php",
+        "xss_referer.php": "page_126.php",
+        "xss_custom_header.php": "page_127.php",
+        "hpp-1.php": "page_128.php",
+        "ba_forgotten.php": "page_129.php",
+        "ws_soap.php": "page_130.php",
+        "sqli_2.php": "page_131.php",
+        "iframei.php": "page_132.php",
+        "xss_user_agent.php": "page_133.php",
+        "heartbleed.php": "page_134.php",
+        "xss_post.php": "page_135.php",
+        "sqli_13-ps.php": "page_136.php",
+        "sqli_6.php": "page_137.php",
+        "sm_mitm_1.php": "page_138.php",
+        "bof_2.php": "page_139.php",
+        "xss_back_button.php": "page_140.php",
+        "http_verb_tampering.php": "page_141.php",
+        "xss_href-3.php": "page_142.php",
+        "xss_ajax_1-2.php": "page_143.php",
+        "smgmt_cookies_secure.php": "page_144.php",
+        "phpi_sqlitemanager.php": "page_145.php",
+        "shellshock.php": "page_146.php",
+        "htmli_stored.php": "page_147.php",
+        "restrict_device_access.php": "page_148.php",
+        "sqli_9.php": "page_149.php"
+    },
+    "funcoes_renomeadas": {
+        "ldapi_check_1": "check_01",
+        "commandi_check_2": "check_02",
+        "directory_traversal_check_1": "check_03",
+        "commandi_check_1": "check_04",
+        "rlfi_check_1": "check_05",
+        "sqli": "check_06",
+        "file_upload_check_2": "check_07",
+        "commandi": "check_08",
+        "xss_check_3": "check_09",
+        "hpp": "check_10",
+        "commandi_check_3": "check_11",
+        "htmli": "check_12",
+        "maili_check_1": "check_13",
+        "hpp_check_1": "check_14",
+        "xmli": "check_15",
+        "ldapi": "check_16",
+        "file_upload_check_1": "check_17",
+        "xmli_check_1": "check_18",
+        "maili_check_2": "check_19",
+        "sqli_check_2": "check_20",
+        "xss": "check_21",
+        "xss_check_1": "check_22",
+        "sqli_check_3": "check_23",
+        "xss_check_2": "check_24",
+        "xss_check_4": "check_25",
+        "sqli_check_1": "check_26",
+        "directory_traversal_check_2": "check_27",
+        "directory_traversal_check_3": "check_28",
+        "sqli_check_4": "check_29"
+    },
+    "variaveis_renomeadas": {
+        "$directory_traversal_error": "$value_01",
+        "$db_sqlite": "$value_02"
+    },
+    "titulos_trocados": {
+        "aim.php": {
+            "31": "title",
+            "37": "A.I.M."
+        },
+        "ba_captcha_bypass.php": {
+            "108": "title",
+            "146": "Broken Auth. - CAPTCHA Bypassing"
+        },
+        "ba_forgotten.php": {
+            "247": "title",
+            "285": "Broken Auth. - Forgotten Function"
+        },
+        "ba_insecure_login_1.php": {
+            "168": "title",
+            "206": "Broken Auth. - Insecure Login Forms"
+        },
+        "ba_insecure_login_2.php": {
+            "171": "title",
+            "255": "Broken Auth. - Insecure Login Forms"
+        },
+        "ba_insecure_login_3.php": {
+            "168": "title",
+            "206": "Broken Auth. - Insecure Login Forms"
+        },
+        "ba_logout.php": {
+            "38": "title",
+            "76": "Broken Auth. - Logout Management"
+        },
+        "ba_pwd_attacks_1.php": {
+            "168": "title",
+            "206": "Broken Auth. - Password Attacks"
+        },
+        "ba_pwd_attacks_2.php": {
+            "184": "title",
+            "222": "Broken Auth. - Password Attacks"
+        },
+        "ba_pwd_attacks_3.php": {
+            "184": "title",
+            "222": "Broken Auth. - Password Attacks"
+        },
+        "ba_pwd_attacks_4.php": {
+            "180": "title",
+            "218": "Broken Auth. - Password Attacks"
+        },
+        "ba_weak_pwd.php": {
+            "67": "title",
+            "105": "Broken Auth. - Weak Passwords"
+        },
+        "bof_1.php": {
+            "71": "title",
+            "109": "Buffer Overflow (Local)"
+        },
+        "bof_2.php": {
+            "38": "title",
+            "76": "Buffer Overflow (Remote)"
+        },
+        "clickjacking.php": {
+            "47": "title",
+            "85": "ClickJacking (Movie Tickets)"
+        },
+        "commandi.php": {
+            "71": "title",
+            "109": "OS Command Injection"
+        },
+        "commandi_blind.php": {
+            "71": "title",
+            "109": "OS Command Injection - Blind"
+        },
+        "cs_validation.php": {
+            "177": "title",
+            "265": "Client-Side Validation (Password)"
+        },
+        "csrf_1.php": {
+            "169": "title",
+            "207": "CSRF (Change Password)"
+        },
+        "csrf_2.php": {
+            "73": "title",
+            "111": "CSRF (Transfer Amount)"
+        },
+        "csrf_3.php": {
+            "160": "title",
+            "198": "CSRF (Change Secret)"
+        },
+        "directory_traversal_1.php": {
+            "181": "title",
+            "219": "Directory Traversal - Files"
+        },
+        "directory_traversal_2.php": {
+            "183": "title",
+            "221": "Directory Traversal - Directories"
+        },
+        "heartbleed.php": {
+            "38": "title",
+            "76": "Heartbleed Vulnerability"
+        },
+        "hostheader_1.php": {
+            "76": "title",
+            "114": "Host Header Attack (Cache Poisoning)"
+        },
+        "hostheader_2.php": {
+            "185": "title",
+            "223": "Host Header Attack (Reset Poisoning)"
+        },
+        "hpp-1.php": {
+            "39": "title",
+            "77": "HTTP Parameter Pollution"
+        },
+        "hpp-2.php": {
+            "93": "title",
+            "131": "HTTP Parameter Pollution"
+        },
+        "hpp-3.php": {
+            "109": "title",
+            "147": "HTTP Parameter Pollution"
+        },
+        "htmli_current_url.php": {
+            "69": "title",
+            "107": "HTML Injection - Reflected (URL)"
+        },
+        "htmli_get.php": {
+            "71": "title",
+            "109": "HTML Injection - Reflected (GET)"
+        },
+        "htmli_post.php": {
+            "71": "title",
+            "109": "HTML Injection - Reflected (POST)"
+        },
+        "htmli_stored.php": {
+            "142": "title",
+            "180": "HTML Injection - Stored (Blog)"
+        },
+        "http_response_splitting.php": {
+            "64": "title",
+            "102": "HTTP Response Splitting"
+        },
+        "http_verb_tampering.php": {
+            "203": "title",
+            "241": "HTTP Verb Tampering"
+        },
+        "iframei.php": {
+            "80": "title",
+            "118": "iFrame Injection"
+        },
+        "information_disclosure_1.php": {
+            "69": "title",
+            "107": "Information Disclosure - PHP version"
+        },
+        "information_disclosure_2.php": {
+            "67": "title",
+            "105": "Information Disclosure - Headers"
+        },
+        "information_disclosure_3.php": {
+            "78": "title",
+            "116": "Information Disclosure - Robots File"
+        },
+        "information_disclosure_4.php": {
+            "70": "title",
+            "108": "Information Disclosure - Favicon"
+        },
+        "insecure_crypt_storage_1.php": {
+            "82": "title",
+            "120": "HTML5 Web Storage (Secret)"
+        },
+        "insecure_crypt_storage_2.php": {
+            "122": "title",
+            "160": "Text Files (Accounts)"
+        },
+        "insecure_crypt_storage_3.php": {
+            "80": "title",
+            "118": "Base64 Encoding (Secret)"
+        },
+        "insecure_direct_object_ref_1.php": {
+            "160": "title",
+            "198": "Insecure DOR (Change Secret)"
+        },
+        "insecure_direct_object_ref_2.php": {
+            "41": "title",
+            "79": "Insecure DOR (Order Tickets)"
+        },
+        "insecure_direct_object_ref_3.php": {
+            "38": "title",
+            "76": "Insecure DOR (Reset Secret)"
+        },
+        "insecure_iframe.php": {
+            "38": "title",
+            "76": "Insecure iFrame (Login Form)"
+        },
+        "insuff_transp_layer_protect_1.php": {
+            "86": "title",
+            "124": "Clear Text HTTP (Credentials)"
+        },
+        "insuff_transp_layer_protect_2.php": {
+            "38": "title",
+            "76": "SSL 2.0 Deprecated Protocol"
+        },
+        "insuff_transp_layer_protect_3.php": {
+            "38": "title",
+            "76": "BEAST/CRIME/BREACH Attacks"
+        },
+        "insuff_transp_layer_protect_4.php": {
+            "38": "title",
+            "76": "POODLE Vulnerability"
+        },
+        "ldapi.php": {
+            "150": "title",
+            "188": "LDAP Injection (Search)"
+        },
+        "lfi_sqlitemanager.php": {
+            "38": "title",
+            "76": "SQLiteManager Local File Inclusion"
+        },
+        "maili.php": {
+            "130": "title",
+            "168": "Mail Header Injection (SMTP)"
+        },
+        "manual_interv.php": {
+            "67": "title",
+            "105": "Manual Intervention Required!"
+        },
+        "php_cgi.php": {
+            "38": "title",
+            "76": "PHP CGI Remote Code Execution"
+        },
+        "php_eval.php": {
+            "38": "title",
+            "76": "PHP Eval Function"
+        },
+        "phpi.php": {
+            "38": "title",
+            "76": "PHP Code Injection"
+        },
+        "phpi_sqlitemanager.php": {
+            "38": "title",
+            "76": "SQLiteManager PHP Code Injection"
+        },
+        "restrict_device_access.php": {
+            "101": "title",
+            "139": "Restrict Device Access"
+        },
+        "restrict_folder_access.php": {
+            "84": "title",
+            "122": "Restrict Folder Access"
+        },
+        "rlfi.php": {
+            "79": "title",
+            "117": "Remote & Local File Inclusion (RFI/LFI)"
+        },
+        "secret_html.php": {
+            "67": "title",
+            "105": "We Steal Secrets..."
+        },
+        "shellshock.php": {
+            "38": "title",
+            "76": "Shellshock Vulnerability (CGI)"
+        },
+        "sm_cors.php": {
+            "73": "title",
+            "111": "Cross-Origin Resource Sharing (AJAX)"
+        },
+        "sm_cross_domain_policy.php": {
+            "66": "title",
+            "104": "Cross-Domain Policy File (Flash)"
+        },
+        "sm_dos_1.php": {
+            "38": "title",
+            "76": "Denial-of-Service (Slow HTTP DoS)"
+        },
+        "sm_dos_2.php": {
+            "38": "title",
+            "76": "Denial-of-Service (XML Bomb)"
+        },
+        "sm_dos_3.php": {
+            "38": "title",
+            "76": "Denial-of-Service (Large Chunk Size)"
+        },
+        "sm_dos_4.php": {
+            "38": "title",
+            "76": "Denial-of-Service (SSL-Exhaustion)"
+        },
+        "sm_ftp.php": {
+            "38": "title",
+            "76": "Insecure FTP Configuration"
+        },
+        "sm_local_priv_esc_1.php": {
+            "38": "title",
+            "76": "Local Privilege Escalation (sendpage)"
+        },
+        "sm_local_priv_esc_2.php": {
+            "38": "title",
+            "76": "Local Privilege Escalation (udev)"
+        },
+        "sm_mitm_1.php": {
+            "86": "title",
+            "124": "Man-in-the-Middle Attack (HTTP)"
+        },
+        "sm_mitm_2.php": {
+            "128": "title",
+            "166": "Man-in-the-Middle Attack (SMTP)"
+        },
+        "sm_obu_files.php": {
+            "39": "title",
+            "77": "Old, Backup & Unreferenced Files"
+        },
+        "sm_robots.php": {
+            "78": "title",
+            "116": "Robots File"
+        },
+        "sm_samba.php": {
+            "38": "title",
+            "76": "Arbitrary File Access (Samba)"
+        },
+        "sm_snmp.php": {
+            "38": "title",
+            "76": "Insecure SNMP Configuration"
+        },
+        "sm_webdav.php": {
+            "38": "title",
+            "76": "Insecure WebDAV Configuration"
+        },
+        "sm_xst.php": {
+            "38": "title",
+            "76": "Cross-Site Tracing (XST)"
+        },
+        "smgmt_admin_portal.php": {
+            "165": "title",
+            "203": "Session Mgmt. - Administrative Portals"
+        },
+        "smgmt_cookies_httponly.php": {
+            "86": "title",
+            "135": "Session Mgmt. - Cookies (HTTPOnly)"
+        },
+        "smgmt_cookies_secure.php": {
+            "104": "title",
+            "142": "Session Mgmt. - Cookies (Secure)"
+        },
+        "smgmt_sessionid_url.php": {
+            "81": "title",
+            "119": "Session Mgmt. - Session ID in URL"
+        },
+        "smgmt_strong_sessions.php": {
+            "146": "title",
+            "184": "Session Mgmt. - Strong Sessions"
+        },
+        "sqli_1.php": {
+            "72": "title",
+            "110": "SQL Injection (GET/Search)"
+        },
+        "sqli_10-1.php": {
+            "42": "title",
+            "80": "SQL Injection (AJAX/JSON/jQuery)"
+        },
+        "sqli_11.php": {
+            "80": "title",
+            "118": "SQL Injection (SQLite)"
+        },
+        "sqli_12.php": {
+            "84": "title",
+            "122": "SQL Injection - Stored (SQLite)"
+        },
+        "sqli_13-ps.php": {
+            "54": "title",
+            "92": "SQL Injection (POST/Select)"
+        },
+        "sqli_13.php": {
+            "81": "title",
+            "119": "SQL Injection (POST/Select)"
+        },
+        "sqli_14.php": {
+            "77": "title",
+            "115": "SQL Injection - Blind (SQLite)"
+        },
+        "sqli_15.php": {
+            "124": "title",
+            "162": "SQL Injection - Blind - Time-Based"
+        },
+        "sqli_16.php": {
+            "77": "title",
+            "115": "SQL Injection (Login Form/User)"
+        },
+        "sqli_17.php": {
+            "140": "title",
+            "178": "SQL Injection - Stored (User-Agent)"
+        },
+        "sqli_2-ps.php": {
+            "54": "title",
+            "92": "SQL Injection (GET/Select)"
+        },
+        "sqli_2.php": {
+            "81": "title",
+            "119": "SQL Injection (GET/Select)"
+        },
+        "sqli_3.php": {
+            "74": "title",
+            "112": "SQL Injection (Login Form/Hero)"
+        },
+        "sqli_4.php": {
+            "72": "title",
+            "110": "SQL Injection - Blind - Boolean-Based"
+        },
+        "sqli_5.php": {
+            "72": "title",
+            "110": "SQL Injection - Blind (WS/SOAP)"
+        },
+        "sqli_6.php": {
+            "72": "title",
+            "110": "SQL Injection (POST/Search)"
+        },
+        "sqli_7.php": {
+            "78": "title",
+            "116": "SQL Injection - Stored (Blog)"
+        },
+        "sqli_8-1.php": {
+            "38": "title",
+            "76": "SQL Injection - Stored (XML)"
+        },
+        "sqli_9.php": {
+            "96": "title",
+            "134": "SQL Injection (CAPTCHA)"
+        },
+        "sqli_drupal.php": {
+            "38": "title",
+            "76": "Drupal SQL Injection (Drupageddon)"
+        },
+        "ssii.php": {
+            "104": "title",
+            "142": "Server-Side Includes (SSI) Injection"
+        },
+        "ssrf.php": {
+            "39": "title",
+            "77": "Server Side Request Forgery (SSRF)"
+        },
+        "unrestricted_file_upload.php": {
+            "89": "title",
+            "127": "Unrestricted File Upload"
+        },
+        "unvalidated_redir_fwd_1.php": {
+            "103": "title",
+            "141": "Unvalidated Redirects & Forwards (1)"
+        },
+        "unvalidated_redir_fwd_2.php": {
+            "60": "title",
+            "98": "Unvalidated Redirects & Forwards (2)"
+        },
+        "xmli_1.php": {
+            "180": "title",
+            "218": "XML/XPath Injection (Login Form)"
+        },
+        "xmli_2.php": {
+            "78": "title",
+            "116": "XML/XPath Injection (Search)"
+        },
+        "xss_ajax_1-1.php": {
+            "39": "title",
+            "77": "XSS - Reflected (AJAX/XML)"
+        },
+        "xss_ajax_2-1.php": {
+            "39": "title",
+            "77": "XSS - Reflected (AJAX/JSON)"
+        },
+        "xss_back_button.php": {
+            "71": "title",
+            "109": "XSS - Reflected (Back Button)"
+        },
+        "xss_custom_header.php": {
+            "71": "title",
+            "109": "XSS - Reflected (Custom Header)"
+        },
+        "xss_eval.php": {
+            "175": "title",
+            "213": "XSS - Reflected (Eval)"
+        },
+        "xss_get.php": {
+            "71": "title",
+            "109": "XSS - Reflected (GET)"
+        },
+        "xss_href-1.php": {
+            "39": "title",
+            "77": "XSS - Reflected (HREF)"
+        },
+        "xss_href-2.php": {
+            "93": "title",
+            "131": "XSS - Reflected (HREF)"
+        },
+        "xss_href-3.php": {
+            "109": "title",
+            "147": "XSS - Reflected (HREF)"
+        },
+        "xss_json.php": {
+            "74": "title",
+            "112": "XSS - Reflected (JSON)"
+        },
+        "xss_login.php": {
+            "74": "title",
+            "112": "XSS - Reflected (Login Form)"
+        },
+        "xss_php_self.php": {
+            "71": "title",
+            "109": "XSS - Reflected (PHP_SELF)"
+        },
+        "xss_phpmyadmin.php": {
+            "38": "title",
+            "76": "phpMyAdmin BBCode Tag XSS"
+        },
+        "xss_post.php": {
+            "71": "title",
+            "109": "XSS - Reflected (POST)"
+        },
+        "xss_referer.php": {
+            "71": "title",
+            "109": "XSS - Reflected (Referer)"
+        },
+        "xss_sqlitemanager.php": {
+            "38": "title",
+            "76": "SQLiteManager XSS"
+        },
+        "xss_stored_1.php": {
+            "142": "title",
+            "180": "XSS - Stored (Blog)"
+        },
+        "xss_stored_2.php": {
+            "106": "title",
+            "144": "XSS - Stored (Cookies)"
+        },
+        "xss_stored_3.php": {
+            "193": "title",
+            "231": "XSS - Stored (Change Secret)"
+        },
+        "xss_stored_4.php": {
+            "106": "title",
+            "144": "XSS - Stored (User-Agent)"
+        },
+        "xss_user_agent.php": {
+            "71": "title",
+            "109": "XSS - Reflected (User-Agent)"
+        },
+        "xxe-1.php": {
+            "38": "title",
+            "76": "XML External Entity Attacks (XXE)"
+        }
+    },
+    "comentarios_removidos": {
+        "admin/index.php": 3,
+        "admin/phpinfo.php": 1,
+        "admin/settings.php": 20,
+        "aim.php": 6,
+        "ba_captcha_bypass.php": 8,
+        "ba_forgotten.php": 43,
+        "ba_insecure_login.php": 1,
+        "ba_insecure_login_1.php": 10,
+        "ba_insecure_login_2.php": 12,
+        "ba_insecure_login_3.php": 10,
+        "ba_logout.php": 8,
+        "ba_logout_1.php": 7,
+        "ba_pwd_attacks.php": 1,
+        "ba_pwd_attacks_1.php": 10,
+        "ba_pwd_attacks_2.php": 10,
+        "ba_pwd_attacks_3.php": 10,
+        "ba_pwd_attacks_4.php": 10,
+        "ba_weak_pwd.php": 8,
+        "bof_1.php": 8,
+        "bof_2.php": 8,
+        "captcha.php": 17,
+        "captcha_box.php": 1,
+        "clickjacking.php": 8,
+        "commandi.php": 8,
+        "commandi_blind.php": 14,
+        "config.inc": 2,
+        "config.inc.php": 7,
+        "connect.php": 9,
+        "connect_i.php": 6,
+        "credits.php": 8,
+        "cs_validation.php": 26,
+        "csrf_1.php": 23,
+        "csrf_2.php": 9,
+        "csrf_3.php": 15,
+        "directory_traversal_1.php": 20,
+        "directory_traversal_2.php": 12,
+        "functions_external.php": 68,
+        "heartbleed.php": 8,
+        "hostheader_1.php": 8,
+        "hostheader_2.php": 33,
+        "hpp-1.php": 8,
+        "hpp-2.php": 11,
+        "hpp-3.php": 10,
+        "htmli_current_url.php": 10,
+        "htmli_get.php": 8,
+        "htmli_post.php": 8,
+        "htmli_stored.php": 17,
+        "http_response_splitting.php": 13,
+        "http_verb_tampering.php": 10,
+        "iframei.php": 8,
+        "index.php": 1,
+        "info.php": 3,
+        "info_install.php": 3,
+        "information_disclosure_1.php": 8,
+        "information_disclosure_2.php": 8,
+        "information_disclosure_3.php": 14,
+        "information_disclosure_4.php": 8,
+        "insecure_crypt_storage_1.php": 8,
+        "insecure_crypt_storage_2.php": 13,
+        "insecure_crypt_storage_3.php": 8,
+        "insecure_direct_object_ref_1.php": 15,
+        "insecure_direct_object_ref_2.php": 8,
+        "insecure_direct_object_ref_3.php": 8,
+        "insecure_iframe.php": 8,
+        "install.php": 17,
+        "insuff_transp_layer_protect_1.php": 8,
+        "insuff_transp_layer_protect_2.php": 8,
+        "insuff_transp_layer_protect_3.php": 8,
+        "insuff_transp_layer_protect_4.php": 8,
+        "ldap_connect.php": 23,
+        "ldapi.php": 59,
+        "lfi_sqlitemanager.php": 8,
+        "login.php": 8,
+        "logout.php": 3,
+        "maili.php": 28,
+        "manual_interv.php": 10,
+        "password_change.php": 21,
+        "php_cgi.php": 8,
+        "php_eval.php": 8,
+        "phpi.php": 10,
+        "phpi_sqlitemanager.php": 8,
+        "phpinfo.php": 1,
+        "portal.php": 16,
+        "reset.php": 36,
+        "restrict_device_access.php": 15,
+        "restrict_folder_access.php": 18,
+        "rlfi.php": 9,
+        "secret-cors-1.php": 1,
+        "secret-cors-2.php": 1,
+        "secret-cors-3.php": 1,
+        "secret.php": 1,
+        "secret_change.php": 21,
+        "secret_html.php": 8,
+        "security.php": 1,
+        "security_level_check.php": 1,
+        "security_level_set.php": 8,
+        "selections.php": 3,
+        "shellshock.php": 8,
+        "sm_cors.php": 8,
+        "sm_cross_domain_policy.php": 8,
+        "sm_dos_1.php": 8,
+        "sm_dos_2.php": 8,
+        "sm_dos_3.php": 8,
+        "sm_dos_4.php": 8,
+        "sm_ftp.php": 8,
+        "sm_local_priv_esc_1.php": 8,
+        "sm_local_priv_esc_2.php": 8,
+        "sm_mitm_1.php": 8,
+        "sm_mitm_2.php": 22,
+        "sm_obu_files.php": 8,
+        "sm_robots.php": 14,
+        "sm_samba.php": 8,
+        "sm_snmp.php": 8,
+        "sm_webdav.php": 8,
+        "sm_xst.php": 8,
+        "smgmt_admin_portal.php": 11,
+        "smgmt_cookies_httponly.php": 16,
+        "smgmt_cookies_secure.php": 19,
+        "smgmt_sessionid_url.php": 8,
+        "smgmt_strong_sessions.php": 30,
+        "soap/class.nusoap_base.php": 112,
+        "soap/class.soap_fault.php": 8,
+        "soap/class.soap_parser.php": 104,
+        "soap/class.soap_server.php": 115,
+        "soap/class.soap_transport_http.php": 183,
+        "soap/class.soap_val.php": 10,
+        "soap/class.soapclient.php": 112,
+        "soap/class.wsdl.php": 171,
+        "soap/class.wsdlcache.php": 18,
+        "soap/class.xmlschema.php": 125,
+        "soap/nusoap.php": 940,
+        "soap/nusoapmime.php": 31,
+        "sqli_1.php": 13,
+        "sqli_10-1.php": 8,
+        "sqli_10-2.php": 6,
+        "sqli_11.php": 14,
+        "sqli_12.php": 16,
+        "sqli_13-ps.php": 35,
+        "sqli_13.php": 17,
+        "sqli_14.php": 14,
+        "sqli_15.php": 10,
+        "sqli_16.php": 11,
+        "sqli_17.php": 11,
+        "sqli_2-ps.php": 35,
+        "sqli_2.php": 17,
+        "sqli_3.php": 11,
+        "sqli_4.php": 9,
+        "sqli_5.php": 13,
+        "sqli_6.php": 13,
+        "sqli_7.php": 13,
+        "sqli_8-1.php": 8,
+        "sqli_8-2.php": 13,
+        "sqli_9.php": 16,
+        "sqli_drupal.php": 8,
+        "ssii.php": 9,
+        "ssrf.php": 8,
+        "test.php": 1,
+        "top_security.php": 4,
+        "training.php": 3,
+        "training_install.php": 3,
+        "unrestricted_file_upload.php": 9,
+        "unvalidated_redir_fwd_1.php": 13,
+        "unvalidated_redir_fwd_2.php": 10,
+        "update.php": 27,
+        "user_activation.php": 16,
+        "user_extra.php": 40,
+        "user_new.php": 35,
+        "ws_soap.php": 11,
+        "xmli_1.php": 23,
+        "xmli_2.php": 21,
+        "xss_ajax_1-1.php": 8,
+        "xss_ajax_1-2.php": 8,
+        "xss_ajax_2-1.php": 8,
+        "xss_ajax_2-2.php": 14,
+        "xss_back_button.php": 8,
+        "xss_custom_header.php": 8,
+        "xss_eval.php": 10,
+        "xss_get.php": 8,
+        "xss_href-1.php": 8,
+        "xss_href-2.php": 11,
+        "xss_href-3.php": 10,
+        "xss_json.php": 11,
+        "xss_login.php": 11,
+        "xss_php_self.php": 8,
+        "xss_phpmyadmin.php": 8,
+        "xss_post.php": 8,
+        "xss_referer.php": 9,
+        "xss_sqlitemanager.php": 8,
+        "xss_stored_1.php": 17,
+        "xss_stored_2.php": 8,
+        "xss_stored_3.php": 15,
+        "xss_stored_4.php": 11,
+        "xss_user_agent.php": 9,
+        "xxe-1.php": 8,
+        "xxe-2.php": 15
+    },
+    "contagens": {
+        "referencias_atualizadas": 64,
+        "chamadas_de_funcao_renomeadas": 240,
+        "usos_de_variavel_renomeados": 31,
+        "palavras_neutralizadas": 44
+    },
+    "saida_sha256": {
+        "admin/index.php": "b8fe167f87895534ba1ba31cb1d832afdfa9572d6ccdd4c1551ba418c6ef9ae3",
+        "admin/phpinfo.php": "fb7ef4173aebcff4193fbd1ba9a864914fcb7f5caabc2eaf472d564fe8ca4cbb",
+        "admin/settings.php": "61a065943141782ec64f7992b6d76e186bd85f92a34edbf1382cbc176ead91fa",
+        "captcha.php": "c7ecff92fb8d668c3f2f41429a74c1c39e92f2462d23ef6ad6a95f8225d071f4",
+        "captcha_box.php": "b2b5f594751a1e107d9001db018ee7a1529717de5b3c6acd3e7001143dc46249",
+        "config.inc": "65d8efa4656b24313f2853ba9b4812f53de1db5cec9ec1c6579a5b95949a06f8",
+        "config.inc.php": "65b15281588382bcab3ae7d61ee0d3ea0901d181c25ec07f5ee8e66861126528",
+        "connect.php": "91baa3b14bb384e38f2909f86761255f9679b097ba52e2248c8f63465aa35c4a",
+        "connect_i.php": "ee7df8799df58aeece3da4e1a21d30c15e3ef3f448c9724fd4426fabef33e308",
+        "credits.php": "12ec4a4c6e91ce8beb4227a10679133c81cfd6f47357a713d5d5ab678874eadd",
+        "functions_external.php": "dbc0f535e52f76166b1abd214d08eefaafe870f5cf37fdcbec3e3fdf1b587afe",
+        "index.php": "b83142e0bc68045e676174daa54c42b5a27eb2428f8d6dc9fca8813cc122ecd2",
+        "info.php": "77153630d4f1f2035167e2db73ea3c872ef537733f224641d795ef27923a817a",
+        "info_install.php": "cb3c9c078d04ff78ce2cd73b357738d8759bb8b5ac497a6c6ffec80d70b716d1",
+        "install.php": "e33f276cfb6e15090f31b90a41300450e792c466e7fa24ccd139ee320df06791",
+        "lang_en.php": "5f81da5b318ecfd563982e2cf3f22b93d124f9177a0fc8333eec859b038552f7",
+        "lang_fr.php": "0d457e064c596658895ad2ac908e1a7c6d534d621505893e62a22b4284bca07a",
+        "lang_nl.php": "70e609c0dfa9e63e45f963193df194b0f8536c3a65792fb1ba8e69fa0d38ba44",
+        "ldap_connect.php": "b7068d6929ed6a36137ef2c18418d8a1359f8f214e77b988c7123dd05d04c825",
+        "login.php": "46773553026c224c16ef252ba139690d5823f295472d7796f74d3261a851976c",
+        "logout.php": "885313755e8b409305b8e60618db99fc608c12b0150128c6faf0d2b7680903f0",
+        "page_001.php": "13aae6d6f4b6ebad1eb0042f25cca4d13adfad9ef63c0ddb2804cea2baafc7f6",
+        "page_002.php": "50e6b4009c48cfe62b42f1fdf759d8d159d2a4c0f8b9901fbab664f1c74d08d5",
+        "page_003.php": "722865b0eaad68a08efff7b161d5b7e422046cfd940cdf703c90b6d08b7f9aa0",
+        "page_004.php": "10d60259449bddb441e3286c7ca9b9df6c3e5a848a018ed55e7c5485d167eb61",
+        "page_005.php": "aa158a612e4d3e7ca9220a43aa7e8e7200bd34d67a97a9fe5a7d2258214beb1b",
+        "page_006.php": "be6ba86037ccf163c4506db1faa8c94b4e211c31e5619ee16fcbd8fd48cca9be",
+        "page_007.php": "a785ee74b924a7ee932db91b4caa0ef45f0c54f006bfbdf1afd20c07943272d5",
+        "page_008.php": "27116962a17753563cf9207b19c8b4275cf28e00ce63bce7505b70948b219a15",
+        "page_009.php": "1fc8082faa8c0aed5168008bdbb94121e4c3644ef829291b4a9630dba4e69f05",
+        "page_010.php": "fd68de48b0077e3be648a19377b3ac4be132cd2a38b1d6ac905927c88afbe0c3",
+        "page_011.php": "9fcc4541766b35005ed9625c82c937beba229713bf1e70e8f870ad1004be162c",
+        "page_012.php": "72674b7c8e8969ff4154eb0d10a44da3cf6aef32dd7e49fb0fbac8ffd563f31c",
+        "page_013.php": "7f20de40507c5716da059752dc68c6147e1f9a251342f59790ca8217eb7019a7",
+        "page_014.php": "69df1b86fe63f8f7472fa5d1d9beee72364575b717b2654aa29fbcd3cb8bef2c",
+        "page_015.php": "5b554661317964648f6dae321d57001ebfc8440617efafc5f8f898a195a103e3",
+        "page_016.php": "9fc642547739a78de6dfe2dea5126cfb6f5ed46d8079804bef7e5c331dc68dac",
+        "page_017.php": "93c568422839c6a47eefd0146511e2453c95a73a1f1a8cbeaeb7b520f0c02e88",
+        "page_018.php": "9d2ecb65c35b58b41dc117550f5997f5c96ec57f523fb154bd527386504f459b",
+        "page_019.php": "9dfd65ea08a212198f2d78fc4242be46be46a4bdc57a07bd4fe012ee8d1942cd",
+        "page_020.php": "6889689db3d49c9929448e8c0f018a53f9117fc62eeaa28b73cc537067166412",
+        "page_021.php": "d7cb4d77621206cd515538e64a89e06117da172c4d78d9610c0702f8a0d7a986",
+        "page_022.php": "a4848d3bf5c47bb929f6df30b4dd2940453bf2feae299a24e81aa31e82fca74d",
+        "page_023.php": "a067efb70d7180647c59e3aa36ba6d5cca4ab1898b1001a9c9a14fd6ff2d3ce7",
+        "page_024.php": "f0a843d045eaf79c8acadaa41f29524bcf566fc470a75c2a5e80fed2c095872d",
+        "page_025.php": "cac0cd35ecb6a3ec59b59069d93461b3d2341ea25c6a9c107e0d72c911404fad",
+        "page_026.php": "4be3fe783c30cbd87985dacd81335c26b6601cfb8daaa105b4689dc48c638377",
+        "page_027.php": "8c0e6e99f46da1a24b0b2968b0185f1d622abd09f30d462411454d996aa9a723",
+        "page_028.php": "b749ce5e17f046071753f5f1f2b79c13584cdf0b56c42416e337e93326d42b8d",
+        "page_029.php": "21c6461869631e88cf0cb8bcc87fd6255975568eda0a0c71703b0da3afbd67dc",
+        "page_030.php": "1b3d154660cb403d271c1deaf40105922111cc3701206a15ec0169600f7948a3",
+        "page_031.php": "92f904c5c9fb269b64d5e4b28a3e1f703210d6885ebe77af96fa10b0f0a4d864",
+        "page_032.php": "11bcfe052291ffca7e9d2c02aa38292501226a7c5accaeed9f0e1f8135467e39",
+        "page_033.php": "b2ed44472d3be94d1955e614ad5281486d889a6ee34a5489a6cc152b28c320d1",
+        "page_034.php": "1c4b24c2f2df4e330dfa5c3fba369f4ec7b65f7d927dda69120bb2c6575b5795",
+        "page_035.php": "73976f026880a44c6a28329e51876cd1d4e615dc31946632678f90635fd160c8",
+        "page_036.php": "4c02efab96cedaf8517098151440a76dbc68b5bbabd1f29edc95b8740a8c02c1",
+        "page_037.php": "f2c96e9f96f1cbcbd326b778583224eafcef7015fca67096ed029c6ec744c94e",
+        "page_038.php": "ddf7c10bf69cafdfd9f3d69576a5d3e24da05176f13169b4af057c5e62b4c5c3",
+        "page_039.php": "17e637e9ff917abd8be9ab6bc323f7b34a3fadfceb11047c01aa799b897fcfe5",
+        "page_040.php": "b75bf93e3e99bf1dc3bb40ce3fd802d7af43232de49cdd249515d389eca4ccbd",
+        "page_041.php": "c63b88c023a990cf160510dffc309a6d07e16f12e387c9fa69ddce8f1f0eb64a",
+        "page_042.php": "ad63f4b9004584a0c9f8905471912ac3488a77ecd6cab9453318233d8125cd00",
+        "page_043.php": "a5eb0331ceb230f32d1d07a61c7eaabdd849b2bf509aa87f85724e9a75ddbd18",
+        "page_044.php": "8e4d576b55eec8d21cc80be1821e3bdc61e43a6a5b3cff280bfd28bad3a47d8f",
+        "page_045.php": "3720b2dd4830a0f6e84cac09e310bce2a10d3c461885117e57375b603263707a",
+        "page_046.php": "ead9b86c1623f1be9f81fe30a63c316419340fc5eb4b6a45940b61fcd72b2613",
+        "page_047.php": "ff173bca9398a08e09432b8d95e3b358fb4660acde4ad63d1eb6395d78c8b4fe",
+        "page_048.php": "7aeb013d1c019234e15c1ff71b0199bcb9f25e1fe10c68900dfe82e06d164e96",
+        "page_049.php": "05909ff0dfc03a150439818f89ab0b61a18d2d1a900e169c68ff1316318e192b",
+        "page_050.php": "90c16ec172191ab6e375668f1dfd4a860ecfad99ac06299b424a1b80ea2f9a0e",
+        "page_051.php": "969582fab31e045e0e038f395704a9ab6987b2b7f20378058a215730b706854f",
+        "page_052.php": "714e5c44ee192359ade612137f998bbae51fed692e8f9e35df6a324266237944",
+        "page_053.php": "33c52db7752ece8dd5cc3b45ae15eb65f9875830ace9e652f6b0be633207665d",
+        "page_054.php": "c85cdd68e6335b68f233b66ba7b96df31e38f8dcf9716481edae770ea0d7024e",
+        "page_055.php": "6cc01291977beb85abb43919d653eeee3265232b62b825ceb6cf2d9cb1b0bf8b",
+        "page_056.php": "5cbf6e44156dea0f0d44c090e585daaaec842ba4365029ad6afe21c8941c4bbb",
+        "page_057.php": "587ffd2a6168efb44270c123842d49a32c84c7ce5210d46bb0b4c9bf28da4d76",
+        "page_058.php": "9efdd7b6e6bee8d9341af826371272e6371f5e34893b6f413a564885b63c5fbe",
+        "page_059.php": "58ffaa693264e88a1c682f72bfcc3c9a53f12be0aef58bc6f74d41a26e6304b3",
+        "page_060.php": "329d8b7d015c073b9eb2aaa8efa26dcf4fbc7b77d009667cb25d30c644ee3ec9",
+        "page_061.php": "0f31d599e574afdfd20f35336c7f08b2829f6c9525d20ae81cef3e00608dfac8",
+        "page_062.php": "9d82dab4ed6f43a15e42eda9cf2d5a108c1afa96e61b390c1fb92cacc28a6c05",
+        "page_063.php": "7f76b58ffdd629da51f1a401b586f0e7e7fddd21e94b8acb25796f506c258226",
+        "page_064.php": "0831f2de64911d9d73b127cd87db5dfffca69cb2feea0a742c40e23ad6bf97be",
+        "page_065.php": "1012e2ea4e54a584de28d8abe5c558ac893f380aae435e86f8128f680f5ec58f",
+        "page_066.php": "da0463b12f9b9b8ba1c4cdbdd98248df7e162e2f76746904d9b0929f1455ebe1",
+        "page_067.php": "3d793945aff7d59c0a677034864c7107ef9b7e3a353cf44e19c6fabbac31cc15",
+        "page_068.php": "dd935106eb54c9b85d3bda5d30abbca9153bf988214e5f8e23cce5ab3911029e",
+        "page_069.php": "833c66d78a2e0c4d21e5c0f0b9b8c65c1b3c2e23e4fae62dc9fbc45ec9b63380",
+        "page_070.php": "5d469f8a5b507a3e40a6af88610a0577bfa2fca2ff3248a7e8121bbf22aa9858",
+        "page_071.php": "d3ec496234f87fdb511ff9064f8c7e252c7c1100f394c3442e42f9e406797d0a",
+        "page_072.php": "b4fa321fb71b9d5493348a86d886b58e4cfd515429be458ec4c6dad8506da3d7",
+        "page_073.php": "4938f244355e01dfa33d4da0d09a1b89337259c1ee167ff967992d6caf0b38a3",
+        "page_074.php": "a8aee9ea1c55779d09d39fe3bca049e376e4a208fc5e4f5cb473db379c68916b",
+        "page_075.php": "ad5b39cff52641ccac86be0a96ad3f2ddb4793a95a9047771f6785908f9cf173",
+        "page_076.php": "371d4b51310ac0bfaf87b1cd5751105cf9deb239271aa4d505b78f3c9d598e15",
+        "page_077.php": "4101c67b7293111ade4332c40205660c4a225c36aa9b1ec3f6de8add77fc649e",
+        "page_078.php": "e4ad6aff54aa5e1c2e2b5ec879f2d2c65952998d6a247b4be5389a1597556575",
+        "page_079.php": "f61c9a00fb2ac371e17080dec259f67ee98cfc2b67c60dd6fa6b9ad2da3032a8",
+        "page_080.php": "1fd3e22df68cba8abb453bc597734bcbd6b795c7458c71203809e4653061b3f6",
+        "page_081.php": "6ed26c6ef8c96fa9f293d2178c7625cbb47728858b83dc90cf73a64635bf456d",
+        "page_082.php": "4857a5671b40576a5ac9f30cd50f07edc05deed42a3f94a09d0078ece1d1453e",
+        "page_083.php": "1f9013d61d0de7452fcf82af41258d13e173c5031392dc61a92ceac23ab5aa9c",
+        "page_084.php": "217aae6c5dae2958a7a359116421baabf515d3c782aa3dfd622f909417ce912d",
+        "page_085.php": "68547d9a318232779c6740d427dbb2d599ac1fd6f319677128947e06c5c2c981",
+        "page_086.php": "c3b6355914fca74cab48bba8128961b96435d4fb669eb8a99970e4366c7592c8",
+        "page_087.php": "7cda6fdd2decf9194892f69eb1a12e09fb6f1800149434bb92ff6b58c51bb214",
+        "page_088.php": "c291857d7fc59a6999c2dc1da995462b9c1bd78b6ecfa97249c81c7213389467",
+        "page_089.php": "2c835d2a927b97e036d78b8a56be72b042facd30287a847806231fdc1c14394e",
+        "page_090.php": "b8483a76b419be2dc69c624b0783dabe1f6473d31379616f3c11d91b6b34ffd4",
+        "page_091.php": "3384d7d2e860adb74d5cb37423e6048e29a52285765218f1a1e199054defb66f",
+        "page_092.php": "69db406fdc210b4252eefaefcf181a68fa53ca5005e21e3e803dafbad1d1492f",
+        "page_093.php": "a215430f8910bbb115acf734637a1e9edb37d977e22894ea8fd80dfa8bae1487",
+        "page_094.php": "6a1bf2d750a4c6d9e0f692cbb5ffe86840d94417d7a0cc01221776be70092af0",
+        "page_095.php": "44cce2a2cd5bea1ac220487cfc76eabe5ed07b05a1ff8031d3bc251379c0782c",
+        "page_096.php": "02c84d139b0c877deb277cd256a0d7401b943b551981a38c7177d8a4a90f9c1e",
+        "page_097.php": "8672c9d86f224f6e10ee1710b20a30b25fd97015761e6e02728d7bac13aca60b",
+        "page_098.php": "6f7411b5fac505b5be2d44011e7db36b141c1d263dfa9a2a862869feb9c72387",
+        "page_099.php": "2ab9dcb94165217a2f16622f26ac34161da4d64c2dbf34cfd9f59ceb1acf1f92",
+        "page_100.php": "24654a24e19612030b96487a7c62e0e9cc556a58f1e3152348444f73e61b6708",
+        "page_101.php": "ade3865b7ad62c916d7c11a28c68b0b0a603e22af97f7791463eab570f7fbea2",
+        "page_102.php": "173f98e82388aa17bed0b3b1fa47f35941fabbd7bd6c626401199a50a34e0f03",
+        "page_103.php": "754be270779467a54ce8f6bd886ab723e5122d5d15dc91b9a31837121d7f8d41",
+        "page_104.php": "239129529faf2d0d8aa0d28d3e39b95e786ac6be565b122594747b18c8f198de",
+        "page_105.php": "e08cc0ce6d32803f15670f9cb4fb931326561d4f62dc77767d88a3fca0876ad2",
+        "page_106.php": "1b68f0fa309791e4da52a8a0e618ba177f57590e9b390ff7ac58907622804447",
+        "page_107.php": "7a39b3723980f8bf725fa640f6189eade47ec935a1e10e346e4ff143929b3c24",
+        "page_108.php": "9b347925d13ad14a4bea95eb5c8986245f0b265fdef22875d9de9847ea98e6f4",
+        "page_109.php": "164d4297605a30b7a4d596c67fa28d1c9b60e99e6c6f680d15f8d67be89d6717",
+        "page_110.php": "1a78bd2fcc556e96ed1b4414e6856db3c78b89280299a5663b88ae22688c6f3c",
+        "page_111.php": "b17b626aa7ad6a3dada09b9e0027cde15f89132080999f73c0fccb365ea9c995",
+        "page_112.php": "1dce52f807e7f5b1dbe3f80b23cebf157d3bf1ee010464a8e09fcb46b29bb799",
+        "page_113.php": "a46a37b9533bab7062546607d13eefb391ffd8edf3a6293ee3e0ec9baef4a74a",
+        "page_114.php": "4b53e66ff0f7d34787ebaef78fc7239c88fcce293d7b9d20eb14474af7eb5031",
+        "page_115.php": "df0a977aab3423b1e3250ff127f4c0c98daf12e14f482db3779f872cc7f8b40a",
+        "page_116.php": "632d3b20d8b4fc2b40212eb9800ed33606d505a43d9c30a937ce6224d4b322d4",
+        "page_117.php": "cfe6fa6fdc3e3852170d3122ab77df903c4a34bd642f3262d06a738a3fc22607",
+        "page_118.php": "c306545492c9d004cad6af4f61aff5f32f8c49173253a42d5cacb7682012ccd3",
+        "page_119.php": "2632e9ce7a0b8f77bb36ed0e4ff99538d72d56cc86d6119cd41ef9bae4baca5e",
+        "page_120.php": "2ba7abe2f17cc071a2b2bbd38961c8f9162cb2b47d1773b1eff4a63041fd2ab5",
+        "page_121.php": "4e0a700d4bde03dbbde21ca987800a6272123620c7d153820ee40ea9429499e1",
+        "page_122.php": "0604259358b1e8c3b6e72d623c6f7d5cd59e7fd7b627b36f8d35bc9da1179083",
+        "page_123.php": "bfe7446fba43819d61ee9abca6489eebb8c00fac757a3b539c270871e55280ef",
+        "page_124.php": "00c1ff08d37cc51d675a1d5a783539d734f38228a206822ecc35c2672ac8873c",
+        "page_125.php": "33c001ac69babb1229b8a341225a98238d6dc66b6ff7397d539dbf508dc8aa53",
+        "page_126.php": "f4480d0ad5af41caa2f2022a30c74916d7028cd17e06f89ab6676ad1c7fe96f8",
+        "page_127.php": "aa3f394ff41f6620f43606a71dc11e103dc981c496e3db058bb43b1a302acd3b",
+        "page_128.php": "1d5c08d121c0bada09f8620bb6932a2bde7890809bc65a198dad647c06754a1f",
+        "page_129.php": "d08dd5f97fa873629822e0535b95a2570b27080ffb92e7aa0d8a3cc41475e09b",
+        "page_130.php": "281bb22715120aa3fe060a197221f482f9858d863e869805b931df831d1a65ec",
+        "page_131.php": "3c01b984346d56e8bcf08df92b2acd25906c56386b8259ab0bf77ec7850260df",
+        "page_132.php": "955d65bfdc199ac994173baea87a4428f609b1bead45894a118b17166b9aa8a4",
+        "page_133.php": "d939f9a15286b72fe44d88fa81245833a96ce08f6bbbaf81ece3c2a2655d674d",
+        "page_134.php": "4c0c5be9722ee6832234dbe319dbb5e282668e75ff495dbc60a27b643c528592",
+        "page_135.php": "789edb20c6a33c014fcaed189921ecd22535c4b46e74da2d26cc647ebc4d46d3",
+        "page_136.php": "307c256695972df8bff6d2066694e5e9f47cb630959c82e43f70bc5f45fabae6",
+        "page_137.php": "3f0af0b1d80a3eb5d5724c6e4fde88362e620627a9f07b3c1f704c0c65f9a91e",
+        "page_138.php": "27d2f441f458ccd8bf0b98ff6ec3014201fcd1c9d9a435ef991fc51be28c67bf",
+        "page_139.php": "da9ae9af3dbafc479950e4cb41a711110d4a1b0e459b571f2f1d1d0e4314c674",
+        "page_140.php": "84944fa9bca1007e121944e1ae2347f2789aa3ddc2748f726b682521a7cf9a65",
+        "page_141.php": "1c5d25fddb5062002f78d8cc17a5ceb208c0b63ef3e51318a7fe460270fb3820",
+        "page_142.php": "e816fac67537b1953f7f890f3b48f86dd0251b69e2e6024a2ceeefab88e7d9b0",
+        "page_143.php": "604e60d2c94985282b1929506bd76d26dfbba9d18748465d71522fc10aa68e46",
+        "page_144.php": "ac01c659797862c13740e286a04676a7457877158e4266785ece3463967f4718",
+        "page_145.php": "15772b38604060627f431343970ccd5bf9b12f9a7375f537dff0f2e59ae0a028",
+        "page_146.php": "bca29943ab5f00721136ab870fa513ca6486a8cd11fdbcd564a505541f966d94",
+        "page_147.php": "846846ad5bb9eade3779cfa70b1c64a5d9ca2aa285513ec5510b0fd7f2be63b5",
+        "page_148.php": "de4206880131d017a19f34f5f572381d78049d6c37f025110d16f9e85ce0829b",
+        "page_149.php": "1930eecede8ee042d745237c8b7a5008c30a16546602393dc404261dbb50268e",
+        "password_change.php": "eacb562045535c8e2d2eb84ee70e59955abed5b64b1dece009cae38849b09cfc",
+        "phpinfo.php": "fb7ef4173aebcff4193fbd1ba9a864914fcb7f5caabc2eaf472d564fe8ca4cbb",
+        "portal.php": "6dbc5d17cd911b9347f3650c8f3ece9058b796f3d17f351a0eb8a1969ac87db2",
+        "reset.php": "df64a9a35784a8e636e14ac9ee854708166ea9e671d1a43e8b109079fbe36875",
+        "secret_change.php": "f1093f281a8cace8b49920db0ef91b27e1c084294815350f51eae48872c9beca",
+        "security.php": "3f7fd6920b5e063db84282b6babb60cfd2ac9a89cefb20c109e5d1283cd5e52a",
+        "security_level_check.php": "e48240456e8161cc7819e889d40a0e7c340438be1321127d1f261895541fe443",
+        "security_level_set.php": "9ce2d3652a000cf09a5b349e1188e26c2a5822032e7b2e2104c019a5b9029541",
+        "selections.php": "4ee2dc70e1ae96a7400e86e3c0d3cd88ec1b3658120365511c4366c07cb39222",
+        "soap/class.nusoap_base.php": "7ccbdd77a81f1c43b4b087be03b3e0cb85b2fe7870874b083d0040f9522415a9",
+        "soap/class.soap_fault.php": "a482335cc0a638f91971f9bc5a0b84b7c8458f0a8b0e29633677f7d43cb07ba7",
+        "soap/class.soap_parser.php": "dbf42831434cca0d4d5219e3751ff0ad7cae7a7f3ca914be8d91d57fcc679367",
+        "soap/class.soap_server.php": "5dbf9ce1403113ccff5acf7fe4c09c83a0567ad60d6d0554cb902826c1efabad",
+        "soap/class.soap_transport_http.php": "6e9004b917d9560c3114eb6d333f473daffabf47bc4a6ea8b12f8c9e31601662",
+        "soap/class.soap_val.php": "9707364828a8b37ea8ac6239797d48ec4a1a9285f79c5d1cd1ab0feeeedcb48f",
+        "soap/class.soapclient.php": "896f705a2a6183a5684d718f94bd597a40506c6b54f7920f40988fcf71917ed4",
+        "soap/class.wsdl.php": "d0c2855cffe626af39ad547f99066c65a87f2b6f0b75d63b1c3fdb185ac60d56",
+        "soap/class.wsdlcache.php": "b68fc8961a9b72b343edfe3f71c72015d1a3bfab49272ddac0479186ec9df7da",
+        "soap/class.xmlschema.php": "7050f6de3c94fe7db97e84d3d03a5db82970139cb6657b72a201a4fe22d5871a",
+        "soap/nusoap.php": "2fe8111cb799cefdbb176aea30bcddc533ae40f3d85f862408b02a3a195d64c2",
+        "soap/nusoapmime.php": "259abd4ed3699c119a4ca318add3d05cbdabe4240771cf51fa758dd9602eca27",
+        "test.php": "5d2cc3374a21c172ee26f8e595f134b290979bac7f901cf3d05d7df6f552b574",
+        "top_security.php": "1752688a376a03e0d1173e25b5973708957a656766ccc8594fd265b95cc5a551",
+        "training.php": "ac2f3f1b0a723ae8ec864e941b0c19560b015c85e0722eb744ad80eb9deb0f8d",
+        "training_install.php": "d873dc6f001b09b20e6b79851d674077a3ca32e561462b961986353d53ad6861",
+        "update.php": "ef16cb7a36e6a18829204b7e3c0bc6a8ff46ea2c36740b41534ee87472e1fc22",
+        "user_activation.php": "b2dce03e82e680bd390717fcf9a746e5bb6d2cd15a90ba9796da252a3667e7bb",
+        "user_extra.php": "74844c76e051a66041d4c7a093e3020043e1c5ede46128c16fa883a828f10a38",
+        "user_new.php": "2f7555558e8b458c8ee57099c31afcd368ea239ea12c999629f1a52cf8e02812"
+    }
+}

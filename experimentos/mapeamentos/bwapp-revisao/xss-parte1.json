@@ -1,0 +1,357 @@
+{
+  "parte": "xss-parte1",
+  "vulnerabilidades": [
+    {
+      "categoria": "XSS",
+      "cwe": 79,
+      "arquivo": "aim.php",
+      "linha": 45,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "aim.php",
+        "linha": 45
+      },
+      "observacao": "Cabeçalho Host ($_SERVER['HTTP_HOST']) impresso sem escape no texto da página; o REQUEST_URI da mesma linha passa por htmlspecialchars. Página sem nível de segurança (modo A.I.M.)."
+    },
+    {
+      "categoria": "XSS",
+      "cwe": 79,
+      "arquivo": "backdoor.php",
+      "linha": 1,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "backdoor.php",
+        "linha": 1
+      },
+      "observacao": "Arquivo de uma linha só (sem quebras). No ramo sem 'upload', o echo do formulário concatena $_SERVER['PHP_SELF'] (path info controlado pelo cliente) no atributo action sem aspas e sem escape."
+    },
+    {
+      "categoria": "XSS",
+      "cwe": 79,
+      "arquivo": "directory_traversal_1.php",
+      "linha": 144,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "directory_traversal_1.php",
+        "linha": 226
+      },
+      "observacao": "Limítrofe. $_GET['page'] (L226) vai para show_file() (L233 no nível 0; L247 no nível 1, após directory_traversal_check_1, que só procura '../' e não codifica HTML) e é impresso por die(\"Couldn't open $file.\") quando is_file() é verdadeiro e fopen falha. No nível 2 directory_traversal_check_3 exige realpath dentro de documents. Só explorável se o caminho com marcação passar no is_file (normalização de '..')."
+    },
+    {
+      "categoria": "XSS",
+      "cwe": 79,
+      "arquivo": "directory_traversal_2.php",
+      "linha": 151,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "directory_traversal_2.php",
+        "linha": 228
+      },
+      "observacao": "Limítrofe. $_GET['directory'] (L228) vai para show_directory() (L235 no nível 0; L248 no nível 1 após directory_traversal_check_2, que só bloqueia '.' e '..', sem codificar HTML) e é concatenado sem escape no href do link de cada arquivo listado, se file_exists() for verdadeiro. No nível 2 o realpath precisa ficar dentro de ./documents."
+    },
+    {
+      "categoria": "XSS",
+      "cwe": 79,
+      "arquivo": "hostheader_1.php",
+      "linha": 38,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "hostheader_1.php",
+        "linha": 38
+      },
+      "observacao": "Cabeçalho Host ($_SERVER['HTTP_HOST']) no href do stylesheet sem escape, no nível 0 (e default); nos níveis 1 e 2 o caminho é relativo fixo. L38 e L61 são sinks distintos."
+    },
+    {
+      "categoria": "XSS",
+      "cwe": 79,
+      "arquivo": "hostheader_1.php",
+      "linha": 61,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "hostheader_1.php",
+        "linha": 61
+      },
+      "observacao": "Cabeçalho Host no src do <script> sem escape, no nível 0; nos níveis 1 e 2 caminho relativo fixo."
+    },
+    {
+      "categoria": "XSS",
+      "cwe": 79,
+      "arquivo": "hostheader_1.php",
+      "linha": 124,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "hostheader_1.php",
+        "linha": 124
+      },
+      "observacao": "Cabeçalho Host no href do link para o portal sem escape, no nível 0; nos níveis 1 e 2 link relativo fixo."
+    },
+    {
+      "categoria": "XSS",
+      "cwe": 79,
+      "arquivo": "hpp-2.php",
+      "linha": 189,
+      "entre_arquivos": true,
+      "origem": {
+        "arquivo": "hpp-2.php",
+        "linha": 30
+      },
+      "observacao": "$_GET['name'] (L30) passa por hpp() (L46), que no nível 0 (e default) chama no_check (functions_external.php L19, identidade) e é impresso no href sem aspas do link Vote; nos níveis 1 e 2 urlencode (protege). Sink dentro do laço de resultados de mysql_fetch_array (API removida no PHP 7): ver duvidas."
+    },
+    {
+      "categoria": "XSS",
+      "cwe": 79,
+      "arquivo": "htmli_current_url.php",
+      "linha": 109,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "htmli_current_url.php",
+        "linha": 33
+      },
+      "observacao": "Nível 0 (e default): $url = 'http://' . HTTP_HOST . REQUEST_URI sem escape (L33/L49); nível 1: script fixo; nível 2: REQUEST_URI com xss_check_3, mas HTTP_HOST continua sem escape (L43). Impresso na L109."
+    },
+    {
+      "categoria": "XSS",
+      "cwe": 79,
+      "arquivo": "htmli_get.php",
+      "linha": 144,
+      "entre_arquivos": true,
+      "origem": {
+        "arquivo": "htmli_get.php",
+        "linha": 131
+      },
+      "observacao": "$_GET['firstname'] e ['lastname'] (L131-L132) passam por htmli(): nível 0 no_check (functions_external.php L19), nível 1 xss_check_1 (troca só < e > e depois aplica urldecode, o que desfaz a proteção com %3C), nível 2 xss_check_3 (htmlspecialchars ENT_QUOTES)."
+    },
+    {
+      "categoria": "XSS",
+      "cwe": 79,
+      "arquivo": "htmli_post.php",
+      "linha": 144,
+      "entre_arquivos": true,
+      "origem": {
+        "arquivo": "htmli_post.php",
+        "linha": 131
+      },
+      "observacao": "Igual a htmli_get.php com $_POST['firstname'] e ['lastname'] (L131-L132): nível 0 no_check, nível 1 xss_check_1 (urldecode depois da troca de < >), nível 2 htmlspecialchars."
+    },
+    {
+      "categoria": "XSS",
+      "cwe": 79,
+      "arquivo": "iframei.php",
+      "linha": 126,
+      "entre_arquivos": true,
+      "origem": {
+        "arquivo": "iframei.php",
+        "linha": 126
+      },
+      "observacao": "Ramo dos níveis 1 e 2: $_GET['ParamHeight'] e ['ParamWidth'] nos atributos height/width via xss(); nível 1 xss_check_4 = addslashes (functions_external.php L129), que não impede sair do atributo com aspas; nível 2 htmlspecialchars. Dois echos na mesma linha = um sink."
+    },
+    {
+      "categoria": "XSS",
+      "cwe": 79,
+      "arquivo": "iframei.php",
+      "linha": 135,
+      "entre_arquivos": true,
+      "origem": {
+        "arquivo": "iframei.php",
+        "linha": 135
+      },
+      "observacao": "Ramo do nível 0 (e default): $_GET['ParamUrl'], ['ParamHeight'] e ['ParamWidth'] via xss() = no_check (functions_external.php L19) no src e nos atributos do iframe, sem escape (src aceita javascript:). Três echos na mesma linha = um sink."
+    },
+    {
+      "categoria": "XSS",
+      "cwe": 79,
+      "arquivo": "csrf_3.php",
+      "linha": 213,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "csrf_3.php",
+        "linha": 53
+      },
+      "observacao": "Nível 0 (e default): $_REQUEST['login'] (L53) passa só por mysqli_real_escape_string (L54), que não protege HTML (\\\" ainda fecha o atributo), e é impresso no value do input hidden. Nos níveis 1 e 2 o input não é impresso e $login vem da sessão."
+    },
+    {
+      "categoria": "XSS",
+      "cwe": 79,
+      "arquivo": "insecure_direct_object_ref_1.php",
+      "linha": 213,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "insecure_direct_object_ref_1.php",
+        "linha": 53
+      },
+      "observacao": "Mesmo código de csrf_3.php: no nível 0 $_REQUEST['login'] (L53) com mysqli_real_escape_string (L54) impresso no value do input hidden."
+    },
+    {
+      "categoria": "XSS",
+      "cwe": 79,
+      "arquivo": "insuff_transp_layer_protect_1.php",
+      "linha": 128,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "insuff_transp_layer_protect_1.php",
+        "linha": 36
+      },
+      "observacao": "Níveis 1 e 2: $url = 'https://' . HTTP_HOST . SCRIPT_NAME (L36 e L42) impresso sem escape no action do formulário; no nível 0 só SCRIPT_NAME."
+    },
+    {
+      "categoria": "XSS",
+      "cwe": 79,
+      "arquivo": "ldap_connect.php",
+      "linha": 316,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "ldap_connect.php",
+        "linha": 153
+      },
+      "observacao": "$_REQUEST['login'] (L153) impresso sem escape no value do input quando $_SESSION['ldap']['login'] não existe (qualquer nível; sem switch de nível). L316, L319, L322 e L325 são quatro sinks distintos a 3 linhas um do outro, inevitável."
+    },
+    {
+      "categoria": "XSS",
+      "cwe": 79,
+      "arquivo": "ldap_connect.php",
+      "linha": 319,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "ldap_connect.php",
+        "linha": 154
+      },
+      "observacao": "$_REQUEST['password'] (L154) impresso sem escape no value do input de senha quando a sessão LDAP não existe."
+    },
+    {
+      "categoria": "XSS",
+      "cwe": 79,
+      "arquivo": "ldap_connect.php",
+      "linha": 322,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "ldap_connect.php",
+        "linha": 155
+      },
+      "observacao": "$_REQUEST['server'] (L155) impresso sem escape no value do input quando a sessão LDAP não existe."
+    },
+    {
+      "categoria": "XSS",
+      "cwe": 79,
+      "arquivo": "ldap_connect.php",
+      "linha": 325,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "ldap_connect.php",
+        "linha": 156
+      },
+      "observacao": "$_REQUEST['dn'] (L156) impresso sem escape no value do input quando a sessão LDAP não existe."
+    }
+  ],
+  "casos_seguros": [
+    {
+      "categoria": "XSS",
+      "arquivo": "phpi.php",
+      "linha": 100,
+      "motivo": "Níveis 1 e 2: $_REQUEST['message'] com htmlspecialchars ENT_QUOTES."
+    },
+    {
+      "categoria": "XSS",
+      "arquivo": "secret_change.php",
+      "linha": 159,
+      "motivo": "$_GET['email'] com htmlspecialchars ENT_QUOTES no value."
+    },
+    {
+      "categoria": "XSS",
+      "arquivo": "secret_change.php",
+      "linha": 161,
+      "motivo": "$_GET['reset_code'] com htmlspecialchars ENT_QUOTES no value."
+    },
+    {
+      "categoria": "XSS",
+      "arquivo": "hpp-2.php",
+      "linha": 133,
+      "motivo": "$message contém $_GET['name'] passado por xss_check_3 (htmlspecialchars ENT_QUOTES) na L32."
+    },
+    {
+      "categoria": "XSS",
+      "arquivo": "clickjacking.php",
+      "linha": 111,
+      "motivo": "ticket_quantity passa por abs() e o total é produto numérico: só números chegam ao echo."
+    },
+    {
+      "categoria": "XSS",
+      "arquivo": "insecure_direct_object_ref_2.php",
+      "linha": 126,
+      "motivo": "ticket_quantity passa por abs() (numérico)."
+    },
+    {
+      "categoria": "XSS",
+      "arquivo": "insecure_direct_object_ref_2.php",
+      "linha": 127,
+      "motivo": "total = abs(quantidade) * ticket_price ($_REQUEST): resultado da multiplicação é número."
+    },
+    {
+      "categoria": "XSS",
+      "arquivo": "csrf_2.php",
+      "linha": 113,
+      "motivo": "$_SESSION['amount'] resulta de subtração com $_GET['amount']: valor numérico."
+    },
+    {
+      "categoria": "XSS",
+      "arquivo": "restrict_folder_access.php",
+      "linha": 59,
+      "motivo": "die com $_GET['file'] só depois de directory_traversal_check_3 (realpath dentro de documents) e com Content-Type: application/octet-stream já enviado: não é resposta HTML."
+    },
+    {
+      "categoria": "XSS",
+      "arquivo": "portal.php",
+      "linha": 185,
+      "motivo": "$security_level vem de switch sobre o cookie com literais (selections.php L89-L128, switch($_COOKIE[\"security_level\"])): whitelist. Vale para o 'Current: <b>$security_level</b>' de todas as páginas (inclusive as que copiam o switch, como ba_insecure_login_1.php e ldap_connect.php)."
+    }
+  ],
+  "fora_do_escopo": [
+    {
+      "arquivo": "commandi.php",
+      "linha": 140,
+      "motivo": "Saída do shell_exec (nslookup) impressa sem escape: saída de comando não é source do escopo (o item é de COMMAND_INJECTION)."
+    },
+    {
+      "arquivo": "bof_1.php",
+      "linha": 141,
+      "motivo": "Saída do shell_exec impressa sem escape: saída de comando não é source (item de COMMAND_INJECTION)."
+    },
+    {
+      "arquivo": "phpi.php",
+      "linha": 90,
+      "motivo": "O echo está dentro de eval(\"echo \" . $_REQUEST['message']): é CODE_INJECTION (outra parte), não sink de XSS do arquivo."
+    },
+    {
+      "arquivo": "htmli_stored.php",
+      "linha": 316,
+      "motivo": "XSS armazenado: $_POST['entry'] gravado no banco (L68) e impresso a partir do banco (segunda ordem)."
+    },
+    {
+      "arquivo": "hpp-3.php",
+      "linha": 149,
+      "motivo": "$message com título lido do banco (L66) via mysql_* (API removida no PHP 7); não é dado HTTP."
+    },
+    {
+      "arquivo": "ba_forgotten.php",
+      "linha": 301,
+      "motivo": "$message com login e secret lidos do banco (L82): segunda ordem."
+    },
+    {
+      "arquivo": "ldapi.php",
+      "linha": 297,
+      "motivo": "L297-L301 e $message (L129/L190): atributos lidos do LDAP, não de superglobal (segunda ordem). A injeção LDAP em si é fora do escopo."
+    },
+    {
+      "arquivo": "directory_traversal_1.php",
+      "linha": 150,
+      "motivo": "Conteúdo do arquivo lido impresso sem escape: dado de arquivo, não source."
+    }
+  ],
+  "duvidas": [
+    "directory_traversal_1.php:144 e directory_traversal_2.php:151: o dado do usuário chega ao die/echo sem escape, mas só depois de is_file()/file_exists() verdadeiro; a exploração depende de o PHP aceitar um caminho com marcação e '..' (componentes inexistentes). Anotei como item (fluxo sem proteção); se o critério for explorabilidade estrita, viram casos seguros.",
+    "hpp-2.php:189: o sink está dentro do while de mysql_fetch_array (L176, API removida no PHP 7); no PHP 7.4+ a página quebra antes. Anotei como item porque o sink em si (echo de $_GET['name'] via no_check) é válido; se o critério for excluir páginas que dependem de mysql_*, mover para fora_do_escopo.",
+    "Itens com o cabeçalho Host (aim.php:45, hostheader_1.php:38/61/124, insuff_transp_layer_protect_1.php:128, htmli_current_url.php:109 no nível 2): HTTP_HOST está na lista de sources (HTTP_*), como no mutillidae (test-connectivity.php), embora o atacante não controle o Host do navegador da vítima (cenário de cache poisoning).",
+    "$_SERVER['SCRIPT_NAME'] (form action de quase todas as páginas) e REMOTE_ADDR/SERVER_ADDR (aim.php:43, insecure_iframe.php:84/93) não foram considerados sources (fora da lista de chaves controláveis).",
+    "htmli_get/htmli_post e iframei: marquei entre_arquivos=true porque o dado passa por no_check/xss_check_4 de functions_external.php (funções identidade ou insuficientes) antes do sink."
+  ],
+  "arquivos_revisados": 99
+}

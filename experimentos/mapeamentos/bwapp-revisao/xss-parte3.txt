@@ -1,0 +1,15 @@
+admin/index.php
+admin/phpinfo.php
+admin/settings.php
+soap/class.nusoap_base.php
+soap/class.soap_fault.php
+soap/class.soap_parser.php
+soap/class.soap_server.php
+soap/class.soap_transport_http.php
+soap/class.soap_val.php
+soap/class.soapclient.php
+soap/class.wsdl.php
+soap/class.wsdlcache.php
+soap/class.xmlschema.php
+soap/nusoap.php
+soap/nusoapmime.php

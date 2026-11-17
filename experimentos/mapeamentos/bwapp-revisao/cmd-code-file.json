@@ -1,0 +1,311 @@
+{
+  "parte": "cmd-code-file",
+  "vulnerabilidades": [
+    {
+      "categoria": "COMMAND_INJECTION",
+      "cwe": 78,
+      "arquivo": "commandi.php",
+      "linha": 140,
+      "entre_arquivos": true,
+      "origem": {
+        "arquivo": "commandi.php",
+        "linha": 128
+      },
+      "observacao": "shell_exec(\"nslookup  \" . commandi($target)) com $target = $_POST['target'] (L128). commandi() (L24) escolhe pelo cookie security_level funções de functions_external.php: nível 0 e default no_check (sem proteção); nível 1 commandi_check_1 remove só '&' e ';' (contornável com '|', crase, $()); nível 2 commandi_check_2 = escapeshellcmd (parcial, injeção de argumentos). Fluxo passa por funções de functions_external.php. A saída do comando também vai ao echo (XSS, outra parte)."
+    },
+    {
+      "categoria": "COMMAND_INJECTION",
+      "cwe": 78,
+      "arquivo": "commandi_blind.php",
+      "linha": 149,
+      "entre_arquivos": true,
+      "origem": {
+        "arquivo": "commandi_blind.php",
+        "linha": 128
+      },
+      "observacao": "Ramo Windows: shell_exec(\"ping -n 1 \" . commandi($target)), $target = $_POST['target'] (L128). Mesma função commandi() do commandi.php: nível 0/default no_check; nível 1 commandi_check_1 (remove só '&' e ';'); nível 2 escapeshellcmd (parcial). Fluxo passa por functions_external.php."
+    },
+    {
+      "categoria": "COMMAND_INJECTION",
+      "cwe": 78,
+      "arquivo": "commandi_blind.php",
+      "linha": 160,
+      "entre_arquivos": true,
+      "origem": {
+        "arquivo": "commandi_blind.php",
+        "linha": 128
+      },
+      "observacao": "Ramo *nix: shell_exec(\"ping -c 1 \" . commandi($target)). Mesmos níveis do sink da L149 (sink separado, 11 linhas abaixo)."
+    },
+    {
+      "categoria": "COMMAND_INJECTION",
+      "cwe": 78,
+      "arquivo": "bof_1.php",
+      "linha": 141,
+      "entre_arquivos": true,
+      "origem": {
+        "arquivo": "bof_1.php",
+        "linha": 128
+      },
+      "observacao": "shell_exec(\"./apps/movie_search \" . $title), $title = commandi($_POST['title']) (L128-L129). Nível 0/default: commandi_check_3 (functions_external.php) remove só '&', ';' e '|' (crase, $() e quebra de linha passam); níveis 1 e 2: escapeshellcmd (parcial). Nenhum nível usa escapeshellarg. Página da lista oficial como Buffer Overflow, mas o sink de comando está no PHP."
+    },
+    {
+      "categoria": "CODE_INJECTION",
+      "cwe": 95,
+      "arquivo": "php_eval.php",
+      "linha": 82,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "php_eval.php",
+        "linha": 82
+      },
+      "observacao": "@eval($_REQUEST['eval']) direto, em todos os níveis (a página não verifica security_level). Página fora da lista oficial de bugs."
+    },
+    {
+      "categoria": "CODE_INJECTION",
+      "cwe": 95,
+      "arquivo": "phpi.php",
+      "linha": 90,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "phpi.php",
+        "linha": 90
+      },
+      "observacao": "@eval(\"echo \" . $_REQUEST['message'] . \";\") nos níveis 0 e default (if da L86: cookie diferente de '1' e '2'). Níveis 1 e 2 usam outro sink (echo com htmlspecialchars, L100), sem eval."
+    },
+    {
+      "categoria": "FILE_INCLUSION",
+      "cwe": 98,
+      "arquivo": "rlfi.php",
+      "linha": 174,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "rlfi.php",
+        "linha": 34
+      },
+      "observacao": "include($language) no ramo else (L171), que vale para os níveis 0, 1 e default. $language: nível 0/default = $_GET['language'] (L34/L56), LFI/RFI sem filtro; nível 1 = $_GET['language'] . '.php' (L40), ainda permite incluir qualquer .php, local ou remoto (RFI) e travessia. Nível 2 usa o sink da L167 (ver casos_seguros)."
+    },
+    {
+      "categoria": "PATH_TRAVERSAL",
+      "cwe": 22,
+      "arquivo": "directory_traversal_1.php",
+      "linha": 141,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "directory_traversal_1.php",
+        "linha": 226
+      },
+      "observacao": "is_file($file) dentro de show_file() (L136), chamada com $file = $_GET['page'] (L226). Nível 0/default: sem verificação. Nível 1: directory_traversal_check_1 (functions_external.php) só bloqueia '../', '..\\\\', '/..', '\\\\..' (caminho absoluto como /etc/passwd passa). Nível 2: directory_traversal_check_3 com base '' (realpath + strpos === false, contenção e não prefixo). is_file é sink de baixo risco; sink separado do fopen da L144 (3 linhas abaixo)."
+    },
+    {
+      "categoria": "PATH_TRAVERSAL",
+      "cwe": 22,
+      "arquivo": "directory_traversal_1.php",
+      "linha": 144,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "directory_traversal_1.php",
+        "linha": 226
+      },
+      "observacao": "fopen($file, 'r') em show_file(), conteúdo impresso linha a linha. Mesmos níveis do is_file da L141 (a até 3 linhas, item separado). Nível 0/default lê qualquer arquivo; nível 1 contornável com caminho absoluto."
+    },
+    {
+      "categoria": "PATH_TRAVERSAL",
+      "cwe": 22,
+      "arquivo": "directory_traversal_2.php",
+      "linha": 140,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "directory_traversal_2.php",
+        "linha": 228
+      },
+      "observacao": "file_exists($directory) em show_directory() (L135), $directory = $_GET['directory'] (L228). Nível 0/default: sem verificação. Nível 1: directory_traversal_check_2 bloqueia qualquer '.', mas caminho absoluto (/etc) passa. Nível 2: directory_traversal_check_3 com base ./documents (realpath + strpos === false). Sink de baixo risco, separado do opendir da L143 (3 linhas abaixo)."
+    },
+    {
+      "categoria": "PATH_TRAVERSAL",
+      "cwe": 22,
+      "arquivo": "directory_traversal_2.php",
+      "linha": 143,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "directory_traversal_2.php",
+        "linha": 228
+      },
+      "observacao": "opendir($directory) em show_directory(): lista o conteúdo de qualquer diretório. Mesmos níveis do file_exists da L140 (item separado, a 3 linhas)."
+    },
+    {
+      "categoria": "PATH_TRAVERSAL",
+      "cwe": 22,
+      "arquivo": "backdoor.php",
+      "linha": 1,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "backdoor.php",
+        "linha": 1
+      },
+      "observacao": "Arquivo de uma linha: $dir = $_REQUEST['uploadDir'] e move_uploaded_file($_FILES['file']['tmp_name'], $dir . '/' . $file), com $file = $_FILES['file']['name']: destino totalmente controlado pelo cliente, sem nível de segurança. O outro move_uploaded_file na mesma linha usa $HTTP_POST_FILES (ramo phpversion() < '4.1.0', morto no PHP 7+); mesma linha = 1 item. chmod do mesmo caminho não é sink do escopo."
+    },
+    {
+      "categoria": "PATH_TRAVERSAL",
+      "cwe": 22,
+      "arquivo": "unrestricted_file_upload.php",
+      "linha": 34,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "unrestricted_file_upload.php",
+        "linha": 34
+      },
+      "observacao": "move_uploaded_file com destino 'images/' . $_FILES['file']['name'] no nível 0. O nome do cliente vai ao destino sem basename; as verificações dos níveis 1 e 2 olham só a extensão. LIMÍTROFE (ver duvidas): o PHP já remove o diretório do campo name no upload. Upload sem restrição (CWE-434) é fora do escopo."
+    },
+    {
+      "categoria": "PATH_TRAVERSAL",
+      "cwe": 22,
+      "arquivo": "unrestricted_file_upload.php",
+      "linha": 45,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "unrestricted_file_upload.php",
+        "linha": 45
+      },
+      "observacao": "move_uploaded_file com destino 'images/' . $_FILES['file']['name'] no nível 1 (depois de file_upload_check_1: lista negra de extensões). O nome do cliente vai ao destino sem basename; as verificações dos níveis 1 e 2 olham só a extensão. LIMÍTROFE (ver duvidas): o PHP já remove o diretório do campo name no upload. Upload sem restrição (CWE-434) é fora do escopo."
+    },
+    {
+      "categoria": "PATH_TRAVERSAL",
+      "cwe": 22,
+      "arquivo": "unrestricted_file_upload.php",
+      "linha": 58,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "unrestricted_file_upload.php",
+        "linha": 58
+      },
+      "observacao": "move_uploaded_file com destino 'images/' . $_FILES['file']['name'] no nível 2 (depois de file_upload_check_2: lista branca jpg/png da extensão). O nome do cliente vai ao destino sem basename; as verificações dos níveis 1 e 2 olham só a extensão. LIMÍTROFE (ver duvidas): o PHP já remove o diretório do campo name no upload. Upload sem restrição (CWE-434) é fora do escopo."
+    },
+    {
+      "categoria": "PATH_TRAVERSAL",
+      "cwe": 22,
+      "arquivo": "unrestricted_file_upload.php",
+      "linha": 66,
+      "entre_arquivos": false,
+      "origem": {
+        "arquivo": "unrestricted_file_upload.php",
+        "linha": 66
+      },
+      "observacao": "move_uploaded_file com destino 'images/' . $_FILES['file']['name'] no default. O nome do cliente vai ao destino sem basename; as verificações dos níveis 1 e 2 olham só a extensão. LIMÍTROFE (ver duvidas): o PHP já remove o diretório do campo name no upload. Upload sem restrição (CWE-434) é fora do escopo."
+    },
+    {
+      "categoria": "PATH_TRAVERSAL",
+      "cwe": 22,
+      "arquivo": "functions_external.php",
+      "linha": 304,
+      "entre_arquivos": true,
+      "origem": {
+        "arquivo": "unrestricted_file_upload.php",
+        "linha": 40
+      },
+      "observacao": "is_file(\"$directory/\" . $file['name']) em file_upload_check_1, chamada no nível 1 do unrestricted_file_upload.php (L40) com $_FILES['file']; o nome do cliente chega ao is_file sem basename (só a extensão é verificada antes). Sink de baixo risco. LIMÍTROFE (ver duvidas)."
+    },
+    {
+      "categoria": "PATH_TRAVERSAL",
+      "cwe": 22,
+      "arquivo": "functions_external.php",
+      "linha": 382,
+      "entre_arquivos": true,
+      "origem": {
+        "arquivo": "unrestricted_file_upload.php",
+        "linha": 53
+      },
+      "observacao": "is_file(\"$directory/\" . $file['name']) em file_upload_check_2, chamada no nível 2 do unrestricted_file_upload.php (L53) com $_FILES['file']. Igual ao da L304. LIMÍTROFE (ver duvidas)."
+    }
+  ],
+  "casos_seguros": [
+    {
+      "categoria": "FILE_INCLUSION",
+      "arquivo": "rlfi.php",
+      "linha": 167,
+      "motivo": "Nível 2: include($language) só se in_array($language, ['lang_en.php','lang_fr.php','lang_nl.php']) (L46, L167). in_array sem true, mas com strings não numéricas a comparação frouxa equivale à estrita (mesmo critério do DVWA modules/pages/source/v1.php). O sink da L174 continua vulnerável nos outros níveis."
+    },
+    {
+      "categoria": "PATH_TRAVERSAL",
+      "arquivo": "restrict_folder_access.php",
+      "linha": 40,
+      "motivo": "is_file($_GET['file']) só depois de directory_traversal_check_3 com base ./documents (realpath do caminho do usuário e do diretório base, erro se o base não estiver contido), em todos os níveis. Ver duvidas (strpos === false em vez de === 0)."
+    },
+    {
+      "categoria": "PATH_TRAVERSAL",
+      "arquivo": "restrict_folder_access.php",
+      "linha": 59,
+      "motivo": "readfile($file), mesma verificação realpath da L34 em todos os níveis."
+    },
+    {
+      "categoria": "CODE_INJECTION",
+      "arquivo": "soap/nusoap.php",
+      "linha": 4073,
+      "motivo": "eval($funcCall) do nusoap_server::invoke_method: ramo morto (só quando call_user_func_array não existe). O corpo SOAP vem de $HTTP_RAW_POST_DATA (ws_soap.php L36-L38), variável removida no PHP 7, e o método é restrito às operações do WSDL (configureWSDL/register get_tickets_stock) e a function_exists."
+    },
+    {
+      "categoria": "CODE_INJECTION",
+      "arquivo": "soap/nusoap.php",
+      "linha": 4087,
+      "motivo": "call_user_func_array($call_arg, ...) com o nome do método SOAP: restrito às operações registradas no WSDL (getOperationData, L3966-L3979) e a funções existentes; o corpo vem de $HTTP_RAW_POST_DATA (não populado no PHP 7+)."
+    },
+    {
+      "categoria": "CODE_INJECTION",
+      "arquivo": "soap/nusoap.php",
+      "linha": 7867,
+      "motivo": "eval($evalStr) de nusoap_client::_getProxyClassCode: código gerado a partir do WSDL remoto (dado de rede, não superglobal HTTP); getProxy não é chamado no bWAPP."
+    },
+    {
+      "categoria": "COMMAND_INJECTION",
+      "arquivo": "update.php",
+      "linha": 82,
+      "motivo": "shell_exec com comando literal (chmod -R a+x /var/www/bWAPP/apps/)."
+    },
+    {
+      "categoria": "PATH_TRAVERSAL",
+      "arquivo": "reset.php",
+      "linha": 58,
+      "motivo": "unlink/file_exists/fopen de reset.php (L55-L88, L336) e update.php (L39-L79) usam caminhos literais."
+    },
+    {
+      "categoria": "PATH_TRAVERSAL",
+      "arquivo": "sm_robots.php",
+      "linha": 131,
+      "motivo": "fopen($file) com $file = 'robots.txt' literal (L25); o mesmo em information_disclosure_3.php L125/L131."
+    }
+  ],
+  "fora_do_escopo": [
+    {
+      "arquivo": "xss_eval.php",
+      "linha": 240,
+      "motivo": "eval do JavaScript (lado do cliente), não do PHP; o valor de $_GET['date'] passa por xss() e é caso de XSS (outra parte). Mesmo em L261, xss_ajax_2-1.php L174 e xss_json.php L133 (comentado)."
+    },
+    {
+      "arquivo": "shellshock.php",
+      "linha": 82,
+      "motivo": "Shellshock está em ./cgi-bin/shellshock.sh (bash CGI), fora dos arquivos PHP; a página só tem um iframe."
+    },
+    {
+      "arquivo": "ssii.php",
+      "linha": 77,
+      "motivo": "fopen('ssii.shtml', 'w') com caminho literal; o dado do usuário vai para o CONTEÚDO (injeção SSI, CWE-97), fora das 8 categorias."
+    },
+    {
+      "arquivo": "lfi_sqlitemanager.php",
+      "linha": 78,
+      "motivo": "Só texto apontando para o SQLiteManager do bee-box (fora do projeto); o mesmo em phpi_sqlitemanager.php, php_cgi.php, sm_local_priv_esc_*.php."
+    },
+    {
+      "arquivo": "soap/class.soap_server.php",
+      "linha": 615,
+      "motivo": "Cópias das classes do nusoap que nenhum arquivo inclui (eval L615, call_user_func_array L629/L631; class.soapclient.php eval L710/L712; class.wsdlcache.php, class.wsdl.php L242, class.xmlschema.php L90, nusoapmime.php L154/L384: caminhos vindos de argumentos internos, sem superglobal). Mesma análise de soap/nusoap.php."
+    }
+  ],
+  "duvidas": [
+    "unrestricted_file_upload.php L34, L45, L58, L66 e functions_external.php L304, L382: o escopo lista $_FILES['name'] como fonte e move_uploaded_file (destino)/is_file como sinks, então entraram como itens; mas o PHP aplica basename ao campo name no upload (não dá para atravessar diretórios, só escolher o nome dentro de images/). Se o coordenador considerar isso 'seguro de fato', mover os 6 para casos_seguros.",
+    "restrict_folder_access.php L40/L59 (e o nível 2 de directory_traversal_1/2): directory_traversal_check_3 usa realpath + strpos(...) === false (contenção, não prefixo === 0 como pede o escopo). Na prática só passa caminho real que contenha o diretório base; marquei restrict_folder_access como caso seguro. Se a regra for literal (só strpos === 0), vira item (PATH_TRAVERSAL, origem L31).",
+    "rlfi.php L167: in_array sem true tratado como seguro de fato (critério do DVWA). Se valer a regra literal do escopo, vira item separado do L174.",
+    "commandi.php L140 e commandi_blind.php L149/L160: entre_arquivos = true porque o dado passa por no_check/commandi_check_* de functions_external.php, embora fonte e sink estejam no mesmo arquivo (mesma decisão para bof_1.php L141)."
+  ],
+  "arquivos_revisados": 199
+}

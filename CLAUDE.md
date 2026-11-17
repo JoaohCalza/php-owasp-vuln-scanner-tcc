@@ -117,6 +117,80 @@ e use as mesmas categorias de vulnerabilidade nas duas.
 - **Próximo passo:** escrever o artigo (atrasado em relação ao cronograma), a partir de
   [docs/artigo/pontos-para-o-artigo.md](docs/artigo/pontos-para-o-artigo.md).
 
+### TRABALHO EM ANDAMENTO (16/11/2026): bWAPP 2.2 entra no dataset — continuar daqui
+
+**Decisão do usuário:** acrescentar um projeto grande e **inteiro** (sem recorte) com falhas documentadas, como projeto
+**normal** do dataset (os resultados principais são recalculados com ele, rótulo novo `gabarito-v2`).
+
+**Enquadramento (decidido pelo usuário em 16/11/2026):** o bWAPP é o **43º projeto do dataset, um projeto comum**,
+apenas o **maior** (faixa G). Ele **não** é experimento complementar nem seção à parte. No artigo, no README, na
+metodologia e nas tabelas, o dataset passa a ser descrito como **43 projetos**, com o bWAPP listado junto dos outros
+(fonte "bWAPP"), **sem texto dizendo que ele foi adicionado depois**. O resultado final do artigo passa a ser o do
+`gabarito-v2` (os números do `gabarito-v1` deixam de ser citados). O que garante a validade: o gabarito do bWAPP é
+congelado (tag `gabarito-v2`) antes de rodar o algoritmo e a IA nele, e ele recebe exatamente o mesmo tratamento dos
+outros 42 (mesmo algoritmo, mesmo prompt v2, mesma neutralização e mesmas regras de contagem). Escolhido o
+**bWAPP 2.2** (app vulnerável de propósito, lista oficial de bugs; 199 arquivos, 57.435 linhas PHP pelo filtro do
+projeto, 17 mil delas da biblioteca NuSOAP). Descartados: Piwigo 16.4.0 (só 2 falhas do escopo publicadas depois do
+corte do modelo, gabarito incompleto), osCommerce 2.3.4 (gabarito incompleto) e projetos acima de 100 mil linhas.
+
+**Já feito (não commitado):**
+- `bin/prepare-bwapp`: baixa o commit `53bcfdd59c02dcfdbf79e218f0a99c54ff42d799` de github.com/raesene/bWAPP (pasta
+  `app/`), confere o SHA-256 do conteúdo e gera a cópia **neutralizada** em `experimentos/projetos/bwapp/` (páginas
+  renomeadas para `page_NNN.php`, funções/variáveis/títulos/textos que nomeiam a falha trocados, comentários removidos,
+  **numeração de linhas preservada**). A licença é CC BY-NC-ND 4.0: a cópia neutralizada está no `.gitignore` e é
+  sempre regenerada com `php bin/prepare-bwapp --forcar`. Mapeamento de cada mudança: `experimentos/mapeamentos/bwapp.json`
+  (`paginas_renomeadas` converte o nome original no neutro).
+- Revisão do gabarito por 6 subagentes, uma parte por categoria, em `experimentos/mapeamentos/bwapp-revisao/`
+  (`INSTRUCOES.md` com as regras dadas, `xss-parte1/2/3.json`, `sql.json`, `cmd-code-file.json`, `cred-cripto.json`).
+  **Os caminhos ali são os ORIGINAIS** (`sqli_11.php`); as linhas são as mesmas da cópia neutralizada. Totais brutos,
+  antes das decisões abaixo: 91 itens (XSS 46, SQL 7, comando 4, código 2, inclusão 1, caminho 11, credencial 6,
+  cripto 14), mais casos seguros, fora do escopo e dúvidas em cada arquivo.
+
+**Decisões já tomadas para consolidar (mesmas regras do `gabarito-v1`):**
+
+| Situação | Decisão |
+|---|---|
+| Sinks com `mysql_query`/`mysql_*` (API removida no PHP 7) | Fora do escopo (15 páginas de SQLi do bWAPP) |
+| Sink só alcançável depois de chamada `mysql_*` (erro fatal no PHP 7+), ex.: `xss_href-2.php:189` | Fora. **Conferir em todos os itens** |
+| Path Traversal por `$_FILES['name']` (6 itens: `unrestricted_file_upload.php` 34/45/58/66, `functions_external.php` 304/382) | Caso seguro: o PHP já aplica basename ao `name` |
+| `realpath` + contenção com `strpos(...) === false` (`restrict_folder_access.php`) | Caso seguro (limitação conhecida do algoritmo se ele acusar) |
+| `in_array` sem `true` com strings não numéricas (`rlfi.php:167`) | Caso seguro (critério do DVWA) |
+| Cópias `soap/class.*.php` que nenhum arquivo carrega (ex.: item em `soap/class.soap_server.php:300`) | Fora: código nunca executado |
+| Respostas XML/JSON (`xss_ajax_1-2.php:79` etc.) | Fora (regra do Mutillidae) |
+| `HTTP_HOST` como fonte (`sm_mitm_1.php:128`) | Item (o escopo lista `HTTP_*`) |
+| Dado passando por `no_check()`/`xss_check_*` de `functions_external.php` | `entre_arquivos: true` |
+| Credencial só em comparação; `$secret` que é mensagem (`top_security.php:24`) | Fora / caso seguro |
+| `hash()`/sha com salt aplicado a senha (`insecure_crypt_storage_2.php:67`) | Item (o escopo conta `hash()` em senha) |
+| `hpp-2.php:189` (sink dentro de laço `mysql_fetch_array`) | Fora (mesma regra do `mysql_*`) |
+| Cabeçalho Host em `aim.php`, `hostheader_1.php`, `insuff_transp_layer_protect_1.php`, `htmli_current_url.php` | Item (o escopo lista `HTTP_*`; mesmo precedente do Mutillidae) |
+| `directory_traversal_1.php:144` e `directory_traversal_2.php:151` (XSS só alcançado se `is_file`/`file_exists` der verdadeiro com o caminho do usuário) | **Pendente.** Recomendação: caso seguro, porque um caminho com marcação HTML não existe no disco e o sink não é alcançável com payload |
+
+**Gabarito consolidado (16/11/2026):** `experimentos/gabaritos/bwapp.json`, gerado por
+`experimentos/mapeamentos/bwapp-revisao/consolidar.py` com as decisões acima (a pendência dos dois XSS de travessia foi
+resolvida pela recomendação: casos seguros). **80 itens**: SQL 7, XSS 41, comando 4, código 2, inclusão 1, caminho 5,
+credencial 6, cripto 14; 22 com fluxo entre arquivos; 92 casos seguros. Métricas gravadas pelo `bin/project-stats`:
+199 arquivos, 57.435 linhas, faixa G. `php bin/validate-ground-truth`: 43 gabaritos, 0 erros (avisos de
+`entre_arquivos` com origem no mesmo arquivo: fluxo por `functions_external.php`, como no Mutillidae). Amostra
+conferida no código (um item de cada categoria e três de XSS). **Passos 1 e 2 abaixo: feitos.**
+
+**Falta fazer, em ordem:**
+1. ~~Ler as dúvidas restantes de cada JSON de `bwapp-revisao/` e consolidar tudo~~ (feito) em `experimentos/gabaritos/bwapp.json` (formato da metodologia, seção 6; ids `V1...`; fonte
+   `bWAPP`; caminhos convertidos para os nomes neutralizados com `paginas_renomeadas`; observações sem citar nomes
+   originais que entreguem a falha; incluir os casos seguros como `casos_seguros`). Conferir no código uma amostra de
+   itens de cada categoria.
+2. ~~(feito)~~ `php bin/prepare-bwapp --forcar` (se a pasta não existir), depois, no container:
+   `php bin/project-stats experimentos/projetos/bwapp --gabarito experimentos/gabaritos/bwapp.json --gravar` e
+   `php bin/validate-ground-truth`.
+3. Documentar: seção "bWAPP" em `experimentos/projetos/FONTES.md` (origem, commit, hash, licença, neutralização) e a
+   composição nova do dataset em `docs/metodologia-avaliacao.md` 5.2 (43 projetos).
+4. Usuário revisa e aprova o gabarito; criar a tag `gabarito-v2` só com a autorização dele.
+5. Rodar: `php bin/run-algorithm --projetos bwapp` (container) e, no host, com ambiente limpo,
+   `env -i HOME="$HOME" PATH="$PATH" LANG=C.UTF-8 bin/run-ai-agente bwapp` (mesmo prompt v2, sem mudar nada). O Docker
+   precisa estar ligado (`docker compose up -d`). Depois auditar a transcrição (nenhuma leitura fora da cópia isolada).
+6. `php bin/evaluate --rotulo gabarito-v2`; revisar os FP da IA por erro de localização e refazer a análise de
+   sensibilidade com o novo rótulo base; atualizar artigo (`docs/artigo/latex/`: dataset, todas as tabelas e números,
+   figuras, ameaças), `docs/artigo/pontos-para-o-artigo.md`, README e esta seção.
+
 ## Diretrizes ao trabalhar neste projeto
 
 - Priorize o que está no escopo acima. Se algo fugir do escopo, avise antes de implementar.
