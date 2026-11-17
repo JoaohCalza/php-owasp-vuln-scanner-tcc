@@ -1,0 +1,20 @@
+{
+    "projeto": "bwapp",
+    "data": "2026-11-17T01:56:31+00:00",
+    "commit": "06d7c8fd32e17b517f5714be59ea2d1246f6ba53",
+    "alteracoes_nao_commitadas": false,
+    "php": "8.3.36",
+    "versoes_ferramentas": {
+        "psalm": "Psalm 6.20.1@376425b8e67b79773add388e16b4f6be5693dc87",
+        "phpstan": "PHPStan - PHP Static Analysis Tool 2.3.2"
+    },
+    "comando": "php bin/analyze projetos/bwapp bwapp",
+    "duracao_ms": 19321,
+    "codigo_saida": 0,
+    "stderr": "",
+    "status": "SUCESSO",
+    "erro": null,
+    "saida": "saidas/algoritmo/bwapp.json",
+    "sha256_saida": "dd5e4c017b6a2979784ac36be7b780e696f22b1408d8651b5789df5500f7664f",
+    "achados": 131
+}

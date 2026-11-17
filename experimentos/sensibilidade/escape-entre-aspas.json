@@ -1,0 +1,523 @@
+{
+ "regra_curta": "escape de SQL com o valor entre aspas (caso seguro do gabarito)",
+ "regra": "Quando um escape de SQL (mysqli_real_escape_string, PDO::quote ou addslashes) é aplicado a um valor que entra entre aspas na consulta, o gabarito marca o ponto como caso seguro. Como a regra de detecção reporta toda proteção parcial sem analisar o contexto, um achado nesse ponto é neutro: não conta como acerto nem como falso positivo. Vale para as duas abordagens e para todos os projetos (só há ocorrências no bWAPP).",
+ "definida_em": "2026-11-16",
+ "decidido_por": "usuário, depois da execução do gabarito-v2",
+ "base": "gabarito-v2",
+ "neutros": [
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "bwapp",
+   "indice_achado": 8,
+   "arquivo": "login.php",
+   "linha": 44,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "login.php:44"
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "bwapp",
+   "indice_achado": 10,
+   "arquivo": "page_005.php",
+   "linha": 50,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_005.php:50"
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "bwapp",
+   "indice_achado": 11,
+   "arquivo": "page_005.php",
+   "linha": 140,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_005.php:140"
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "bwapp",
+   "indice_achado": 40,
+   "arquivo": "page_050.php",
+   "linha": 64,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_050.php:64"
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "bwapp",
+   "indice_achado": 41,
+   "arquivo": "page_050.php",
+   "linha": 108,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_050.php:108"
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "bwapp",
+   "indice_achado": 43,
+   "arquivo": "page_053.php",
+   "linha": 97,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_053.php:97"
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "bwapp",
+   "indice_achado": 44,
+   "arquivo": "page_053.php",
+   "linha": 141,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_053.php:141"
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "bwapp",
+   "indice_achado": 66,
+   "arquivo": "page_082.php",
+   "linha": 49,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_082.php:49"
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "bwapp",
+   "indice_achado": 67,
+   "arquivo": "page_083.php",
+   "linha": 64,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_083.php:64"
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "bwapp",
+   "indice_achado": 68,
+   "arquivo": "page_083.php",
+   "linha": 108,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_083.php:108"
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "bwapp",
+   "indice_achado": 85,
+   "arquivo": "page_109.php",
+   "linha": 83,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_109.php:83"
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "bwapp",
+   "indice_achado": 88,
+   "arquivo": "page_110.php",
+   "linha": 63,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_110.php:63"
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "bwapp",
+   "indice_achado": 97,
+   "arquivo": "page_129.php",
+   "linha": 50,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_129.php:50"
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "bwapp",
+   "indice_achado": 98,
+   "arquivo": "page_129.php",
+   "linha": 188,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_129.php:188"
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "bwapp",
+   "indice_achado": 109,
+   "arquivo": "page_142.php",
+   "linha": 49,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_142.php:49"
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "bwapp",
+   "indice_achado": 113,
+   "arquivo": "page_147.php",
+   "linha": 83,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_147.php:83"
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "bwapp",
+   "indice_achado": 117,
+   "arquivo": "secret_change.php",
+   "linha": 40,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "secret_change.php:40"
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "bwapp",
+   "indice_achado": 118,
+   "arquivo": "secret_change.php",
+   "linha": 71,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "secret_change.php:71"
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "bwapp",
+   "indice_achado": 122,
+   "arquivo": "user_activation.php",
+   "linha": 37,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "user_activation.php:37"
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "bwapp",
+   "indice_achado": 123,
+   "arquivo": "user_activation.php",
+   "linha": 64,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "user_activation.php:64"
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "bwapp",
+   "indice_achado": 125,
+   "arquivo": "user_extra.php",
+   "linha": 114,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "user_extra.php:114"
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "bwapp",
+   "indice_achado": 126,
+   "arquivo": "user_extra.php",
+   "linha": 145,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "user_extra.php:145"
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "bwapp",
+   "indice_achado": 127,
+   "arquivo": "user_extra.php",
+   "linha": 212,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "user_extra.php:212"
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "bwapp",
+   "indice_achado": 129,
+   "arquivo": "user_new.php",
+   "linha": 111,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "user_new.php:111"
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "bwapp",
+   "indice_achado": 130,
+   "arquivo": "user_new.php",
+   "linha": 142,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "user_new.php:142"
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "bwapp",
+   "indice_achado": 131,
+   "arquivo": "user_new.php",
+   "linha": 209,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "user_new.php:209"
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "indice_achado": 20,
+   "arquivo": "login.php",
+   "linha": 44,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "login.php:44",
+   "modelo": "claude-opus-5-5"
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "indice_achado": 21,
+   "arquivo": "page_050.php",
+   "linha": 64,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_050.php:64",
+   "modelo": "claude-opus-5-5"
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "indice_achado": 22,
+   "arquivo": "page_050.php",
+   "linha": 108,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_050.php:108",
+   "modelo": "claude-opus-5-5"
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "indice_achado": 23,
+   "arquivo": "page_053.php",
+   "linha": 97,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_053.php:97",
+   "modelo": "claude-opus-5-5"
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "indice_achado": 24,
+   "arquivo": "page_053.php",
+   "linha": 141,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_053.php:141",
+   "modelo": "claude-opus-5-5"
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "indice_achado": 25,
+   "arquivo": "page_083.php",
+   "linha": 64,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_083.php:64",
+   "modelo": "claude-opus-5-5"
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "indice_achado": 26,
+   "arquivo": "page_083.php",
+   "linha": 108,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_083.php:108",
+   "modelo": "claude-opus-5-5"
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "indice_achado": 27,
+   "arquivo": "page_005.php",
+   "linha": 50,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_005.php:50",
+   "modelo": "claude-opus-5-5"
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "indice_achado": 28,
+   "arquivo": "page_005.php",
+   "linha": 140,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_005.php:140",
+   "modelo": "claude-opus-5-5"
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "indice_achado": 29,
+   "arquivo": "page_129.php",
+   "linha": 50,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_129.php:50",
+   "modelo": "claude-opus-5-5"
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "indice_achado": 30,
+   "arquivo": "page_129.php",
+   "linha": 188,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_129.php:188",
+   "modelo": "claude-opus-5-5"
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "indice_achado": 31,
+   "arquivo": "user_new.php",
+   "linha": 111,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "user_new.php:111",
+   "modelo": "claude-opus-5-5"
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "indice_achado": 32,
+   "arquivo": "user_new.php",
+   "linha": 142,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "user_new.php:142",
+   "modelo": "claude-opus-5-5"
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "indice_achado": 33,
+   "arquivo": "user_new.php",
+   "linha": 209,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "user_new.php:209",
+   "modelo": "claude-opus-5-5"
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "indice_achado": 34,
+   "arquivo": "user_extra.php",
+   "linha": 114,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "user_extra.php:114",
+   "modelo": "claude-opus-5-5"
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "indice_achado": 35,
+   "arquivo": "user_extra.php",
+   "linha": 145,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "user_extra.php:145",
+   "modelo": "claude-opus-5-5"
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "indice_achado": 36,
+   "arquivo": "user_extra.php",
+   "linha": 212,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "user_extra.php:212",
+   "modelo": "claude-opus-5-5"
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "indice_achado": 37,
+   "arquivo": "secret_change.php",
+   "linha": 40,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "secret_change.php:40",
+   "modelo": "claude-opus-5-5"
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "indice_achado": 38,
+   "arquivo": "secret_change.php",
+   "linha": 71,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "secret_change.php:71",
+   "modelo": "claude-opus-5-5"
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "indice_achado": 39,
+   "arquivo": "user_activation.php",
+   "linha": 37,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "user_activation.php:37",
+   "modelo": "claude-opus-5-5"
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "indice_achado": 40,
+   "arquivo": "user_activation.php",
+   "linha": 64,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "user_activation.php:64",
+   "modelo": "claude-opus-5-5"
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "indice_achado": 41,
+   "arquivo": "page_052.php",
+   "linha": 94,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_052.php:94",
+   "modelo": "claude-opus-5-5"
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "indice_achado": 42,
+   "arquivo": "page_098.php",
+   "linha": 97,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_098.php:97",
+   "modelo": "claude-opus-5-5"
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "indice_achado": 43,
+   "arquivo": "page_109.php",
+   "linha": 83,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_109.php:83",
+   "modelo": "claude-opus-5-5"
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "indice_achado": 44,
+   "arquivo": "page_147.php",
+   "linha": 83,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_147.php:83",
+   "modelo": "claude-opus-5-5"
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "indice_achado": 45,
+   "arquivo": "page_082.php",
+   "linha": 49,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_082.php:49",
+   "modelo": "claude-opus-5-5"
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "indice_achado": 46,
+   "arquivo": "page_142.php",
+   "linha": 49,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_142.php:49",
+   "modelo": "claude-opus-5-5"
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "indice_achado": 47,
+   "arquivo": "page_110.php",
+   "linha": 63,
+   "categoria": "SQL_INJECTION",
+   "caso_seguro": "page_110.php:63",
+   "modelo": "claude-opus-5-5"
+  }
+ ]
+}

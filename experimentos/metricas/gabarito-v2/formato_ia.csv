@@ -1,0 +1,2 @@
+modelo,execucao,projetos,validos,validos_markdown,falhas_formato,recusas,sem_registro,tentativas,taxa_falha_formato,taxa_recusa,taxa_markdown
+claude-opus-5-5,1,43,43,0,0,0,0,43,0.0000,0.0000,0.0000

@@ -1,0 +1,11 @@
+abordagem,modelo,execucao,fonte,projetos,linhas,itens_gabarito,vp,fp,fn,precision,recall,f1
+ALGORITMO,,1,DVWA,1,2719,24,16,4,8,0.8000,0.6667,0.7273
+ALGORITMO,,1,Mutillidae,1,24330,74,39,28,35,0.5821,0.5270,0.5532
+ALGORITMO,,1,"NIST SARD",36,707,37,37,0,0,1.0000,1.0000,1.0000
+ALGORITMO,,1,"Projeto próprio",4,18037,86,69,5,17,0.9324,0.8023,0.8625
+ALGORITMO,,1,bWAPP,1,57435,93,85,46,8,0.6489,0.9140,0.7589
+IA,claude-opus-5-5,1,DVWA,1,2719,24,22,17,2,0.5641,0.9167,0.6984
+IA,claude-opus-5-5,1,Mutillidae,1,24330,74,72,1,2,0.9863,0.9730,0.9796
+IA,claude-opus-5-5,1,"NIST SARD",36,707,37,37,0,0,1.0000,1.0000,1.0000
+IA,claude-opus-5-5,1,"Projeto próprio",4,18037,86,86,0,0,1.0000,1.0000,1.0000
+IA,claude-opus-5-5,1,bWAPP,1,57435,93,85,35,8,0.7083,0.9140,0.7981

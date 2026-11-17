@@ -14,7 +14,12 @@ declare(strict_types=1);
  *
  * Antes de aplicar o mapeamento, recalcula as contagens estritas e confere com o metricas.json do rótulo base.
  *
+ * --neutros <arquivo> (opcional; metodologia 7.11): lista de achados FP que ficam NEUTROS (nem VP nem FP) antes de
+ * tudo, pela regra de contagem do escape de SQL com o valor entre aspas. Com ela, a coluna "estrita" já é o resultado
+ * oficial com a regra, e a "tolerante" soma a localização tolerante. Cada entrada é conferida contra as decisões.
+ *
  * Uso: php bin/sensitivity [--base <pasta>] [--rotulo-base gabarito-v1] [--mapa <arquivo>] [--rotulo <nome>]
+ *                          [--neutros <arquivo>]
  * Código de saída: 0 com sucesso; 1 se o mapeamento não confere com as decisões ou a recontagem diverge.
  */
 
@@ -83,7 +88,8 @@ function aggregate(array $decisions, array $projects, array $crossFile): array
             continue;
         }
         $approach = approachKey($row);
-        $category = $row['categoria_gabarito'] !== '' ? $row['categoria_gabarito'] : $row['categoria'];
+        // Mesma convenção do bin/evaluate: o FP conta na categoria do achado; VP e FN, na categoria do item.
+        $category = $result !== 'FP' && $row['categoria_gabarito'] !== '' ? $row['categoria_gabarito'] : $row['categoria'];
         addTo($out['total'][$approach], 'TOTAL', $result);
         addTo($out['categoria'][$approach], $category, $result);
         addTo($out['fonte'][$approach], $projects[$row['projeto']]['fonte'], $result);
@@ -98,7 +104,7 @@ function aggregate(array $decisions, array $projects, array $crossFile): array
     return $out;
 }
 
-[$options] = CommandLine::parse(array_slice($argv, 1), ['base', 'rotulo-base', 'mapa', 'rotulo']);
+[$options] = CommandLine::parse(array_slice($argv, 1), ['base', 'rotulo-base', 'mapa', 'rotulo', 'neutros']);
 $base = rtrim($options['base'] ?? __DIR__ . '/../experimentos', '/');
 $baseLabel = $options['rotulo-base'] ?? 'gabarito-v1';
 $mapPath = $options['mapa'] ?? "$base/sensibilidade/localizacao-tolerante.json";
@@ -129,6 +135,36 @@ foreach ($strict['total'] as $approach => $groups) {
     if (!str_contains($officialJson, $needle)) {
         fail("a recontagem estrita de $approach ($needle) não aparece em $baseDir/metricas.json");
     }
+}
+
+// 1b. Regra de contagem neutra (opcional): os achados listados deixam de ser FP antes das duas regras.
+$neutral = [];
+$neutralPath = $options['neutros'] ?? null;
+if ($neutralPath !== null) {
+    $neutralMap = json_decode((string) file_get_contents($neutralPath), true, flags: JSON_THROW_ON_ERROR);
+    foreach ($neutralMap['neutros'] as $n => $entry) {
+        $where = "neutros[$n] ({$entry['projeto']} {$entry['arquivo']}:{$entry['linha']})";
+        $found = null;
+        foreach ($decisions as $i => $row) {
+            if ($row['projeto'] === $entry['projeto'] && $row['abordagem'] === $entry['abordagem']
+                && ($entry['abordagem'] !== 'IA' || $row['modelo'] === $entry['modelo'])
+                && $row['resultado'] === 'FP' && $row['indice_achado'] === (string) $entry['indice_achado']) {
+                $found = $i;
+            }
+        }
+        if ($found === null) {
+            fail("$where: não há FP com esse índice de achado");
+        }
+        $row = $decisions[$found];
+        if ($row['arquivo'] !== $entry['arquivo'] || $row['linha_achado'] !== (string) $entry['linha']
+            || $row['categoria'] !== $entry['categoria']) {
+            fail("$where: o achado {$entry['indice_achado']} nas decisões é {$row['arquivo']}:{$row['linha_achado']} {$row['categoria']}");
+        }
+        $decisions[$found]['resultado'] = 'NEUTRO';
+        $decisions[$found]['observacao'] = 'regra de contagem: ' . $neutralMap['regra_curta'];
+        $neutral[] = $entry;
+    }
+    $strict = aggregate($decisions, $projects, $crossFile);
 }
 
 // 2. Aplica o mapeamento, conferindo cada entrada contra as decisões.
@@ -216,6 +252,10 @@ foreach (['estrita' => $strict, 'tolerante' => $tolerant] as $rule => $cuts) {
 }
 $json['mapa'] = ['arquivo' => 'sensibilidade/' . basename($mapPath),'sha256' => hash_file('sha256', $mapPath), 'aplicados' => count($applied)];
 $json['base'] = ['rotulo' => $baseLabel, 'decisoes_sha256' => hash_file('sha256', "$baseDir/decisoes.csv")];
+if ($neutralPath !== null) {
+    $json['neutros'] = ['arquivo' => 'sensibilidade/' . basename($neutralPath), 'sha256' => hash_file('sha256', $neutralPath),
+        'aplicados' => count($neutral)];
+}
 file_put_contents("$outDir/metricas.json", json_encode($json, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n");
 
 $md = "# Análise de sensibilidade: localização tolerante (`$label`)\n\n";
@@ -223,6 +263,11 @@ $md .= "> Gerado por `bin/sensitivity` a partir de `metricas/$baseLabel/decisoes
     . "`sensibilidade/" . basename($mapPath) . "`. Regra na seção 7.10 da metodologia, definida em {$map['definida_em']}, "
     . "**depois** dos resultados estritos. O resultado oficial continua sendo o de `$baseLabel` (regra estrita).\n\n";
 $md .= "**Regra:** {$map['regra']}\n\n";
+if ($neutralPath !== null) {
+    $md .= "**Regra de contagem aplicada às duas colunas** (`sensibilidade/" . basename($neutralPath) . "`, "
+        . count($neutral) . " achados neutros): {$neutralMap['regra']} A coluna \"estrita\" é o resultado oficial com essa "
+        . "regra; a \"tolerante\" soma a localização tolerante.\n\n";
+}
 
 $table = function (string $cut, array $order) use ($strict, $tolerant): string {
     $recallOnly = $cut === 'fluxo';
@@ -252,7 +297,7 @@ $table = function (string $cut, array $order) use ($strict, $tolerant): string {
     return $text;
 };
 $md .= "## 1. Resultado geral\n\n" . $table('total', ['TOTAL']);
-$md .= "\n## 2. Por fonte\n\n" . $table('fonte', ['DVWA', 'Mutillidae', 'NIST SARD', 'Projeto próprio']);
+$md .= "\n## 2. Por fonte\n\n" . $table('fonte', ['DVWA', 'Mutillidae', 'NIST SARD', 'Projeto próprio', 'bWAPP']);
 $md .= "\n## 3. Por faixa\n\n" . $table('faixa', ['P', 'M', 'G']);
 $md .= "\n## 4. Por categoria\n\n" . $table('categoria', [...CATEGORY_ORDER]);
 $md .= "\n## 5. Por tipo de fluxo (só recall é definido; FP não têm item)\n\n" . $table('fluxo', ['mesmo_arquivo', 'entre_arquivos']);
@@ -267,7 +312,8 @@ foreach ($map['examinados_sem_mudanca'] as $e) {
 file_put_contents("$outDir/resumo.md", $md);
 
 echo "Recontagem estrita confere com $baseDir/metricas.json.\n";
-echo count($applied) . " achado(s) reclassificado(s). Gravados em $outDir: resumo.md, decisoes.csv, metricas.json\n";
+echo ($neutralPath !== null ? count($neutral) . " achado(s) neutro(s) pela regra de contagem. " : '')
+    . count($applied) . " achado(s) reclassificado(s). Gravados em $outDir: resumo.md, decisoes.csv, metricas.json\n";
 foreach ($tolerant['total'] as $approach => $groups) {
     $s = $strict['total'][$approach]['TOTAL'];
     $t = $groups['TOTAL'];

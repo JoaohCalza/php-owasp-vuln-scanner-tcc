@@ -472,8 +472,10 @@ determinística: as mesmas entradas geram arquivos idênticos (sem data/hora nem
 
 ### 7.10 Análise de sensibilidade: localização tolerante (`bin/sensitivity`, 15/11/2026)
 
-> **Decisão do usuário (15/11/2026): o resultado final fixo do artigo é o da regra estrita** (`metricas/gabarito-v1/`):
-> algoritmo F1 0,768 e IA F1 0,952. O artigo **cita os dois** resultados, o estrito como principal e o tolerante desta
+> **Decisão do usuário (15/11/2026): o resultado final fixo do artigo é o da regra estrita.** Com o dataset de 43
+> projetos e a regra de contagem da seção 7.11 (decisão de 16/11/2026), o resultado final é o de
+> `metricas/gabarito-v2-final/` (coluna "estrita"): algoritmo F1 0,797 e IA F1 0,942. Os números do `gabarito-v1`
+> (0,768 e 0,952) e do `gabarito-v2` sem a regra (0,765 e 0,903) deixam de ser citados. O artigo **cita os dois** resultados, o estrito como principal e o tolerante desta
 > seção ao lado, como análise de sensibilidade, mas conclusões e números finais usam o estrito. Motivos: (i) a regra
 > estrita foi definida antes do experimento (seção 1, gabarito congelado, prompt v2); (ii) as duas abordagens foram
 > projetadas para apontar o **sink**, o ponto onde o dado é usado: o algoritmo (taint do Psalm) reporta no sink por
@@ -498,7 +500,7 @@ estrita os conta como 15 FP e 2 FN, embora a IA tenha achado as falhas.
 desde que o caminho até o sink do item esteja **comprovado no código**. **Não contam:** a leitura da fonte (início; ela
 já é avaliada pelo campo `origem`), cópias e repasses da variável e a linha de um filtro. O primeiro achado reclassificado
 de um item que era FN vira VP; os demais, e os de um item que já era VP, são duplicatas (nem VP nem FP, seção 3). As
-categorias 7 e 8, as regras de escopo e o gabarito **não mudam**. A regra vale para as duas abordagens e os 42 projetos.
+categorias 7 e 8, as regras de escopo e o gabarito **não mudam**. A regra vale para as duas abordagens e os 43 projetos.
 
 **Aplicação.** Todo FP de categoria de fluxo do `decisoes.csv` do `gabarito-v1`, das duas abordagens, foi conferido no
 código contra os itens do mesmo projeto e categoria. O mapeamento revisado à mão, com a cadeia comprovada de cada achado
@@ -551,7 +553,7 @@ certo; só o ponto apontado é a montagem, não o uso. Os outros 14 achados segu
 `$page['body'] .= ...`), e todos chegam ao `echo` da L380 (V18) ou da L486 (V19). O algoritmo, por rastrear o dado
 até o sink, aponta o `echo`.
 
-**Limitações do prompt v2 a declarar no artigo** (ele não é alterado: já foi usado nas 42 execuções):
+**Limitações do prompt v2 a declarar no artigo** (ele não é alterado: já foi usado nas 43 execuções):
 
 - **Sink com saída centralizada:** o prompt define o sink e a linha do sink, mas não traz exemplo do caso em que o HTML é
   montado numa variável (`$html .= ...`) e impresso depois, em outro arquivo, por um `echo` central. Os 17 erros de
@@ -560,6 +562,68 @@ até o sink, aponta o `echo`.
   explicitamente que o literal usado como valor padrão (`getenv('X') ?: 'literal'`) também é descartado (interpretação 8
   do escopo). Dois dos 3 erros de escopo vêm desse caso. O terceiro (chave só em `openssl_decrypt`) contraria uma regra
   explícita do prompt (só `openssl_encrypt`).
+- **Proteção parcial sem contexto:** a lista de proteção parcial de SQL (`mysqli_real_escape_string`, `PDO::quote`,
+  `addslashes`) manda reportar com severidade reduzida, sem pedir que se verifique se o valor está entre aspas, embora o
+  escopo diga que esses escapes "só protegem dentro de aspas". O gabarito trata o escape entre aspas como seguro (mesmo
+  precedente do `LogHandler` do Mutillidae). No bWAPP, isso gerou 28 FP da IA e 26 do algoritmo, nos mesmos pontos.
+
+#### Resultado no `gabarito-v2` (43 projetos, 16/11/2026)
+
+Mapeamento: `experimentos/sensibilidade/localizacao-tolerante-v2.json` (o do v1, sem mudança nas 15 reclassificações,
+mais 7 grupos de candidatos do bWAPP examinados sem mudança: nenhum FP das duas abordagens no bWAPP é meio ou fim de um
+item). Saída em `experimentos/metricas/gabarito-v2-sensibilidade/`. As decisões dos 42 projetos do `gabarito-v1` são
+idênticas no `gabarito-v2` (conferido linha a linha no `decisoes.csv`).
+
+| Abordagem | Estrita: VP / FP / FN / F1 | Tolerante: VP / FP / FN / F1 |
+|---|---|---|
+| Algoritmo | 246 / 83 / 68 / 0,765 | 246 / 83 / 68 / 0,765 |
+| IA (claude-opus-5-5) | 302 / 53 / 12 / 0,903 | 304 / 38 / 10 / 0,927 |
+| IA no bWAPP | 85 / 35 / 8 / 0,798 | 85 / 35 / 8 / 0,798 |
+
+Erros da IA por tipo no `gabarito-v2` (conferidos no código em 16/11/2026):
+
+| Tipo | Estrita | Tolerante |
+|---|---|---|
+| Escape de SQL entre aspas reportado como proteção parcial (bWAPP; o algoritmo errou em 26 desses pontos) | 28 FP | 28 FP |
+| Localização (DVWA, V18 e V19) | 15 FP + 2 FN | 0 |
+| Caso seguro ou fora do escopo por convenção do gabarito (bWAPP: `$_FILES['name']` ×4, XSS só alcançável se o caminho existir, resposta `text/xml`, SOAP via `$HTTP_RAW_POST_DATA`) | 7 FP | 7 FP |
+| Escopo: segredo real excluído pelas regras | 3 FP | 3 FP |
+| Falha real de detecção (Mutillidae V72 e V74; bWAPP V33, V35, V42, V48, V49, V60, V69, V72) | 10 FN | 10 FN |
+| **Total** | **65** | **48** |
+
+Os 151 erros do algoritmo (83 FP e 68 FN) são os mesmos nas duas regras. Itens não achados por nenhuma abordagem: 5
+(DVWA V19, Mutillidae V72 e V74, bWAPP V60 e V72), todos conferidos no código como itens reais.
+
+### 7.11 Regra de contagem: escape de SQL com o valor entre aspas (16/11/2026)
+
+> **Decisão do usuário (16/11/2026), depois da execução do `gabarito-v2`.** Os escapes de SQL da lista de proteção
+> parcial (`mysqli_real_escape_string`, `PDO::quote`, `addslashes`) só protegem um valor que entra **entre aspas** na
+> consulta; nesse caso o gabarito marca o ponto como caso seguro. Como o escopo e o prompt mandam reportar toda
+> proteção parcial com a severidade reduzida, sem analisar o contexto, um achado nesse ponto fica **neutro**: não conta
+> como VP nem como FP. Vale para as duas abordagens e para os 43 projetos; só há ocorrências no bWAPP (nos outros 42
+> nenhuma abordagem teve FP de SQL). O gabarito não muda (os pontos já eram casos seguros, então nenhum item muda e o
+> recall é o mesmo).
+
+- **Lista conferida:** `experimentos/sensibilidade/escape-entre-aspas.json` (54 achados: 28 da IA e 26 do algoritmo,
+  nos mesmos pontos menos dois; cada um casado com o caso seguro correspondente). Aplicada por
+  `bin/sensitivity --neutros`, que confere cada entrada contra o `decisoes.csv` (índice, arquivo, linha e categoria).
+- **Resultado final:** `php bin/sensitivity --rotulo-base gabarito-v2 --mapa experimentos/sensibilidade/localizacao-tolerante-v2.json --neutros experimentos/sensibilidade/escape-entre-aspas.json --rotulo gabarito-v2-final`.
+  A coluna "estrita" de `metricas/gabarito-v2-final/` é o resultado oficial; a "tolerante" soma a localização
+  tolerante (7.10). Concordância entre abordagens, concordância de severidade e recall por fluxo não mudam (só FP mudam)
+  e continuam em `metricas/gabarito-v2/`.
+- **Convenção de categoria (corrigida no `bin/sensitivity` em 16/11/2026):** FP na categoria do achado; VP e FN na do
+  item, como no `bin/evaluate`. Só muda a única decisão com erro de categoria (bWAPP `page_093.php:144`); a saída do
+  `gabarito-v1-sensibilidade` ficou idêntica.
+
+| Abordagem | Final (estrita): VP / FP / FN / P / R / F1 | Com localização tolerante |
+|---|---|---|
+| Algoritmo | 246 / 57 / 68 / 0,812 / 0,783 / 0,797 | igual |
+| IA (claude-opus-5-5) | 302 / 25 / 12 / 0,924 / 0,962 / 0,942 | 304 / 10 / 10 / 0,968 / 0,968 / 0,968 |
+| bWAPP: algoritmo × IA | 85/20/8, F1 0,859 × 85/7/8, F1 0,919 | igual |
+| Faixa G: algoritmo × IA | F1 0,749 × 0,959 | igual |
+
+Erros da IA no resultado final: 37 (15 FP + 2 FN de localização no DVWA; 7 FP de caso seguro ou fora do escopo por
+convenção; 3 FP de escopo; 10 FN de falha real). Tolerante: 20. Algoritmo: 125 (57 FP e 68 FN).
 
 ## 8. Pendências
 

@@ -1,0 +1,1879 @@
+{
+    "projeto": "bwapp",
+    "abordagem": "ALGORITMO",
+    "achados": [
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "admin/settings.php",
+            "linha": 56,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Senha gravada no código: literal atribuído à variável $password, cujo nome indica uma senha.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "config.inc",
+            "linha": 22,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Senha gravada no código: literal atribuído à variável $password, cujo nome indica uma senha.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "ldap_connect.php",
+            "linha": 316,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "ldap_connect.php",
+                "linha": 153
+            },
+            "descricao": "$_REQUEST['login'] (ldap_connect.php:153) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "ldap_connect.php",
+            "linha": 319,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "ldap_connect.php",
+                "linha": 154
+            },
+            "descricao": "$_REQUEST['password'] (ldap_connect.php:154) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "ldap_connect.php",
+            "linha": 322,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "ldap_connect.php",
+                "linha": 155
+            },
+            "descricao": "$_REQUEST['server'] (ldap_connect.php:155) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "ldap_connect.php",
+            "linha": 325,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "ldap_connect.php",
+                "linha": 156
+            },
+            "descricao": "$_REQUEST['dn'] (ldap_connect.php:156) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "login.php",
+            "linha": 34,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "hash('sha1') aplicado a uma senha (password): hash rápido, sem custo computacional para guardar senhas.",
+            "recomendacao": "Guarde senhas com password_hash (bcrypt ou Argon2) e confira com password_verify; md5, sha1 e outros hashes rápidos, mesmo com salt, não servem para senhas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "login.php",
+            "linha": 44,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "login.php",
+                "linha": 29
+            },
+            "descricao": "$_POST['login'] (login.php:29) chega a mysqli::query só com proteção parcial (mysqli_real_escape_string).",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_004.php",
+            "linha": 67,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_140.php",
+                "linha": 113
+            },
+            "descricao": "$_SERVER[\"HTTP_REFERER\"] (page_140.php:113) chega a mysqli_query sem sanitização adequada.",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_005.php",
+            "linha": 50,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_005.php",
+                "linha": 31
+            },
+            "descricao": "$_POST['email'] (page_005.php:31) chega a mysqli::query só com proteção parcial (mysqli_real_escape_string).",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_005.php",
+            "linha": 140,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_005.php",
+                "linha": 31
+            },
+            "descricao": "$_POST['email'] (page_005.php:31) chega a mysqli::query só com proteção parcial (mysqli_real_escape_string).",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_006.php",
+            "linha": 144,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_110.php",
+                "linha": 58
+            },
+            "descricao": "$_SERVER[\"HTTP_USER_AGENT\"] (page_110.php:58) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_007.php",
+            "linha": 128,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_007.php",
+                "linha": 42
+            },
+            "descricao": "$_SERVER[\"HTTP_HOST\"] (page_007.php:42) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_009.php",
+            "linha": 144,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_140.php",
+                "linha": 113
+            },
+            "descricao": "$_SERVER[\"HTTP_REFERER\"] (page_140.php:113) chega a mysqli_query sem sanitização adequada.",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "page_012.php",
+            "linha": 34,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_012.php",
+                "linha": 34
+            },
+            "descricao": "$_FILES[\"file\"][\"name\"] (page_012.php:34) chega a move_uploaded_file sem sanitização adequada.",
+            "recomendacao": "Não use dados da requisição direto no caminho do arquivo: aplique basename ao nome ou resolva o caminho com realpath e confira com str_starts_with se ele está dentro do diretório permitido."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "page_012.php",
+            "linha": 45,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_012.php",
+                "linha": 45
+            },
+            "descricao": "$_FILES[\"file\"][\"name\"] (page_012.php:45) chega a move_uploaded_file sem sanitização adequada.",
+            "recomendacao": "Não use dados da requisição direto no caminho do arquivo: aplique basename ao nome ou resolva o caminho com realpath e confira com str_starts_with se ele está dentro do diretório permitido."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "page_012.php",
+            "linha": 58,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_012.php",
+                "linha": 58
+            },
+            "descricao": "$_FILES[\"file\"][\"name\"] (page_012.php:58) chega a move_uploaded_file sem sanitização adequada.",
+            "recomendacao": "Não use dados da requisição direto no caminho do arquivo: aplique basename ao nome ou resolva o caminho com realpath e confira com str_starts_with se ele está dentro do diretório permitido."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "page_012.php",
+            "linha": 66,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_012.php",
+                "linha": 66
+            },
+            "descricao": "$_FILES[\"file\"][\"name\"] (page_012.php:66) chega a move_uploaded_file sem sanitização adequada.",
+            "recomendacao": "Não use dados da requisição direto no caminho do arquivo: aplique basename ao nome ou resolva o caminho com realpath e confira com str_starts_with se ele está dentro do diretório permitido."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_012.php",
+            "linha": 150,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_012.php",
+                "linha": 150
+            },
+            "descricao": "$_FILES[\"file\"][\"name\"] (page_012.php:150) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "page_014.php",
+            "linha": 149,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_140.php",
+                "linha": 113
+            },
+            "descricao": "$_SERVER[\"HTTP_REFERER\"] (page_140.php:113) chega a shell_exec sem sanitização adequada.",
+            "recomendacao": "Evite executar comandos do sistema com dados da requisição; se for inevitável, valide o valor contra uma lista fixa e passe cada argumento por escapeshellarg (escapeshellcmd ainda permite injetar argumentos)."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "page_014.php",
+            "linha": 160,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_140.php",
+                "linha": 113
+            },
+            "descricao": "$_SERVER[\"HTTP_REFERER\"] (page_140.php:113) chega a shell_exec sem sanitização adequada.",
+            "recomendacao": "Evite executar comandos do sistema com dados da requisição; se for inevitável, valide o valor contra uma lista fixa e passe cada argumento por escapeshellarg (escapeshellcmd ainda permite injetar argumentos)."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_016.php",
+            "linha": 67,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_140.php",
+                "linha": 113
+            },
+            "descricao": "$_SERVER[\"HTTP_REFERER\"] (page_140.php:113) chega a mysqli_query sem sanitização adequada.",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_017.php",
+            "linha": 145,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_140.php",
+                "linha": 113
+            },
+            "descricao": "$_SERVER[\"HTTP_REFERER\"] (page_140.php:113) chega a mysqli::query sem sanitização adequada.",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_017.php",
+            "linha": 241,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_140.php",
+                "linha": 113
+            },
+            "descricao": "$_SERVER[\"HTTP_REFERER\"] (page_140.php:113) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_019.php",
+            "linha": 105,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_019.php",
+                "linha": 31
+            },
+            "descricao": "$_GET['title'] (page_019.php:31) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "page_023.php",
+            "linha": 55,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "hash('sha1') aplicado a uma senha (password_new): hash rápido, sem custo computacional para guardar senhas.",
+            "recomendacao": "Guarde senhas com password_hash (bcrypt ou Argon2) e confira com password_verify; md5, sha1 e outros hashes rápidos, mesmo com salt, não servem para senhas."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "page_023.php",
+            "linha": 86,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "hash('sha1') aplicado a uma senha (password_curr): hash rápido, sem custo computacional para guardar senhas.",
+            "recomendacao": "Guarde senhas com password_hash (bcrypt ou Argon2) e confira com password_verify; md5, sha1 e outros hashes rápidos, mesmo com salt, não servem para senhas."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_029.php",
+            "linha": 45,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_029.php",
+                "linha": 45
+            },
+            "descricao": "$_SERVER[\"HTTP_HOST\"] (page_029.php:45) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "page_039.php",
+            "linha": 96,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "hash('sha1') aplicado a uma senha (password_new): hash rápido, sem custo computacional para guardar senhas.",
+            "recomendacao": "Guarde senhas com password_hash (bcrypt ou Argon2) e confira com password_verify; md5, sha1 e outros hashes rápidos, mesmo com salt, não servem para senhas."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "page_039.php",
+            "linha": 100,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "hash('sha1') aplicado a uma senha (password_curr): hash rápido, sem custo computacional para guardar senhas.",
+            "recomendacao": "Guarde senhas com password_hash (bcrypt ou Argon2) e confira com password_verify; md5, sha1 e outros hashes rápidos, mesmo com salt, não servem para senhas."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "page_040.php",
+            "linha": 32,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Senha gravada no código: literal atribuído à variável $password, cujo nome indica uma senha.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "page_040.php",
+            "linha": 37,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Senha gravada no código: literal atribuído à variável $password, cujo nome indica uma senha.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "page_040.php",
+            "linha": 42,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Senha gravada no código: literal atribuído à variável $password, cujo nome indica uma senha.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "page_040.php",
+            "linha": 47,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Senha gravada no código: literal atribuído à variável $password, cujo nome indica uma senha.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_043.php",
+            "linha": 38,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_043.php",
+                "linha": 38
+            },
+            "descricao": "$_SERVER[\"HTTP_HOST\"] (page_043.php:38) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_043.php",
+            "linha": 61,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_043.php",
+                "linha": 61
+            },
+            "descricao": "$_SERVER[\"HTTP_HOST\"] (page_043.php:61) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_043.php",
+            "linha": 124,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_043.php",
+                "linha": 124
+            },
+            "descricao": "$_SERVER[\"HTTP_HOST\"] (page_043.php:124) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_044.php",
+            "linha": 144,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_110.php",
+                "linha": 58
+            },
+            "descricao": "$_SERVER[\"HTTP_USER_AGENT\"] (page_110.php:58) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_048.php",
+            "linha": 189,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_053.php",
+                "linha": 67
+            },
+            "descricao": "$_REQUEST['secret'] (page_053.php:67) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_050.php",
+            "linha": 64,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_050.php",
+                "linha": 34
+            },
+            "descricao": "$_REQUEST['secret'] (page_050.php:34) chega a mysqli::query só com proteção parcial (mysqli_real_escape_string).",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_050.php",
+            "linha": 108,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_050.php",
+                "linha": 34
+            },
+            "descricao": "$_REQUEST['secret'] (page_050.php:34) chega a mysqli::query só com proteção parcial (mysqli_real_escape_string).",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_050.php",
+            "linha": 213,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_050.php",
+                "linha": 53
+            },
+            "descricao": "$_REQUEST['login'] (page_050.php:53) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_053.php",
+            "linha": 97,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_063.php",
+                "linha": 43
+            },
+            "descricao": "$_SERVER[\"REQUEST_URI\"] (page_063.php:43) chega a mysqli::query sem sanitização adequada.",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_053.php",
+            "linha": 141,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_053.php",
+                "linha": 67
+            },
+            "descricao": "$_REQUEST['secret'] (page_053.php:67) chega a mysqli::query só com proteção parcial (mysqli_real_escape_string).",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_053.php",
+            "linha": 246,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_053.php",
+                "linha": 86
+            },
+            "descricao": "$_REQUEST['login'] (page_053.php:86) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_054.php",
+            "linha": 240,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_110.php",
+                "linha": 58
+            },
+            "descricao": "$_SERVER[\"HTTP_USER_AGENT\"] (page_110.php:58) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_054.php",
+            "linha": 261,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_110.php",
+                "linha": 58
+            },
+            "descricao": "$_SERVER[\"HTTP_USER_AGENT\"] (page_110.php:58) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "page_059.php",
+            "linha": 140,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_140.php",
+                "linha": 113
+            },
+            "descricao": "$_SERVER[\"HTTP_REFERER\"] (page_140.php:113) chega a shell_exec sem sanitização adequada.",
+            "recomendacao": "Evite executar comandos do sistema com dados da requisição; se for inevitável, valide o valor contra uma lista fixa e passe cada argumento por escapeshellarg (escapeshellcmd ainda permite injetar argumentos)."
+        },
+        {
+            "categoria": "CODE_INJECTION",
+            "cwe": 95,
+            "owasp": "A05",
+            "arquivo": "page_060.php",
+            "linha": 82,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_060.php",
+                "linha": 82
+            },
+            "descricao": "$_REQUEST['eval'] (page_060.php:82) chega a eval sem sanitização adequada.",
+            "recomendacao": "Não passe dados da requisição para eval, assert, create_function nem para chamadas dinâmicas (call_user_func, $funcao(), callbacks); escolha a função a partir de uma lista fixa (in_array estrito, match ou switch)."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_062.php",
+            "linha": 131,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_062.php",
+                "linha": 34
+            },
+            "descricao": "$_GET['title'] (page_062.php:34) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_063.php",
+            "linha": 109,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_063.php",
+                "linha": 49
+            },
+            "descricao": "$_SERVER[\"REQUEST_URI\"] (page_063.php:49) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_066.php",
+            "linha": 162,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_140.php",
+                "linha": 113
+            },
+            "descricao": "$_SERVER[\"HTTP_REFERER\"] (page_140.php:113) chega a PDO::exec sem sanitização adequada.",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_066.php",
+            "linha": 263,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_140.php",
+                "linha": 113
+            },
+            "descricao": "$_SERVER[\"HTTP_REFERER\"] (page_140.php:113) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_067.php",
+            "linha": 155,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_140.php",
+                "linha": 113
+            },
+            "descricao": "$_SERVER[\"HTTP_REFERER\"] (page_140.php:113) chega a PDO::query sem sanitização adequada.",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_068.php",
+            "linha": 97,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_140.php",
+                "linha": 113
+            },
+            "descricao": "$_SERVER[\"HTTP_REFERER\"] (page_140.php:113) chega a mysqli::query sem sanitização adequada.",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_069.php",
+            "linha": 145,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_140.php",
+                "linha": 113
+            },
+            "descricao": "$_SERVER[\"HTTP_REFERER\"] (page_140.php:113) chega a mysqli_query sem sanitização adequada.",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_071.php",
+            "linha": 140,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_140.php",
+                "linha": 113
+            },
+            "descricao": "$_SERVER[\"HTTP_REFERER\"] (page_140.php:113) chega a PDO::query sem sanitização adequada.",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "FILE_INCLUSION",
+            "cwe": 98,
+            "owasp": "A05",
+            "arquivo": "page_072.php",
+            "linha": 167,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_072.php",
+                "linha": 34
+            },
+            "descricao": "$_GET['language'] (page_072.php:34) chega a include sem sanitização adequada.",
+            "recomendacao": "Não monte o caminho de include/require com dados da requisição; escolha o arquivo num mapa fixo ou numa lista permitida (in_array estrito, match ou switch), porque basename sozinho ainda permite incluir qualquer arquivo do diretório."
+        },
+        {
+            "categoria": "FILE_INCLUSION",
+            "cwe": 98,
+            "owasp": "A05",
+            "arquivo": "page_072.php",
+            "linha": 174,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_072.php",
+                "linha": 34
+            },
+            "descricao": "$_GET['language'] (page_072.php:34) chega a include sem sanitização adequada.",
+            "recomendacao": "Não monte o caminho de include/require com dados da requisição; escolha o arquivo num mapa fixo ou numa lista permitida (in_array estrito, match ou switch), porque basename sozinho ainda permite incluir qualquer arquivo do diretório."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_073.php",
+            "linha": 144,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_110.php",
+                "linha": 58
+            },
+            "descricao": "$_SERVER[\"HTTP_USER_AGENT\"] (page_110.php:58) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "page_076.php",
+            "linha": 140,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_076.php",
+                "linha": 228
+            },
+            "descricao": "$_GET['directory'] (page_076.php:228) chega a file_exists sem sanitização adequada.",
+            "recomendacao": "Não use dados da requisição direto no caminho do arquivo: aplique basename ao nome ou resolva o caminho com realpath e confira com str_starts_with se ele está dentro do diretório permitido."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "page_076.php",
+            "linha": 143,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_076.php",
+                "linha": 228
+            },
+            "descricao": "$_GET['directory'] (page_076.php:228) chega a opendir sem sanitização adequada.",
+            "recomendacao": "Não use dados da requisição direto no caminho do arquivo: aplique basename ao nome ou resolva o caminho com realpath e confira com str_starts_with se ele está dentro do diretório permitido."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_076.php",
+            "linha": 151,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_076.php",
+                "linha": 228
+            },
+            "descricao": "$_GET['directory'] (page_076.php:228) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_081.php",
+            "linha": 113,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_110.php",
+                "linha": 58
+            },
+            "descricao": "$_SERVER[\"HTTP_USER_AGENT\"] (page_110.php:58) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_081.php",
+            "linha": 144,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_110.php",
+                "linha": 58
+            },
+            "descricao": "$_SERVER[\"HTTP_USER_AGENT\"] (page_110.php:58) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_082.php",
+            "linha": 49,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_142.php",
+                "linha": 45
+            },
+            "descricao": "$_REQUEST['movie'] (page_142.php:45) chega a mysqli_query só com proteção parcial (mysqli_real_escape_string).",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_083.php",
+            "linha": 64,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_083.php",
+                "linha": 34
+            },
+            "descricao": "$_REQUEST['secret'] (page_083.php:34) chega a mysqli::query só com proteção parcial (mysqli_real_escape_string).",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_083.php",
+            "linha": 108,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_083.php",
+                "linha": 34
+            },
+            "descricao": "$_REQUEST['secret'] (page_083.php:34) chega a mysqli::query só com proteção parcial (mysqli_real_escape_string).",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_083.php",
+            "linha": 213,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_083.php",
+                "linha": 53
+            },
+            "descricao": "$_REQUEST['login'] (page_083.php:53) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_086.php",
+            "linha": 189,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_053.php",
+                "linha": 67
+            },
+            "descricao": "$_REQUEST['secret'] (page_053.php:67) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "page_089.php",
+            "linha": 55,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "sha1() aplicado a uma senha (password): hash rápido, sem custo computacional para guardar senhas.",
+            "recomendacao": "Guarde senhas com password_hash (bcrypt ou Argon2) e confira com password_verify; md5, sha1 e outros hashes rápidos, mesmo com salt, não servem para senhas."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "page_089.php",
+            "linha": 67,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "hash('sha256') aplicado a uma senha (password): hash rápido, sem custo computacional para guardar senhas.",
+            "recomendacao": "Guarde senhas com password_hash (bcrypt ou Argon2) e confira com password_verify; md5, sha1 e outros hashes rápidos, mesmo com salt, não servem para senhas."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "page_091.php",
+            "linha": 141,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_140.php",
+                "linha": 113
+            },
+            "descricao": "$_SERVER[\"HTTP_REFERER\"] (page_140.php:113) chega a shell_exec sem sanitização adequada.",
+            "recomendacao": "Evite executar comandos do sistema com dados da requisição; se for inevitável, valide o valor contra uma lista fixa e passe cada argumento por escapeshellarg (escapeshellcmd ainda permite injetar argumentos)."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_092.php",
+            "linha": 1,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_092.php",
+                "linha": 1
+            },
+            "descricao": "$_SERVER[\"PHP_SELF\"] (page_092.php:1) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "page_092.php",
+            "linha": 1,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_092.php",
+                "linha": 1
+            },
+            "descricao": "$_FILES[\"file\"][\"name\"] (page_092.php:1) chega a move_uploaded_file sem sanitização adequada.",
+            "recomendacao": "Não use dados da requisição direto no caminho do arquivo: aplique basename ao nome ou resolva o caminho com realpath e confira com str_starts_with se ele está dentro do diretório permitido."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_093.php",
+            "linha": 144,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_093.php",
+                "linha": 226
+            },
+            "descricao": "$_GET['page'] (page_093.php:226) chega a exit sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "page_093.php",
+            "linha": 144,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_093.php",
+                "linha": 226
+            },
+            "descricao": "$_GET['page'] (page_093.php:226) chega a fopen sem sanitização adequada.",
+            "recomendacao": "Não use dados da requisição direto no caminho do arquivo: aplique basename ao nome ou resolva o caminho com realpath e confira com str_starts_with se ele está dentro do diretório permitido."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_094.php",
+            "linha": 170,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_094.php",
+                "linha": 163
+            },
+            "descricao": "$_COOKIE (page_094.php:163) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_094.php",
+            "linha": 171,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_094.php",
+                "linha": 163
+            },
+            "descricao": "$_COOKIE (page_094.php:163) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "page_097.php",
+            "linha": 142,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "hash('sha1') aplicado a uma senha (password): hash rápido, sem custo computacional para guardar senhas.",
+            "recomendacao": "Guarde senhas com password_hash (bcrypt ou Argon2) e confira com password_verify; md5, sha1 e outros hashes rápidos, mesmo com salt, não servem para senhas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_097.php",
+            "linha": 148,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_140.php",
+                "linha": 113
+            },
+            "descricao": "$_SERVER[\"HTTP_REFERER\"] (page_140.php:113) chega a mysqli_query sem sanitização adequada.",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_103.php",
+            "linha": 177,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_140.php",
+                "linha": 113
+            },
+            "descricao": "$_SERVER[\"HTTP_REFERER\"] (page_140.php:113) chega a mysqli_query sem sanitização adequada.",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_108.php",
+            "linha": 220,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_108.php",
+                "linha": 213
+            },
+            "descricao": "$_COOKIE (page_108.php:213) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_108.php",
+            "linha": 221,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_108.php",
+                "linha": 213
+            },
+            "descricao": "$_COOKIE (page_108.php:213) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_109.php",
+            "linha": 83,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_063.php",
+                "linha": 43
+            },
+            "descricao": "$_SERVER[\"REQUEST_URI\"] (page_063.php:43) chega a mysqli::query sem sanitização adequada.",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_109.php",
+            "linha": 264,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_063.php",
+                "linha": 43
+            },
+            "descricao": "$_SERVER[\"REQUEST_URI\"] (page_063.php:43) chega a mysqli::query sem sanitização adequada.",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_109.php",
+            "linha": 320,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_140.php",
+                "linha": 113
+            },
+            "descricao": "$_SERVER[\"HTTP_REFERER\"] (page_140.php:113) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_110.php",
+            "linha": 63,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_063.php",
+                "linha": 43
+            },
+            "descricao": "$_SERVER[\"REQUEST_URI\"] (page_063.php:43) chega a mysqli::query sem sanitização adequada.",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_112.php",
+            "linha": 144,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_140.php",
+                "linha": 113
+            },
+            "descricao": "$_SERVER[\"HTTP_REFERER\"] (page_140.php:113) chega a mysqli_query sem sanitização adequada.",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_117.php",
+            "linha": 133,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_140.php",
+                "linha": 113
+            },
+            "descricao": "$_SERVER[\"HTTP_REFERER\"] (page_140.php:113) chega a mysqli_query sem sanitização adequada.",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "page_120.php",
+            "linha": 40,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_120.php",
+                "linha": 31
+            },
+            "descricao": "$_GET['file'] (page_120.php:31) chega a is_file sem sanitização adequada.",
+            "recomendacao": "Não use dados da requisição direto no caminho do arquivo: aplique basename ao nome ou resolva o caminho com realpath e confira com str_starts_with se ele está dentro do diretório permitido."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_120.php",
+            "linha": 59,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_120.php",
+                "linha": 31
+            },
+            "descricao": "$_GET['file'] (page_120.php:31) chega a exit sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "page_120.php",
+            "linha": 59,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_120.php",
+                "linha": 31
+            },
+            "descricao": "$_GET['file'] (page_120.php:31) chega a readfile sem sanitização adequada.",
+            "recomendacao": "Não use dados da requisição direto no caminho do arquivo: aplique basename ao nome ou resolva o caminho com realpath e confira com str_starts_with se ele está dentro do diretório permitido."
+        },
+        {
+            "categoria": "CODE_INJECTION",
+            "cwe": 95,
+            "owasp": "A05",
+            "arquivo": "page_122.php",
+            "linha": 90,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_122.php",
+                "linha": 90
+            },
+            "descricao": "$_REQUEST['message'] (page_122.php:90) chega a eval sem sanitização adequada.",
+            "recomendacao": "Não passe dados da requisição para eval, assert, create_function nem para chamadas dinâmicas (call_user_func, $funcao(), callbacks); escolha a função a partir de uma lista fixa (in_array estrito, match ou switch)."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_126.php",
+            "linha": 120,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_110.php",
+                "linha": 58
+            },
+            "descricao": "$_SERVER[\"HTTP_USER_AGENT\"] (page_110.php:58) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_127.php",
+            "linha": 125,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_110.php",
+                "linha": 58
+            },
+            "descricao": "$_SERVER[\"HTTP_USER_AGENT\"] (page_110.php:58) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_129.php",
+            "linha": 50,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_129.php",
+                "linha": 31
+            },
+            "descricao": "$_POST['email'] (page_129.php:31) chega a mysqli::query só com proteção parcial (mysqli_real_escape_string).",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_129.php",
+            "linha": 188,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_129.php",
+                "linha": 31
+            },
+            "descricao": "$_POST['email'] (page_129.php:31) chega a mysqli::query só com proteção parcial (mysqli_real_escape_string).",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_131.php",
+            "linha": 177,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_140.php",
+                "linha": 113
+            },
+            "descricao": "$_SERVER[\"HTTP_REFERER\"] (page_140.php:113) chega a mysqli_query sem sanitização adequada.",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_132.php",
+            "linha": 126,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_110.php",
+                "linha": 58
+            },
+            "descricao": "$_SERVER[\"HTTP_USER_AGENT\"] (page_110.php:58) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_132.php",
+            "linha": 135,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_110.php",
+                "linha": 58
+            },
+            "descricao": "$_SERVER[\"HTTP_USER_AGENT\"] (page_110.php:58) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_133.php",
+            "linha": 120,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_110.php",
+                "linha": 58
+            },
+            "descricao": "$_SERVER[\"HTTP_USER_AGENT\"] (page_110.php:58) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_135.php",
+            "linha": 144,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_110.php",
+                "linha": 58
+            },
+            "descricao": "$_SERVER[\"HTTP_USER_AGENT\"] (page_110.php:58) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_137.php",
+            "linha": 145,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_140.php",
+                "linha": 113
+            },
+            "descricao": "$_SERVER[\"HTTP_REFERER\"] (page_140.php:113) chega a mysqli_query sem sanitização adequada.",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_138.php",
+            "linha": 128,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_138.php",
+                "linha": 42
+            },
+            "descricao": "$_SERVER[\"HTTP_HOST\"] (page_138.php:42) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_140.php",
+            "linha": 113,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_110.php",
+                "linha": 58
+            },
+            "descricao": "$_SERVER[\"HTTP_USER_AGENT\"] (page_110.php:58) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "page_141.php",
+            "linha": 59,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "hash('sha1') aplicado a uma senha (password_new): hash rápido, sem custo computacional para guardar senhas.",
+            "recomendacao": "Guarde senhas com password_hash (bcrypt ou Argon2) e confira com password_verify; md5, sha1 e outros hashes rápidos, mesmo com salt, não servem para senhas."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "page_141.php",
+            "linha": 140,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "hash('sha1') aplicado a uma senha (password_new): hash rápido, sem custo computacional para guardar senhas.",
+            "recomendacao": "Guarde senhas com password_hash (bcrypt ou Argon2) e confira com password_verify; md5, sha1 e outros hashes rápidos, mesmo com salt, não servem para senhas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_142.php",
+            "linha": 49,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_142.php",
+                "linha": 45
+            },
+            "descricao": "$_REQUEST['movie'] (page_142.php:45) chega a mysqli_query só com proteção parcial (mysqli_real_escape_string).",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_143.php",
+            "linha": 79,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_110.php",
+                "linha": 58
+            },
+            "descricao": "$_SERVER[\"HTTP_USER_AGENT\"] (page_110.php:58) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_144.php",
+            "linha": 178,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_144.php",
+                "linha": 171
+            },
+            "descricao": "$_COOKIE (page_144.php:171) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_144.php",
+            "linha": 179,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_144.php",
+                "linha": 171
+            },
+            "descricao": "$_COOKIE (page_144.php:171) chega a echo sem sanitização adequada.",
+            "recomendacao": "Escape toda saída com htmlspecialchars($valor, ENT_QUOTES, 'UTF-8') no momento de imprimir; strip_tags e filter_var com FILTER_SANITIZE_* não substituem esse escape."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_147.php",
+            "linha": 83,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_063.php",
+                "linha": 43
+            },
+            "descricao": "$_SERVER[\"REQUEST_URI\"] (page_063.php:43) chega a mysqli::query sem sanitização adequada.",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_147.php",
+            "linha": 264,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_063.php",
+                "linha": 43
+            },
+            "descricao": "$_SERVER[\"REQUEST_URI\"] (page_063.php:43) chega a mysqli::query sem sanitização adequada.",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "password_change.php",
+            "linha": 55,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "hash('sha1') aplicado a uma senha (password_new): hash rápido, sem custo computacional para guardar senhas.",
+            "recomendacao": "Guarde senhas com password_hash (bcrypt ou Argon2) e confira com password_verify; md5, sha1 e outros hashes rápidos, mesmo com salt, não servem para senhas."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "password_change.php",
+            "linha": 59,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "hash('sha1') aplicado a uma senha (password_curr): hash rápido, sem custo computacional para guardar senhas.",
+            "recomendacao": "Guarde senhas com password_hash (bcrypt ou Argon2) e confira com password_verify; md5, sha1 e outros hashes rápidos, mesmo com salt, não servem para senhas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "secret_change.php",
+            "linha": 40,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "secret_change.php",
+                "linha": 32
+            },
+            "descricao": "$_POST['reset_code'] (secret_change.php:32) chega a mysqli::query só com proteção parcial (mysqli_real_escape_string).",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "secret_change.php",
+            "linha": 71,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "secret_change.php",
+                "linha": 29
+            },
+            "descricao": "$_POST['email'] (secret_change.php:29) chega a mysqli::query só com proteção parcial (mysqli_real_escape_string).",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 798,
+            "owasp": "A07",
+            "arquivo": "soap/class.nusoap_base.php",
+            "linha": 192,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Segredo gravado no código: literal atribuído à chave de array 'token', cujo nome indica um segredo.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 798,
+            "owasp": "A07",
+            "arquivo": "soap/nusoap.php",
+            "linha": 192,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Segredo gravado no código: literal atribuído à chave de array 'token', cujo nome indica um segredo.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 798,
+            "owasp": "A07",
+            "arquivo": "top_security.php",
+            "linha": 24,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Segredo gravado no código: literal atribuído à variável $secret, cujo nome indica um segredo.",
+            "recomendacao": "Tire o segredo do código e dos arquivos versionados: leia-o de variável de ambiente (getenv) ou de um cofre de segredos e troque a credencial que ficou exposta."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "user_activation.php",
+            "linha": 37,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "user_activation.php",
+                "linha": 29
+            },
+            "descricao": "$_GET['activation_code'] (user_activation.php:29) chega a mysqli::query só com proteção parcial (mysqli_real_escape_string).",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "user_activation.php",
+            "linha": 64,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "user_activation.php",
+                "linha": 26
+            },
+            "descricao": "$_GET['user'] (user_activation.php:26) chega a mysqli::query só com proteção parcial (mysqli_real_escape_string).",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "user_extra.php",
+            "linha": 101,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "hash('sha1') aplicado a uma senha (password): hash rápido, sem custo computacional para guardar senhas.",
+            "recomendacao": "Guarde senhas com password_hash (bcrypt ou Argon2) e confira com password_verify; md5, sha1 e outros hashes rápidos, mesmo com salt, não servem para senhas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "user_extra.php",
+            "linha": 114,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "user_extra.php",
+                "linha": 34
+            },
+            "descricao": "$_REQUEST['email'] (user_extra.php:34) chega a mysqli::query só com proteção parcial (mysqli_real_escape_string).",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "user_extra.php",
+            "linha": 145,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "user_extra.php",
+                "linha": 35
+            },
+            "descricao": "$_REQUEST['secret'] (user_extra.php:35) chega a mysqli::query só com proteção parcial (mysqli_real_escape_string).",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "user_extra.php",
+            "linha": 212,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "user_extra.php",
+                "linha": 35
+            },
+            "descricao": "$_REQUEST['secret'] (user_extra.php:35) chega a mysqli::query só com proteção parcial (mysqli_real_escape_string).",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "user_new.php",
+            "linha": 98,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "hash('sha1') aplicado a uma senha (password): hash rápido, sem custo computacional para guardar senhas.",
+            "recomendacao": "Guarde senhas com password_hash (bcrypt ou Argon2) e confira com password_verify; md5, sha1 e outros hashes rápidos, mesmo com salt, não servem para senhas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "user_new.php",
+            "linha": 111,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "user_new.php",
+                "linha": 31
+            },
+            "descricao": "$_REQUEST['email'] (user_new.php:31) chega a mysqli::query só com proteção parcial (mysqli_real_escape_string).",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "user_new.php",
+            "linha": 142,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "user_new.php",
+                "linha": 32
+            },
+            "descricao": "$_REQUEST['secret'] (user_new.php:32) chega a mysqli::query só com proteção parcial (mysqli_real_escape_string).",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "user_new.php",
+            "linha": 209,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "user_new.php",
+                "linha": 32
+            },
+            "descricao": "$_REQUEST['secret'] (user_new.php:32) chega a mysqli::query só com proteção parcial (mysqli_real_escape_string).",
+            "recomendacao": "Use prepared statements com parâmetros vinculados (mysqli::prepare + bind_param ou PDO::prepare + execute) e nunca concatene dados da requisição na consulta; escapes como mysqli_real_escape_string e addslashes não protegem valores fora de aspas."
+        }
+    ]
+}

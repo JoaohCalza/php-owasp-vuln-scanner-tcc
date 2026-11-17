@@ -1,0 +1,2 @@
+abordagem,modelo,execucao,projeto,arquivo,linha_achado,categoria_achado,indice_achado,id_gabarito,linha_gabarito,categoria_gabarito,item_casado_por_outro_achado
+ALGORITMO,,1,bwapp,page_093.php,144,XSS,76,V73,144,PATH_TRAVERSAL,1

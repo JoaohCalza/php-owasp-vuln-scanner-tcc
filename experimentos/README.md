@@ -11,7 +11,7 @@ versionado no git; nada disso vai para o banco.
 experimentos/
 ├── projetos/<projeto>/                                  código dos projetos de teste (somente leitura, nunca executado)
 ├── gabaritos/<projeto>.json                             ground truth (formato: metodologia, seção 6)
-├── gabaritos/CHANGELOG.md                               toda alteração no gabarito depois de congelado (tag gabarito-v1)
+├── gabaritos/CHANGELOG.md                               toda alteração no gabarito depois de congelado (tags gabarito-v1 e gabarito-v2)
 ├── saidas/algoritmo/<projeto>.json                      saída do bin/analyze, gravada pelo bin/run-algorithm
 ├── saidas/ia/<modelo>/<projeto>/execucao-1.json         resposta da IA já validada, importada do chat (tarefa 05; uma execução por projeto)
 ├── saidas/ia/<modelo>/<projeto>/execucao-1.bruta.txt    texto original da resposta aceita (ou da última tentativa) (tarefa 05)
@@ -65,10 +65,13 @@ bin/run-ai-agente --todos                      # todos os que ainda não têm ex
 docker compose exec -T app php bin/run-ai --status   # concluídos, em andamento e não iniciados
 
 # 7. Calcular as métricas (grava em experimentos/metricas/<rotulo>/; --projetos e --modelos restringem)
-php bin/evaluate --rotulo gabarito-v1
+php bin/evaluate --rotulo gabarito-v2
+
+# 8. Resultado final (regra de contagem do escape entre aspas, metodologia 7.11) e localização tolerante (7.10)
+php bin/sensitivity --rotulo-base gabarito-v2 --mapa experimentos/sensibilidade/localizacao-tolerante-v2.json --neutros experimentos/sensibilidade/escape-entre-aspas.json --rotulo gabarito-v2-final
 ```
 
-### Resumo do dataset (14/11/2026, depois da revisão e antes do congelamento)
+### Resumo do dataset (gabarito congelado)
 
 Gerado dos gabaritos, com as métricas do `bin/project-stats`. Colunas de categoria: itens do gabarito (SQL Injection, XSS,
 comando, código, inclusão, path traversal, credencial, criptografia).
@@ -82,11 +85,14 @@ comando, código, inclusão, path traversal, credencial, criptografia).
 | proprio-g-01 | Projeto próprio | G | 111 | 6.264 | 10 | 24 | 5 | 3 | 2 | 2 | 2 | 2 | 5 | 3 | 13 |
 | proprio-g-02 | Projeto próprio | G | 143 | 7.883 | 21 | 30 | 6 | 6 | 3 | 2 | 3 | 3 | 4 | 3 | 18 |
 | mutillidae | Mutillidae | G | 92 | 24.330 | 22 | 74 | 1 | 55 | 8 | 0 | 1 | 4 | 5 | 0 | 19 |
-| **Total (42 projetos)** | | | | | **75** | **221** | 33 | 82 | 27 | 11 | 14 | 12 | 29 | 13 | 105 |
+| bwapp | bWAPP | G | 199 | 57.435 | 35 | 93 | 18 | 43 | 4 | 2 | 1 | 5 | 6 | 14 | 95 |
+| **Total (43 projetos)** | | | | | **110** | **314** | 51 | 125 | 31 | 13 | 15 | 17 | 35 | 27 | 200 |
 
 - O SARD não tem casos PHP de CWE-22 (`mapeamentos/sard-selecao.json`); Path Traversal vem dos projetos de vários arquivos.
-- O Mutillidae tem 74 dos 221 itens (55 das 82 XSS). Como as métricas totais somam as contagens (micro), ele pesa muito no
-  total: no artigo, leia também os recortes por fonte e por faixa.
+- O bWAPP e o Mutillidae têm 167 dos 314 itens (53%) e 79% das linhas. Como as métricas totais somam as contagens
+  (micro), eles pesam muito no total: no artigo, leia também os recortes por fonte e por faixa.
+- O bWAPP (CC BY-NC-ND 4.0) não é versionado: gere a cópia com `php bin/prepare-bwapp` (detalhes em
+  [projetos/FONTES.md](projetos/FONTES.md), seção 4).
 
 ### A IA (tarefa 05)
 

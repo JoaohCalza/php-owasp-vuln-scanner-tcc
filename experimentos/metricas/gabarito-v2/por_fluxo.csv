@@ -1,0 +1,5 @@
+abordagem,modelo,execucao,fluxo,itens_gabarito,vp,fn,recall,origem_correta,acerto_origem,fp_por_origem_do_achado
+ALGORITMO,,1,mesmo_arquivo,204,171,33,0.8382,,,60
+ALGORITMO,,1,entre_arquivos,110,75,35,0.6818,30,0.4000,23
+IA,claude-opus-5-5,1,mesmo_arquivo,204,196,8,0.9608,,,53
+IA,claude-opus-5-5,1,entre_arquivos,110,106,4,0.9636,105,0.9906,0

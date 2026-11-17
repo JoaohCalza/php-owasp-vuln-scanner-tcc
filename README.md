@@ -6,7 +6,7 @@
 
 Ferramenta web que recebe um projeto PHP e aponta as vulnerabilidades do OWASP Top 10:2025 detectáveis por análise
 estática, com arquivo, linha, severidade, confiança, recomendação e uma nota de segurança. O trabalho também compara o
-algoritmo com um agente de IA usado de forma independente, nos mesmos 42 projetos.
+algoritmo com um agente de IA usado de forma independente, nos mesmos 43 projetos.
 
 Trabalho de Conclusão de Curso · Ciência da Computação · Universidade de Passo Fundo (UPF) · 2026
 
@@ -61,29 +61,34 @@ O artigo do TCC, no modelo da UPF, está em [`docs/artigo/latex/`](docs/artigo/l
 
 ## Resultados
 
-Experimento com **42 projetos**, **221 vulnerabilidades conhecidas** (75 com fluxo entre arquivos) e **105 casos
+Experimento com **43 projetos**, **314 vulnerabilidades conhecidas** (110 com fluxo entre arquivos) e **200 casos
 seguros** usados como iscas. Resultado final pela regra definida antes do experimento:
 
 | Abordagem | Acertos | Falsos positivos | Falsos negativos | Precisão | Revocação | **F1** |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Algoritmo | 161 | 37 | 60 | 0,813 | 0,729 | **0,768** |
-| IA (agente Claude Opus 5.5) | 217 | 18 | 4 | 0,923 | 0,982 | **0,952** |
+| Algoritmo | 246 | 57 | 68 | 0,812 | 0,783 | **0,797** |
+| IA (agente Claude Opus 5.5) | 302 | 25 | 12 | 0,924 | 0,962 | **0,942** |
 
 | Recorte | Algoritmo | IA |
 | --- | :---: | :---: |
 | F1 nos projetos pequenos (< 500 linhas) | 1,000 | 1,000 |
-| F1 nos projetos grandes (> 5.000 linhas) | 0,658 | 0,988 |
-| Revocação no fluxo entre arquivos | 0,547 | 0,947 |
+| F1 nos projetos grandes (> 5.000 linhas) | 0,749 | 0,959 |
+| Revocação no mesmo arquivo | 0,838 | 0,961 |
+| Revocação no fluxo entre arquivos | 0,682 | 0,964 |
 
-- A IA igualou ou superou o algoritmo em quase todos os recortes, e a vantagem cresceu com o tamanho do projeto.
-- Dos 22 erros da IA, 17 foram de **localização**: ela encontrou as falhas, mas apontou a linha em que o HTML é montado,
-  e não a do `echo` que o imprime.
+- A IA igualou ou superou o algoritmo em quase todos os recortes, e a vantagem foi maior nos projetos grandes e no
+  fluxo entre arquivos. A revocação dela no fluxo entre arquivos foi a mesma do mesmo arquivo; a do algoritmo caiu.
+- Só 10 dos 37 erros da IA foram falhas não encontradas. 17 foram de **localização**: ela encontrou as falhas, mas
+  apontou a linha em que o HTML é montado, e não a do `echo` que o imprime.
+- Escape de SQL com o valor entre aspas é caso seguro no gabarito, e o alerta de proteção parcial nesse ponto é neutro
+  (não conta como acerto nem como erro; metodologia, seção 7.11).
 - O algoritmo perde fluxos quando o **tipo do objeto é desconhecido** (por exemplo, objetos vindos de um contêiner de
   dependências), uma limitação da análise de fluxo baseada em tipos.
 - Os números da IA podem ter sido favorecidos pela familiaridade do modelo com projetos públicos e com projetos gerados
   por ele. As ameaças à validade estão no artigo.
 
-Métricas completas em [`experimentos/metricas/gabarito-v1/resumo.md`](experimentos/metricas/gabarito-v1/resumo.md).
+Métricas completas em [`experimentos/metricas/gabarito-v2-final/resumo.md`](experimentos/metricas/gabarito-v2-final/resumo.md) (coluna
+"estrita") e [`experimentos/metricas/gabarito-v2/resumo.md`](experimentos/metricas/gabarito-v2/resumo.md).
 
 ## Funcionalidades
 
@@ -202,12 +207,14 @@ docker compose down -v          # parar e apagar o banco
 | --- | --- |
 | Métricas de cada projeto | `php bin/project-stats` |
 | Validar o gabarito | `php bin/validate-ground-truth` |
-| Rodar o algoritmo nos 42 projetos | `php bin/run-algorithm` |
+| Rodar o algoritmo nos 43 projetos | `php bin/run-algorithm` |
 | Rodar a IA (no computador, fora do container) | `bin/run-ai-agente --todos` |
-| Calcular as métricas | `php bin/evaluate --rotulo gabarito-v1` |
-| Análise de sensibilidade | `php bin/sensitivity` |
+| Calcular as métricas | `php bin/evaluate --rotulo gabarito-v2` |
+| Resultado final (regra do escape entre aspas) e sensibilidade | `php bin/sensitivity --rotulo-base gabarito-v2 --mapa experimentos/sensibilidade/localizacao-tolerante-v2.json --neutros experimentos/sensibilidade/escape-entre-aspas.json --rotulo gabarito-v2-final` |
+| Gerar a cópia do bWAPP (não versionada, licença CC BY-NC-ND) | `php bin/prepare-bwapp` |
 
-- O gabarito foi **congelado** pela tag `gabarito-v1` antes de qualquer execução.
+- O gabarito foi **congelado** antes das execuções (tags `gabarito-v1` e `gabarito-v2`; os 42 gabaritos da
+  `gabarito-v1` são idênticos na `gabarito-v2`, que é a base do resultado final).
 - A IA roda como **agente Claude Code** (Claude Opus 5.5, esforço alto), só com ferramentas de leitura, numa cópia
   isolada de cada projeto. Ela nunca recebe o gabarito, a saída do algoritmo nem o nome do projeto.
 - O prompt é versionado com SHA-256 em [`experimentos/ia/prompts/v2/`](experimentos/ia/prompts/v2/).

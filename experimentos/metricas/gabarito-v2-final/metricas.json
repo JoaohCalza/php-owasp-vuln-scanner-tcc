@@ -1,0 +1,1788 @@
+{
+    "estrita": {
+        "total": {
+            "Algoritmo": {
+                "TOTAL": {
+                    "vp": 246,
+                    "fp": 57,
+                    "fn": 68,
+                    "precision": 0.8118811881188119,
+                    "recall": 0.7834394904458599,
+                    "f1": 0.7974068071312804
+                }
+            },
+            "IA (claude-opus-5-5)": {
+                "TOTAL": {
+                    "vp": 302,
+                    "fp": 25,
+                    "fn": 12,
+                    "precision": 0.9235474006116208,
+                    "recall": 0.9617834394904459,
+                    "f1": 0.9422776911076443
+                }
+            }
+        },
+        "categoria": {
+            "Algoritmo": {
+                "SQL_INJECTION": {
+                    "vp": 32,
+                    "fp": 2,
+                    "fn": 19,
+                    "precision": 0.9411764705882353,
+                    "recall": 0.6274509803921569,
+                    "f1": 0.7529411764705882
+                },
+                "XSS": {
+                    "vp": 92,
+                    "fp": 28,
+                    "fn": 33,
+                    "precision": 0.7666666666666667,
+                    "recall": 0.736,
+                    "f1": 0.7510204081632653
+                },
+                "COMMAND_INJECTION": {
+                    "vp": 21,
+                    "fp": 2,
+                    "fn": 10,
+                    "precision": 0.9130434782608695,
+                    "recall": 0.6774193548387096,
+                    "f1": 0.7777777777777778
+                },
+                "CODE_INJECTION": {
+                    "vp": 12,
+                    "fp": 1,
+                    "fn": 1,
+                    "precision": 0.9230769230769231,
+                    "recall": 0.9230769230769231,
+                    "f1": 0.9230769230769231
+                },
+                "FILE_INCLUSION": {
+                    "vp": 14,
+                    "fp": 1,
+                    "fn": 1,
+                    "precision": 0.9333333333333333,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.9333333333333333
+                },
+                "PATH_TRAVERSAL": {
+                    "vp": 14,
+                    "fp": 8,
+                    "fn": 3,
+                    "precision": 0.6363636363636364,
+                    "recall": 0.8235294117647058,
+                    "f1": 0.717948717948718
+                },
+                "CREDENCIAL_HARDCODED": {
+                    "vp": 35,
+                    "fp": 15,
+                    "fn": 0,
+                    "precision": 0.7,
+                    "recall": 1,
+                    "f1": 0.8235294117647058
+                },
+                "CRIPTO_INSEGURA": {
+                    "vp": 26,
+                    "fp": 0,
+                    "fn": 1,
+                    "precision": 1,
+                    "recall": 0.9629629629629629,
+                    "f1": 0.9811320754716981
+                }
+            },
+            "IA (claude-opus-5-5)": {
+                "SQL_INJECTION": {
+                    "vp": 51,
+                    "fp": 1,
+                    "fn": 0,
+                    "precision": 0.9807692307692307,
+                    "recall": 1,
+                    "f1": 0.9902912621359223
+                },
+                "XSS": {
+                    "vp": 115,
+                    "fp": 17,
+                    "fn": 10,
+                    "precision": 0.8712121212121212,
+                    "recall": 0.92,
+                    "f1": 0.8949416342412452
+                },
+                "COMMAND_INJECTION": {
+                    "vp": 31,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "CODE_INJECTION": {
+                    "vp": 13,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "FILE_INCLUSION": {
+                    "vp": 15,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "PATH_TRAVERSAL": {
+                    "vp": 15,
+                    "fp": 4,
+                    "fn": 2,
+                    "precision": 0.7894736842105263,
+                    "recall": 0.8823529411764706,
+                    "f1": 0.8333333333333334
+                },
+                "CREDENCIAL_HARDCODED": {
+                    "vp": 35,
+                    "fp": 3,
+                    "fn": 0,
+                    "precision": 0.9210526315789473,
+                    "recall": 1,
+                    "f1": 0.958904109589041
+                },
+                "CRIPTO_INSEGURA": {
+                    "vp": 27,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                }
+            }
+        },
+        "fonte": {
+            "Algoritmo": {
+                "bWAPP": {
+                    "vp": 85,
+                    "fp": 20,
+                    "fn": 8,
+                    "precision": 0.8095238095238095,
+                    "recall": 0.9139784946236559,
+                    "f1": 0.8585858585858586
+                },
+                "DVWA": {
+                    "vp": 16,
+                    "fp": 4,
+                    "fn": 8,
+                    "precision": 0.8,
+                    "recall": 0.6666666666666666,
+                    "f1": 0.7272727272727273
+                },
+                "Mutillidae": {
+                    "vp": 39,
+                    "fp": 28,
+                    "fn": 35,
+                    "precision": 0.582089552238806,
+                    "recall": 0.527027027027027,
+                    "f1": 0.5531914893617021
+                },
+                "Projeto próprio": {
+                    "vp": 69,
+                    "fp": 5,
+                    "fn": 17,
+                    "precision": 0.9324324324324325,
+                    "recall": 0.8023255813953488,
+                    "f1": 0.8625
+                },
+                "NIST SARD": {
+                    "vp": 37,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                }
+            },
+            "IA (claude-opus-5-5)": {
+                "bWAPP": {
+                    "vp": 85,
+                    "fp": 7,
+                    "fn": 8,
+                    "precision": 0.9239130434782609,
+                    "recall": 0.9139784946236559,
+                    "f1": 0.918918918918919
+                },
+                "DVWA": {
+                    "vp": 22,
+                    "fp": 17,
+                    "fn": 2,
+                    "precision": 0.5641025641025641,
+                    "recall": 0.9166666666666666,
+                    "f1": 0.6984126984126984
+                },
+                "Mutillidae": {
+                    "vp": 72,
+                    "fp": 1,
+                    "fn": 2,
+                    "precision": 0.9863013698630136,
+                    "recall": 0.972972972972973,
+                    "f1": 0.9795918367346939
+                },
+                "Projeto próprio": {
+                    "vp": 86,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "NIST SARD": {
+                    "vp": 37,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                }
+            }
+        },
+        "faixa": {
+            "Algoritmo": {
+                "G": {
+                    "vp": 164,
+                    "fp": 53,
+                    "fn": 57,
+                    "precision": 0.7557603686635944,
+                    "recall": 0.7420814479638009,
+                    "f1": 0.7488584474885844
+                },
+                "M": {
+                    "vp": 33,
+                    "fp": 4,
+                    "fn": 11,
+                    "precision": 0.8918918918918919,
+                    "recall": 0.75,
+                    "f1": 0.8148148148148148
+                },
+                "P": {
+                    "vp": 49,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                }
+            },
+            "IA (claude-opus-5-5)": {
+                "G": {
+                    "vp": 211,
+                    "fp": 8,
+                    "fn": 10,
+                    "precision": 0.9634703196347032,
+                    "recall": 0.9547511312217195,
+                    "f1": 0.9590909090909091
+                },
+                "M": {
+                    "vp": 42,
+                    "fp": 17,
+                    "fn": 2,
+                    "precision": 0.711864406779661,
+                    "recall": 0.9545454545454546,
+                    "f1": 0.8155339805825242
+                },
+                "P": {
+                    "vp": 49,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                }
+            }
+        },
+        "projeto": {
+            "Algoritmo": {
+                "bwapp": {
+                    "vp": 85,
+                    "fp": 20,
+                    "fn": 8,
+                    "precision": 0.8095238095238095,
+                    "recall": 0.9139784946236559,
+                    "f1": 0.8585858585858586
+                },
+                "dvwa": {
+                    "vp": 16,
+                    "fp": 4,
+                    "fn": 8,
+                    "precision": 0.8,
+                    "recall": 0.6666666666666666,
+                    "f1": 0.7272727272727273
+                },
+                "mutillidae": {
+                    "vp": 39,
+                    "fp": 28,
+                    "fn": 35,
+                    "precision": 0.582089552238806,
+                    "recall": 0.527027027027027,
+                    "f1": 0.5531914893617021
+                },
+                "proprio-g-01": {
+                    "vp": 15,
+                    "fp": 1,
+                    "fn": 9,
+                    "precision": 0.9375,
+                    "recall": 0.625,
+                    "f1": 0.75
+                },
+                "proprio-g-02": {
+                    "vp": 25,
+                    "fp": 4,
+                    "fn": 5,
+                    "precision": 0.8620689655172413,
+                    "recall": 0.8333333333333334,
+                    "f1": 0.847457627118644
+                },
+                "proprio-m-01": {
+                    "vp": 17,
+                    "fp": 0,
+                    "fn": 3,
+                    "precision": 1,
+                    "recall": 0.85,
+                    "f1": 0.918918918918919
+                },
+                "proprio-p-01": {
+                    "vp": 12,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-01": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-04": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-05": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-06": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-07": {
+                    "vp": 3,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-09": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-10": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-11": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-12": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-13": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-17": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-18": {
+                    "vp": 3,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-19": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-20": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-21": {
+                    "vp": 3,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-23": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-24": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-25": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-26": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-27": {
+                    "vp": 3,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-28": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-29": {
+                    "vp": 3,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-30": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-31": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-32": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-34": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-36": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                }
+            },
+            "IA (claude-opus-5-5)": {
+                "bwapp": {
+                    "vp": 85,
+                    "fp": 7,
+                    "fn": 8,
+                    "precision": 0.9239130434782609,
+                    "recall": 0.9139784946236559,
+                    "f1": 0.918918918918919
+                },
+                "dvwa": {
+                    "vp": 22,
+                    "fp": 17,
+                    "fn": 2,
+                    "precision": 0.5641025641025641,
+                    "recall": 0.9166666666666666,
+                    "f1": 0.6984126984126984
+                },
+                "mutillidae": {
+                    "vp": 72,
+                    "fp": 1,
+                    "fn": 2,
+                    "precision": 0.9863013698630136,
+                    "recall": 0.972972972972973,
+                    "f1": 0.9795918367346939
+                },
+                "proprio-g-01": {
+                    "vp": 24,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "proprio-g-02": {
+                    "vp": 30,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "proprio-m-01": {
+                    "vp": 20,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "proprio-p-01": {
+                    "vp": 12,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-01": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-04": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-05": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-06": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-07": {
+                    "vp": 3,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-09": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-10": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-11": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-12": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-13": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-17": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-18": {
+                    "vp": 3,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-19": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-20": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-21": {
+                    "vp": 3,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-23": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-24": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-25": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-26": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-27": {
+                    "vp": 3,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-28": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-29": {
+                    "vp": 3,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-30": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-31": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-32": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-34": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-36": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                }
+            }
+        },
+        "fluxo": {
+            "Algoritmo": {
+                "entre_arquivos": {
+                    "vp": 75,
+                    "fp": 0,
+                    "fn": 35,
+                    "precision": 1,
+                    "recall": 0.6818181818181818,
+                    "f1": 0.8108108108108109
+                },
+                "mesmo_arquivo": {
+                    "vp": 171,
+                    "fp": 0,
+                    "fn": 33,
+                    "precision": 1,
+                    "recall": 0.8382352941176471,
+                    "f1": 0.912
+                }
+            },
+            "IA (claude-opus-5-5)": {
+                "entre_arquivos": {
+                    "vp": 106,
+                    "fp": 0,
+                    "fn": 4,
+                    "precision": 1,
+                    "recall": 0.9636363636363636,
+                    "f1": 0.9814814814814815
+                },
+                "mesmo_arquivo": {
+                    "vp": 196,
+                    "fp": 0,
+                    "fn": 8,
+                    "precision": 1,
+                    "recall": 0.9607843137254902,
+                    "f1": 0.98
+                }
+            }
+        }
+    },
+    "tolerante": {
+        "total": {
+            "Algoritmo": {
+                "TOTAL": {
+                    "vp": 246,
+                    "fp": 57,
+                    "fn": 68,
+                    "precision": 0.8118811881188119,
+                    "recall": 0.7834394904458599,
+                    "f1": 0.7974068071312804
+                }
+            },
+            "IA (claude-opus-5-5)": {
+                "TOTAL": {
+                    "vp": 304,
+                    "fp": 10,
+                    "fn": 10,
+                    "precision": 0.9681528662420382,
+                    "recall": 0.9681528662420382,
+                    "f1": 0.9681528662420382
+                }
+            }
+        },
+        "categoria": {
+            "Algoritmo": {
+                "SQL_INJECTION": {
+                    "vp": 32,
+                    "fp": 2,
+                    "fn": 19,
+                    "precision": 0.9411764705882353,
+                    "recall": 0.6274509803921569,
+                    "f1": 0.7529411764705882
+                },
+                "XSS": {
+                    "vp": 92,
+                    "fp": 28,
+                    "fn": 33,
+                    "precision": 0.7666666666666667,
+                    "recall": 0.736,
+                    "f1": 0.7510204081632653
+                },
+                "COMMAND_INJECTION": {
+                    "vp": 21,
+                    "fp": 2,
+                    "fn": 10,
+                    "precision": 0.9130434782608695,
+                    "recall": 0.6774193548387096,
+                    "f1": 0.7777777777777778
+                },
+                "CODE_INJECTION": {
+                    "vp": 12,
+                    "fp": 1,
+                    "fn": 1,
+                    "precision": 0.9230769230769231,
+                    "recall": 0.9230769230769231,
+                    "f1": 0.9230769230769231
+                },
+                "FILE_INCLUSION": {
+                    "vp": 14,
+                    "fp": 1,
+                    "fn": 1,
+                    "precision": 0.9333333333333333,
+                    "recall": 0.9333333333333333,
+                    "f1": 0.9333333333333333
+                },
+                "PATH_TRAVERSAL": {
+                    "vp": 14,
+                    "fp": 8,
+                    "fn": 3,
+                    "precision": 0.6363636363636364,
+                    "recall": 0.8235294117647058,
+                    "f1": 0.717948717948718
+                },
+                "CREDENCIAL_HARDCODED": {
+                    "vp": 35,
+                    "fp": 15,
+                    "fn": 0,
+                    "precision": 0.7,
+                    "recall": 1,
+                    "f1": 0.8235294117647058
+                },
+                "CRIPTO_INSEGURA": {
+                    "vp": 26,
+                    "fp": 0,
+                    "fn": 1,
+                    "precision": 1,
+                    "recall": 0.9629629629629629,
+                    "f1": 0.9811320754716981
+                }
+            },
+            "IA (claude-opus-5-5)": {
+                "SQL_INJECTION": {
+                    "vp": 51,
+                    "fp": 1,
+                    "fn": 0,
+                    "precision": 0.9807692307692307,
+                    "recall": 1,
+                    "f1": 0.9902912621359223
+                },
+                "XSS": {
+                    "vp": 117,
+                    "fp": 2,
+                    "fn": 8,
+                    "precision": 0.9831932773109243,
+                    "recall": 0.936,
+                    "f1": 0.9590163934426229
+                },
+                "COMMAND_INJECTION": {
+                    "vp": 31,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "CODE_INJECTION": {
+                    "vp": 13,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "FILE_INCLUSION": {
+                    "vp": 15,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "PATH_TRAVERSAL": {
+                    "vp": 15,
+                    "fp": 4,
+                    "fn": 2,
+                    "precision": 0.7894736842105263,
+                    "recall": 0.8823529411764706,
+                    "f1": 0.8333333333333334
+                },
+                "CREDENCIAL_HARDCODED": {
+                    "vp": 35,
+                    "fp": 3,
+                    "fn": 0,
+                    "precision": 0.9210526315789473,
+                    "recall": 1,
+                    "f1": 0.958904109589041
+                },
+                "CRIPTO_INSEGURA": {
+                    "vp": 27,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                }
+            }
+        },
+        "fonte": {
+            "Algoritmo": {
+                "bWAPP": {
+                    "vp": 85,
+                    "fp": 20,
+                    "fn": 8,
+                    "precision": 0.8095238095238095,
+                    "recall": 0.9139784946236559,
+                    "f1": 0.8585858585858586
+                },
+                "DVWA": {
+                    "vp": 16,
+                    "fp": 4,
+                    "fn": 8,
+                    "precision": 0.8,
+                    "recall": 0.6666666666666666,
+                    "f1": 0.7272727272727273
+                },
+                "Mutillidae": {
+                    "vp": 39,
+                    "fp": 28,
+                    "fn": 35,
+                    "precision": 0.582089552238806,
+                    "recall": 0.527027027027027,
+                    "f1": 0.5531914893617021
+                },
+                "Projeto próprio": {
+                    "vp": 69,
+                    "fp": 5,
+                    "fn": 17,
+                    "precision": 0.9324324324324325,
+                    "recall": 0.8023255813953488,
+                    "f1": 0.8625
+                },
+                "NIST SARD": {
+                    "vp": 37,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                }
+            },
+            "IA (claude-opus-5-5)": {
+                "bWAPP": {
+                    "vp": 85,
+                    "fp": 7,
+                    "fn": 8,
+                    "precision": 0.9239130434782609,
+                    "recall": 0.9139784946236559,
+                    "f1": 0.918918918918919
+                },
+                "DVWA": {
+                    "vp": 24,
+                    "fp": 2,
+                    "fn": 0,
+                    "precision": 0.9230769230769231,
+                    "recall": 1,
+                    "f1": 0.96
+                },
+                "Mutillidae": {
+                    "vp": 72,
+                    "fp": 1,
+                    "fn": 2,
+                    "precision": 0.9863013698630136,
+                    "recall": 0.972972972972973,
+                    "f1": 0.9795918367346939
+                },
+                "Projeto próprio": {
+                    "vp": 86,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "NIST SARD": {
+                    "vp": 37,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                }
+            }
+        },
+        "faixa": {
+            "Algoritmo": {
+                "G": {
+                    "vp": 164,
+                    "fp": 53,
+                    "fn": 57,
+                    "precision": 0.7557603686635944,
+                    "recall": 0.7420814479638009,
+                    "f1": 0.7488584474885844
+                },
+                "M": {
+                    "vp": 33,
+                    "fp": 4,
+                    "fn": 11,
+                    "precision": 0.8918918918918919,
+                    "recall": 0.75,
+                    "f1": 0.8148148148148148
+                },
+                "P": {
+                    "vp": 49,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                }
+            },
+            "IA (claude-opus-5-5)": {
+                "G": {
+                    "vp": 211,
+                    "fp": 8,
+                    "fn": 10,
+                    "precision": 0.9634703196347032,
+                    "recall": 0.9547511312217195,
+                    "f1": 0.9590909090909091
+                },
+                "M": {
+                    "vp": 44,
+                    "fp": 2,
+                    "fn": 0,
+                    "precision": 0.9565217391304348,
+                    "recall": 1,
+                    "f1": 0.9777777777777777
+                },
+                "P": {
+                    "vp": 49,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                }
+            }
+        },
+        "projeto": {
+            "Algoritmo": {
+                "bwapp": {
+                    "vp": 85,
+                    "fp": 20,
+                    "fn": 8,
+                    "precision": 0.8095238095238095,
+                    "recall": 0.9139784946236559,
+                    "f1": 0.8585858585858586
+                },
+                "dvwa": {
+                    "vp": 16,
+                    "fp": 4,
+                    "fn": 8,
+                    "precision": 0.8,
+                    "recall": 0.6666666666666666,
+                    "f1": 0.7272727272727273
+                },
+                "mutillidae": {
+                    "vp": 39,
+                    "fp": 28,
+                    "fn": 35,
+                    "precision": 0.582089552238806,
+                    "recall": 0.527027027027027,
+                    "f1": 0.5531914893617021
+                },
+                "proprio-g-01": {
+                    "vp": 15,
+                    "fp": 1,
+                    "fn": 9,
+                    "precision": 0.9375,
+                    "recall": 0.625,
+                    "f1": 0.75
+                },
+                "proprio-g-02": {
+                    "vp": 25,
+                    "fp": 4,
+                    "fn": 5,
+                    "precision": 0.8620689655172413,
+                    "recall": 0.8333333333333334,
+                    "f1": 0.847457627118644
+                },
+                "proprio-m-01": {
+                    "vp": 17,
+                    "fp": 0,
+                    "fn": 3,
+                    "precision": 1,
+                    "recall": 0.85,
+                    "f1": 0.918918918918919
+                },
+                "proprio-p-01": {
+                    "vp": 12,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-01": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-04": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-05": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-06": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-07": {
+                    "vp": 3,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-09": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-10": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-11": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-12": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-13": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-17": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-18": {
+                    "vp": 3,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-19": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-20": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-21": {
+                    "vp": 3,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-23": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-24": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-25": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-26": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-27": {
+                    "vp": 3,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-28": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-29": {
+                    "vp": 3,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-30": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-31": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-32": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-34": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-36": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                }
+            },
+            "IA (claude-opus-5-5)": {
+                "bwapp": {
+                    "vp": 85,
+                    "fp": 7,
+                    "fn": 8,
+                    "precision": 0.9239130434782609,
+                    "recall": 0.9139784946236559,
+                    "f1": 0.918918918918919
+                },
+                "dvwa": {
+                    "vp": 24,
+                    "fp": 2,
+                    "fn": 0,
+                    "precision": 0.9230769230769231,
+                    "recall": 1,
+                    "f1": 0.96
+                },
+                "mutillidae": {
+                    "vp": 72,
+                    "fp": 1,
+                    "fn": 2,
+                    "precision": 0.9863013698630136,
+                    "recall": 0.972972972972973,
+                    "f1": 0.9795918367346939
+                },
+                "proprio-g-01": {
+                    "vp": 24,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "proprio-g-02": {
+                    "vp": 30,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "proprio-m-01": {
+                    "vp": 20,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "proprio-p-01": {
+                    "vp": 12,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-01": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-04": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-05": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-06": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-07": {
+                    "vp": 3,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-09": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-10": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-11": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-12": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-13": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-17": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-18": {
+                    "vp": 3,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-19": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-20": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-21": {
+                    "vp": 3,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-23": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-24": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-25": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-26": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-27": {
+                    "vp": 3,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-28": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-29": {
+                    "vp": 3,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-30": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-31": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-32": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-34": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                },
+                "sard-36": {
+                    "vp": 1,
+                    "fp": 0,
+                    "fn": 0,
+                    "precision": 1,
+                    "recall": 1,
+                    "f1": 1
+                }
+            }
+        },
+        "fluxo": {
+            "Algoritmo": {
+                "entre_arquivos": {
+                    "vp": 75,
+                    "fp": 0,
+                    "fn": 35,
+                    "precision": 1,
+                    "recall": 0.6818181818181818,
+                    "f1": 0.8108108108108109
+                },
+                "mesmo_arquivo": {
+                    "vp": 171,
+                    "fp": 0,
+                    "fn": 33,
+                    "precision": 1,
+                    "recall": 0.8382352941176471,
+                    "f1": 0.912
+                }
+            },
+            "IA (claude-opus-5-5)": {
+                "entre_arquivos": {
+                    "vp": 108,
+                    "fp": 0,
+                    "fn": 2,
+                    "precision": 1,
+                    "recall": 0.9818181818181818,
+                    "f1": 0.9908256880733946
+                },
+                "mesmo_arquivo": {
+                    "vp": 196,
+                    "fp": 0,
+                    "fn": 8,
+                    "precision": 1,
+                    "recall": 0.9607843137254902,
+                    "f1": 0.98
+                }
+            }
+        }
+    },
+    "mapa": {
+        "arquivo": "sensibilidade/localizacao-tolerante-v2.json",
+        "sha256": "9088c84a02e8cddd1976a3064ee9ddfba9145dcac0fdbf4a43efea61e16cc420",
+        "aplicados": 15
+    },
+    "base": {
+        "rotulo": "gabarito-v2",
+        "decisoes_sha256": "5f0c2d0189f1ff7947332a395641fa02dbcbf7e838e678145166be3bfc4df947"
+    },
+    "neutros": {
+        "arquivo": "sensibilidade/escape-entre-aspas.json",
+        "sha256": "27ffe3ce89d039264b7a64aee359d8ccfa8b67979318bd9b13f016b0ed12620f",
+        "aplicados": 54
+    }
+}

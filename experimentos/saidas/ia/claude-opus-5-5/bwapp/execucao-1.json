@@ -1,0 +1,1726 @@
+{
+    "projeto": "bwapp",
+    "abordagem": "IA",
+    "achados": [
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_004.php",
+            "linha": 67,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_004.php",
+                "linha": 63
+            },
+            "descricao": "$_REQUEST['title'] é concatenado na consulta SQL sem escape no nível low (check_06 chama no_check).",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_016.php",
+            "linha": 67,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_016.php",
+                "linha": 61
+            },
+            "descricao": "$_GET['title'] entra na cláusula LIKE sem sanitização.",
+            "recomendacao": "Usar prepared statement com parâmetros vinculados."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_009.php",
+            "linha": 144,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_009.php",
+                "linha": 134
+            },
+            "descricao": "Login e senha vindos de POST são concatenados na consulta da tabela heroes.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_112.php",
+            "linha": 144,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_112.php",
+                "linha": 134
+            },
+            "descricao": "Login e senha vindos de POST são concatenados na consulta SQL.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_097.php",
+            "linha": 148,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_097.php",
+                "linha": 137
+            },
+            "descricao": "$_POST['login'] é concatenado na consulta SQL sem escape no nível low.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_069.php",
+            "linha": 145,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_069.php",
+                "linha": 141
+            },
+            "descricao": "$_GET['title'] é concatenado na consulta LIKE.",
+            "recomendacao": "Usar prepared statement com parâmetros vinculados."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_117.php",
+            "linha": 133,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_117.php",
+                "linha": 129
+            },
+            "descricao": "$_REQUEST['title'] é concatenado na consulta SQL (injeção cega).",
+            "recomendacao": "Usar prepared statement com parâmetros vinculados."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_137.php",
+            "linha": 145,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_137.php",
+                "linha": 141
+            },
+            "descricao": "$_POST['title'] é concatenado na consulta LIKE.",
+            "recomendacao": "Usar prepared statement com parâmetros vinculados."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_149.php",
+            "linha": 183,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_149.php",
+                "linha": 179
+            },
+            "descricao": "$_GET['title'] é concatenado na consulta LIKE.",
+            "recomendacao": "Usar prepared statement com parâmetros vinculados."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_067.php",
+            "linha": 155,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_067.php",
+                "linha": 149
+            },
+            "descricao": "$_GET['title'] é concatenado em consulta SQLite executada com PDO::query.",
+            "recomendacao": "Usar PDO::prepare com parâmetros vinculados."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_071.php",
+            "linha": 140,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_071.php",
+                "linha": 134
+            },
+            "descricao": "$_REQUEST['title'] é concatenado em consulta SQLite (injeção cega).",
+            "recomendacao": "Usar PDO::prepare com parâmetros vinculados."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_103.php",
+            "linha": 177,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_103.php",
+                "linha": 165
+            },
+            "descricao": "$_POST['movie'] é concatenado sem aspas na consulta (contexto numérico).",
+            "recomendacao": "Converter para inteiro ou usar prepared statement."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_131.php",
+            "linha": 177,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_131.php",
+                "linha": 165
+            },
+            "descricao": "$_GET['movie'] é concatenado sem aspas na consulta (contexto numérico).",
+            "recomendacao": "Converter para inteiro ou usar prepared statement."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_017.php",
+            "linha": 145,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_017.php",
+                "linha": 130
+            },
+            "descricao": "$_POST['entry'] é inserido no INSERT sem escape no nível low.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_066.php",
+            "linha": 162,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_066.php",
+                "linha": 137
+            },
+            "descricao": "$_POST['entry'] é concatenado em INSERT SQLite executado com PDO::exec.",
+            "recomendacao": "Usar PDO::prepare com parâmetros vinculados."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_068.php",
+            "linha": 97,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_068.php",
+                "linha": 92
+            },
+            "descricao": "O cabeçalho User-Agent é inserido no INSERT sem escape no nível low.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_052.php",
+            "linha": 48,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_052.php",
+                "linha": 24
+            },
+            "descricao": "Login e secret vindos do XML do corpo da requisição são concatenados no UPDATE.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_098.php",
+            "linha": 51,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_098.php",
+                "linha": 24
+            },
+            "descricao": "Login e secret vindos do XML do corpo da requisição são concatenados no UPDATE.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_130.php",
+            "linha": 9,
+            "severidade": "CRITICA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_130.php",
+                "linha": 38
+            },
+            "descricao": "O parâmetro title da requisição SOAP (corpo da requisição) é concatenado na consulta SQL.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "login.php",
+            "linha": 44,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "login.php",
+                "linha": 29
+            },
+            "descricao": "Login concatenado na consulta, protegido só por mysqli_real_escape_string (proteção parcial).",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_050.php",
+            "linha": 64,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_050.php",
+                "linha": 53
+            },
+            "descricao": "Login e secret da requisição concatenados no UPDATE com apenas mysqli_real_escape_string.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_050.php",
+            "linha": 108,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_050.php",
+                "linha": 34
+            },
+            "descricao": "Secret da requisição concatenado no UPDATE com apenas mysqli_real_escape_string.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_053.php",
+            "linha": 97,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_053.php",
+                "linha": 86
+            },
+            "descricao": "Login e secret da requisição concatenados no UPDATE com apenas mysqli_real_escape_string.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_053.php",
+            "linha": 141,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_053.php",
+                "linha": 67
+            },
+            "descricao": "Secret da requisição concatenado no UPDATE com apenas mysqli_real_escape_string.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_083.php",
+            "linha": 64,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_083.php",
+                "linha": 53
+            },
+            "descricao": "Login e secret da requisição concatenados no UPDATE com apenas mysqli_real_escape_string.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_083.php",
+            "linha": 108,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_083.php",
+                "linha": 34
+            },
+            "descricao": "Secret da requisição concatenado no UPDATE com apenas mysqli_real_escape_string.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_005.php",
+            "linha": 50,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_005.php",
+                "linha": 31
+            },
+            "descricao": "E-mail do POST concatenado na consulta com apenas mysqli_real_escape_string.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_005.php",
+            "linha": 140,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_005.php",
+                "linha": 31
+            },
+            "descricao": "E-mail do POST concatenado no UPDATE com apenas mysqli_real_escape_string.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_129.php",
+            "linha": 50,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_129.php",
+                "linha": 31
+            },
+            "descricao": "E-mail do POST concatenado na consulta com apenas mysqli_real_escape_string.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_129.php",
+            "linha": 188,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_129.php",
+                "linha": 31
+            },
+            "descricao": "E-mail do POST concatenado no UPDATE com apenas mysqli_real_escape_string.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "user_new.php",
+            "linha": 111,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "user_new.php",
+                "linha": 28
+            },
+            "descricao": "Login e e-mail da requisição concatenados na consulta com apenas mysqli_real_escape_string.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "user_new.php",
+            "linha": 142,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "user_new.php",
+                "linha": 28
+            },
+            "descricao": "Dados do cadastro concatenados no INSERT com apenas mysqli_real_escape_string.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "user_new.php",
+            "linha": 209,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "user_new.php",
+                "linha": 28
+            },
+            "descricao": "Dados do cadastro concatenados no INSERT com apenas mysqli_real_escape_string.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "user_extra.php",
+            "linha": 114,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "user_extra.php",
+                "linha": 31
+            },
+            "descricao": "Login e e-mail da requisição concatenados na consulta com apenas mysqli_real_escape_string.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "user_extra.php",
+            "linha": 145,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "user_extra.php",
+                "linha": 31
+            },
+            "descricao": "Dados do cadastro concatenados no INSERT com apenas mysqli_real_escape_string.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "user_extra.php",
+            "linha": 212,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "user_extra.php",
+                "linha": 31
+            },
+            "descricao": "Dados do cadastro concatenados no INSERT com apenas mysqli_real_escape_string.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "secret_change.php",
+            "linha": 40,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "secret_change.php",
+                "linha": 29
+            },
+            "descricao": "E-mail e reset_code do POST concatenados na consulta com apenas mysqli_real_escape_string.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "secret_change.php",
+            "linha": 71,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "secret_change.php",
+                "linha": 62
+            },
+            "descricao": "Secret e e-mail do POST concatenados no UPDATE com apenas mysqli_real_escape_string.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "user_activation.php",
+            "linha": 37,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "user_activation.php",
+                "linha": 26
+            },
+            "descricao": "Usuário e código de ativação do GET concatenados na consulta com apenas mysqli_real_escape_string.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "user_activation.php",
+            "linha": 64,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "user_activation.php",
+                "linha": 26
+            },
+            "descricao": "Usuário do GET concatenado no UPDATE com apenas mysqli_real_escape_string.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_052.php",
+            "linha": 94,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_052.php",
+                "linha": 24
+            },
+            "descricao": "Secret do XML do corpo da requisição concatenado no UPDATE com apenas mysqli_real_escape_string.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_098.php",
+            "linha": 97,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_098.php",
+                "linha": 24
+            },
+            "descricao": "Secret do XML do corpo da requisição concatenado no UPDATE com apenas mysqli_real_escape_string.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_109.php",
+            "linha": 83,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_109.php",
+                "linha": 68
+            },
+            "descricao": "Entry do POST concatenado no INSERT com apenas mysqli_real_escape_string.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_147.php",
+            "linha": 83,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_147.php",
+                "linha": 68
+            },
+            "descricao": "Entry do POST concatenado no INSERT com apenas mysqli_real_escape_string.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_082.php",
+            "linha": 49,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_082.php",
+                "linha": 45
+            },
+            "descricao": "$_REQUEST['movie'] concatenado na consulta com apenas mysqli_real_escape_string.",
+            "recomendacao": "Converter para inteiro ou usar prepared statement."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_142.php",
+            "linha": 49,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_142.php",
+                "linha": 45
+            },
+            "descricao": "$_REQUEST['movie'] concatenado na consulta com apenas mysqli_real_escape_string.",
+            "recomendacao": "Converter para inteiro ou usar prepared statement."
+        },
+        {
+            "categoria": "SQL_INJECTION",
+            "cwe": 89,
+            "owasp": "A05",
+            "arquivo": "page_110.php",
+            "linha": 63,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_110.php",
+                "linha": 58
+            },
+            "descricao": "User-Agent concatenado no INSERT com apenas mysqli_real_escape_string.",
+            "recomendacao": "Usar prepared statement com bind_param."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "page_014.php",
+            "linha": 149,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_014.php",
+                "linha": 128
+            },
+            "descricao": "$_POST['target'] é concatenado no comando ping executado por shell_exec.",
+            "recomendacao": "Validar o IP e usar escapeshellarg."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "page_014.php",
+            "linha": 160,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_014.php",
+                "linha": 128
+            },
+            "descricao": "$_POST['target'] é concatenado no comando ping executado por shell_exec.",
+            "recomendacao": "Validar o IP e usar escapeshellarg."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "page_059.php",
+            "linha": 140,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_059.php",
+                "linha": 128
+            },
+            "descricao": "$_POST['target'] é concatenado no comando nslookup executado por shell_exec.",
+            "recomendacao": "Validar o domínio e usar escapeshellarg."
+        },
+        {
+            "categoria": "COMMAND_INJECTION",
+            "cwe": 78,
+            "owasp": "A05",
+            "arquivo": "page_091.php",
+            "linha": 141,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_091.php",
+                "linha": 128
+            },
+            "descricao": "Title do POST vai ao shell_exec; a lista de bloqueio de &;| deixa passar $() e crase.",
+            "recomendacao": "Usar escapeshellarg no argumento."
+        },
+        {
+            "categoria": "CODE_INJECTION",
+            "cwe": 95,
+            "owasp": "A05",
+            "arquivo": "page_060.php",
+            "linha": 82,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_060.php",
+                "linha": 82
+            },
+            "descricao": "$_REQUEST['eval'] é executado diretamente por eval.",
+            "recomendacao": "Remover o eval de entrada do usuário."
+        },
+        {
+            "categoria": "CODE_INJECTION",
+            "cwe": 95,
+            "owasp": "A05",
+            "arquivo": "page_122.php",
+            "linha": 90,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_122.php",
+                "linha": 90
+            },
+            "descricao": "$_REQUEST['message'] é concatenado em código executado por eval.",
+            "recomendacao": "Remover o eval e imprimir o valor com htmlspecialchars."
+        },
+        {
+            "categoria": "FILE_INCLUSION",
+            "cwe": 98,
+            "owasp": "A05",
+            "arquivo": "page_072.php",
+            "linha": 174,
+            "severidade": "CRITICA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_072.php",
+                "linha": 34
+            },
+            "descricao": "$_GET['language'] é passado a include sem whitelist nos níveis low e medium (LFI/RFI).",
+            "recomendacao": "Aplicar whitelist estrita de arquivos de idioma."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "page_093.php",
+            "linha": 144,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_093.php",
+                "linha": 226
+            },
+            "descricao": "$_GET['page'] é aberto com fopen sem restrição de diretório.",
+            "recomendacao": "Usar basename ou realpath com verificação de prefixo."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "page_076.php",
+            "linha": 143,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_076.php",
+                "linha": 228
+            },
+            "descricao": "$_GET['directory'] é listado com opendir sem restrição de diretório.",
+            "recomendacao": "Usar realpath com verificação de prefixo do diretório permitido."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "page_012.php",
+            "linha": 34,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_012.php",
+                "linha": 34
+            },
+            "descricao": "O nome do arquivo enviado pelo cliente compõe o destino de move_uploaded_file.",
+            "recomendacao": "Usar basename e gerar nome de arquivo no servidor."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "page_012.php",
+            "linha": 45,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_012.php",
+                "linha": 45
+            },
+            "descricao": "O nome do arquivo enviado compõe o destino; a checagem de extensão não impede a travessia.",
+            "recomendacao": "Usar basename e gerar nome de arquivo no servidor."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "page_012.php",
+            "linha": 58,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_012.php",
+                "linha": 58
+            },
+            "descricao": "O nome do arquivo enviado compõe o destino; a whitelist de extensão não impede a travessia.",
+            "recomendacao": "Usar basename e gerar nome de arquivo no servidor."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "page_012.php",
+            "linha": 66,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_012.php",
+                "linha": 66
+            },
+            "descricao": "O nome do arquivo enviado pelo cliente compõe o destino de move_uploaded_file.",
+            "recomendacao": "Usar basename e gerar nome de arquivo no servidor."
+        },
+        {
+            "categoria": "PATH_TRAVERSAL",
+            "cwe": 22,
+            "owasp": "A01",
+            "arquivo": "page_092.php",
+            "linha": 1,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_092.php",
+                "linha": 1
+            },
+            "descricao": "$_REQUEST['uploadDir'] e o nome do arquivo definem o destino de move_uploaded_file.",
+            "recomendacao": "Fixar o diretório de destino e usar basename no nome."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_006.php",
+            "linha": 144,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_006.php",
+                "linha": 131
+            },
+            "descricao": "Firstname e lastname do GET são impressos sem escape no nível low.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_044.php",
+            "linha": 144,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_044.php",
+                "linha": 131
+            },
+            "descricao": "Firstname e lastname do POST são impressos sem escape no nível low.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_073.php",
+            "linha": 144,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_073.php",
+                "linha": 131
+            },
+            "descricao": "Firstname e lastname do GET são impressos sem escape no nível low.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_081.php",
+            "linha": 144,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_081.php",
+                "linha": 131
+            },
+            "descricao": "Firstname e lastname do GET são impressos sem escape no nível low.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_081.php",
+            "linha": 113,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_081.php",
+                "linha": 113
+            },
+            "descricao": "PHP_SELF é impresso no atributo action do formulário sem escape.",
+            "recomendacao": "Usar SCRIPT_NAME ou htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_135.php",
+            "linha": 144,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_135.php",
+                "linha": 131
+            },
+            "descricao": "Firstname e lastname do POST são impressos sem escape no nível low.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_127.php",
+            "linha": 125,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_127.php",
+                "linha": 119
+            },
+            "descricao": "O valor do cabeçalho HTTP bWAPP é impresso sem escape.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_133.php",
+            "linha": 120,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_133.php",
+                "linha": 118
+            },
+            "descricao": "O User-Agent é impresso sem escape.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_126.php",
+            "linha": 120,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_126.php",
+                "linha": 118
+            },
+            "descricao": "O Referer é impresso sem escape.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_140.php",
+            "linha": 113,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_140.php",
+                "linha": 113
+            },
+            "descricao": "O Referer é impresso dentro de JavaScript em atributo onClick sem escape.",
+            "recomendacao": "Codificar para o contexto JavaScript e validar a URL."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_132.php",
+            "linha": 126,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_132.php",
+                "linha": 126
+            },
+            "descricao": "ParamHeight e ParamWidth vão a atributos do iframe; addslashes no nível medium não impede quebrar o atributo.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES ou validar como inteiro."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_132.php",
+            "linha": 135,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_132.php",
+                "linha": 135
+            },
+            "descricao": "ParamUrl, ParamHeight e ParamWidth do GET vão a atributos do iframe sem escape.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES e validar a URL."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_054.php",
+            "linha": 261,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_054.php",
+                "linha": 261
+            },
+            "descricao": "$_GET['date'] é impresso dentro de eval JavaScript sem codificação adequada.",
+            "recomendacao": "Validar com whitelist ou codificar para o contexto JavaScript."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_143.php",
+            "linha": 79,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_143.php",
+                "linha": 62
+            },
+            "descricao": "$_GET['title'] é refletido na resposta sem escape no nível low.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_019.php",
+            "linha": 105,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_019.php",
+                "linha": 31
+            },
+            "descricao": "$_GET['title'] é refletido na resposta JSON/HTML sem escape.",
+            "recomendacao": "Usar json_encode e Content-Type application/json."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_062.php",
+            "linha": 131,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_062.php",
+                "linha": 34
+            },
+            "descricao": "$_GET['title'] é impresso em string JavaScript e depois em innerHTML sem escape.",
+            "recomendacao": "Usar json_encode com flags JSON_HEX_* e htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_063.php",
+            "linha": 109,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_063.php",
+                "linha": 33
+            },
+            "descricao": "REQUEST_URI e HTTP_HOST são impressos sem escape.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_048.php",
+            "linha": 189,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_048.php",
+                "linha": 30
+            },
+            "descricao": "$_GET['name'] é impresso em atributo href sem aspas e sem escape no nível low.",
+            "recomendacao": "Usar urlencode e htmlspecialchars, e colocar o atributo entre aspas."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_086.php",
+            "linha": 189,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_086.php",
+                "linha": 30
+            },
+            "descricao": "$_GET['name'] é impresso em atributo href sem aspas e sem escape no nível low.",
+            "recomendacao": "Usar urlencode e htmlspecialchars, e colocar o atributo entre aspas."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_076.php",
+            "linha": 151,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_076.php",
+                "linha": 228
+            },
+            "descricao": "$_GET['directory'] é impresso em atributo href sem escape.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_012.php",
+            "linha": 150,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_012.php",
+                "linha": 150
+            },
+            "descricao": "O nome do arquivo enviado ($_FILES name) é impresso em href sem escape.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_092.php",
+            "linha": 1,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_092.php",
+                "linha": 1
+            },
+            "descricao": "PHP_SELF é impresso no action do formulário sem escape.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "ldap_connect.php",
+            "linha": 316,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "ldap_connect.php",
+                "linha": 153
+            },
+            "descricao": "$_REQUEST['login'] é refletido no atributo value sem escape.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "ldap_connect.php",
+            "linha": 319,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "ldap_connect.php",
+                "linha": 154
+            },
+            "descricao": "$_REQUEST['password'] é refletido no atributo value sem escape.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "ldap_connect.php",
+            "linha": 322,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "ldap_connect.php",
+                "linha": 155
+            },
+            "descricao": "$_REQUEST['server'] é refletido no atributo value sem escape.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "ldap_connect.php",
+            "linha": 325,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "ldap_connect.php",
+                "linha": 156
+            },
+            "descricao": "$_REQUEST['dn'] é refletido no atributo value sem escape.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_052.php",
+            "linha": 116,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_052.php",
+                "linha": 24
+            },
+            "descricao": "O login vindo do XML do corpo da requisição é impresso sem escape.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_098.php",
+            "linha": 119,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "page_098.php",
+                "linha": 24
+            },
+            "descricao": "O login vindo do XML do corpo da requisição é impresso sem escape.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "test.php",
+            "linha": 19,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "origem": {
+                "arquivo": "test.php",
+                "linha": 19
+            },
+            "descricao": "QUERY_STRING decodificada é impressa sem escape.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_144.php",
+            "linha": 178,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_144.php",
+                "linha": 171
+            },
+            "descricao": "O nome do cookie é impresso sem escape.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_144.php",
+            "linha": 179,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_144.php",
+                "linha": 171
+            },
+            "descricao": "O valor do cookie é impresso sem escape.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_094.php",
+            "linha": 170,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_094.php",
+                "linha": 163
+            },
+            "descricao": "O nome do cookie é impresso sem escape.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_094.php",
+            "linha": 171,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_094.php",
+                "linha": 163
+            },
+            "descricao": "O valor do cookie é impresso sem escape.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_043.php",
+            "linha": 38,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_043.php",
+                "linha": 38
+            },
+            "descricao": "O cabeçalho Host é impresso em atributo href sem escape.",
+            "recomendacao": "Usar um host fixo de configuração ou htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_043.php",
+            "linha": 61,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_043.php",
+                "linha": 61
+            },
+            "descricao": "O cabeçalho Host é impresso em atributo src de script sem escape.",
+            "recomendacao": "Usar um host fixo de configuração ou htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_043.php",
+            "linha": 124,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_043.php",
+                "linha": 124
+            },
+            "descricao": "O cabeçalho Host é impresso em atributo href sem escape.",
+            "recomendacao": "Usar um host fixo de configuração ou htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_029.php",
+            "linha": 45,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_029.php",
+                "linha": 45
+            },
+            "descricao": "O cabeçalho Host é impresso sem escape.",
+            "recomendacao": "Usar htmlspecialchars com ENT_QUOTES."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_007.php",
+            "linha": 128,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_007.php",
+                "linha": 36
+            },
+            "descricao": "O cabeçalho Host compõe a URL impressa no action do formulário sem escape.",
+            "recomendacao": "Usar um host fixo de configuração ou htmlspecialchars."
+        },
+        {
+            "categoria": "XSS",
+            "cwe": 79,
+            "owasp": "A05",
+            "arquivo": "page_138.php",
+            "linha": 128,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "origem": {
+                "arquivo": "page_138.php",
+                "linha": 36
+            },
+            "descricao": "O cabeçalho Host compõe a URL impressa no action do formulário sem escape.",
+            "recomendacao": "Usar um host fixo de configuração ou htmlspecialchars."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "admin/settings.php",
+            "linha": 56,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Senha 'bug' gravada no código em $password.",
+            "recomendacao": "Ler a senha de variável de ambiente ou cofre de segredos."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "config.inc",
+            "linha": 22,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Senha de banco gravada no código em $password.",
+            "recomendacao": "Ler a senha de variável de ambiente ou cofre de segredos."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "page_040.php",
+            "linha": 32,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Senha literal gravada no código em $password.",
+            "recomendacao": "Armazenar credenciais com hash fora do código."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "page_040.php",
+            "linha": 37,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Senha literal gravada no código em $password.",
+            "recomendacao": "Armazenar credenciais com hash fora do código."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "page_040.php",
+            "linha": 42,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Senha literal gravada no código em $password.",
+            "recomendacao": "Armazenar credenciais com hash fora do código."
+        },
+        {
+            "categoria": "CREDENCIAL_HARDCODED",
+            "cwe": 259,
+            "owasp": "A07",
+            "arquivo": "page_040.php",
+            "linha": 47,
+            "severidade": "ALTA",
+            "confianca": "MEDIA",
+            "descricao": "Senha literal gravada no código em $password.",
+            "recomendacao": "Armazenar credenciais com hash fora do código."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "login.php",
+            "linha": 34,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "Senha protegida com SHA-1 sem salt.",
+            "recomendacao": "Usar password_hash e password_verify."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "page_097.php",
+            "linha": 142,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "Senha protegida com SHA-1 sem salt.",
+            "recomendacao": "Usar password_hash e password_verify."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "password_change.php",
+            "linha": 55,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "A nova senha é protegida com SHA-1 sem salt.",
+            "recomendacao": "Usar password_hash."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "password_change.php",
+            "linha": 59,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "A senha atual é comparada via SHA-1 sem salt.",
+            "recomendacao": "Usar password_verify."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "page_141.php",
+            "linha": 59,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "A nova senha é protegida com SHA-1 sem salt.",
+            "recomendacao": "Usar password_hash."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "page_141.php",
+            "linha": 140,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "A nova senha é protegida com SHA-1 sem salt.",
+            "recomendacao": "Usar password_hash."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "page_023.php",
+            "linha": 55,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "A nova senha é protegida com SHA-1 sem salt.",
+            "recomendacao": "Usar password_hash."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "page_023.php",
+            "linha": 86,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "A senha atual é comparada via SHA-1 sem salt.",
+            "recomendacao": "Usar password_verify."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "page_039.php",
+            "linha": 96,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "A nova senha é protegida com SHA-1 sem salt.",
+            "recomendacao": "Usar password_hash."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "page_039.php",
+            "linha": 100,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "A senha atual é comparada via SHA-1 sem salt.",
+            "recomendacao": "Usar password_verify."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "user_new.php",
+            "linha": 98,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "A senha do novo usuário é gravada como SHA-1 sem salt.",
+            "recomendacao": "Usar password_hash."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "user_extra.php",
+            "linha": 101,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "A senha do novo usuário é gravada como SHA-1 sem salt.",
+            "recomendacao": "Usar password_hash."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "page_089.php",
+            "linha": 55,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "Senha armazenada com sha1 sem salt.",
+            "recomendacao": "Usar password_hash."
+        },
+        {
+            "categoria": "CRIPTO_INSEGURA",
+            "cwe": 916,
+            "owasp": "A04",
+            "arquivo": "page_089.php",
+            "linha": 67,
+            "severidade": "ALTA",
+            "confianca": "ALTA",
+            "descricao": "Senha armazenada com SHA-256 rápido, mesmo com salt, em vez de algoritmo adaptativo.",
+            "recomendacao": "Usar password_hash (bcrypt/argon2)."
+        }
+    ]
+}

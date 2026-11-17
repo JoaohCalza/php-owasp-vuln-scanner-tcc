@@ -1,7 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Artigo do TCC (Ciência da Computação, UPF) no modelo CC-EC_TF-TC.
-% Fonte de cada número: experimentos/metricas/gabarito-v1/ (resultado final, regra estrita) e
-% experimentos/metricas/gabarito-v1-sensibilidade/ (análise de sensibilidade). Contexto completo e regras do
+% Fonte de cada número: experimentos/metricas/gabarito-v2-final/ (coluna "estrita" = resultado oficial; coluna
+% "tolerante" = análise de sensibilidade, só citada ao lado) e experimentos/metricas/gabarito-v2/ (concordância e fluxo). Contexto completo e regras do
 % texto: docs/artigo/pontos-para-o-artigo.md.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -60,13 +60,14 @@
 \textbf{Background}: PHP web applications are still often affected by injection flaws and by secrets written
 directly in the code. This work developed a static analysis tool for PHP projects that detects eight vulnerability
 types from the OWASP Top 10:2025, using its own rules on top of the Psalm taint analysis and PHPStan, and compared
-it with an artificial intelligence agent (Claude Opus 5.5) used independently. Both approaches analyzed the same 42
-projects, with 221 known vulnerabilities, 75 of them involving data flow across files. \textbf{Results}: the
-algorithm reached an F1-score of 0.768 and the agent 0.952. On large projects the algorithm dropped to 0.658, while
-the agent stayed at 0.988; on cross-file flows, recall was 0.547 and 0.947. Most agent errors were about where to
-point the flaw, not missed vulnerabilities. \textbf{Conclusions}: on this dataset, the agent matched or outperformed
-static analysis and did not lose performance as projects grew. The result may be favored by the model's familiarity
-with public and self-generated projects. Static analysis remains deterministic, local, and inexpensive.
+it with an artificial intelligence agent (Claude Opus 5.5) used independently. Both approaches analyzed the same 43
+projects, with 314 known vulnerabilities, 110 of them involving data flow across files. \textbf{Results}: the
+algorithm reached an F1-score of 0.797 and the agent 0.942. On large projects the algorithm dropped to 0.749, while
+the agent stayed at 0.959; on cross-file flows, recall was 0.682 and 0.964. Only 10 of the agent's 37 errors were
+missed vulnerabilities; most were about where to point the flaw. \textbf{Conclusions}: on this dataset, the agent
+matched or outperformed static analysis and did not lose performance as projects grew. The result may be favored by
+the model's familiarity with public and self-generated projects. Static analysis remains deterministic, local, and
+inexpensive.
 \end{Abstract}
 
 \begin{keywords}
@@ -74,16 +75,16 @@ Artificial intelligence; Large language models; PHP; Static analysis; Vulnerabil
 \end{keywords}
 
 \begin{resumo}
-\textbf{Contexto}: aplicações web em PHP ainda apresentam falhas de injeção e segredos escritos no código. Este
-trabalho desenvolveu uma ferramenta de análise estática que detecta oito tipos de vulnerabilidade do OWASP Top
+\textbf{Contexto}: aplicações web em PHP ainda têm falhas de injeção e segredos escritos no código. Este trabalho
+desenvolveu uma ferramenta de análise estática que detecta oito tipos de vulnerabilidade do OWASP Top
 10:2025, com regras próprias apoiadas no Psalm e no PHPStan, e a comparou com um agente de inteligência artificial
-(Claude Opus 5.5) usado de forma independente. As duas abordagens analisaram os mesmos 42 projetos, com 221
-vulnerabilidades conhecidas, 75 delas com fluxo de dados entre arquivos. \textbf{Resultados}: o algoritmo obteve F1
-de 0,768 e o agente, de 0,952. Nos projetos grandes, o algoritmo caiu para 0,658 e o agente ficou em 0,988; no fluxo
-entre arquivos, a revocação foi de 0,547 e 0,947. A maioria dos erros do agente foi de localização, e não de falha
-não detectada. \textbf{Conclusões}: neste conjunto de dados, o agente igualou ou superou a análise estática e não
+(Claude Opus 5.5) usado de forma independente. As duas abordagens analisaram os mesmos 43 projetos, com 314
+vulnerabilidades conhecidas, 110 delas com fluxo de dados entre arquivos. \textbf{Resultados}: o algoritmo obteve F1
+de 0,797 e o agente, de 0,942. Nos projetos grandes, o algoritmo caiu para 0,749 e o agente ficou em 0,959; no fluxo
+entre arquivos, a revocação foi de 0,682 e 0,964. Só 10 dos 37 erros do agente foram falhas não detectadas; a maioria
+foi de localização. \textbf{Conclusões}: neste conjunto de dados, o agente igualou ou superou a análise estática e não
 perdeu desempenho com o tamanho dos projetos, resultado que pode ter sido favorecido pela familiaridade do modelo com
-os projetos. A análise estática continua determinística, local e de baixo custo.
+os projetos. A análise estática continua determinística, local e barata.
 \end{resumo}
 
 \begin{palavras_chave}
@@ -128,7 +129,7 @@ As contribuições do trabalho são:
   \item uma ferramenta web de análise estática para projetos PHP, com algoritmo próprio, que detecta oito tipos de
   vulnerabilidade do OWASP Top 10:2025 e informa arquivo, linha, severidade, confiança, recomendação e uma nota de
   segurança;
-  \item um conjunto de 42 projetos com 221 vulnerabilidades conhecidas, das quais 75 dependem de fluxo entre arquivos;
+  \item um conjunto de 43 projetos com 314 vulnerabilidades conhecidas, das quais 110 dependem de fluxo entre arquivos;
   \item uma comparação entre o algoritmo e um agente de IA que recebem as mesmas regras e analisam os mesmos projetos,
   sem que um veja o resultado do outro;
   \item uma análise do comportamento das duas abordagens por tamanho de projeto, tipo de fluxo e tipo de erro.
@@ -193,9 +194,15 @@ return $this->pdo->query($sql)->fetchAll();       // L32
 \end{figure}
 
 No ecossistema PHP, o Psalm oferece esse tipo de análise e permite acrescentar fontes, sinks e sanitizadores por meio
-de arquivos de declaração e de \textit{plugins} \citep{Psalm}. O PHPStan analisa a árvore sintática e infere tipos e
-valores, o que permite saber, por exemplo, qual texto chega a um argumento de função mesmo quando ele foi definido em
-outra linha ou em outro arquivo \citep{PHPStan}. Essas ferramentas também têm limites conhecidos: a documentação do
+de arquivos de declaração e de \textit{plugins} \citep{Psalm}. O PHPStan tem outro propósito: é um verificador de
+tipos, feito para encontrar erros de programação, e \textbf{não} faz análise de fluxo de dados contaminados nem traz
+regras de segurança \citep{PHPStan}. O que ele oferece de útil para segurança é a inferência de tipos: em cada ponto
+do código, ele conhece o tipo de cada expressão e, quando o valor é constante, o próprio valor. Assim, ele sabe qual
+texto chega a um argumento quando esse texto foi atribuído antes a uma variável na mesma função, quando vem de uma
+constante de classe ou de uma constante global criada com \texttt{define()}, mesmo em outro arquivo. Essa inferência
+é feita dentro de cada função e não acompanha variáveis comuns através de um \texttt{include}. O PHPStan também
+permite escrever regras próprias, executadas sobre cada nó da árvore sintática com acesso aos tipos inferidos. Essas
+ferramentas também têm limites conhecidos: a documentação do
 Psalm informa, por exemplo, que a análise não acompanha o dado através de exceções e que depende de o escape estar
 correto em todo o caminho \citep{Psalm}. Além disso, como a análise se apoia nos tipos, quando o tipo de um objeto é
 desconhecido a ferramenta não sabe qual método está sendo chamado e o rastro do dado pode se perder.
@@ -378,31 +385,79 @@ ataque.
 
 \subsection{Credenciais e criptografia: PHPStan e regras próprias}
 
-Nas categorias 7 e 8, o PHPStan entra pela inferência de tipos: ele informa qual valor chega a cada argumento, mesmo
-quando o valor vem de uma variável, de uma constante ou de outro arquivo \citep{PHPStan}. Toda a detecção é própria:
-quatro regras executadas pelo motor do PHPStan procuram senhas e chaves escritas no código (pelo nome da variável,
-pela senha passada à conexão com o banco, pela chave passada a \texttt{openssl\_encrypt} ou por formatos conhecidos,
-como chaves da AWS), \textit{hash} fraco aplicado a senhas, cifras ou modos fracos e vetor de inicialização fixo. Uma
-regra própria separada, que não usa o PHPStan, lê arquivos de configuração (\texttt{.env}, \texttt{.ini},
-\texttt{.yml} e \texttt{.json}). As regras de leitura de código usam o \textit{parser} de \citet{PhpParser}.
+Nas categorias 7 e 8, o PHPStan não detecta nada por conta própria: ele é usado como motor que percorre o código e
+como fonte da inferência de tipos \citep{PHPStan}. A ferramenta roda sem nenhum nível de rigor, de modo que nenhuma
+regra embutida do PHPStan é executada; só rodam quatro regras próprias, escritas na interface de regras dele. Para
+cada chamada relevante, a regra pergunta ao PHPStan qual valor chega ao argumento. É isso que permite reconhecer, por
+exemplo, \texttt{\$m = \textquotesingle des-ecb\textquotesingle; openssl\_encrypt(\$d, \$m, ...)} ou uma chave definida por \texttt{define()} em
+outro arquivo. Toda a detecção é própria: as regras procuram senhas e chaves escritas no código (pelo nome da
+variável, pela senha passada à conexão com o banco, pela chave passada a \texttt{openssl\_encrypt} ou por formatos
+conhecidos, como chaves da AWS), \textit{hash} fraco aplicado a senhas, cifras ou modos fracos e vetor de
+inicialização fixo. Como o PHPStan informa o valor, mas não a linha em que o literal foi escrito, uma leitura
+sintática própria liga cada valor à linha do literal, que é onde o achado é apontado.
 
-\subsection{Severidade, confiança, recomendações e nota de segurança}
+Essa escolha herda os limites da inferência, medidos nos testes: um literal definido em outro arquivo tem o valor
+resolvido, mas a linha só é encontrada quando o nome indica um segredo; chamadas indiretas, como
+\texttt{call\_user\_func(\textquotesingle md5\textquotesingle, \$senha)}, não são vistas; e o código inalcançável, depois de um \texttt{return} ou de
+um \texttt{exit}, não é percorrido pelo PHPStan. Uma regra própria separada, que não usa o PHPStan, lê arquivos de
+configuração (\texttt{.env}, \texttt{.ini}, \texttt{.yml} e \texttt{.json}). As regras de leitura de código usam o
+\textit{parser} de \citet{PhpParser}, o mesmo sobre o qual o PHPStan é construído.
+
+\subsection{Severidade, confiança, recomendações e nota de segurança}\label{sec:nota}
 
 Cada achado começa com a severidade base da sua categoria (\autoref{tab:escopo}). A única regra de ajuste é a
 proteção parcial, que reduz a severidade em um nível. A confiança é \textbf{alta} quando o fluxo foi confirmado ou o
 padrão é inequívoco e \textbf{média} quando a detecção é heurística, como uma credencial identificada só pelo nome da
 variável. As recomendações de correção são textos pré-definidos por categoria.
 
-A nota de segurança do projeto vai de 0 a 100 e diminui de forma exponencial com a soma dos pesos dos achados
-(\autoref{eq:score}), em que $s_a$ vale 10, 5, 2 ou 1 para as severidades crítica, alta, média e baixa, e $c_a$ vale
-1 para confiança alta e 0,5 para média:
+A nota de segurança do projeto vai de 0 a 100 (quanto maior, mais seguro) e é calculada a partir de uma penalidade
+$P$, a soma dos pesos de todos os achados (\autoref{eq:score}). O peso de cada achado é o produto do peso da
+severidade, $s_a$, pelo peso da confiança, $c_a$ (\autoref{tab:pesos}):
 
 \begin{equation}\label{eq:score}
   P = \sum_{a} s_a \cdot c_a \qquad \text{nota} = \mathrm{round}\left(100 \cdot e^{-P/25}\right)
 \end{equation}
 
-A forma exponencial faz cada achado novo pesar um pouco menos que o anterior, o que mantém a diferença entre
-projetos muito vulneráveis. A nota não entra na comparação com a IA.
+\begin{table}[htb]
+  \centering
+  \caption{Pesos da nota de segurança e fração da nota que cada achado de confiança alta retira.}
+  \label{tab:pesos}
+  \small
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    Severidade & Peso $s_a$ & Nota retirada ($1 - e^{-s_a/25}$) \\
+    \midrule
+    Crítica & 10 & 33\% \\
+    Alta & 5 & 18\% \\
+    Média & 2 & 8\% \\
+    Baixa & 1 & 4\% \\
+    \bottomrule
+  \end{tabular}
+  \par\smallskip
+  \parbox{\linewidth}{\footnotesize Confiança: $c_a = 1$ (alta) ou $0{,}5$ (média). A fração vale sobre a nota que
+  resta, e não sobre 100.}
+\end{table}
+
+A fórmula foi escolhida para atender a cinco requisitos. (i) A nota é 100 sem achados e nunca fica negativa. (ii) Todo
+achado reduz a nota. (iii) A gravidade pesa mais que a quantidade: um achado crítico equivale a dois altos ou a cinco
+médios. (iv) Achados de confiança média, que vêm de heurísticas e têm mais chance de ser falsos positivos, pesam a
+metade. (v) A nota não é dividida pelo tamanho do projeto, porque uma injeção de SQL é igualmente explorável em um
+projeto de 100 ou de 10 mil linhas; dividir pelo número de linhas premiaria projetos grandes.
+
+A forma exponencial faz cada achado retirar uma \textbf{fração} fixa da nota que resta, e não um número fixo de
+pontos (\autoref{tab:pesos}). Com um desconto linear de mesma inclinação inicial ($100 - 4P$), a nota chegaria a zero
+com três achados críticos, e todos os projetos com mais falhas que isso ficariam empatados. A constante 25 foi escolhida para que um
+único achado crítico de confiança alta já leve a nota a 67, abaixo da faixa considerada boa no relatório (80 ou
+mais).
+
+Os pesos e a constante são decisões de projeto, não valores calibrados com dados de risco real: a nota não considera
+se a falha é alcançável por um usuário sem login, o impacto no negócio ou o ambiente de execução, e um falso positivo
+reduz a nota como uma falha real. No experimento, ela separou bem os casos pequenos do SARD (100 sem achados, 82 com um
+achado alto, 67 com um crítico e 45 com um crítico e dois altos), mas \textbf{saturou} nos projetos com vários
+arquivos: como são aplicações vulneráveis de propósito, com dezenas de achados, a penalidade ficou entre 66,5 e 742,5,
+e a nota, entre 0 e 7. A nota só distingue projetos até uma penalidade de cerca de 132, o equivalente a 13 achados
+críticos, e por isso é mais útil para projetos reais, com poucas falhas, do que para comparar aplicações feitas para
+serem vulneráveis. Ela não faz parte da comparação com a IA, que não a produz, e não afeta a contagem de acertos.
 
 \subsection{Formato de saída}
 
@@ -454,12 +509,15 @@ carregado. A extração do arquivo enviado recusa caminhos com \texttt{..} ou ab
 
 \subsection{Conjunto de dados}
 
-O experimento usou 42 projetos com vulnerabilidades conhecidas, de quatro fontes (\autoref{tab:dataset}): 36 casos
-de um arquivo da \textit{PHP Vulnerability Test Suite} do NIST SARD \citep{SARD}, sendo 27 vulneráveis e 9 seguros; o
-DVWA \citep{DVWA} e o OWASP Mutillidae II \citep{Mutillidae}, duas aplicações vulneráveis de propósito, recortadas
-para o escopo; e quatro projetos próprios, criados para o trabalho com o auxílio do mesmo modelo de IA avaliado, com
-fluxos de um a cinco saltos entre arquivos, proteções parciais e iscas. Nos projetos externos, foram removidos
-comentários e nomes que entregavam a falha.
+O experimento usou 43 projetos com vulnerabilidades conhecidas, de cinco fontes (\autoref{tab:dataset}): 36 casos
+de um arquivo da \textit{PHP Vulnerability Test Suite} do NIST SARD \citep{SARD}, sendo 27 vulneráveis e 9 seguros;
+três aplicações vulneráveis de propósito, o DVWA \citep{DVWA} e o OWASP Mutillidae II \citep{Mutillidae}, recortados
+para o escopo, e o bWAPP 2.2 \citep{bWAPP}, analisado inteiro, inclusive a biblioteca de serviços web que ele traz; e
+quatro projetos próprios, criados para o trabalho com o auxílio do mesmo modelo de IA avaliado, com fluxos de um a
+cinco saltos entre arquivos, proteções parciais e iscas. Nos projetos externos, foram removidos comentários e nomes
+de arquivos, funções e textos que entregavam a falha, sem mudar a numeração das linhas. No SARD e no bWAPP, as
+chamadas à API \texttt{mysql\_*}, removida no PHP 7.0 e fora das versões-alvo, foram convertidas para a equivalente
+\texttt{mysqli\_*} na mesma linha, sem mudar a montagem das consultas nem as proteções.
 
 \begin{table}[htb]
   \centering
@@ -473,20 +531,22 @@ comentários e nomes que entregavam a falha.
     NIST SARD & 36 & 36 & 707 & 37 & 0 \\
     DVWA & 1 & 43 & 2.719 & 24 & 3 \\
     Mutillidae & 1 & 92 & 24.330 & 74 & 22 \\
+    bWAPP & 1 & 199 & 57.435 & 93 & 35 \\
     Próprios & 4 & 339 & 18.037 & 86 & 50 \\
     \midrule
-    Total & 42 & 510 & 45.793 & 221 & 75 \\
+    Total & 43 & 709 & 103.228 & 314 & 110 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 Os projetos foram divididos em três faixas de tamanho: pequena (P, menos de 500 linhas, 37 projetos), média (M, de
-500 a 5.000 linhas, 2 projetos) e grande (G, mais de 5.000 linhas, 3 projetos). O Mutillidae, sozinho, tem 53\% das
-linhas do conjunto.
+500 a 5.000 linhas, 2 projetos) e grande (G, mais de 5.000 linhas, 4 projetos). O bWAPP e o Mutillidae, juntos, têm
+79\% das linhas e 53\% dos itens do conjunto.
 
 Os casos do SARD têm um arquivo cada e servem de linha de base: mostram se cada abordagem reconhece o padrão básico de
-cada vulnerabilidade. A comparação mais importante está nos seis projetos com vários arquivos
-(\autoref{tab:projetos}). Os quatro projetos próprios simulam sistemas comuns: um sistema de chamados (P-01), uma
+cada vulnerabilidade. A comparação mais importante está nos sete projetos com vários arquivos
+(\autoref{tab:projetos}). O bWAPP é o maior deles e o único analisado sem nenhum recorte: suas páginas são, em
+grande parte, procedurais, e o dado costuma passar por funções de validação definidas em um arquivo comum. Os quatro projetos próprios simulam sistemas comuns: um sistema de chamados (P-01), uma
 gestão escolar (M-01), uma loja virtual (G-01) e uma clínica médica (G-02). Eles foram construídos com fluxos de
 profundidade crescente, inclusive por objetos que encapsulam a requisição, e com iscas como consultas parametrizadas,
 listas de valores permitidos e \texttt{md5} usado fora do contexto de senhas.
@@ -507,16 +567,17 @@ listas de valores permitidos e \texttt{md5} usado fora do contexto de senhas.
     G-01 (loja) & 111 & 6.264 & 24 & 10 & 13 & 1 \\
     G-02 (clínica) & 143 & 7.883 & 30 & 21 & 18 & 3 \\
     Mutillidae & 92 & 24.330 & 74 & 22 & 19 & 3 \\
+    bWAPP & 199 & 57.435 & 93 & 35 & 95 & 3 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
 \subsection{Gabarito e regras de contagem}
 
-O gabarito tem 221 vulnerabilidades e 105 casos seguros, que funcionam como iscas: trechos que parecem vulneráveis,
+O gabarito tem 314 vulnerabilidades e 200 casos seguros, que funcionam como iscas: trechos que parecem vulneráveis,
 mas estão protegidos. Ele foi revisado item a item, aprovado projeto a projeto e \textbf{congelado antes da execução}
 das duas abordagens, por meio de uma marcação (\textit{tag}) no controle de versão. Depois dos resultados, os itens
-foram conferidos novamente no código: 218 foram confirmados por pelo menos uma das abordagens e os outros 3 foram
+foram conferidos novamente no código: 309 foram confirmados por pelo menos uma das abordagens e os outros 5 foram
 verificados manualmente. Nenhum erro foi encontrado.
 
 A unidade de contagem é o \textbf{sink}: cada vulnerabilidade é identificada pelo arquivo, pela linha do ponto em que
@@ -525,17 +586,22 @@ item quando está no mesmo arquivo, na mesma categoria e a até três linhas de 
 um achado; achados repetidos para o mesmo item são ignorados, e um achado com a categoria errada conta como um falso
 positivo e um falso negativo.
 
+A proteção parcial de SQL tem uma regra de contagem própria. Os escapes \texttt{mysqli\_real\_escape\_string},
+\texttt{addslashes} e \texttt{PDO::quote} só protegem um valor que entra entre aspas na consulta. Nesse caso, o
+gabarito marca o ponto como seguro; como as duas abordagens reportam toda proteção parcial com a severidade reduzida,
+sem verificar as aspas, um achado nesse ponto é neutro: não conta como acerto nem como falso positivo.
+
 \subsection{Execução do algoritmo}
 
-O algoritmo foi executado pela linha de comando, em contêiner, com PHP 8.3.36, Psalm 6.20.1 e PHPStan 2.3.2. Os 42
-projetos foram analisados sem falhas, em cerca de 150 segundos no total. Uma nova execução gerou saídas idênticas
-byte a byte.
+O algoritmo foi executado pela linha de comando, em contêiner, com PHP 8.3.36, Psalm 6.20.1 e PHPStan 2.3.2. Os 43
+projetos foram analisados sem falhas, em cerca de 170 segundos no total (19 segundos no bWAPP). Uma nova execução gerou
+saídas idênticas byte a byte.
 
 \subsection{Protocolo da IA}
 
 A IA foi usada como agente, pelo Claude Code, com o modelo Claude Opus 5.5 (\autoref{tab:protocolo}). Esse modo foi
 escolhido por ser a forma realista de usar uma IA atual para analisar um projeto inteiro e porque não limita o tamanho
-dos projetos ao que cabe em uma única mensagem: o Mutillidae, por exemplo, foi analisado inteiro. Para cada projeto,
+dos projetos ao que cabe em uma única mensagem: o bWAPP, com 57 mil linhas, foi analisado inteiro. Para cada projeto,
 o agente rodou numa cópia isolada da pasta, com nome neutro, e só podia listar, abrir e buscar arquivos.
 
 \begin{table}[htb]
@@ -558,14 +624,14 @@ o agente rodou numa cópia isolada da pasta, com nome neutro, e só podia listar
   \end{tabularx}
 \end{table}
 
-O \textit{prompt} foi o mesmo para os 42 projetos, mudando apenas a lista de arquivos. Ele passa ao agente as mesmas
+O \textit{prompt} foi o mesmo para os 43 projetos, mudando apenas a lista de arquivos. Ele passa ao agente as mesmas
 regras que o algoritmo implementa: as oito categorias, as fontes, os sinks, as proteções completas e parciais, a
 severidade, a confiança, a regra da linha (``\textit{Reporte o achado no arquivo e na linha do sink}'') e o formato da
 resposta. Assim, a comparação mede a capacidade de aplicar as regras, e não de adivinhá-las. Há uma diferença
 proposital: para validações que não estão nas listas, como expressões regulares, o \textit{prompt} pede que a IA
-julgue se elas impedem o ataque, enquanto o algoritmo as reporta. Todas as 42 respostas foram válidas na primeira
-tentativa, e a auditoria das transcrições não encontrou nenhuma leitura fora da cópia isolada. A execução completa
-levou 19,2 minutos.
+julgue se elas impedem o ataque, enquanto o algoritmo as reporta. Todas as 43 respostas foram válidas na primeira
+tentativa, e a auditoria das transcrições não encontrou nenhuma leitura fora da cópia isolada nem permissão negada. A
+execução completa levou 26,3 minutos; no bWAPP, o agente fez 95 leituras e buscas em 7 minutos.
 
 \subsection{Métricas}
 
@@ -588,22 +654,22 @@ foram guardadas à parte. Recalcular as métricas a partir desses arquivos gera 
 
 \subsection{Resultado geral}
 
-A IA teve desempenho superior ao do algoritmo nas três métricas (\autoref{tab:geral}). O algoritmo acertou 161 dos
-221 itens, e a IA, 217. A IA também gerou menos falsos positivos.
+A IA teve desempenho superior ao do algoritmo nas três métricas (\autoref{tab:geral}). O algoritmo acertou 246 dos
+314 itens, e a IA, 302. A IA também gerou menos falsos positivos (25 contra 57).
 
 \begin{table}[htb]
   \centering
-  \caption{Resultado geral nos 42 projetos (221 itens).}
+  \caption{Resultado geral nos 43 projetos (314 itens).}
   \label{tab:geral}
   \small
   \begin{tabular}{@{}lrrrrrr@{}}
     \toprule
     Abordagem & VP & FP & FN & P & R & F1 \\
     \midrule
-    Algoritmo & 161 & 37 & 60 & 0,813 & 0,729 & \textbf{0,768} \\
-    IA & 217 & 18 & 4 & 0,923 & 0,982 & \textbf{0,952} \\
+    Algoritmo & 246 & 57 & 68 & 0,812 & 0,783 & \textbf{0,797} \\
+    IA & 302 & 25 & 12 & 0,924 & 0,962 & \textbf{0,942} \\
     \midrule
-    IA (sensibilidade)\textsuperscript{*} & 219 & 3 & 2 & 0,986 & 0,991 & 0,989 \\
+    IA (sensibilidade)\textsuperscript{*} & 304 & 10 & 10 & 0,968 & 0,968 & 0,968 \\
     \bottomrule
   \end{tabular}
   \par\smallskip
@@ -612,22 +678,22 @@ A IA teve desempenho superior ao do algoritmo nas três métricas (\autoref{tab:
 \end{table}
 
 A \autoref{tab:concordancia} compara as duas abordagens item a item. Quase tudo o que o algoritmo encontrou também foi
-encontrado pela IA, e só três itens escaparam das duas. Nos 160 itens encontrados pelas duas, a severidade atribuída
+encontrado pela IA, e só cinco itens escaparam das duas. Nos 239 itens encontrados pelas duas, a severidade atribuída
 foi a mesma em todos os casos.
 
 \begin{table}[htb]
   \centering
-  \caption{Concordância entre as abordagens nos 221 itens do gabarito.}
+  \caption{Concordância entre as abordagens nos 314 itens do gabarito.}
   \label{tab:concordancia}
   \small
   \begin{tabular}{@{}lrr@{}}
     \toprule
     Situação do item & Itens & \% \\
     \midrule
-    Encontrado pelas duas & 160 & 72,4 \\
-    Encontrado só pela IA & 57 & 25,8 \\
-    Encontrado só pelo algoritmo & 1 & 0,5 \\
-    Não encontrado por nenhuma & 3 & 1,4 \\
+    Encontrado pelas duas & 239 & 76,1 \\
+    Encontrado só pela IA & 63 & 20,1 \\
+    Encontrado só pelo algoritmo & 7 & 2,2 \\
+    Não encontrado por nenhuma & 5 & 1,6 \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -639,8 +705,9 @@ efeito de aceitar também o ponto em que o dado é montado de forma insegura, di
 
 A IA ficou à frente em todas as categorias (\autoref{tab:categoria} e \autoref{fig:categoria}). As maiores
 diferenças apareceram na injeção de SQL e na injeção de comando, categorias em que boa parte dos itens depende de
-fluxo entre arquivos (16 de 33 e 10 de 27, respectivamente). As menores diferenças ficaram na inclusão de arquivo, na
-criptografia e na injeção de código, em que o algoritmo também teve F1 acima de 0,9.
+fluxo entre arquivos (32 de 51 e 14 de 31, respectivamente). Na injeção de SQL, a diferença veio dos itens perdidos:
+o algoritmo deixou de encontrar 19, e a IA, nenhum. As menores diferenças ficaram na criptografia, na inclusão de
+arquivo e na injeção de código, em que o algoritmo também teve F1 acima de 0,9.
 
 \begin{table*}[htb]
   \centering
@@ -653,16 +720,16 @@ criptografia e na injeção de código, em que o algoritmo também teve F1 acima
     \cmidrule(lr){3-6}\cmidrule(l){7-10}
     Categoria & Itens & VP & FP & FN & F1 & VP & FP & FN & F1 \\
     \midrule
-    Injeção de SQL & 33 & 17 & 0 & 16 & 0,680 & 33 & 0 & 0 & 1,000 \\
-    XSS & 82 & 53 & 20 & 29 & 0,684 & 78 & 15 & 4 & 0,891 \\
-    Injeção de comando & 27 & 17 & 2 & 10 & 0,739 & 27 & 0 & 0 & 1,000 \\
-    Injeção de código & 11 & 10 & 1 & 1 & 0,909 & 11 & 0 & 0 & 1,000 \\
-    Inclusão de arquivo & 14 & 13 & 0 & 1 & 0,963 & 14 & 0 & 0 & 1,000 \\
-    Travessia de caminho & 12 & 10 & 2 & 2 & 0,833 & 12 & 0 & 0 & 1,000 \\
-    Credencial no código & 29 & 29 & 12 & 0 & 0,829 & 29 & 3 & 0 & 0,951 \\
-    Criptografia insegura & 13 & 12 & 0 & 1 & 0,960 & 13 & 0 & 0 & 1,000 \\
+    Injeção de SQL & 51 & 32 & 2 & 19 & 0,753 & 51 & 1 & 0 & 0,990 \\
+    XSS & 125 & 92 & 28 & 33 & 0,751 & 115 & 17 & 10 & 0,895 \\
+    Injeção de comando & 31 & 21 & 2 & 10 & 0,778 & 31 & 0 & 0 & 1,000 \\
+    Injeção de código & 13 & 12 & 1 & 1 & 0,923 & 13 & 0 & 0 & 1,000 \\
+    Inclusão de arquivo & 15 & 14 & 1 & 1 & 0,933 & 15 & 0 & 0 & 1,000 \\
+    Travessia de caminho & 17 & 14 & 8 & 3 & 0,718 & 15 & 4 & 2 & 0,833 \\
+    Credencial no código & 35 & 35 & 15 & 0 & 0,824 & 35 & 3 & 0 & 0,959 \\
+    Criptografia insegura & 27 & 26 & 0 & 1 & 0,981 & 27 & 0 & 0 & 1,000 \\
     \midrule
-    Total & 221 & 161 & 37 & 60 & 0,768 & 217 & 18 & 4 & 0,952 \\
+    Total & 314 & 246 & 57 & 68 & 0,797 & 302 & 25 & 12 & 0,942 \\
     \bottomrule
   \end{tabular}
 \end{table*}
@@ -683,10 +750,10 @@ criptografia e na injeção de código, em que o algoritmo também teve F1 acima
         enlarge x limits=0.07,
         legend style={at={(0.5,-0.32)}, anchor=north, legend columns=2, draw=none, font=\footnotesize},
         tick label style={font=\scriptsize}, label style={font=\footnotesize}]
-      \addplot[fill=corAlg, draw=none] coordinates {(SQL,0.680) (XSS,0.684) (Comando,0.739) (Codigo,0.909)
-        (Inclusao,0.963) (Caminho,0.833) (Credencial,0.829) (Cripto,0.960)};
-      \addplot[fill=corIA, draw=none] coordinates {(SQL,1.000) (XSS,0.891) (Comando,1.000) (Codigo,1.000)
-        (Inclusao,1.000) (Caminho,1.000) (Credencial,0.951) (Cripto,1.000)};
+      \addplot[fill=corAlg, draw=none] coordinates {(SQL,0.753) (XSS,0.751) (Comando,0.778) (Codigo,0.923)
+        (Inclusao,0.933) (Caminho,0.718) (Credencial,0.824) (Cripto,0.981)};
+      \addplot[fill=corIA, draw=none] coordinates {(SQL,0.990) (XSS,0.895) (Comando,1.000) (Codigo,1.000)
+        (Inclusao,1.000) (Caminho,0.833) (Credencial,0.959) (Cripto,1.000)};
       \legend{Algoritmo, IA}
     \end{axis}
   \end{tikzpicture}
@@ -696,11 +763,11 @@ criptografia e na injeção de código, em que o algoritmo também teve F1 acima
 
 \subsection{Tamanho do projeto e fluxo entre arquivos}
 
-A hipótese testada era a de que a IA perderia desempenho com o aumento do tamanho e da complexidade dos projetos.
-Neste conjunto de dados, isso \textbf{não} aconteceu com a IA. Quem perdeu desempenho foi o algoritmo
-(\autoref{tab:recortes}): seu F1 caiu de 1,000 nos projetos pequenos para 0,658 nos grandes, enquanto a IA ficou em
-0,988 nos grandes. No fluxo entre arquivos, a revocação do algoritmo foi de 0,547, contra 0,822 no mesmo arquivo; a
-da IA foi de 0,947 e 1,000.
+A hipótese testada era a de que a IA perderia desempenho com o aumento do tamanho e da complexidade dos projetos,
+principalmente no fluxo entre arquivos. Neste conjunto de dados, isso \textbf{não} aconteceu com a IA. Quem perdeu
+desempenho foi o algoritmo (\autoref{tab:recortes}): seu F1 caiu de 1,000 nos projetos pequenos para 0,749 nos
+grandes, enquanto a IA ficou em 0,959 nos grandes. No fluxo entre arquivos, a revocação do algoritmo foi de 0,682,
+contra 0,838 no mesmo arquivo; a da IA foi de 0,964 e 0,961, praticamente a mesma.
 
 \begin{table}[htb]
   \centering
@@ -713,32 +780,34 @@ da IA foi de 0,947 e 1,000.
     \midrule
     \multirow{3}{*}{Faixa (F1)} & P (37 proj.) & 1,000 & 1,000 \\
     & M (2 proj.) & 0,815 & 0,816 \\
-    & G (3 proj.) & 0,658 & 0,988 \\
+    & G (4 proj.) & 0,749 & 0,959 \\
     \midrule
-    \multirow{4}{*}{Fonte (F1)} & NIST SARD & 1,000 & 1,000 \\
+    \multirow{5}{*}{Fonte (F1)} & NIST SARD & 1,000 & 1,000 \\
     & DVWA & 0,727 & 0,698 \\
     & Mutillidae & 0,553 & 0,980 \\
+    & bWAPP & 0,859 & 0,919 \\
     & Próprios & 0,863 & 1,000 \\
     \midrule
-    \multirow{2}{*}{Fluxo (R)} & Mesmo arquivo & 0,822 & 1,000 \\
-    & Entre arquivos & 0,547 & 0,947 \\
+    \multirow{2}{*}{Fluxo (R)} & Mesmo arquivo & 0,838 & 0,961 \\
+    & Entre arquivos & 0,682 & 0,964 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-Como a faixa grande tem só três projetos, a \autoref{fig:degradacao} mostra o F1 de cada projeto com vários arquivos
-em função do seu tamanho. A queda do algoritmo acompanha o tamanho, com o menor valor no Mutillidae (24.330 linhas). A
-IA se manteve perto de 1,0 em todos, com exceção do DVWA, explicada na \autoref{sec:discussao}.
+Como a faixa grande tem só quatro projetos, a \autoref{fig:degradacao} mostra o F1 de cada projeto com vários
+arquivos em função do seu tamanho. O algoritmo não cai de forma contínua com o tamanho: seu menor valor foi no
+Mutillidae (24.330 linhas), e no bWAPP, o maior projeto, ele voltou a 0,859. A IA ficou acima de 0,9 em todos os
+projetos, inclusive no bWAPP (0,919), com exceção do DVWA, explicada na \autoref{sec:discussao}.
 
 \begin{figure*}[htb]
   \centering
   \begin{tikzpicture}
     \begin{axis}[
         width=0.9\textwidth, height=5.4cm,
-        xmin=0.6, xmax=6.4, ymin=0.4, ymax=1.05,
-        xtick={1,2,3,4,5,6},
+        xmin=0.6, xmax=7.4, ymin=0.4, ymax=1.05,
+        xtick={1,2,3,4,5,6,7},
         xticklabels={P-01\\493 linhas,DVWA\\2.719 linhas,M-01\\3.397 linhas,G-01\\6.264 linhas,G-02\\7.883 linhas,
-          Mutillidae\\24.330 linhas},
+          Mutillidae\\24.330 linhas,bWAPP\\57.435 linhas},
         xticklabel style={font=\scriptsize, align=center},
         ytick={0.4,0.5,0.6,0.7,0.8,0.9,1.0},
         yticklabel style={/pgf/number format/.cd, fixed, fixed zerofill, precision=1, use comma, font=\scriptsize},
@@ -746,9 +815,9 @@ IA se manteve perto de 1,0 em todos, com exceção do DVWA, explicada na \autore
         ymajorgrids, grid style={gray!25}, label style={font=\footnotesize},
         legend style={at={(0.02,0.04)}, anchor=south west, font=\footnotesize, draw=none, fill=white}]
       \addplot[color=corAlg, very thick, mark=*] coordinates {(1,1.000) (2,0.727) (3,0.919) (4,0.750)
-        (5,0.848) (6,0.553)};
+        (5,0.847) (6,0.553) (7,0.859)};
       \addplot[color=corIA, very thick, mark=square*] coordinates {(1,1.000) (2,0.698) (3,1.000)
-        (4,1.000) (5,1.000) (6,0.980)};
+        (4,1.000) (5,1.000) (6,0.980) (7,0.919)};
       \legend{Algoritmo, IA}
     \end{axis}
   \end{tikzpicture}
@@ -757,9 +826,14 @@ IA se manteve perto de 1,0 em todos, com exceção do DVWA, explicada na \autore
 \end{figure*}
 
 A \autoref{tab:porprojeto} detalha esses números. Nos quatro projetos próprios, o algoritmo não teve nenhum falso
-positivo em dois deles, mas deixou de encontrar de 3 a 9 itens em cada um dos três maiores. No Mutillidae, o maior
-projeto, o algoritmo encontrou pouco mais da metade dos itens (39 de 74) e gerou 28 falsos positivos, enquanto a IA
-encontrou 72 e gerou 1.
+positivo em dois deles, mas deixou de encontrar de 3 a 9 itens em cada um dos três maiores. No Mutillidae, o algoritmo
+encontrou pouco mais da metade dos itens (39 de 74) e gerou 28 falsos positivos, enquanto a IA encontrou 72 e gerou 1.
+No bWAPP, o maior projeto, cada abordagem encontrou 85 dos 93 itens, inclusive quase todos os 35 com fluxo entre
+arquivos (34 do algoritmo e 35 da IA), e a diferença ficou nos falsos positivos: 20 do algoritmo e 7 da IA. Os itens
+perdidos não foram os mesmos. O algoritmo perdeu, entre outros, os quatro em que o dado chega pelo corpo da requisição em XML, além
+de uma consulta montada com uma função declarada dentro de um bloco condicional; a IA perdeu, entre outros, três XSS em que o dado
+passa só por um escape de SQL, que não protege o HTML, e dois em que nomes e valores de \textit{cookies} são impressos
+sem escape. Só dois itens do bWAPP escaparam das duas.
 
 \begin{table*}[htb]
   \centering
@@ -776,8 +850,9 @@ encontrou 72 e gerou 1.
     DVWA & 2.719 & 24 & 16 & 4 & 8 & 0,727 & 22 & 17 & 2 & 0,698 \\
     M-01 (escola) & 3.397 & 20 & 17 & 0 & 3 & 0,919 & 20 & 0 & 0 & 1,000 \\
     G-01 (loja) & 6.264 & 24 & 15 & 1 & 9 & 0,750 & 24 & 0 & 0 & 1,000 \\
-    G-02 (clínica) & 7.883 & 30 & 25 & 4 & 5 & 0,848 & 30 & 0 & 0 & 1,000 \\
+    G-02 (clínica) & 7.883 & 30 & 25 & 4 & 5 & 0,847 & 30 & 0 & 0 & 1,000 \\
     Mutillidae & 24.330 & 74 & 39 & 28 & 35 & 0,553 & 72 & 1 & 2 & 0,980 \\
+    bWAPP & 57.435 & 93 & 85 & 20 & 8 & 0,859 & 85 & 7 & 8 & 0,919 \\
     \bottomrule
   \end{tabular}
 \end{table*}
@@ -787,10 +862,13 @@ encontrou 72 e gerou 1.
 
 \subsection{Os erros da IA}
 
-A IA cometeu 22 erros na regra estrita, mas só 2 foram vulnerabilidades não encontradas (\autoref{tab:erros}). Os dois
-são XSS no Mutillidae em que o dado do usuário entra na mensagem de uma exceção, e o algoritmo também não os
-encontrou. Três erros foram segredos reais que as regras do escopo excluem, como o valor padrão usado quando uma
-variável de ambiente não existe (\texttt{getenv(\textquotesingle X\textquotesingle) ?: \textquotesingle senha\textquotesingle}).
+A IA cometeu 37 erros na regra estrita (25 falsos positivos e 12 falsos negativos), mas só 10 foram vulnerabilidades
+não encontradas (\autoref{tab:erros}): dois XSS no Mutillidae em que o dado do usuário entra na mensagem de uma
+exceção, que o algoritmo também não encontrou, e oito itens do bWAPP. Três erros foram segredos reais que as regras do
+escopo excluem, como o valor padrão usado quando uma variável de ambiente não existe
+(\texttt{getenv(\textquotesingle X\textquotesingle) ?: \textquotesingle senha\textquotesingle}), e sete foram
+casos que o gabarito trata como seguros ou fora do escopo por convenção, como o nome de arquivo enviado, ao qual o
+PHP já aplica \texttt{basename}, e uma resposta em XML.
 
 \begin{table}[htb]
   \centering
@@ -801,12 +879,13 @@ variável de ambiente não existe (\texttt{getenv(\textquotesingle X\textquotesi
     \toprule
     Tipo de erro & Estrita & Tolerante \\
     \midrule
-    Localização: falha real apontada onde o HTML é montado, e não no \texttt{echo} & 15 FP + 2 FN & 0 \\
+    Localização: falha real apontada onde o HTML é montado, e não no \texttt{echo} (DVWA) & 15 FP + 2 FN & 0 \\
+    Caso seguro ou fora do escopo por convenção do gabarito & 7 FP & 7 FP \\
     Escopo: segredo real excluído pelas regras & 3 FP & 3 FP \\
-    Vulnerabilidade não encontrada & 2 FN & 2 FN \\
+    Vulnerabilidade não encontrada & 10 FN & 10 FN \\
     \midrule
-    Total da IA & 22 & 5 \\
-    Total do algoritmo (37 FP + 60 FN) & 97 & 97 \\
+    Total da IA & 37 & 20 \\
+    Total do algoritmo (57 FP + 68 FN) & 125 & 125 \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -843,8 +922,10 @@ dado até o sink; a IA tende a apontar onde está o defeito e onde a correção 
 humano. Para medir o peso dessa convenção, foi feita uma análise de sensibilidade, definida depois dos resultados e
 aplicada às duas abordagens: um achado passa a contar também se apontar o ponto em que o dado é inserido sem proteção
 na estrutura que chega ao sink, desde que o caminho esteja comprovado no código. A leitura da fonte não conta. Nessa
-análise, a IA chega a F1 de 0,989 (0,960 no DVWA) e o algoritmo não muda, porque nenhum dos seus falsos positivos
-apontava o meio de uma falha que ele tivesse perdido. O resultado oficial continua sendo o da regra estrita, pois o
+análise, a IA chega a F1 de 0,968 (0,960 no DVWA) e o algoritmo não muda, porque nenhum dos seus falsos positivos
+apontava o meio de uma falha que ele tivesse perdido. No bWAPP, nenhum achado das duas abordagens mudou nessa
+análise: todos os falsos positivos apontavam o sink de um caso seguro, uma cadeia inexistente ou um ponto fora do
+escopo. O resultado oficial continua sendo o da regra estrita, pois o
 \textit{prompt} pedia a linha do sink de forma explícita.
 
 \subsection{Por que o algoritmo perde fluxos entre arquivos}
@@ -881,14 +962,19 @@ de teste durante o desenvolvimento e confirmada nos casos acima.
 Outra limitação está registrada na própria documentação do Psalm: a análise não acompanha as exceções do ponto em que
 são lançadas até o ponto em que são capturadas \citep{Psalm}. No Mutillidae, sete itens de XSS seguem exatamente esse
 caminho: o dado do usuário entra na mensagem de uma exceção e é impresso sem escape pela rotina que trata o erro. O
-algoritmo não encontrou nenhum dos sete, que representam 7 dos 34 itens com fluxo entre arquivos que ele perdeu; a IA
+algoritmo não encontrou nenhum dos sete, que representam 7 dos 35 itens com fluxo entre arquivos que ele perdeu; a IA
 encontrou cinco deles. A mesma documentação lembra que a análise depende de o escape dos valores estar correto em todo
 o caminho. O algoritmo também não encontrou os dois itens em que o dado passa pela biblioteca de serviços web do
 Mutillidae, que chama a função de destino de forma dinâmica. A IA não depende de declarações de tipo: ela entende pelo
-contexto, por exemplo, que \texttt{app(CategoryRepository::class)} devolve um repositório. Esses padrões são mais
-comuns em projetos maiores, o que ajuda a explicar a queda do algoritmo na faixa grande. Entre
-os falsos positivos do algoritmo, predominam respostas JSON tratadas como saída HTML e nomes de variável confundidos
-com segredo, como \texttt{\$token = "userid:2"}.
+contexto, por exemplo, que \texttt{app(CategoryRepository::class)} devolve um repositório.
+
+O bWAPP reforça essa explicação. Apesar de ser o maior projeto, ele é quase todo procedural: o dado passa por funções
+de validação definidas em um arquivo comum, sem objetos de tipo desconhecido, e o algoritmo encontrou 34 dos 35 itens
+com fluxo entre arquivos. A perda do algoritmo depende, portanto, do tipo de construção usada no código, e não do
+tamanho do projeto: ela aparece em projetos orientados a objetos com contêineres, variáveis globais e chamadas
+dinâmicas, como o Mutillidae e os projetos próprios maiores. Entre os falsos positivos do algoritmo, predominam
+respostas JSON tratadas como saída HTML e nomes de variável confundidos com segredo, como
+\texttt{\$token = "userid:2"}.
 
 \subsection{Vantagens e limitações de cada abordagem}
 
@@ -907,50 +993,89 @@ As duas abordagens empataram nos casos pequenos e sintéticos do SARD e na sever
     \toprule
     Aspecto & Algoritmo & IA \\
     \midrule
-    Tempo (42 projetos) & Cerca de 150 s & 19,2 min \\
-    Custo & Nenhum por uso & Uso do plano do serviço (US\$ 13,07 em preço de API) \\
+    Tempo (43 projetos) & Cerca de 170 s & 26,3 min \\
+    Custo & Nenhum por uso & Uso do plano do serviço (US\$ 16,35 em preço de API) \\
     Repetição & Saídas idênticas byte a byte & Uma execução; variação não medida \\
     Onde roda & No próprio computador & Em serviço externo \\
     Explicação & Caminho do dado da fonte ao sink & Descrição em texto \\
     Linha apontada & Sempre a do sink & 17 erros de localização (DVWA) \\
-    Falsos positivos & 37, entre eles respostas JSON tratadas como HTML, nomes confundidos com segredo e validações
-    que ele não reconhece & 18: 15 de localização e 3
-    segredos excluídos pelo escopo \\
+    Falsos positivos & 57, entre eles respostas JSON tratadas como HTML, nomes confundidos com segredo, cadeias
+    inexistentes e validações que ele não reconhece & 25: 15 de localização, 7 por convenção do gabarito e 3 segredos
+    excluídos pelo escopo \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
 \subsection{Ameaças à validade}
 
-Alguns fatores limitam a generalização dos resultados:
+As ameaças estão agrupadas pelos quatro tipos usuais em estudos experimentais: de construção (se as medidas
+representam o que se quer medir), interna (se outros fatores explicam o resultado), externa (até onde ele pode ser
+generalizado) e de conclusão (se os dados sustentam as conclusões).
+
+\textbf{Validade de construção.}
+\begin{itemize}
+  \item \textbf{Unidade de contagem:} a regra de um item por sink penaliza quem aponta o ponto de montagem em projetos
+  com saída centralizada (17 erros da IA no DVWA). A análise de sensibilidade mostra o tamanho desse efeito.
+  \item \textbf{Convenções do gabarito:} decisões como não contar respostas JSON ou XML como XSS, tratar o nome de
+  arquivo enviado como seguro e aceitar o cabeçalho \texttt{Host} como fonte foram tomadas antes da execução e
+  aplicadas a todos os projetos, mas outros anotadores poderiam decidir de outra forma.
+  \item \textbf{Métricas somadas:} as métricas gerais somam as contagens de todos os projetos, e por isso são
+  dominadas pelos maiores: o bWAPP e o Mutillidae têm 53\% dos itens. Os resultados por fonte e por projeto
+  compensam esse efeito.
+\end{itemize}
+
+\textbf{Validade interna.}
 \begin{itemize}
   \item \textbf{Familiaridade:} os quatro projetos próprios foram gerados com o mesmo modelo avaliado, e a IA teve F1
   de 1,000 neles. O modelo pode reconhecer o próprio estilo de código.
-  \item \textbf{Contaminação:} SARD, DVWA e Mutillidae são públicos e provavelmente fizeram parte do treinamento do
-  modelo. A IA teve F1 de 0,980 no Mutillidae. A neutralização do código reduz, mas não elimina, esse efeito.
-  \item \textbf{Variância:} a IA foi executada uma vez por projeto, então a variação entre execuções não foi medida.
+  \item \textbf{Gabarito:} a revisão dos itens contou com agentes do mesmo modelo avaliado, e a aprovação final foi de
+  uma única pessoa, o autor. A concordância entre anotadores independentes não foi medida. Para reduzir o risco, o
+  gabarito foi congelado antes da execução, e todos os itens que nenhuma abordagem encontrou foram conferidos no código.
+  \item \textbf{Adaptação do código:} a neutralização dos projetos externos e a conversão da API \texttt{mysql\_*}
+  alteram o código original, embora preservem a numeração das linhas, as fontes, os sinks e as proteções.
   \item \textbf{Ambiente da IA:} a versão servida do modelo e as instruções internas do agente não são controladas;
   por isso a versão da ferramenta e as transcrições completas foram guardadas.
-  \item \textbf{Tamanho do conjunto:} as faixas média e grande têm só dois e três projetos, e o Mutillidae concentra
-  74 dos 221 itens. Por isso os resultados são apresentados também por fonte e por projeto.
-  \item \textbf{Unidade de contagem:} a regra de um item por sink penaliza quem aponta o ponto de montagem em
-  projetos com saída centralizada, o que motivou a análise de sensibilidade.
   \item \textbf{Prompt:} ele não trazia exemplo de HTML montado numa variável e impresso em outro arquivo, nem dizia
-  de forma explícita que o valor padrão de \texttt{getenv} também deve ser descartado.
+  de forma explícita que o valor padrão de \texttt{getenv} também deve ser descartado. Por outro lado, ele dá à IA as
+  mesmas regras do algoritmo, o que favorece a comparação, mas não representa um uso sem orientação.
+  \item \textbf{Decisões posteriores:} a análise de sensibilidade e a regra de contagem do escape de SQL entre aspas
+  foram definidas depois dos resultados; a regra vale igualmente para as duas abordagens. O algoritmo não foi ajustado
+  depois de ver os resultados.
+\end{itemize}
+
+\textbf{Validade externa.}
+\begin{itemize}
+  \item \textbf{Contaminação:} SARD, DVWA, Mutillidae e bWAPP são públicos há anos e provavelmente fizeram parte do
+  treinamento do modelo. A IA teve F1 de 0,980 no Mutillidae e de 0,919 no bWAPP. A neutralização reduz, mas não
+  elimina, esse efeito, e o desempenho em código inédito não foi testado.
+  \item \textbf{Representatividade:} os projetos são aplicações vulneráveis de propósito ou casos sintéticos, com
+  densidade de falhas muito maior que a de sistemas reais; o próprio comportamento da nota de segurança, que ficou
+  perto de zero nesses projetos, mostra essa diferença. Os resultados podem não se repetir em código de produção.
+  \item \textbf{Alcance:} o estudo cobre só PHP puro, sem \textit{frameworks}, oito categorias de vulnerabilidade,
+  um modelo de IA e uma configuração do agente.
+\end{itemize}
+
+\textbf{Validade de conclusão.}
+\begin{itemize}
+  \item \textbf{Variância:} a IA foi executada uma vez por projeto, então a variação entre execuções não foi medida.
+  \item \textbf{Tamanho da amostra:} as faixas média e grande têm só dois e quatro projetos, e não foi aplicado teste
+  estatístico de significância. Diferenças pequenas, como na faixa média (0,815 contra 0,816), não devem ser lidas
+  como vantagem de uma abordagem.
 \end{itemize}
 
 %==================================================================================================================
 \section{Conclusão}\label{sec:conclusao}
 
 Este trabalho desenvolveu uma ferramenta de análise estática para projetos PHP, com algoritmo próprio apoiado no
-Psalm e no PHPStan, e a comparou com um agente de IA usado de forma independente, com as mesmas regras, nos mesmos 42
+Psalm e no PHPStan, e a comparou com um agente de IA usado de forma independente, com as mesmas regras, nos mesmos 43
 projetos. Respondendo à pergunta de pesquisa: \textbf{neste conjunto de dados, a IA atual superou o algoritmo de
-análise estática no resultado geral e igualou ou superou o algoritmo em quase todos os recortes}, com F1 de 0,952
-contra 0,768. Os empates aconteceram nos casos
-pequenos e sintéticos, e a vantagem da IA cresceu com o tamanho do projeto e com o fluxo entre arquivos. A hipótese
-de que a IA perderia desempenho em projetos maiores não se confirmou: quem perdeu foi o algoritmo, por depender de
-conhecer o tipo dos objetos para seguir o dado. A única exceção foi o DVWA na regra estrita, em que a IA encontrou as
-falhas, mas apontou a linha em que o HTML é montado, e não a do \texttt{echo}.
+análise estática no resultado geral e igualou ou superou o algoritmo em quase todos os recortes}, com F1 de 0,942
+contra 0,797. Os empates aconteceram nos casos pequenos e sintéticos e na faixa média, e a vantagem da IA foi maior nos
+projetos grandes e no fluxo entre arquivos. A hipótese de que a IA perderia desempenho em projetos maiores não se
+confirmou: sua revocação foi a mesma entre arquivos e no mesmo arquivo, e seu F1 ficou acima de 0,9 em todos os
+projetos grandes. Quem perdeu foi o algoritmo, por depender de conhecer o tipo dos objetos para seguir o dado. A única
+exceção à vantagem da IA foi o DVWA na regra estrita, em que ela encontrou as falhas, mas apontou a linha em que o HTML
+é montado, e não a do \texttt{echo}.
 
 Esses resultados devem ser lidos com cuidado, porque a IA pode ter sido favorecida pela familiaridade com os projetos
 gerados por ela e com projetos públicos conhecidos. A análise estática continua útil onde determinismo, custo baixo,
@@ -958,8 +1083,9 @@ execução local e explicação de cada alerta são importantes.
 
 Como trabalhos futuros, propõe-se: repetir a comparação com vulnerabilidades divulgadas depois da data de corte do
 treinamento do modelo, para separar desempenho de memorização; executar a IA várias vezes por projeto e com outros
-modelos; ampliar o conjunto com mais projetos médios e grandes; e ensinar o algoritmo a resolver o tipo de objetos
-vindos de contêineres de dependências e de variáveis globais. A combinação das duas abordagens também pode ser
+modelos; ampliar o conjunto com mais projetos médios e grandes, de preferência sistemas reais; fazer o algoritmo verificar
+se o valor protegido por um escape de SQL está entre aspas; calibrar os pesos da nota de segurança com dados de
+risco; e ensinar o algoritmo a resolver o tipo de objetos vindos de contêineres de dependências e de variáveis globais. A combinação das duas abordagens também pode ser
 estudada, agora como possibilidade, e não como premissa.
 
 %------------------------------------------------------------------------------------------------------------------

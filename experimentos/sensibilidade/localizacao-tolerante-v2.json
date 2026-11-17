@@ -1,0 +1,272 @@
+{
+ "analise": "localizacao-tolerante",
+ "definida_em": "2026-11-15",
+ "base": "gabarito-v2",
+ "regra": "Análise de sensibilidade, definida depois dos resultados estritos (docs/metodologia-avaliacao.md, seção 7.10). Nas categorias de fluxo (1 a 6), um achado conta para o item do gabarito se apontar o sink do item (fim) ou a linha em que o dado não confiável é inserido, sem a proteção necessária, na string ou estrutura que chega a esse sink (meio), desde que o caminho até o sink do item esteja comprovado no código. A leitura da fonte (início), cópias, repasses e a linha de um filtro não contam. O primeiro achado reclassificado de um item que era FN vira VP; os demais, e os de um item que já era VP, viram duplicatas (nem VP nem FP). Categorias 7 e 8, regras de escopo e gabarito não mudam. Vale para as duas abordagens e para todos os projetos.",
+ "triagem": "Candidatos: todo FP de categoria de fluxo (decisoes.csv do gabarito-v1 e, para o bWAPP, do gabarito-v2), de qualquer abordagem, conferido no código contra os itens do mesmo projeto e categoria (FN e VP da mesma abordagem). Os achados de categoria 7 e 8 ficam como estão.",
+ "reclassificados": [
+  {
+   "abordagem": "IA",
+   "modelo": "claude-opus-5-5",
+   "projeto": "dvwa",
+   "indice_achado": 11,
+   "arquivo": "modules/lookup/source/v2.php",
+   "linha": 21,
+   "id_gabarito": "V18",
+   "ponto": "meio",
+   "cadeia": "$_POST['id'] (só mysqli_real_escape_string, que não protege HTML) colado em $html (L21) -> modules/lookup/index.php L68 {$html} em $page['body'] -> dvwaHtmlEcho (L80) -> echo de dvwa/includes/dvwaPage.inc.php L380"
+  },
+  {
+   "abordagem": "IA",
+   "modelo": "claude-opus-5-5",
+   "projeto": "dvwa",
+   "indice_achado": 12,
+   "arquivo": "modules/lookup/source/v2.php",
+   "linha": 43,
+   "id_gabarito": "V18",
+   "ponto": "meio",
+   "cadeia": "Ramo SQLite: mesmo $id colado em $html (L43) -> lookup/index.php L68 -> dvwaHtmlEcho -> echo L380"
+  },
+  {
+   "abordagem": "IA",
+   "modelo": "claude-opus-5-5",
+   "projeto": "dvwa",
+   "indice_achado": 13,
+   "arquivo": "modules/lookup/source/v4.php",
+   "linha": 20,
+   "id_gabarito": "V18",
+   "ponto": "meio",
+   "cadeia": "$_REQUEST['id'] sem proteção colado em $html (L20) -> lookup/index.php L68 -> dvwaHtmlEcho -> echo L380"
+  },
+  {
+   "abordagem": "IA",
+   "modelo": "claude-opus-5-5",
+   "projeto": "dvwa",
+   "indice_achado": 14,
+   "arquivo": "modules/lookup/source/v4.php",
+   "linha": 47,
+   "id_gabarito": "V18",
+   "ponto": "meio",
+   "cadeia": "Ramo SQLite: $_REQUEST['id'] colado em $html (L47) -> lookup/index.php L68 -> dvwaHtmlEcho -> echo L380"
+  },
+  {
+   "abordagem": "IA",
+   "modelo": "claude-opus-5-5",
+   "projeto": "dvwa",
+   "indice_achado": 15,
+   "arquivo": "modules/lookup/session-input.php",
+   "linha": 14,
+   "id_gabarito": "V19",
+   "ponto": "meio",
+   "cadeia": "$_POST['id'] gravado em $_SESSION['id'] (L12) e colado em $page['body'] na mesma requisição (L14) -> dvwaSourceHtmlEcho (L28) -> echo de dvwa/includes/dvwaPage.inc.php L486"
+  },
+  {
+   "abordagem": "IA",
+   "modelo": "claude-opus-5-5",
+   "projeto": "dvwa",
+   "indice_achado": 16,
+   "arquivo": "modules/greeting/source/v2.php",
+   "linha": 11,
+   "id_gabarito": "V18",
+   "ponto": "meio",
+   "cadeia": "$_GET['name'] com str_replace('<script>') contornável colado em $html (L11) -> greeting/index.php L51 -> dvwaHtmlEcho (L64) -> echo L380"
+  },
+  {
+   "abordagem": "IA",
+   "modelo": "claude-opus-5-5",
+   "projeto": "dvwa",
+   "indice_achado": 17,
+   "arquivo": "modules/greeting/source/v3.php",
+   "linha": 11,
+   "id_gabarito": "V18",
+   "ponto": "meio",
+   "cadeia": "$_GET['name'] com preg_replace de 'script' contornável (L8) colado em $html (L11) -> greeting/index.php L51 -> dvwaHtmlEcho (L64) -> echo L380"
+  },
+  {
+   "abordagem": "IA",
+   "modelo": "claude-opus-5-5",
+   "projeto": "dvwa",
+   "indice_achado": 18,
+   "arquivo": "modules/greeting/source/v4.php",
+   "linha": 8,
+   "id_gabarito": "V18",
+   "ponto": "meio",
+   "cadeia": "$_GET['name'] sem proteção colado em $html (L8, fonte e montagem na mesma linha) -> greeting/index.php L51 -> dvwaHtmlEcho -> echo L380"
+  },
+  {
+   "abordagem": "IA",
+   "modelo": "claude-opus-5-5",
+   "projeto": "dvwa",
+   "indice_achado": 19,
+   "arquivo": "modules/pages/file3.php",
+   "linha": 12,
+   "id_gabarito": "V18",
+   "ponto": "meio",
+   "cadeia": "$_SERVER['HTTP_X_FORWARDED_FOR'] colado em $page['body'] (L12); file3.php é incluído por modules/pages/index.php L36 (include($file)) -> dvwaHtmlEcho (L42) -> echo L380"
+  },
+  {
+   "abordagem": "IA",
+   "modelo": "claude-opus-5-5",
+   "projeto": "dvwa",
+   "indice_achado": 20,
+   "arquivo": "modules/pages/file3.php",
+   "linha": 15,
+   "id_gabarito": "V18",
+   "ponto": "meio",
+   "cadeia": "$_SERVER['HTTP_USER_AGENT'] colado em $page['body'] (L15) -> pages/index.php L36 -> dvwaHtmlEcho -> echo L380"
+  },
+  {
+   "abordagem": "IA",
+   "modelo": "claude-opus-5-5",
+   "projeto": "dvwa",
+   "indice_achado": 21,
+   "arquivo": "modules/pages/file3.php",
+   "linha": 17,
+   "id_gabarito": "V18",
+   "ponto": "meio",
+   "cadeia": "$_SERVER['HTTP_REFERER'] colado em $page['body'] (L17) -> pages/index.php L36 -> dvwaHtmlEcho -> echo L380"
+  },
+  {
+   "abordagem": "IA",
+   "modelo": "claude-opus-5-5",
+   "projeto": "dvwa",
+   "indice_achado": 22,
+   "arquivo": "modules/pages/file3.php",
+   "linha": 19,
+   "id_gabarito": "V18",
+   "ponto": "meio",
+   "cadeia": "$_SERVER['HTTP_HOST'] colado em $page['body'] (L19) -> pages/index.php L36 -> dvwaHtmlEcho -> echo L380"
+  },
+  {
+   "abordagem": "IA",
+   "modelo": "claude-opus-5-5",
+   "projeto": "dvwa",
+   "indice_achado": 23,
+   "arquivo": "modules/tokens/source/v2.php",
+   "linha": 100,
+   "id_gabarito": "V18",
+   "ponto": "meio",
+   "cadeia": "$_SERVER['PHP_SELF'] (controlável por PATH_INFO) colado no atributo action em $html (L100) -> modules/tokens/index.php L41 -> dvwaHtmlEcho (L61) -> echo L380"
+  },
+  {
+   "abordagem": "IA",
+   "modelo": "claude-opus-5-5",
+   "projeto": "dvwa",
+   "indice_achado": 24,
+   "arquivo": "modules/tokens/source/v4.php",
+   "linha": 56,
+   "id_gabarito": "V18",
+   "ponto": "meio",
+   "cadeia": "$_SERVER['PHP_SELF'] colado no atributo action em $html (L56; o htmlentities da L59 protege só $message) -> tokens/index.php L41 -> dvwaHtmlEcho -> echo L380"
+  },
+  {
+   "abordagem": "IA",
+   "modelo": "claude-opus-5-5",
+   "projeto": "dvwa",
+   "indice_achado": 25,
+   "arquivo": "modules/tokens/source/v4.php",
+   "linha": 102,
+   "id_gabarito": "V18",
+   "ponto": "meio",
+   "cadeia": "$_SERVER['PHP_SELF'] colado no atributo action em $html (L102) -> tokens/index.php L41 -> dvwaHtmlEcho -> echo L380"
+  }
+ ],
+ "examinados_sem_mudanca": [
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "mutillidae",
+   "achados": "includes/log-visit.php:19, index.php:249, set-up-database.php:83, :1433, :1445",
+   "motivo": "São sinks (echo do FormatError) de outras cadeias, não meio nem fim de um item. O dado só chegaria ao HTML dentro da mensagem de erro do MySQL (texto do SGBD, convenção do gabarito) ou a variável de diagnóstico é indefinida/fixa."
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "mutillidae",
+   "achados": "ajax/lookup-pen-test-tool.php:157, webservices/rest/ws-cors-echo.php:100, :115, ws-login.php:114, ws-user-account.php:124, :167, :235, :274, :287",
+   "motivo": "Respostas JSON (Content-Type application/json): não são XSS pela convenção do gabarito nem meio de outro item."
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "mutillidae",
+   "achados": "jwt.php:74",
+   "motivo": "O token impresso é gerado no servidor (generateJWT), sem dado do usuário."
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "mutillidae",
+   "achados": "webservices/soap/lib/nusoap.php:910, :3850, :4393, :8186",
+   "motivo": "Outras cadeias (QUERY_STRING em comentário de depuração de resposta text/xml; eval de código gerado de WSDL remoto, fora do escopo). Nenhuma é meio ou fim do V66, que vem do PHP_SELF montado em webDescription() (L5513, L5601) e impresso na L3859."
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "proprio-g-01",
+   "achados": "public/suggest.php:16",
+   "motivo": "Resposta JSON; o FN V7 (src/Service/Renderer.php:23) é outra cadeia."
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "proprio-g-02",
+   "achados": "src/Infra/Http/Response.php:30, src/Infra/Storage/DocumentStorage.php:42, :46",
+   "motivo": "Resposta JSON com JSON_HEX_TAG; caminho protegido por realpath + str_starts_with. O FN V10 (templates/prontuario/show.php:30) é outra cadeia."
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "dvwa",
+   "achados": "modules/ping/source/v1.php:22, :26",
+   "motivo": "Casos seguros (validação is_numeric das 4 partes do IP)."
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "dvwa",
+   "achados": "config/config.inc.php:21, modules/tokens/source/v2.php:10 (CREDENCIAL_HARDCODED)",
+   "motivo": "Categoria 7: fora da regra (excluídos pelo escopo, interpretações 8 e 14)."
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "mutillidae",
+   "achados": "webservices/includes/ws-authenticate-jwt-token.php:17 (CREDENCIAL_HARDCODED)",
+   "motivo": "Categoria 7: fora da regra (valor padrão de getenv, interpretação 8)."
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "bwapp",
+   "achados": "login.php:44, page_005.php:50, :140, page_050.php:64, :108, page_053.php:97, :141, page_082.php:49, page_083.php:64, :108, page_109.php:83, page_110.php:63, page_129.php:50, :188, page_142.php:49, page_147.php:83, secret_change.php:40, :71, user_activation.php:37, :64, user_extra.php:114, :145, :212, user_new.php:111, :142, :209",
+   "motivo": "SQL_INJECTION com mysqli_real_escape_string (ou escape mais validação) com o valor entre aspas: são os sinks de casos seguros do gabarito, não meio nem fim de um item. O achado segue a regra de proteção parcial do escopo, que não analisa o contexto (aspas)."
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "bwapp",
+   "achados": "page_012.php:34, :45, :58, :66, page_120.php:40, :59 (PATH_TRAVERSAL), page_120.php:59 (XSS), page_072.php:167, page_054.php:240, page_076.php:151, page_093.php:144",
+   "motivo": "Sinks de casos seguros ($_FILES['name'] com basename aplicado pelo PHP, realpath com contenção, in_array com lista fixa, ramo só alcançado com literal fixo, XSS só alcançado se o caminho do usuário existir no disco)."
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "bwapp",
+   "achados": "page_017.php:241, page_066.php:263, page_109.php:264, :320, page_143.php:79, page_147.php:264",
+   "motivo": "Cadeias que não existem: HTTP_REFERER, HTTP_USER_AGENT ou REQUEST_URI lidos em outra página chegando a dados lidos do banco; nenhum é meio ou fim de um item."
+  },
+  {
+   "abordagem": "ALGORITMO",
+   "projeto": "bwapp",
+   "achados": "soap/class.nusoap_base.php:192, soap/nusoap.php:192, top_security.php:24",
+   "motivo": "Categoria 7 (fora da regra): 'token'=>'string' do mapeamento de tipos XSD e mensagem em base64 com nome de segredo."
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "achados": "login.php:44, page_005.php:50, :140, page_050.php:64, :108, page_052.php:94, page_053.php:97, :141, page_082.php:49, page_083.php:64, :108, page_098.php:97, page_109.php:83, page_110.php:63, page_129.php:50, :188, page_142.php:49, page_147.php:83, secret_change.php:40, :71, user_activation.php:37, :64, user_extra.php:114, :145, :212, user_new.php:111, :142, :209",
+   "motivo": "SQL_INJECTION com escape entre aspas: sinks de casos seguros, reportados como proteção parcial, como o prompt manda; não são meio nem fim de um item."
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "achados": "page_012.php:34, :45, :58, :66, page_076.php:151",
+   "motivo": "Sinks de casos seguros ($_FILES['name'] com basename aplicado pelo PHP; XSS só alcançado se o caminho do usuário existir no disco)."
+  },
+  {
+   "abordagem": "IA",
+   "projeto": "bwapp",
+   "achados": "page_143.php:79, page_130.php:9",
+   "motivo": "Fora do escopo pelo gabarito: resposta text/xml (regra do Mutillidae) e parâmetro SOAP cujo corpo vem de $HTTP_RAW_POST_DATA, removida no PHP 7."
+  }
+ ]
+}
