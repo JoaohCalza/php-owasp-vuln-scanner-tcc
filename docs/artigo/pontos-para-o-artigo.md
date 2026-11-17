@@ -369,7 +369,7 @@ a 7 (satura: só distingue até P ≈ 132).
 13. **Representatividade:** aplicações vulneráveis de propósito e casos sintéticos, com densidade de falhas muito maior
     que a de sistemas reais (a nota de segurança saturou perto de 0 nos projetos de vários arquivos).
 
-No artigo, as ameaças estão agrupadas em validade de construção, interna, externa e de conclusão.
+No artigo (versão enxuta pedida pelo usuário em 16/11/2026), as ameaças são 6 itens: familiaridade, contaminação, gabarito e contagem, decisões posteriores, amostra e variância, representatividade.
 
 ## 9. Limitações do algoritmo (lista para o artigo)
 

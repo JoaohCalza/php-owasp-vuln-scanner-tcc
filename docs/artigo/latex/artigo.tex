@@ -64,7 +64,7 @@ it with an artificial intelligence agent (Claude Opus 5.5) used independently. B
 projects, with 314 known vulnerabilities, 110 of them involving data flow across files. \textbf{Results}: the
 algorithm reached an F1-score of 0.797 and the agent 0.942. On large projects the algorithm dropped to 0.749, while
 the agent stayed at 0.959; on cross-file flows, recall was 0.682 and 0.964. Only 10 of the agent's 37 errors were
-missed vulnerabilities; most were about where to point the flaw. \textbf{Conclusions}: on this dataset, the agent
+missed vulnerabilities; the largest group was about where to point the flaw. \textbf{Conclusions}: on this dataset, the agent
 matched or outperformed static analysis and did not lose performance as projects grew. The result may be favored by
 the model's familiarity with public and self-generated projects. Static analysis remains deterministic, local, and
 inexpensive.
@@ -77,12 +77,12 @@ Artificial intelligence; Large language models; PHP; Static analysis; Vulnerabil
 \begin{resumo}
 \textbf{Contexto}: aplicações web em PHP ainda têm falhas de injeção e segredos escritos no código. Este trabalho
 desenvolveu uma ferramenta de análise estática que detecta oito tipos de vulnerabilidade do OWASP Top
-10:2025, com regras próprias apoiadas no Psalm e no PHPStan, e a comparou com um agente de inteligência artificial
+10:2025, com regras próprias e o apoio do Psalm e do PHPStan, e a comparou com um agente de inteligência artificial
 (Claude Opus 5.5) usado de forma independente. As duas abordagens analisaram os mesmos 43 projetos, com 314
 vulnerabilidades conhecidas, 110 delas com fluxo de dados entre arquivos. \textbf{Resultados}: o algoritmo obteve F1
 de 0,797 e o agente, de 0,942. Nos projetos grandes, o algoritmo caiu para 0,749 e o agente ficou em 0,959; no fluxo
-entre arquivos, a revocação foi de 0,682 e 0,964. Só 10 dos 37 erros do agente foram falhas não detectadas; a maioria
-foi de localização. \textbf{Conclusões}: neste conjunto de dados, o agente igualou ou superou a análise estática e não
+entre arquivos, a revocação foi de 0,682 e 0,964. Só 10 dos 37 erros do agente foram falhas não detectadas; o maior
+grupo foi de localização. \textbf{Conclusões}: neste conjunto de dados, o agente igualou ou superou a análise estática e não
 perdeu desempenho com o tamanho dos projetos, resultado que pode ter sido favorecido pela familiaridade do modelo com
 os projetos. A análise estática continua determinística, local e barata.
 \end{resumo}
@@ -1008,66 +1008,29 @@ As duas abordagens empataram nos casos pequenos e sintéticos do SARD e na sever
 
 \subsection{Ameaças à validade}
 
-As ameaças estão agrupadas pelos quatro tipos usuais em estudos experimentais: de construção (se as medidas
-representam o que se quer medir), interna (se outros fatores explicam o resultado), externa (até onde ele pode ser
-generalizado) e de conclusão (se os dados sustentam as conclusões).
-
-\textbf{Validade de construção.}
-\begin{itemize}
-  \item \textbf{Unidade de contagem:} a regra de um item por sink penaliza quem aponta o ponto de montagem em projetos
-  com saída centralizada (17 erros da IA no DVWA). A análise de sensibilidade mostra o tamanho desse efeito.
-  \item \textbf{Convenções do gabarito:} decisões como não contar respostas JSON ou XML como XSS, tratar o nome de
-  arquivo enviado como seguro e aceitar o cabeçalho \texttt{Host} como fonte foram tomadas antes da execução e
-  aplicadas a todos os projetos, mas outros anotadores poderiam decidir de outra forma.
-  \item \textbf{Métricas somadas:} as métricas gerais somam as contagens de todos os projetos, e por isso são
-  dominadas pelos maiores: o bWAPP e o Mutillidae têm 53\% dos itens. Os resultados por fonte e por projeto
-  compensam esse efeito.
-\end{itemize}
-
-\textbf{Validade interna.}
+Alguns fatores limitam a generalização dos resultados:
 \begin{itemize}
   \item \textbf{Familiaridade:} os quatro projetos próprios foram gerados com o mesmo modelo avaliado, e a IA teve F1
   de 1,000 neles. O modelo pode reconhecer o próprio estilo de código.
-  \item \textbf{Gabarito:} a revisão dos itens contou com agentes do mesmo modelo avaliado, e a aprovação final foi de
-  uma única pessoa, o autor. A concordância entre anotadores independentes não foi medida. Para reduzir o risco, o
-  gabarito foi congelado antes da execução, e todos os itens que nenhuma abordagem encontrou foram conferidos no código.
-  \item \textbf{Adaptação do código:} a neutralização dos projetos externos e a conversão da API \texttt{mysql\_*}
-  alteram o código original, embora preservem a numeração das linhas, as fontes, os sinks e as proteções.
-  \item \textbf{Ambiente da IA:} a versão servida do modelo e as instruções internas do agente não são controladas;
-  por isso a versão da ferramenta e as transcrições completas foram guardadas.
-  \item \textbf{Prompt:} ele não trazia exemplo de HTML montado numa variável e impresso em outro arquivo, nem dizia
-  de forma explícita que o valor padrão de \texttt{getenv} também deve ser descartado. Por outro lado, ele dá à IA as
-  mesmas regras do algoritmo, o que favorece a comparação, mas não representa um uso sem orientação.
+  \item \textbf{Contaminação:} SARD, DVWA, Mutillidae e bWAPP são públicos e provavelmente fizeram parte do
+  treinamento do modelo (F1 da IA de 0,980 no Mutillidae e de 0,919 no bWAPP). A neutralização reduz, mas não elimina,
+  esse efeito, e o desempenho em código inédito não foi testado.
+  \item \textbf{Gabarito e contagem:} o gabarito foi aprovado por uma única pessoa, com apoio de agentes do mesmo
+  modelo avaliado, e congelado antes da execução. A regra de um item por sink penaliza quem aponta o ponto de montagem
+  (17 erros da IA no DVWA), o que motivou a análise de sensibilidade.
   \item \textbf{Decisões posteriores:} a análise de sensibilidade e a regra de contagem do escape de SQL entre aspas
-  foram definidas depois dos resultados; a regra vale igualmente para as duas abordagens. O algoritmo não foi ajustado
-  depois de ver os resultados.
-\end{itemize}
-
-\textbf{Validade externa.}
-\begin{itemize}
-  \item \textbf{Contaminação:} SARD, DVWA, Mutillidae e bWAPP são públicos há anos e provavelmente fizeram parte do
-  treinamento do modelo. A IA teve F1 de 0,980 no Mutillidae e de 0,919 no bWAPP. A neutralização reduz, mas não
-  elimina, esse efeito, e o desempenho em código inédito não foi testado.
-  \item \textbf{Representatividade:} os projetos são aplicações vulneráveis de propósito ou casos sintéticos, com
-  densidade de falhas muito maior que a de sistemas reais; o próprio comportamento da nota de segurança, que ficou
-  perto de zero nesses projetos, mostra essa diferença. Os resultados podem não se repetir em código de produção.
-  \item \textbf{Alcance:} o estudo cobre só PHP puro, sem \textit{frameworks}, oito categorias de vulnerabilidade,
-  um modelo de IA e uma configuração do agente.
-\end{itemize}
-
-\textbf{Validade de conclusão.}
-\begin{itemize}
-  \item \textbf{Variância:} a IA foi executada uma vez por projeto, então a variação entre execuções não foi medida.
-  \item \textbf{Tamanho da amostra:} as faixas média e grande têm só dois e quatro projetos, e não foi aplicado teste
-  estatístico de significância. Diferenças pequenas, como na faixa média (0,815 contra 0,816), não devem ser lidas
-  como vantagem de uma abordagem.
+  foram definidas depois dos resultados e valem igualmente para as duas abordagens. O algoritmo não foi ajustado.
+  \item \textbf{Amostra e variância:} as faixas média e grande têm só dois e quatro projetos, o bWAPP e o Mutillidae
+  concentram 53\% dos itens, não foi aplicado teste de significância e a IA foi executada uma vez por projeto.
+  \item \textbf{Representatividade:} os projetos são aplicações vulneráveis de propósito ou casos sintéticos, em PHP
+  puro, com densidade de falhas maior que a de sistemas reais; os resultados podem não se repetir em código de produção.
 \end{itemize}
 
 %==================================================================================================================
 \section{Conclusão}\label{sec:conclusao}
 
-Este trabalho desenvolveu uma ferramenta de análise estática para projetos PHP, com algoritmo próprio apoiado no
-Psalm e no PHPStan, e a comparou com um agente de IA usado de forma independente, com as mesmas regras, nos mesmos 43
+Este trabalho desenvolveu uma ferramenta de análise estática para projetos PHP, com algoritmo próprio e o apoio do
+Psalm e do PHPStan, e a comparou com um agente de IA usado de forma independente, com as mesmas regras, nos mesmos 43
 projetos. Respondendo à pergunta de pesquisa: \textbf{neste conjunto de dados, a IA atual superou o algoritmo de
 análise estática no resultado geral e igualou ou superou o algoritmo em quase todos os recortes}, com F1 de 0,942
 contra 0,797. Os empates aconteceram nos casos pequenos e sintéticos e na faixa média, e a vantagem da IA foi maior nos
