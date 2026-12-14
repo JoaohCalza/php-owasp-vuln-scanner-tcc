@@ -314,9 +314,11 @@ a 7 (satura: só distingue até P ≈ 132).
    usado; a IA aponta onde está o defeito**, como um revisor humano.
 4. **Erros da IA por tipo (37):** 17 de localização (DVWA), 7 FP
    de casos seguros ou fora do escopo por convenção do gabarito (bWAPP: `$_FILES['name']` ×4, XSS só alcançável se o
-   caminho existir, resposta XML, SOAP via `$HTTP_RAW_POST_DATA`), 3 de escopo (segredos reais que as regras excluem) e
-   só **10 falhas reais de detecção** (Mutillidae V72 e V74; bWAPP: 3 XSS em que o dado passa só por escape de SQL, 2
-   de cookies impressos, 2 de Path Traversal em função, 1 do NuSOAP).
+   caminho existir, resposta XML, SOAP via `$HTTP_RAW_POST_DATA`), 3 de escopo (segredos reais que as regras excluem),
+   2 de sink vizinho (bWAPP, Path Traversal: a IA apontou o `opendir`/`fopen` e não o `file_exists`/`is_file` três
+   linhas antes, que o gabarito conta à parte) e só **8 falhas reais de detecção**, todas XSS (Mutillidae V72 e V74;
+   bWAPP: 3 em que o dado passa só por escape de SQL, 2 de cookies impressos, 1 do NuSOAP). Concordância: dos 12 FN
+   da IA, 7 o algoritmo achou (5 XSS do bWAPP, `page_076` e o `echo` central V18 do DVWA) e 5 nenhuma achou.
 5. **Por que o algoritmo perde fluxos entre arquivos:** não é bug (os padrões cobertos nos testes funcionam: função,
    método estático, objeto injetado com tipo, global antes de `include`). É limitação da taint analysis baseada em
    tipos: quando o tipo do objeto se perde, o Psalm não sabe qual método é chamado e o rastro some. Casos conferidos:

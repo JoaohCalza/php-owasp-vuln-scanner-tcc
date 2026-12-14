@@ -63,7 +63,7 @@ types from the OWASP Top 10:2025, using its own rules on top of the Psalm taint 
 it with an artificial intelligence agent (Claude Opus 5.5) used independently. Both approaches analyzed the same 43
 projects, with 314 known vulnerabilities, 110 of them involving data flow across files. \textbf{Results}: the
 algorithm reached an F1-score of 0.797 and the agent 0.942. On large projects the algorithm dropped to 0.749, while
-the agent stayed at 0.959; on cross-file flows, recall was 0.682 and 0.964. Only 10 of the agent's 37 errors were
+the agent stayed at 0.959; on cross-file flows, recall was 0.682 and 0.964. Only 8 of the agent's 37 errors were
 missed vulnerabilities; the largest group was about where to point the flaw. \textbf{Conclusions}: on this dataset, the agent
 matched or outperformed static analysis and did not lose performance as projects grew. The result may be favored by
 the model's familiarity with public and self-generated projects. Static analysis remains deterministic, local, and
@@ -81,7 +81,7 @@ desenvolveu uma ferramenta de análise estática que detecta oito tipos de vulne
 (Claude Opus 5.5) usado de forma independente. As duas abordagens analisaram os mesmos 43 projetos, com 314
 vulnerabilidades conhecidas, 110 delas com fluxo de dados entre arquivos. \textbf{Resultados}: o algoritmo obteve F1
 de 0,797 e o agente, de 0,942. Nos projetos grandes, o algoritmo caiu para 0,749 e o agente ficou em 0,959; no fluxo
-entre arquivos, a revocação foi de 0,682 e 0,964. Só 10 dos 37 erros do agente foram falhas não detectadas; o maior
+entre arquivos, a revocação foi de 0,682 e 0,964. Só 8 dos 37 erros do agente foram falhas não detectadas; o maior
 grupo foi de localização. \textbf{Conclusões}: neste conjunto de dados, o agente igualou ou superou a análise estática e não
 perdeu desempenho com o tamanho dos projetos, resultado que pode ter sido favorecido pela familiaridade do modelo com
 os projetos. A análise estática continua determinística, local e barata.
@@ -168,9 +168,8 @@ A \autoref{fig:fluxo} mostra um caso real do conjunto de dados deste trabalho, e
 arquivos. O termo de busca digitado pelo usuário é lido na página de busca, passa por um serviço que monta um trecho
 da consulta SQL, segue para um repositório que completa a consulta e chega, por fim, à classe de banco de dados, onde
 é executado. Nenhum desses arquivos parece perigoso quando lido sozinho; a falha só aparece quando o caminho inteiro
-é seguido. O mesmo trecho também traz duas armadilhas para quem analisa: o \texttt{\$status} só é usado se estiver
-numa lista fixa de valores permitidos, e o termo exibido na página passa pela função de escape \texttt{e()}. Os dois
-são seguros e não devem ser apontados.
+é seguido. O exemplo também traz uma situação que não deve ser apontada: o \texttt{\$status} só é utilizado se
+estiver em uma lista fixa de valores permitidos, portanto essa entrada está protegida.
 
 \begin{figure}[htb]
 \begin{lstlisting}[style=php]
@@ -313,7 +312,7 @@ e a injeção de SQL, os dois CWEs com mais vulnerabilidades registradas na cate
 
 \subsection{Arquitetura}
 
-A ferramenta foi escrita em PHP 8.3, sem \textit{framework}, e roda em contêineres Docker, com PostgreSQL para guardar
+A ferramenta foi escrita em PHP 8.3, sem \textit{framework}, e roda em contêineres Docker, com PostgreSQL 16 para guardar
 o histórico. O algoritmo é uma biblioteca separada da interface: ele recebe uma pasta e devolve um JSON. A interface
 web e a linha de comando usada nos experimentos chamam exatamente o mesmo código. A \autoref{fig:arquitetura} mostra
 o caminho de uma análise.
@@ -514,8 +513,9 @@ de um arquivo da \textit{PHP Vulnerability Test Suite} do NIST SARD \citep{SARD}
 três aplicações vulneráveis de propósito, o DVWA \citep{DVWA} e o OWASP Mutillidae II \citep{Mutillidae}, recortados
 para o escopo, e o bWAPP 2.2 \citep{bWAPP}, analisado inteiro, inclusive a biblioteca de serviços web que ele traz; e
 quatro projetos próprios, criados para o trabalho com o auxílio do mesmo modelo de IA avaliado, com fluxos de um a
-cinco saltos entre arquivos, proteções parciais e iscas. Nos projetos externos, foram removidos comentários e nomes
-de arquivos, funções e textos que entregavam a falha, sem mudar a numeração das linhas. No SARD e no bWAPP, as
+cinco saltos entre arquivos, proteções parciais e iscas. Nos projetos externos, os comentários foram retirados e os nomes
+de arquivos, pastas e funções e os textos que indicavam a falha foram trocados por nomes neutros; a lógica do código e
+a numeração das linhas não mudaram. No SARD e no bWAPP, as
 chamadas à API \texttt{mysql\_*}, removida no PHP 7.0 e fora das versões-alvo, foram convertidas para a equivalente
 \texttt{mysqli\_*} na mesma linha, sem mudar a montagem das consultas nem as proteções.
 
@@ -862,9 +862,12 @@ sem escape. Só dois itens do bWAPP escaparam das duas.
 
 \subsection{Os erros da IA}
 
-A IA cometeu 37 erros na regra estrita (25 falsos positivos e 12 falsos negativos), mas só 10 foram vulnerabilidades
-não encontradas (\autoref{tab:erros}): dois XSS no Mutillidae em que o dado do usuário entra na mensagem de uma
-exceção, que o algoritmo também não encontrou, e oito itens do bWAPP. Três erros foram segredos reais que as regras do
+A IA cometeu 37 erros na regra estrita (25 falsos positivos e 12 falsos negativos), mas só 8 foram vulnerabilidades
+não encontradas (\autoref{tab:erros}), todas XSS: cinco no bWAPP, em que o valor tinha só escape de SQL ou vinha de
+cookies; um dentro da biblioteca NuSOAP, também no bWAPP; e dois no Mutillidae, em que o dado do usuário entra na
+mensagem de uma exceção. O algoritmo encontrou os cinco primeiros, mas também não encontrou os outros três. Em dois
+itens do bWAPP, a IA encontrou a travessia de caminho, mas apontou a abertura do arquivo ou do diretório, que também
+é um item do gabarito e contou como acerto, e não a verificação feita três linhas antes, que o gabarito conta como um sink separado. Três erros foram segredos reais que as regras do
 escopo excluem, como o valor padrão usado quando uma variável de ambiente não existe
 (\texttt{getenv(\textquotesingle X\textquotesingle) ?: \textquotesingle senha\textquotesingle}), e sete foram
 casos que o gabarito trata como seguros ou fora do escopo por convenção, como o nome de arquivo enviado, ao qual o
@@ -882,7 +885,8 @@ PHP já aplica \texttt{basename}, e uma resposta em XML.
     Localização: falha real apontada onde o HTML é montado, e não no \texttt{echo} (DVWA) & 15 FP + 2 FN & 0 \\
     Caso seguro ou fora do escopo por convenção do gabarito & 7 FP & 7 FP \\
     Escopo: segredo real excluído pelas regras & 3 FP & 3 FP \\
-    Vulnerabilidade não encontrada & 10 FN & 10 FN \\
+    Sink vizinho não apontado: verificação três linhas antes do sink reportado (bWAPP) & 2 FN & 2 FN \\
+    Vulnerabilidade não encontrada & 8 FN & 8 FN \\
     \midrule
     Total da IA & 37 & 20 \\
     Total do algoritmo (57 FP + 68 FN) & 125 & 125 \\
@@ -927,6 +931,13 @@ apontava o meio de uma falha que ele tivesse perdido. No bWAPP, nenhum achado da
 análise: todos os falsos positivos apontavam o sink de um caso seguro, uma cadeia inexistente ou um ponto fora do
 escopo. O resultado oficial continua sendo o da regra estrita, pois o
 \textit{prompt} pedia a linha do sink de forma explícita.
+
+Em resumo, dos 12 itens que contaram como perdidos pela IA, só oito foram falhas que ela não viu; nos outros quatro,
+os dois \texttt{echo} centrais do DVWA e as duas verificações do bWAPP, ela encontrou a falha e apontou outra linha.
+Na comparação item a item (\autoref{tab:concordancia}), o algoritmo encontrou sete desses 12: os cinco XSS do bWAPP,
+uma das verificações do bWAPP e um dos \texttt{echo} do DVWA. Os outros cinco escaparam das duas abordagens: os dois
+XSS do Mutillidae que passam pela mensagem de uma exceção, o XSS da biblioteca NuSOAP, a outra verificação do bWAPP e
+o outro \texttt{echo} do DVWA.
 
 \subsection{Por que o algoritmo perde fluxos entre arquivos}
 
@@ -998,7 +1009,7 @@ As duas abordagens empataram nos casos pequenos e sintéticos do SARD e na sever
     Repetição & Saídas idênticas byte a byte & Uma execução; variação não medida \\
     Onde roda & No próprio computador & Em serviço externo \\
     Explicação & Caminho do dado da fonte ao sink & Descrição em texto \\
-    Linha apontada & Sempre a do sink & 17 erros de localização (DVWA) \\
+    Linha apontada & Sempre a do sink & 19 erros: 17 de localização (DVWA) e 2 de sink vizinho (bWAPP) \\
     Falsos positivos & 57, entre eles respostas JSON tratadas como HTML, nomes confundidos com segredo, cadeias
     inexistentes e validações que ele não reconhece & 25: 15 de localização, 7 por convenção do gabarito e 3 segredos
     excluídos pelo escopo \\
@@ -1038,7 +1049,8 @@ projetos grandes e no fluxo entre arquivos. A hipótese de que a IA perderia des
 confirmou: sua revocação foi a mesma entre arquivos e no mesmo arquivo, e seu F1 ficou acima de 0,9 em todos os
 projetos grandes. Quem perdeu foi o algoritmo, por depender de conhecer o tipo dos objetos para seguir o dado. A única
 exceção à vantagem da IA foi o DVWA na regra estrita, em que ela encontrou as falhas, mas apontou a linha em que o HTML
-é montado, e não a do \texttt{echo}.
+é montado, e não a do \texttt{echo}. Na regra estrita, 12 dos 314 itens contaram como perdidos pela IA, mas só
+oito foram falhas que ela não viu; nos outros quatro, ela encontrou a falha e apontou outra linha.
 
 Esses resultados devem ser lidos com cuidado, porque a IA pode ter sido favorecida pela familiaridade com os projetos
 gerados por ela e com projetos públicos conhecidos. A análise estática continua útil onde determinismo, custo baixo,

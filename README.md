@@ -55,9 +55,10 @@ desempenho conforme os projetos crescem e o fluxo de dados passa por vários arq
 
 ## Artigo
 
-O artigo do TCC, no modelo da UPF, está em [`docs/artigo/latex/`](docs/artigo/latex/) (código LaTeX e referências).
+**[Ler o artigo em PDF](docs/artigo/Artigo_TCC_Joao_Henrique_Calza.pdf)**: *Análise estática versus inteligência
+artificial na detecção de vulnerabilidades em projetos PHP com múltiplos arquivos* (UPF, dezembro de 2026).
 
-> O PDF final será publicado nesta seção.
+O código LaTeX, no modelo da UPF, e as referências estão em [`docs/artigo/latex/`](docs/artigo/latex/).
 
 ## Resultados
 
@@ -266,7 +267,8 @@ php-owasp-vuln-scanner-tcc/
 | [Arquitetura](docs/arquitetura.md) | Stack, pipeline, o que é do Psalm/PHPStan e o que é regra própria, limitações medidas |
 | [Formato de saída](docs/formato-saida.md) | JSON único usado pelo algoritmo e pela IA |
 | [Metodologia de avaliação](docs/metodologia-avaliacao.md) | Gabarito, regras de contagem, protocolo da IA e análise de sensibilidade |
-| [Artigo](docs/artigo/latex/) | Código LaTeX do artigo no modelo da UPF |
+| [Artigo (PDF)](docs/artigo/Artigo_TCC_Joao_Henrique_Calza.pdf) | Versão final do artigo |
+| [Artigo (LaTeX)](docs/artigo/latex/) | Código LaTeX do artigo no modelo da UPF |
 
 ---
 
